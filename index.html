@@ -1,426 +1,158 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGN Store | متجر جي دي إن</title>
-    <!-- استدعاء خط كايرو من جوجل -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <!-- استدعاء مكتبة الأيقونات -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* إعدادات عامة */
-        :root {
-            --primary-color: #3b1e77; /* اللون البنفسجي الغامق */
-            --secondary-color: #5a32a3;
-            --accent-color: #ffd700; /* اللون الأصفر */
-            --bg-color: #f8f9fa;
-            --text-dark: #333;
-            --text-light: #777;
-            --white: #ffffff;
-            --red: #e74c3c;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            padding-bottom: 70px; /* مساحة للشريط السفلي */
-        }
-
-        /* الهيدر */
-        header {
-            background-color: var(--primary-color);
-            color: var(--white);
-            padding: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 20px;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .logo span { color: var(--accent-color); }
-
-        .search-bar {
-            flex: 1;
-            margin: 0 15px;
-            background: var(--white);
-            border-radius: 20px;
-            padding: 8px 15px;
-            display: flex;
-            align-items: center;
-        }
-
-        .search-bar input {
-            border: none;
-            outline: none;
-            width: 100%;
-            font-size: 14px;
-            font-family: 'Cairo', sans-serif;
-        }
-
-        .search-bar i { color: var(--text-light); margin-left: 5px;}
-
-        /* البانر الرئيسي */
-        .banner {
-            background: linear-gradient(135deg, #4c2399, #2a1259);
-            color: var(--white);
-            margin: 15px;
-            border-radius: 15px;
-            padding: 20px;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .banner h2 { font-size: 18px; margin-bottom: 5px; }
-        .banner p { font-size: 12px; opacity: 0.8; }
-        .banner-img {
-            width: 100px;
-            height: 100px;
-            background-color: #fff;
-            border-radius: 10px;
-            background-image: url('https://via.placeholder.com/100?text=Offer');
-            background-size: cover;
-        }
-
-        /* الأقسام */
-        .section-title {
-            padding: 0 15px;
-            margin: 20px 0 10px;
-            font-size: 16px;
-            font-weight: 700;
-            color: var(--text-dark);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .section-title a { font-size: 12px; color: var(--primary-color); text-decoration: none; }
-
-        .categories {
-            display: flex;
-            overflow-x: auto;
-            padding: 0 15px 10px;
-            gap: 15px;
-            scrollbar-width: none;
-        }
-        .categories::-webkit-scrollbar { display: none; }
-
-        .category-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-width: 70px;
-            background: var(--white);
-            padding: 10px;
-            border-radius: 12px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        }
-        .category-icon {
-            width: 40px; height: 40px;
-            background: var(--bg-color);
-            border-radius: 50%;
-            display: flex; justify-content: center; align-items: center;
-            margin-bottom: 8px; color: var(--primary-color);
-            font-size: 20px;
-        }
-        .category-item span { font-size: 12px; color: var(--text-dark); font-weight: 600; }
-
-        /* شبكة المنتجات */
-        .product-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            padding: 0 15px;
-        }
-
-        .product-card {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 10px;
-            position: relative;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-        }
-
-        .discount-badge {
-            position: absolute;
-            top: 10px; right: 10px;
-            background: var(--red);
-            color: var(--white);
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 5px;
-            font-weight: bold;
-        }
-
-        .product-image {
-            width: 100%;
-            height: 120px;
-            object-fit: contain;
-            margin-bottom: 10px;
-        }
-
-        .product-title {
-            font-size: 13px;
-            color: var(--text-dark);
-            margin-bottom: 5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        .product-price {
-            font-size: 15px;
-            font-weight: 700;
-            color: var(--primary-color);
-            margin-bottom: 5px;
-        }
-        .old-price {
-            font-size: 11px;
-            color: var(--text-light);
-            text-decoration: line-through;
-            margin-right: 5px;
-            font-weight: normal;
-        }
-
-        .store-name {
-            font-size: 10px;
-            color: var(--text-light);
-            margin-bottom: 10px;
-        }
-
-        .add-to-cart {
-            background: var(--primary-color);
-            color: var(--white);
-            border: none;
-            padding: 8px;
-            border-radius: 8px;
-            font-family: 'Cairo', sans-serif;
-            font-size: 12px;
-            cursor: pointer;
-            transition: 0.3s;
-            margin-top: auto;
-        }
-        .add-to-cart:hover { background: var(--secondary-color); }
-
-        /* الشريط السفلي */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0; left: 0; right: 0;
-            background: var(--white);
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
-            z-index: 100;
-        }
-        .nav-item {
-            display: flex; flex-direction: column; align-items: center;
-            color: var(--text-light); text-decoration: none; font-size: 11px; gap: 4px;
-        }
-        .nav-item.active { color: var(--primary-color); font-weight: bold; }
-        .nav-item i { font-size: 18px; }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGN Store | متجر جي دي إن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--primary:#3b1e77;--secondary:#5a32a3;--accent:#ffd700;--bg:#f8f9fa;--dark:#333;--muted:#777;--white:#fff;--red:#e74c3c}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+body{background:var(--bg);color:var(--dark);padding-bottom:76px}
+header{background:var(--primary);color:white;padding:12px 15px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
+.logo{font-size:19px;font-weight:700;white-space:nowrap}.logo span{color:var(--accent)}
+.search{flex:1;background:white;border-radius:22px;padding:7px 12px;display:flex;align-items:center;gap:7px;color:#777}
+.search input{width:100%;border:0;outline:0;font-size:13px}
+.header-btn{background:none;border:0;color:white;font-size:19px;cursor:pointer}
+.banner{margin:15px;border-radius:15px;padding:20px;background:linear-gradient(135deg,#4c2399,#2a1259);color:white;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.banner h2{font-size:18px}.banner p{font-size:12px;opacity:.85}
+.banner-icon{width:82px;height:82px;border-radius:14px;background:#ffffff20;display:grid;place-items:center;font-size:42px;color:var(--accent)}
+.section-title{padding:0 15px;margin:20px 0 10px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.section-title small{font-size:11px;color:var(--muted);font-weight:400}
+.categories{display:flex;overflow-x:auto;padding:0 15px 10px;gap:10px;scrollbar-width:none}
+.category{min-width:82px;background:white;padding:10px 8px;border:1px solid #eee;border-radius:12px;text-align:center;cursor:pointer;color:var(--dark)}
+.category.active{border:1px solid var(--primary);background:#f1ebff;color:var(--primary)}
+.category i{display:block;font-size:21px;margin-bottom:5px}.category span{font-size:11px;font-weight:600}
+.toolbar{display:flex;justify-content:space-between;align-items:center;padding:0 15px 10px;gap:8px}
+.toolbar select,.admin-btn{border:1px solid #ddd;background:white;border-radius:8px;padding:7px 10px;font-size:12px;color:var(--dark)}
+.admin-btn{background:var(--primary);color:white;border:0;cursor:pointer}
+.product-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 15px}
+.product-card{background:white;border-radius:12px;padding:10px;position:relative;box-shadow:0 2px 9px #0000000b;display:flex;flex-direction:column;min-width:0}
+.product-image{width:100%;height:125px;object-fit:contain;margin-bottom:8px;background:#fafafa;border-radius:8px}
+.discount{position:absolute;top:16px;right:16px;background:var(--red);color:white;font-size:10px;padding:2px 6px;border-radius:5px}
+.fav{position:absolute;top:12px;left:12px;background:white;border:0;border-radius:50%;width:29px;height:29px;color:#999;cursor:pointer;box-shadow:0 1px 5px #0002}
+.fav.active{color:#e74c3c}
+.product-title{font-size:12px;line-height:1.6;margin-bottom:4px;min-height:38px}
+.price{font-size:14px;font-weight:700;color:var(--primary)}
+.old{font-size:10px;color:#999;text-decoration:line-through;margin-right:4px;font-weight:400}
+.store{font-size:10px;color:#888;margin:4px 0 9px}
+.buy{margin-top:auto;background:var(--primary);color:white;border:0;padding:8px;border-radius:8px;font-size:12px;cursor:pointer;text-decoration:none;text-align:center}
+.buy.disabled{background:#aaa}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:#777;font-size:13px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:9px 0;box-shadow:0 -2px 10px #0000000d;z-index:10}
+.nav-item{border:0;background:none;display:flex;flex-direction:column;align-items:center;color:#888;text-decoration:none;font-size:10px;gap:3px;cursor:pointer}
+.nav-item i{font-size:18px}.nav-item.active{color:var(--primary);font-weight:700}
+.note{margin:15px;padding:10px;background:#fff8df;border:1px solid #f2dfa0;border-radius:9px;color:#6d5815;font-size:11px;line-height:1.7}
+dialog{border:0;border-radius:14px;padding:18px;width:min(92%,420px);margin:auto;box-shadow:0 10px 40px #0004}
+dialog::backdrop{background:#0007}
+dialog h3{color:var(--primary);margin-bottom:10px}
+.form-row{margin:9px 0}.form-row label{display:block;font-size:12px;margin-bottom:4px}
+.form-row input,.form-row select{width:100%;padding:9px;border:1px solid #ddd;border-radius:8px;font-size:13px}
+.dialog-actions{display:flex;gap:8px;margin-top:14px}.dialog-actions button{flex:1;padding:9px;border:0;border-radius:8px;cursor:pointer}
+.save{background:var(--primary);color:white}.cancel{background:#eee}
+@media(min-width:700px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px;margin:auto}.banner,.section-title,.categories,.toolbar{max-width:1100px;margin-left:auto;margin-right:auto}}
+</style>
 </head>
 <body>
+<header>
+  <div class="logo"><i class="fas fa-shopping-cart"></i> DGN <span>Store</span></div>
+  <div class="search"><i class="fas fa-search"></i><input id="searchInput" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></div>
+  <button class="header-btn" title="تنبيه"><i class="far fa-bell"></i></button>
+</header>
+<section class="banner">
+  <div><h2>كل اللي تحتاجه في مكان واحد</h2><p>قارن واختار وتسوق بذكاء</p></div>
+  <div class="banner-icon"><i class="fas fa-tags"></i></div>
+</section>
+<div class="section-title"><span>الأقسام الرئيسية</span><small>اختار القسم المناسب</small></div>
+<div class="categories" id="categories">
+  <button class="category active" data-category="الكل"><i class="fas fa-border-all"></i><span>الكل</span></button>
+  <button class="category" data-category="موبايلات"><i class="fas fa-mobile-alt"></i><span>موبايلات</span></button>
+  <button class="category" data-category="ملابس"><i class="fas fa-tshirt"></i><span>ملابس</span></button>
+  <button class="category" data-category="ساعات"><i class="fas fa-clock"></i><span>ساعات</span></button>
+  <button class="category" data-category="إلكترونيات"><i class="fas fa-tv"></i><span>إلكترونيات</span></button>
+  <button class="category" data-category="أجهزة منزلية"><i class="fas fa-blender"></i><span>منزل</span></button>
+  <button class="category" data-category="إكسسوارات"><i class="fas fa-headphones"></i><span>إكسسوارات</span></button>
+</div>
+<div class="section-title"><span id="listTitle">أحدث العروض</span><small id="productCount"></small></div>
+<div class="toolbar">
+  <select id="sortSelect" aria-label="ترتيب المنتجات">
+    <option value="default">ترتيب المنتجات</option><option value="low">السعر: الأقل أولاً</option><option value="high">السعر: الأعلى أولاً</option>
+  </select>
+  <button class="admin-btn" id="addProductBtn"><i class="fas fa-plus"></i> إضافة منتج</button>
+</div>
+<main class="product-grid" id="productGrid"></main>
+<div class="note">تنبيه: المنتجات والأسعار المعروضة حاليًا أمثلة تجريبية. أضف رابط المنتج الحقيقي أو رابط العمولة من لوحة «إضافة منتج» قبل مشاركة المنتج مع العملاء. الشراء يتم على موقع المتجر الأصلي.</div>
+<nav class="bottom-nav">
+  <button class="nav-item active" data-view="home"><i class="fas fa-home"></i><span>الرئيسية</span></button>
+  <button class="nav-item" data-view="favorites"><i class="far fa-heart"></i><span>المفضلة</span></button>
+  <button class="nav-item" data-view="home"><i class="fas fa-store"></i><span>المنتجات</span></button>
+  <button class="nav-item" id="navAdd"><i class="far fa-user"></i><span>إدارة المتجر</span></button>
+</nav>
 
-    <!-- الهيدر -->
-    <header>
-        <div class="logo"><i class="fas fa-shopping-cart"></i> DGN <span>Store</span></div>
-        <div class="search-bar">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
-        </div>
-        <i class="far fa-bell" style="font-size: 20px;"></i>
-    </header>
-
-    <!-- البانر الإعلاني -->
-    <div class="banner">
-        <div>
-            <h2>كل اللي تحتاجه في مكان واحد</h2>
-            <p>تسوق بذكاء .. وادفع أقل</p>
-        </div>
-        <div class="banner-img"></div>
-    </div>
-
-    <!-- الأقسام -->
-    <div class="section-title">
-        <span>الأقسام الرئيسية</span>
-        <a href="#">عرض الكل</a>
-    </div>
-    <div class="categories">
-        <div class="category-item">
-            <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
-            <span>موبايلات</span>
-        </div>
-        <div class="category-item">
-            <div class="category-icon"><i class="fas fa-tshirt"></i></div>
-            <span>ملابس</span>
-        </div>
-        <div class="category-item">
-            <div class="category-icon"><i class="fas fa-clock"></i></div>
-            <span>ساعات</span>
-        </div>
-        <div class="category-item">
-            <div class="category-icon"><i class="fas fa-tv"></i></div>
-            <span>إلكترونيات</span>
-        </div>
-        <div class="category-item">
-            <div class="category-icon"><i class="fas fa-blender"></i></div>
-            <span>أجهزة منزلية</span>
-        </div>
-    </div>
-
-    <!-- العروض والمنتجات -->
-    <div class="section-title">
-        <span>أحدث العروض</span>
-        <a href="#">عرض الكل</a>
-    </div>
-    
-    <div class="product-grid" id="productGrid">
-        <!-- سيتم توليد المنتجات هنا بواسطة الجافاسكريبت -->
-    </div>
-
-    <!-- الشريط السفلي -->
-    <div class="bottom-nav">
-        <a href="#" class="nav-item active">
-            <i class="fas fa-home"></i>
-            <span>الرئيسية</span>
-        </a>
-        <a href="#" class="nav-item">
-            <i class="far fa-heart"></i>
-            <span>المفضلة</span>
-        </a>
-        <a href="#" class="nav-item">
-            <i class="fas fa-shopping-bag"></i>
-            <span>السلة</span>
-        </a>
-        <a href="#" class="nav-item">
-            <i class="far fa-user"></i>
-            <span>حسابي</span>
-        </a>
-    </div>
-
-    <!-- كود الجافاسكريبت لإدارة المنتجات -->
-    <script>
-        // بيانات تجريبية للمنتجات (يمكنك تعديلها لاحقاً أو ربطها بقاعدة بيانات)
-        const products = [
-            {
-                id: 1,
-                title: "Samsung Smart TV 32\"",
-                price: 8599,
-                oldPrice: 9999,
-                discount: "14%",
-                store: "متجر إلكتروني",
-                image: "https://via.placeholder.com/150?text=TV"
-            },
-            {
-                id: 2,
-                title: "Oraimo SpaceBuds Lite",
-                price: 699,
-                oldPrice: 899,
-                discount: "22%",
-                store: "متجر الصوتيات",
-                image: "https://via.placeholder.com/150?text=Earbuds"
-            },
-            {
-                id: 3,
-                title: "Oraimo SpaceBuds Z",
-                price: 799,
-                oldPrice: 950,
-                discount: "16%",
-                store: "متجر الصوتيات",
-                image: "https://via.placeholder.com/150?text=Earbuds"
-            },
-            {
-                id: 4,
-                title: "Apple AirPods 5 ANC",
-                price: 8999,
-                oldPrice: 10500,
-                discount: "14%",
-                store: "متجر آبل",
-                image: "https://via.placeholder.com/150?text=AirPods"
-            },
-             {
-                id: 5,
-                title: "ساعة ذكية متعددة المزايا",
-                price: 799,
-                oldPrice: 1499,
-                discount: "40%",
-                store: "متجر الساعات",
-                image: "https://via.placeholder.com/150?text=Watch"
-            },
-            {
-                id: 6,
-                title: "حذاء رياضي مريح",
-                price: 599,
-                oldPrice: 999,
-                discount: "30%",
-                store: "متجر الأحذية",
-                image: "https://via.placeholder.com/150?text=Shoes"
-            }
-        ];
-
-        // دالة لعرض المنتجات في الصفحة
-        function displayProducts(productsToDisplay) {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = ''; // تفريغ الشبكة قبل الإضافة
-
-            productsToDisplay.forEach(product => {
-                const card = document.createElement('div');
-                card.className = 'product-card';
-                card.innerHTML = `
-                    ${product.discount ? `<div class="discount-badge">خصم ${product.discount}</div>` : ''}
-                    <img src="${product.image}" alt="${product.title}" class="product-image">
-                    <h3 class="product-title">${product.title}</h3>
-                    <div class="product-price">
-                        ${product.price} ج.م 
-                        ${product.oldPrice ? `<span class="old-price">${product.oldPrice} ج.م</span>` : ''}
-                    </div>
-                    <div class="store-name"><i class="fas fa-store"></i> ${product.store}</div>
-                    <button class="add-to-cart" onclick="goToStore(${product.id})">شاهد المنتج</button>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // دالة البحث
-        function filterProducts() {
-            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = products.filter(product => 
-                product.title.toLowerCase().includes(searchTerm)
-            );
-            displayProducts(filtered);
-        }
-
-        // دالة تجريبية للانتقال للمتجر (التسويق بالعمولة)
-        function goToStore(id) {
-            alert('جاري تحويلك إلى المتجر الأصلي لإتمام الشراء (رابط العمولة)...');
-            // هنا يمكنك وضع كود التوجيه: window.location.href = product.affiliateLink;
-        }
-
-        // عرض المنتجات عند تحميل الصفحة
-        displayProducts(products);
-    </script>
+<dialog id="productDialog">
+  <h3>إضافة منتج جديد</h3>
+  <form id="productForm">
+    <div class="form-row"><label for="pTitle">اسم المنتج *</label><input id="pTitle" required maxlength="90" placeholder="مثال: سماعة بلوتوث"></div>
+    <div class="form-row"><label for="pPrice">السعر بالجنيه *</label><input id="pPrice" type="number" min="0" step="0.01" required></div>
+    <div class="form-row"><label for="pOld">السعر قبل الخصم (اختياري)</label><input id="pOld" type="number" min="0" step="0.01"></div>
+    <div class="form-row"><label for="pCategory">القسم</label><select id="pCategory"><option>موبايلات</option><option>ملابس</option><option>ساعات</option><option>إلكترونيات</option><option>أجهزة منزلية</option><option>إكسسوارات</option></select></div>
+    <div class="form-row"><label for="pStore">اسم المتجر</label><input id="pStore" placeholder="اسم المتجر الأصلي"></div>
+    <div class="form-row"><label for="pImage">رابط صورة المنتج (اختياري)</label><input id="pImage" type="url" placeholder="https://..."></div>
+    <div class="form-row"><label for="pLink">رابط المنتج أو رابط العمولة *</label><input id="pLink" type="url" required placeholder="https://..."></div>
+    <div class="dialog-actions"><button class="save" type="submit">حفظ المنتج</button><button class="cancel" type="button" id="closeDialog">إلغاء</button></div>
+  </form>
+</dialog>
+<script>
+const sampleProducts = [
+ {id:1,title:'Samsung Smart TV 32"',price:8599,oldPrice:9999,store:'مثال - متجر إلكتروني',category:'إلكترونيات',image:'https://placehold.co/300x220?text=TV',link:''},
+ {id:2,title:'Oraimo SpaceBuds Lite',price:699,oldPrice:899,store:'مثال - متجر الصوتيات',category:'إكسسوارات',image:'https://placehold.co/300x220?text=Earbuds',link:''},
+ {id:3,title:'Oraimo SpaceBuds Z',price:799,oldPrice:950,store:'مثال - متجر الصوتيات',category:'إكسسوارات',image:'https://placehold.co/300x220?text=Earbuds',link:''},
+ {id:4,title:'Apple AirPods - نموذج تجريبي',price:8999,oldPrice:10500,store:'مثال - متجر آبل',category:'إكسسوارات',image:'https://placehold.co/300x220?text=AirPods',link:''},
+ {id:5,title:'ساعة ذكية متعددة المزايا',price:799,oldPrice:1499,store:'مثال - متجر الساعات',category:'ساعات',image:'https://placehold.co/300x220?text=Watch',link:''},
+ {id:6,title:'حذاء رياضي مريح',price:599,oldPrice:999,store:'مثال - متجر الأحذية',category:'ملابس',image:'https://placehold.co/300x220?text=Shoes',link:''}
+];
+const read = (key, fallback) => { try { const x=localStorage.getItem(key); return x?JSON.parse(x):fallback; } catch(e){return fallback;} };
+let products = read('dgn_products', sampleProducts);
+let favorites = read('dgn_favorites', []);
+let selectedCategory='الكل', currentView='home';
+const grid=document.getElementById('productGrid');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+ let list=products.filter(p=>(selectedCategory==='الكل'||p.category===selectedCategory)&&(!document.getElementById('searchInput').value.trim()||p.title.toLowerCase().includes(document.getElementById('searchInput').value.trim().toLowerCase()))&&(currentView!=='favorites'||favorites.includes(p.id)));
+ const sort=document.getElementById('sortSelect').value;
+ if(sort==='low')list.sort((a,b)=>a.price-b.price); if(sort==='high')list.sort((a,b)=>b.price-a.price);
+ document.getElementById('listTitle').textContent=currentView==='favorites'?'منتجاتك المفضلة':'أحدث العروض';
+ document.getElementById('productCount').textContent=list.length+' منتج';
+ if(!list.length){grid.innerHTML='<div class="empty">لا توجد منتجات هنا حاليًا</div>';return;}
+ grid.innerHTML=list.map(p=>`<article class="product-card">
+ ${p.oldPrice>p.price?`<span class="discount">خصم ${Math.round((1-p.price/p.oldPrice)*100)}%</span>`:''}
+ <button class="fav ${favorites.includes(p.id)?'active':''}" data-fav="${p.id}" aria-label="إضافة للمفضلة"><i class="fas fa-heart"></i></button>
+ <img class="product-image" src="${esc(p.image||'https://placehold.co/300x220?text=Product')}" alt="${esc(p.title)}" onerror="this.src='https://placehold.co/300x220?text=Product'">
+ <h3 class="product-title">${esc(p.title)}</h3><div class="price">${Number(p.price).toLocaleString('ar-EG')} ج.م ${p.oldPrice>p.price?`<span class="old">${Number(p.oldPrice).toLocaleString('ar-EG')} ج.م</span>`:''}</div>
+ <div class="store"><i class="fas fa-store"></i> ${esc(p.store||'المتجر الأصلي')}</div>
+ ${p.link?`<a class="buy" href="${esc(p.link)}" target="_blank" rel="noopener noreferrer">شاهد المنتج</a>`:`<button class="buy disabled" type="button" disabled>أضف رابط المنتج أولاً</button>`}
+ </article>`).join('');
+}
+grid.addEventListener('click',e=>{const b=e.target.closest('[data-fav]');if(!b)return;const id=Number(b.dataset.fav);favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem('dgn_favorites',JSON.stringify(favorites));render();});
+document.getElementById('searchInput').addEventListener('input',render);
+document.getElementById('sortSelect').addEventListener('change',render);
+document.getElementById('categories').addEventListener('click',e=>{const b=e.target.closest('[data-category]');if(!b)return;selectedCategory=b.dataset.category;document.querySelectorAll('.category').forEach(x=>x.classList.toggle('active',x===b));currentView='home';document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));render();});
+document.querySelectorAll('.nav-item[data-view]').forEach(b=>b.addEventListener('click',()=>{currentView=b.dataset.view;document.querySelectorAll('.nav-item').forEach(x=>x.classList.toggle('active',x===b));render();}));
+const dialog=document.getElementById('productDialog');
+document.getElementById('addProductBtn').addEventListener('click',()=>dialog.showModal());
+document.getElementById('navAdd').addEventListener('click',()=>dialog.showModal());
+document.getElementById('closeDialog').addEventListener('click',()=>dialog.close());
+document.getElementById('productForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const link=document.getElementById('pLink').value.trim();
+ try{const u=new URL(link);if(!['http:','https:'].includes(u.protocol))throw new Error();}catch(err){alert('من فضلك أدخل رابطًا صحيحًا يبدأ بـ https:// أو http://');return;}
+ const image=document.getElementById('pImage').value.trim();
+ if(image){try{const u=new URL(image);if(!['http:','https:'].includes(u.protocol))throw new Error();}catch(err){alert('رابط الصورة غير صحيح');return;}}
+ const p={id:Date.now(),title:document.getElementById('pTitle').value.trim(),price:Number(document.getElementById('pPrice').value),oldPrice:Number(document.getElementById('pOld').value)||0,category:document.getElementById('pCategory').value,store:document.getElementById('pStore').value.trim()||'المتجر الأصلي',image:image||'https://placehold.co/300x220?text=Product',link};
+ products.unshift(p);localStorage.setItem('dgn_products',JSON.stringify(products));e.target.reset();dialog.close();currentView='home';render();alert('تم حفظ المنتج على هذا الجهاز.');
+});
+render();
+</script>
 </body>
 </html>
