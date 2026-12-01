@@ -1,1077 +1,426 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DGN STORE</title>
-
-<style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body{
-    font-family:Arial,Tahoma,sans-serif;
-    background:#f5f6fa;
-    color:#222;
-}
-
-button,input{
-    font-family:inherit;
-}
-
-button{
-    cursor:pointer;
-}
-
-.header{
-    background:linear-gradient(135deg,#3812a8,#5b22d8);
-    color:white;
-    padding:20px 16px 25px;
-    border-radius:0 0 28px 28px;
-}
-
-.top{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    max-width:1100px;
-    margin:auto;
-}
-
-.logo{
-    font-size:29px;
-    font-weight:bold;
-}
-
-.logo span{
-    color:#ffd900;
-}
-
-.menu{
-    display:flex;
-    gap:18px;
-    align-items:center;
-}
-
-.menu a{
-    color:white;
-    text-decoration:none;
-    font-weight:bold;
-}
-
-.hero{
-    max-width:1100px;
-    margin:25px auto 0;
-}
-
-.hero h1{
-    font-size:28px;
-    margin-bottom:8px;
-}
-
-.hero p{
-    font-size:16px;
-    opacity:.95;
-}
-
-.search{
-    max-width:1100px;
-    margin:18px auto 0;
-    position:relative;
-}
-
-.search input{
-    width:100%;
-    border:0;
-    border-radius:30px;
-    padding:16px 52px 16px 20px;
-    font-size:16px;
-    outline:none;
-}
-
-.search-icon{
-    position:absolute;
-    right:18px;
-    top:13px;
-    font-size:22px;
-}
-
-.container{
-    max-width:1100px;
-    margin:auto;
-    padding:25px 16px 60px;
-}
-
-.section-title{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin:22px 0 15px;
-}
-
-.section-title h2{
-    font-size:22px;
-}
-
-.section-title button{
-    border:0;
-    background:none;
-    color:#4c20c9;
-    font-weight:bold;
-}
-
-.categories{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-}
-
-.category{
-    background:white;
-    border-radius:18px;
-    padding:17px 8px;
-    text-align:center;
-    box-shadow:0 3px 12px rgba(0,0,0,.06);
-    transition:.2s;
-}
-
-.category:hover{
-    transform:translateY(-3px);
-}
-
-.category .icon{
-    font-size:32px;
-    margin-bottom:8px;
-}
-
-.category div:last-child{
-    font-weight:bold;
-    font-size:14px;
-}
-
-.banner{
-    margin-top:25px;
-    background:linear-gradient(135deg,#4015b8,#762de8);
-    color:white;
-    border-radius:22px;
-    padding:25px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    overflow:hidden;
-}
-
-.banner h2{
-    font-size:25px;
-    margin-bottom:8px;
-}
-
-.banner p{
-    opacity:.95;
-}
-
-.banner button{
-    background:#ffd900;
-    color:#24106e;
-    border:0;
-    padding:12px 20px;
-    border-radius:25px;
-    font-weight:bold;
-    margin-top:15px;
-}
-
-.products{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:16px;
-}
-
-.card{
-    background:white;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow:0 4px 15px rgba(0,0,0,.07);
-    position:relative;
-    transition:.2s;
-}
-
-.card:hover{
-    transform:translateY(-4px);
-}
-
-.product-img{
-    height:180px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:#fafafa;
-    font-size:85px;
-}
-
-.favorite{
-    position:absolute;
-    top:12px;
-    left:12px;
-    width:36px;
-    height:36px;
-    border-radius:50%;
-    border:0;
-    background:white;
-    font-size:19px;
-    box-shadow:0 2px 8px rgba(0,0,0,.12);
-}
-
-.info{
-    padding:15px;
-}
-
-.name{
-    font-size:16px;
-    font-weight:bold;
-    min-height:42px;
-}
-
-.store{
-    color:#777;
-    font-size:13px;
-    margin-top:7px;
-}
-
-.price{
-    color:#d51e2b;
-    font-size:21px;
-    font-weight:bold;
-    margin-top:10px;
-}
-
-.old-price{
-    color:#999;
-    text-decoration:line-through;
-    font-size:13px;
-    margin-right:7px;
-}
-
-.discount{
-    display:inline-block;
-    background:#ffe1e1;
-    color:#d51e2b;
-    padding:5px 8px;
-    border-radius:10px;
-    font-size:12px;
-    font-weight:bold;
-    margin-top:8px;
-}
-
-.product-btn{
-    width:100%;
-    border:0;
-    background:#4b20cf;
-    color:white;
-    border-radius:12px;
-    padding:12px;
-    margin-top:12px;
-    font-weight:bold;
-}
-
-.product-btn:hover{
-    background:#35139f;
-}
-
-.features{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:12px;
-    margin-top:30px;
-}
-
-.feature{
-    background:white;
-    padding:18px 12px;
-    border-radius:17px;
-    text-align:center;
-}
-
-.feature .big{
-    font-size:30px;
-}
-
-.feature h3{
-    font-size:15px;
-    margin:8px 0 4px;
-}
-
-.feature p{
-    color:#777;
-    font-size:12px;
-}
-
-.footer{
-    background:#20104e;
-    color:white;
-    padding:30px 16px;
-    text-align:center;
-}
-
-.footer .logo{
-    margin-bottom:10px;
-}
-
-.footer p{
-    color:#ddd;
-    font-size:13px;
-}
-
-.nav-bottom{
-    display:none;
-}
-
-.empty{
-    text-align:center;
-    padding:50px 10px;
-    color:#777;
-}
-
-@media(max-width:800px){
-    .top{
-        gap:10px;
-    }
-
-    .menu{
-        display:none;
-    }
-
-    .hero h1{
-        font-size:22px;
-    }
-
-    .categories{
-        grid-template-columns:repeat(3,1fr);
-    }
-
-    .products{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .features{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .product-img{
-        height:150px;
-    }
-}
-
-@media(max-width:480px){
-    .categories{
-        grid-template-columns:repeat(3,1fr);
-        gap:8px;
-    }
-
-    .category{
-        padding:12px 5px;
-    }
-
-    .category .icon{
-        font-size:26px;
-    }
-
-    .category div:last-child{
-        font-size:12px;
-    }
-
-    .products{
-        gap:10px;
-    }
-
-    .product-img{
-        height:135px;
-        font-size:65px;
-    }
-
-    .info{
-        padding:11px;
-    }
-
-    .name{
-        font-size:14px;
-    }
-
-    .price{
-        font-size:18px;
-    }
-
-    .banner{
-        padding:18px;
-    }
-
-    .banner h2{
-        font-size:20px;
-    }
-
-    .features{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .nav-bottom{
-        display:flex;
-        position:fixed;
-        bottom:0;
-        left:0;
-        right:0;
-        height:62px;
-        background:white;
-        border-top:1px solid #ddd;
-        z-index:1000;
-        justify-content:space-around;
-        align-items:center;
-    }
-
-    .nav-bottom button{
-        background:none;
-        border:0;
-        color:#555;
-        font-size:11px;
-    }
-
-    .nav-bottom span{
-        display:block;
-        font-size:22px;
-        margin-bottom:2px;
-    }
-
-    body{
-        padding-bottom:60px;
-    }
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DGN Store | متجر جي دي إن</title>
+    <!-- استدعاء خط كايرو من جوجل -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- استدعاء مكتبة الأيقونات -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* إعدادات عامة */
+        :root {
+            --primary-color: #3b1e77; /* اللون البنفسجي الغامق */
+            --secondary-color: #5a32a3;
+            --accent-color: #ffd700; /* اللون الأصفر */
+            --bg-color: #f8f9fa;
+            --text-dark: #333;
+            --text-light: #777;
+            --white: #ffffff;
+            --red: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            padding-bottom: 70px; /* مساحة للشريط السفلي */
+        }
+
+        /* الهيدر */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .logo span { color: var(--accent-color); }
+
+        .search-bar {
+            flex: 1;
+            margin: 0 15px;
+            background: var(--white);
+            border-radius: 20px;
+            padding: 8px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .search-bar i { color: var(--text-light); margin-left: 5px;}
+
+        /* البانر الرئيسي */
+        .banner {
+            background: linear-gradient(135deg, #4c2399, #2a1259);
+            color: var(--white);
+            margin: 15px;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .banner h2 { font-size: 18px; margin-bottom: 5px; }
+        .banner p { font-size: 12px; opacity: 0.8; }
+        .banner-img {
+            width: 100px;
+            height: 100px;
+            background-color: #fff;
+            border-radius: 10px;
+            background-image: url('https://via.placeholder.com/100?text=Offer');
+            background-size: cover;
+        }
+
+        /* الأقسام */
+        .section-title {
+            padding: 0 15px;
+            margin: 20px 0 10px;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .section-title a { font-size: 12px; color: var(--primary-color); text-decoration: none; }
+
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 0 15px 10px;
+            gap: 15px;
+            scrollbar-width: none;
+        }
+        .categories::-webkit-scrollbar { display: none; }
+
+        .category-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+            background: var(--white);
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .category-icon {
+            width: 40px; height: 40px;
+            background: var(--bg-color);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            margin-bottom: 8px; color: var(--primary-color);
+            font-size: 20px;
+        }
+        .category-item span { font-size: 12px; color: var(--text-dark); font-weight: 600; }
+
+        /* شبكة المنتجات */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            padding: 0 15px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 10px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .discount-badge {
+            position: absolute;
+            top: 10px; right: 10px;
+            background: var(--red);
+            color: var(--white);
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 13px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        .old-price {
+            font-size: 11px;
+            color: var(--text-light);
+            text-decoration: line-through;
+            margin-right: 5px;
+            font-weight: normal;
+        }
+
+        .store-name {
+            font-size: 10px;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 8px;
+            border-radius: 8px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: auto;
+        }
+        .add-to-cart:hover { background: var(--secondary-color); }
+
+        /* الشريط السفلي */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            background: var(--white);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+            z-index: 100;
+        }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: var(--text-light); text-decoration: none; font-size: 11px; gap: 4px;
+        }
+        .nav-item.active { color: var(--primary-color); font-weight: bold; }
+        .nav-item i { font-size: 18px; }
+
+    </style>
 </head>
-
 <body>
 
-<header class="header">
-
-<div class="top">
-
-<div class="logo">
-🛍️ DGN <span>STORE</span>
-</div>
-
-<nav class="menu">
-<a href="#home">الرئيسية</a>
-<a href="#categories">الأقسام</a>
-<a href="#offers">العروض</a>
-<a href="#stores">المتاجر</a>
-</nav>
-
-</div>
-
-<div class="hero" id="home">
-<h1>كل اللي تحتاجه في مكان واحد</h1>
-<p>تسوّق بذكاء .. وادفع أقل</p>
-</div>
-
-<div class="search">
-<span class="search-icon">🔎</span>
-<input
-id="searchInput"
-type="text"
-placeholder="ابحث عن منتج..."
-onkeyup="searchProducts()">
-</div>
-
-</header>
-
-<main class="container">
-
-<section id="categories">
-
-<div class="section-title">
-<h2>الأقسام</h2>
-</div>
-
-<div class="categories">
-
-<div class="category">
-<div class="icon">📱</div>
-<div>موبايلات</div>
-</div>
-
-<div class="category">
-<div class="icon">👕</div>
-<div>ملابس</div>
-</div>
-
-<div class="category">
-<div class="icon">👟</div>
-<div>أحذية</div>
-</div>
-
-<div class="category">
-<div class="icon">⌚</div>
-<div>إكسسوارات</div>
-</div>
-
-<div class="category">
-<div class="icon">🏠</div>
-<div>منزل وأجهزة</div>
-</div>
-
-<div class="category">
-<div class="icon">🎧</div>
-<div>إلكترونيات</div>
-</div>
-
-<div class="category">
-<div class="icon">🚗</div>
-<div>إكسسوارات سيارات</div>
-</div>
-
-<div class="category">
-<div class="icon">🎁</div>
-<div>عروض</div>
-</div>
-
-</div>
-</section>
-
-<section class="banner" id="offers">
-
-<div>
-<h2>🔥 عروض وخصومات كبيرة</h2>
-<p>اكتشف المنتجات والعروض من متاجر متعددة</p>
-
-<button onclick="showOffers()">
-تسوق الآن
-</button>
-</div>
-
-<div style="font-size:75px;">
-🛍️
-</div>
-
-</section>
-
-<div class="section-title">
-<h2>الأكثر طلبًا</h2>
-<button onclick="showAll()">عرض الكل</button>
-</div>
-
-<section class="products" id="products">
-
-<!-- المنتج 1 -->
-<div class="card product" data-name="سماعات Oraimo SpaceBuds Lite">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-🎧
-</div>
-
-<div class="info">
-
-<div class="name">
-سماعات Oraimo SpaceBuds Lite
-</div>
-
-<div class="store">
-متجر موبايل زون
-</div>
-
-<div class="price">
-699 جنيه
-</div>
-
-<div class="discount">
-خصم متاح
-</div>
-
-<button class="product-btn"
-onclick="openProduct('سماعات Oraimo SpaceBuds Lite','699 جنيه','متجر موبايل زون')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 2 -->
-<div class="card product" data-name="تلفزيون سامسونج 32 بوصة">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-📺
-</div>
-
-<div class="info">
-
-<div class="name">
-تلفزيون سامسونج 32 بوصة
-</div>
-
-<div class="store">
-متجر إلكترونيات مصر
-</div>
-
-<div class="price">
-8,599 جنيه
-</div>
-
-<div class="discount">
-عرض خاص
-</div>
-
-<button class="product-btn"
-onclick="openProduct('تلفزيون سامسونج 32 بوصة','8,599 جنيه','متجر إلكترونيات مصر')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 3 -->
-<div class="card product" data-name="ساعة ذكية متعددة المزايا">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-⌚
-</div>
-
-<div class="info">
-
-<div class="name">
-ساعة ذكية متعددة المزايا
-</div>
-
-<div class="store">
-متجر الساعات
-</div>
-
-<div class="price">
-799 جنيه
-</div>
-
-<div class="discount">
-خصم 40%
-</div>
-
-<button class="product-btn"
-onclick="openProduct('ساعة ذكية متعددة المزايا','799 جنيه','متجر الساعات')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 4 -->
-<div class="card product" data-name="حذاء رياضي مريح">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-👟
-</div>
-
-<div class="info">
-
-<div class="name">
-حذاء رياضي مريح
-</div>
-
-<div class="store">
-متجر الأحذية
-</div>
-
-<div class="price">
-599 جنيه
-</div>
-
-<div class="discount">
-خصم 60%
-</div>
-
-<button class="product-btn"
-onclick="openProduct('حذاء رياضي مريح','599 جنيه','متجر الأحذية')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 5 -->
-<div class="card product" data-name="Samsung Galaxy A56">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-📱
-</div>
-
-<div class="info">
-
-<div class="name">
-موبايل Samsung Galaxy A56
-</div>
-
-<div class="store">
-متجر الموبايلات
-</div>
-
-<div class="price">
-6,999 جنيه
-</div>
-
-<div class="discount">
-عرض مميز
-</div>
-
-<button class="product-btn"
-onclick="openProduct('موبايل Samsung Galaxy A56','6,999 جنيه','متجر الموبايلات')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 6 -->
-<div class="card product" data-name="سماعات Oraimo SpaceBuds Z">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-🎵
-</div>
-
-<div class="info">
-
-<div class="name">
-سماعات Oraimo SpaceBuds Z
-</div>
-
-<div class="store">
-متجر الإلكترونيات
-</div>
-
-<div class="price">
-799 جنيه
-</div>
-
-<div class="discount">
-عرض خاص
-</div>
-
-<button class="product-btn"
-onclick="openProduct('سماعات Oraimo SpaceBuds Z','799 جنيه','متجر الإلكترونيات')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 7 -->
-<div class="card product" data-name="ساعة رياضية ذكية">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-⌚
-</div>
-
-<div class="info">
-
-<div class="name">
-ساعة رياضية ذكية
-</div>
-
-<div class="store">
-متجر الإكسسوارات
-</div>
-
-<div class="price">
-799 جنيه
-</div>
-
-<div class="discount">
-خصم 30%
-</div>
-
-<button class="product-btn"
-onclick="openProduct('ساعة رياضية ذكية','799 جنيه','متجر الإكسسوارات')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-
-<!-- المنتج 8 -->
-<div class="card product" data-name="سماعات Apple AirPods 5 ANC">
-
-<button class="favorite" onclick="favorite(this)">♡</button>
-
-<div class="product-img">
-🎧
-</div>
-
-<div class="info">
-
-<div class="name">
-Apple AirPods 5 ANC
-</div>
-
-<div class="store">
-متجر الإلكترونيات
-</div>
-
-<div class="price">
-8,999 جنيه
-</div>
-
-<div class="discount">
-متوفر الآن
-</div>
-
-<button class="product-btn"
-onclick="openProduct('Apple AirPods 5 ANC','8,999 جنيه','متجر الإلكترونيات')">
-شاهد المنتج
-</button>
-
-</div>
-</div>
-
-</section>
-
-
-<section id="stores">
-
-<div class="section-title">
-<h2>متاجرنا</h2>
-</div>
-
-<div class="features">
-
-<div class="feature">
-<div class="big">🏪</div>
-<h3>متاجر متعددة</h3>
-<p>منتجات من أكثر من متجر</p>
-</div>
-
-<div class="feature">
-<div class="big">💰</div>
-<h3>مقارنة الأسعار</h3>
-<p>اكتشف السعر المناسب</p>
-</div>
-
-<div class="feature">
-<div class="big">🔗</div>
-<h3>شراء من المتجر</h3>
-<p>ننتقل بك للمتجر الأصلي</p>
-</div>
-
-<div class="feature">
-<div class="big">⭐</div>
-<h3>منتجات مختارة</h3>
-<p>عروض ومنتجات مميزة</p>
-</div>
-
-</div>
-
-</section>
-
-
-<section>
-
-<div class="section-title">
-<h2>لماذا DGN Store؟</h2>
-</div>
-
-<div class="features">
-
-<div class="feature">
-<div class="big">🔎</div>
-<h3>بحث سريع</h3>
-<p>ابحث عن المنتج بسهولة</p>
-</div>
-
-<div class="feature">
-<div class="big">🔥</div>
-<h3>عروض وخصومات</h3>
-<p>تابع أفضل العروض</p>
-</div>
-
-<div class="feature">
-<div class="big">❤️</div>
-<h3>المفضلة</h3>
-<p>احتفظ بمنتجاتك المفضلة</p>
-</div>
-
-<div class="feature">
-<div class="big">🛡️</div>
-<h3>شراء آمن</h3>
-<p>الشراء يتم من المتجر الأصلي</p>
-</div>
-
-</div>
-
-</section>
-
-</main>
-
-
-<footer class="footer">
-
-<div class="logo">
-🛍️ DGN <span>STORE</span>
-</div>
-
-<p>
-منصة ذكية لاكتشاف المنتجات والعروض من متاجر متعددة
-</p>
-
-<p style="margin-top:12px;">
-الأسعار والعروض قابلة للتغير حسب المتجر والمخزون.
-</p>
-
-</footer>
-
-
-<div class="nav-bottom">
-
-<button onclick="window.scrollTo({top:0,behavior:'smooth'})">
-<span>🏠</span>
-الرئيسية
-</button>
-
-<button onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">
-<span>📂</span>
-الأقسام
-</button>
-
-<button onclick="document.getElementById('offers').scrollIntoView({behavior:'smooth'})">
-<span>🔥</span>
-العروض
-</button>
-
-<button onclick="showFavorites()">
-<span>♡</span>
-المفضلة
-</button>
-
-</div>
-
-
-<script>
-
-function searchProducts(){
-
-let input=document.getElementById("searchInput").value.toLowerCase();
-
-let products=document.querySelectorAll(".product");
-
-products.forEach(function(product){
-
-let name=product.getAttribute("data-name").toLowerCase();
-
-if(name.includes(input)){
-product.style.display="";
-}else{
-product.style.display="none";
-}
-
-});
-
-}
-
-
-function favorite(button){
-
-if(button.innerHTML==="♡"){
-
-button.innerHTML="♥";
-button.style.color="#e31d3b";
-
-}else{
-
-button.innerHTML="♡";
-button.style.color="";
-
-}
-
-}
-
-
-function openProduct(name,price,store){
-
-alert(
-"🛍️ DGN STORE\n\n"+
-"المنتج: "+name+
-"\n\nالسعر: "+price+
-"\nالمتجر: "+store+
-"\n\nعند ربط المنتج برابط الشراكة، سيتم هنا الانتقال إلى المتجر الأصلي لإتمام الشراء."
-);
-
-}
-
-
-function showOffers(){
-
-document.getElementById("offers").scrollIntoView({
-behavior:"smooth"
-});
-
-}
-
-
-function showAll(){
-
-document.getElementById("products").scrollIntoView({
-behavior:"smooth"
-});
-
-}
-
-
-function showFavorites(){
-
-let favorites=[];
-
-document.querySelectorAll(".favorite").forEach(function(btn){
-
-if(btn.innerHTML==="♥"){
-
-let name=btn.parentElement.getAttribute("data-name");
-
-favorites.push(name);
-
-}
-
-});
-
-if(favorites.length===0){
-
-alert("لم تتم إضافة أي منتج إلى المفضلة بعد.");
-
-}else{
-
-alert(
-"❤️ منتجاتك المفضلة:\n\n"+
-favorites.join("\n")
-);
-
-}
-
-}
-
-</script>
-
+    <!-- الهيدر -->
+    <header>
+        <div class="logo"><i class="fas fa-shopping-cart"></i> DGN <span>Store</span></div>
+        <div class="search-bar">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
+        </div>
+        <i class="far fa-bell" style="font-size: 20px;"></i>
+    </header>
+
+    <!-- البانر الإعلاني -->
+    <div class="banner">
+        <div>
+            <h2>كل اللي تحتاجه في مكان واحد</h2>
+            <p>تسوق بذكاء .. وادفع أقل</p>
+        </div>
+        <div class="banner-img"></div>
+    </div>
+
+    <!-- الأقسام -->
+    <div class="section-title">
+        <span>الأقسام الرئيسية</span>
+        <a href="#">عرض الكل</a>
+    </div>
+    <div class="categories">
+        <div class="category-item">
+            <div class="category-icon"><i class="fas fa-mobile-alt"></i></div>
+            <span>موبايلات</span>
+        </div>
+        <div class="category-item">
+            <div class="category-icon"><i class="fas fa-tshirt"></i></div>
+            <span>ملابس</span>
+        </div>
+        <div class="category-item">
+            <div class="category-icon"><i class="fas fa-clock"></i></div>
+            <span>ساعات</span>
+        </div>
+        <div class="category-item">
+            <div class="category-icon"><i class="fas fa-tv"></i></div>
+            <span>إلكترونيات</span>
+        </div>
+        <div class="category-item">
+            <div class="category-icon"><i class="fas fa-blender"></i></div>
+            <span>أجهزة منزلية</span>
+        </div>
+    </div>
+
+    <!-- العروض والمنتجات -->
+    <div class="section-title">
+        <span>أحدث العروض</span>
+        <a href="#">عرض الكل</a>
+    </div>
+    
+    <div class="product-grid" id="productGrid">
+        <!-- سيتم توليد المنتجات هنا بواسطة الجافاسكريبت -->
+    </div>
+
+    <!-- الشريط السفلي -->
+    <div class="bottom-nav">
+        <a href="#" class="nav-item active">
+            <i class="fas fa-home"></i>
+            <span>الرئيسية</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="far fa-heart"></i>
+            <span>المفضلة</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="fas fa-shopping-bag"></i>
+            <span>السلة</span>
+        </a>
+        <a href="#" class="nav-item">
+            <i class="far fa-user"></i>
+            <span>حسابي</span>
+        </a>
+    </div>
+
+    <!-- كود الجافاسكريبت لإدارة المنتجات -->
+    <script>
+        // بيانات تجريبية للمنتجات (يمكنك تعديلها لاحقاً أو ربطها بقاعدة بيانات)
+        const products = [
+            {
+                id: 1,
+                title: "Samsung Smart TV 32\"",
+                price: 8599,
+                oldPrice: 9999,
+                discount: "14%",
+                store: "متجر إلكتروني",
+                image: "https://via.placeholder.com/150?text=TV"
+            },
+            {
+                id: 2,
+                title: "Oraimo SpaceBuds Lite",
+                price: 699,
+                oldPrice: 899,
+                discount: "22%",
+                store: "متجر الصوتيات",
+                image: "https://via.placeholder.com/150?text=Earbuds"
+            },
+            {
+                id: 3,
+                title: "Oraimo SpaceBuds Z",
+                price: 799,
+                oldPrice: 950,
+                discount: "16%",
+                store: "متجر الصوتيات",
+                image: "https://via.placeholder.com/150?text=Earbuds"
+            },
+            {
+                id: 4,
+                title: "Apple AirPods 5 ANC",
+                price: 8999,
+                oldPrice: 10500,
+                discount: "14%",
+                store: "متجر آبل",
+                image: "https://via.placeholder.com/150?text=AirPods"
+            },
+             {
+                id: 5,
+                title: "ساعة ذكية متعددة المزايا",
+                price: 799,
+                oldPrice: 1499,
+                discount: "40%",
+                store: "متجر الساعات",
+                image: "https://via.placeholder.com/150?text=Watch"
+            },
+            {
+                id: 6,
+                title: "حذاء رياضي مريح",
+                price: 599,
+                oldPrice: 999,
+                discount: "30%",
+                store: "متجر الأحذية",
+                image: "https://via.placeholder.com/150?text=Shoes"
+            }
+        ];
+
+        // دالة لعرض المنتجات في الصفحة
+        function displayProducts(productsToDisplay) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = ''; // تفريغ الشبكة قبل الإضافة
+
+            productsToDisplay.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    ${product.discount ? `<div class="discount-badge">خصم ${product.discount}</div>` : ''}
+                    <img src="${product.image}" alt="${product.title}" class="product-image">
+                    <h3 class="product-title">${product.title}</h3>
+                    <div class="product-price">
+                        ${product.price} ج.م 
+                        ${product.oldPrice ? `<span class="old-price">${product.oldPrice} ج.م</span>` : ''}
+                    </div>
+                    <div class="store-name"><i class="fas fa-store"></i> ${product.store}</div>
+                    <button class="add-to-cart" onclick="goToStore(${product.id})">شاهد المنتج</button>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // دالة البحث
+        function filterProducts() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = products.filter(product => 
+                product.title.toLowerCase().includes(searchTerm)
+            );
+            displayProducts(filtered);
+        }
+
+        // دالة تجريبية للانتقال للمتجر (التسويق بالعمولة)
+        function goToStore(id) {
+            alert('جاري تحويلك إلى المتجر الأصلي لإتمام الشراء (رابط العمولة)...');
+            // هنا يمكنك وضع كود التوجيه: window.location.href = product.affiliateLink;
+        }
+
+        // عرض المنتجات عند تحميل الصفحة
+        displayProducts(products);
+    </script>
 </body>
 </html>
