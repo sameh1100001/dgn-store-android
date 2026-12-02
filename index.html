@@ -5,71 +5,89 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DGN Store - منصة اكتشاف المنتجات والعروض</title>
     <style>
-        /* التصميم الأساسي */
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: #f4f4f9; color: #333; }
-        a { text-decoration: none; color: inherit; }
+        body { background-color: #f4f4f9; color: #333; padding-bottom: 70px; }
+        a { text-decoration: none; color: inherit; cursor: pointer; }
 
         /* الهيدر */
         header { background: #4b0082; color: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; position: sticky; top: 0; z-index: 100; }
-        .logo { font-size: 24px; font-weight: bold; color: #ffd700; }
-        .search-bar { display: flex; flex: 1; margin: 0 20px; max-width: 500px; }
-        .search-bar input { width: 100%; padding: 10px; border: none; border-radius: 5px 0 0 5px; outline: none; }
-        .search-bar button { padding: 10px 15px; background: #ffd700; border: none; border-radius: 0 5px 5px 0; cursor: pointer; font-weight: bold; }
+        .logo { font-size: 22px; font-weight: bold; color: #ffd700; }
+        .search-bar { display: flex; flex: 1; margin: 0 15px; max-width: 500px; }
+        .search-bar input { width: 100%; padding: 8px 12px; border: none; border-radius: 5px 0 0 5px; outline: none; }
+        .search-bar button { padding: 8px 12px; background: #ffd700; border: none; border-radius: 0 5px 5px 0; cursor: pointer; font-weight: bold; }
         .header-icons { display: flex; gap: 15px; align-items: center; }
-        .header-icons a { color: white; font-size: 18px; }
+        .header-icons a { color: white; font-size: 20px; }
 
         /* قائمة التصنيفات */
-        .categories-nav { display: flex; overflow-x: auto; gap: 10px; padding: 10px 20px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); white-space: nowrap; }
-        .category-btn { padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px; background: transparent; cursor: pointer; transition: 0.3s; }
+        .categories-nav { display: flex; overflow-x: auto; gap: 10px; padding: 10px 15px; background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.05); white-space: nowrap; }
+        .category-btn { padding: 6px 14px; border: 1px solid #ddd; border-radius: 20px; background: transparent; cursor: pointer; transition: 0.3s; font-size: 14px; }
         .category-btn:hover, .category-btn.active { background: #4b0082; color: white; border-color: #4b0082; }
 
-        /* بانر العروض */
-        .banner { background: linear-gradient(135deg, #dc3545, #ff6b6b); color: white; text-align: center; padding: 40px 20px; margin: 20px; border-radius: 15px; }
-        .banner h1 { font-size: 32px; margin-bottom: 10px; }
-        .banner p { font-size: 18px; }
+        /* بانر */
+        .banner { background: linear-gradient(135deg, #dc3545, #ff6b6b); color: white; text-align: center; padding: 25px 15px; margin: 15px; border-radius: 15px; }
+        .banner h1 { font-size: 24px; margin-bottom: 5px; }
+        .banner p { font-size: 14px; }
 
         /* شبكة المنتجات */
-        .section-title { display: flex; justify-content: space-between; align-items: center; padding: 0 20px; margin: 20px 0; }
-        .section-title h2 { color: #4b0082; }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 20px; }
+        .section-title { display: flex; justify-content: space-between; align-items: center; padding: 0 15px; margin: 15px 0; }
+        .section-title h2 { color: #4b0082; font-size: 18px; }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; padding: 12px; }
         
         /* بطاقة المنتج */
-        .product-card { background: white; border-radius: 10px; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); transition: transform 0.3s; text-align: center; display: flex; flex-direction: column; justify-content: space-between; }
-        .product-card:hover { transform: translateY(-5px); }
-        .product-card img { width: 100%; height: 160px; object-fit: contain; margin-bottom: 10px; }
-        .product-card h3 { font-size: 16px; margin-bottom: 10px; height: 40px; overflow: hidden; }
-        .product-card .price { color: #dc3545; font-weight: bold; font-size: 18px; margin-bottom: 5px; }
-        .product-card .old-price { text-decoration: line-through; color: #888; font-size: 14px; }
-        .product-card .discount { background: #dc3545; color: white; padding: 2px 8px; border-radius: 5px; font-size: 12px; display: inline-block; margin-bottom: 10px; }
-        .product-card .store-name { font-size: 12px; color: #555; margin-bottom: 10px; }
-        .product-card button { background: #4b0082; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; transition: 0.3s; margin-top: auto; }
+        .product-card { background: white; border-radius: 10px; padding: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); transition: transform 0.3s; text-align: center; position: relative; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-card:hover { transform: translateY(-3px); }
+        .product-card img { width: 100%; height: 120px; object-fit: contain; margin-bottom: 8px; border-radius: 5px; }
+        .product-card h3 { font-size: 13px; margin-bottom: 5px; height: 36px; overflow: hidden; }
+        .product-card .price { color: #dc3545; font-weight: bold; font-size: 15px; margin-bottom: 2px; }
+        .product-card .old-price { text-decoration: line-through; color: #888; font-size: 11px; }
+        .product-card .discount { background: #dc3545; color: white; padding: 2px 6px; border-radius: 5px; font-size: 10px; display: inline-block; margin-bottom: 5px; }
+        .product-card .store-name { font-size: 10px; color: #555; margin-bottom: 8px; }
+        .product-card button { background: #4b0082; color: white; border: none; padding: 8px; width: 100%; border-radius: 5px; cursor: pointer; transition: 0.3s; font-size: 12px; margin-top: 5px; }
         .product-card button:hover { background: #6a0dad; }
 
-        /* صفحة المنتج (تفاصيل) */
-        #productDetailPage { display: none; padding: 20px; max-width: 800px; margin: 0 auto; background: white; border-radius: 10px; margin-top: 20px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-        .back-btn { background: #ddd; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 20px; }
-        .detail-content { display: flex; gap: 20px; flex-wrap: wrap; }
-        .detail-content img { width: 300px; height: 300px; object-fit: contain; }
+        /* زرار المفضلة */
+        .fav-btn { position: absolute; top: 5px; left: 5px; background: none; border: none; font-size: 20px; cursor: pointer; color: #ccc; z-index: 10; }
+        .fav-btn.active { color: #dc3545; }
+
+        /* صفحة تفاصيل المنتج */
+        #productDetailPage { display: none; padding: 15px; max-width: 800px; margin: 15px auto; background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .back-btn { background: #ddd; padding: 8px 16px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
+        .detail-content { display: flex; gap: 15px; flex-wrap: wrap; }
+        .detail-content img { width: 200px; height: 200px; object-fit: contain; }
         .detail-info { flex: 1; }
-        .detail-info h2 { color: #4b0082; margin-bottom: 10px; }
-        .detail-info .price { color: #dc3545; font-size: 24px; font-weight: bold; margin: 10px 0; }
-        .detail-info .store { color: #555; margin-bottom: 10px; }
-        .detail-info .specs { color: #777; margin-bottom: 20px; line-height: 1.6; }
-        .buy-btn { background: #ff9900; color: white; padding: 15px 30px; border: none; border-radius: 5px; font-size: 18px; cursor: pointer; width: 100%; max-width: 300px; }
-        .buy-btn:hover { background: #e68a00; }
+        .detail-info h2 { color: #4b0082; margin-bottom: 8px; font-size: 20px; }
+        .detail-info .price { color: #dc3545; font-size: 20px; font-weight: bold; margin: 8px 0; }
+        .detail-info .store { color: #555; margin-bottom: 8px; font-size: 14px; }
+        .detail-info .specs { color: #777; margin-bottom: 15px; line-height: 1.6; font-size: 14px; }
+        .buy-btn { background: #ff9900; color: white; padding: 10px 25px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; max-width: 280px; margin-bottom: 5px; }
+        .add-cart-btn { background: #4b0082; color: white; padding: 10px 25px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; max-width: 280px; }
 
         /* صفحة الحساب */
-        .account-container { max-width: 400px; margin: 50px auto; background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: none; }
-        .account-container h2 { text-align: center; color: #4b0082; margin-bottom: 20px; }
-        .account-container input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 5px; }
-        .account-container button { width: 100%; padding: 10px; background: #4b0082; color: white; border: none; border-radius: 5px; cursor: pointer; }
-        .account-container .toggle-link { text-align: center; margin-top: 15px; display: block; color: #4b0082; cursor: pointer; text-decoration: underline; }
+        .account-container { max-width: 400px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: none; text-align: center; }
+        .account-container h2 { color: #4b0082; margin-bottom: 5px; }
+        .account-container .email { color: #777; font-size: 13px; margin-bottom: 15px; }
+        .account-menu { display: flex; flex-direction: column; gap: 8px; }
+        .account-menu button { padding: 10px; background: #f0f0f0; border: none; border-radius: 5px; cursor: pointer; font-size: 15px; text-align: right; transition: 0.3s; }
+        .account-menu button:hover { background: #e0e0e0; }
+
+        /* السلة */
+        .cart-container { max-width: 600px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); display: none; }
+        .cart-container h2 { color: #4b0082; margin-bottom: 15px; text-align: center; }
+        .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 14px; }
+        .cart-item button { background: #dc3545; color: white; border: none; padding: 4px 8px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+        .cart-total { text-align: left; font-size: 18px; font-weight: bold; margin-top: 15px; color: #4b0082; }
+        .checkout-btn { background: #28a745; color: white; padding: 10px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
+
+        /* لوحة التحكم (Admin) */
+        .admin-container { display: none; max-width: 500px; margin: 20px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .admin-container h2 { color: #4b0082; margin-bottom: 15px; text-align: center; }
+        .admin-container input, .admin-container select { width: 100%; padding: 8px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; }
+        .admin-container button { width: 100%; padding: 10px; background: #4b0082; color: white; border: none; border-radius: 5px; cursor: pointer; }
 
         /* الشريط السفلي */
-        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; }
-        .bottom-nav a { text-decoration: none; color: #777; text-align: center; font-size: 12px; }
-        .bottom-nav a i { font-size: 20px; display: block; margin-bottom: 5px; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; }
+        .bottom-nav a { text-decoration: none; color: #777; text-align: center; font-size: 11px; }
+        .bottom-nav a i { font-size: 20px; display: block; margin-bottom: 3px; }
         .bottom-nav a.active { color: #4b0082; font-weight: bold; }
     </style>
 </head>
@@ -83,20 +101,19 @@
             <button onclick="searchProducts()">🔍</button>
         </div>
         <div class="header-icons">
-            <a href="#" onclick="showAccount()">👤</a>
-            <a href="#" onclick="showHome()">🏠</a>
+            <a onclick="showAccount()">👤</a>
         </div>
     </header>
 
-    <!-- قائمة التصنيفات -->
+    <!-- التصنيفات -->
     <div class="categories-nav" id="categoriesNav">
-        <button class="category-btn active" onclick="filterProducts('all')">الكل</button>
-        <button class="category-btn" onclick="filterProducts('electronics')">الإلكترونيات</button>
-        <button class="category-btn" onclick="filterProducts('mobiles')">الموبايلات</button>
-        <button class="category-btn" onclick="filterProducts('clothes')">الملابس</button>
-        <button class="category-btn" onclick="filterProducts('watches')">الساعات</button>
-        <button class="category-btn" onclick="filterProducts('home')">المنزل</button>
-        <button class="category-btn" onclick="filterProducts('deals')">العروض</button>
+        <button class="category-btn active" onclick="filterProducts('all', event)">الكل</button>
+        <button class="category-btn" onclick="filterProducts('mobiles', event)">موبايلات</button>
+        <button class="category-btn" onclick="filterProducts('clothes', event)">ملابس</button>
+        <button class="category-btn" onclick="filterProducts('shoes', event)">أحذية</button>
+        <button class="category-btn" onclick="filterProducts('watches', event)">ساعات</button>
+        <button class="category-btn" onclick="filterProducts('electronics', event)">إلكترونيات</button>
+        <button class="category-btn" onclick="filterProducts('deals', event)">عروض 🔥</button>
     </div>
 
     <!-- الصفحة الرئيسية -->
@@ -105,15 +122,10 @@
             <h1>خصومات تصل لـ 70%</h1>
             <p>اكتشف أفضل العروض من المتاجر الكبرى</p>
         </div>
-
         <div class="section-title">
             <h2>🔥 المنتجات والعروض</h2>
         </div>
-
-        <!-- شبكة المنتجات -->
-        <div class="products-grid" id="productsGrid">
-            <!-- المنتجات هتتولد هنا بالجافاسكريبت -->
-        </div>
+        <div class="products-grid" id="productsGrid"></div>
     </div>
 
     <!-- صفحة تفاصيل المنتج -->
@@ -127,65 +139,97 @@
                 <div class="store" id="detailStore"></div>
                 <div class="specs" id="detailSpecs"></div>
                 <button class="buy-btn" id="detailBuyBtn">شاهد المنتج في المتجر الأصلي</button>
+                <button class="add-cart-btn" onclick="addToCartFromDetail()">🛒 أضف للسلة</button>
             </div>
         </div>
     </div>
 
     <!-- صفحة الحساب -->
     <div id="accountPage" class="account-container">
-        <h2>تسجيل الدخول</h2>
-        <input type="text" id="loginEmail" placeholder="البريد الإلكتروني">
-        <input type="password" id="loginPass" placeholder="كلمة المرور">
-        <button onclick="login()">دخول</button>
-        <span class="toggle-link" onclick="toggleAuth()">ليس لديك حساب؟ إنشاء حساب</span>
+        <h2>سامح سيد</h2>
+        <div class="email">sameh@gmail.com</div>
+        <div class="account-menu">
+            <button onclick="showFavorites()">❤️ المفضلة</button>
+            <button onclick="alert('طلباتك هتظهر هنا قريباً')">📦 طلباتي</button>
+            <button onclick="alert('الإعدادات')">⚙️ الإعدادات</button>
+            <button onclick="showAdmin()" style="color: #dc3545;">🔐 لوحة التحكم (Admin)</button>
+        </div>
     </div>
 
-    <div id="registerPage" class="account-container">
-        <h2>إنشاء حساب</h2>
-        <input type="text" id="regName" placeholder="الاسم الكامل">
-        <input type="email" id="regEmail" placeholder="البريد الإلكتروني">
-        <input type="password" id="regPass" placeholder="كلمة المرور">
-        <button onclick="register()">إنشاء حساب</button>
-        <span class="toggle-link" onclick="toggleAuth()">لديك حساب؟ تسجيل الدخول</span>
+    <!-- صفحة السلة -->
+    <div id="cartPage" class="cart-container">
+        <h2>🛒 سلة المشتريات</h2>
+        <div id="cartItemsList"></div>
+        <div class="cart-total" id="cartTotal">الإجمالي: 0 ج.م</div>
+        <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
+    </div>
+
+    <!-- لوحة التحكم -->
+    <div id="adminPage" class="admin-container">
+        <h2>لوحة التحكم (إضافة منتج)</h2>
+        <input type="text" id="pName" placeholder="اسم المنتج">
+        <input type="number" id="pPrice" placeholder="السعر الحالي">
+        <input type="number" id="pOldPrice" placeholder="السعر القديم">
+        <input type="text" id="pDiscount" placeholder="نسبة الخصم (مثلاً 20%)">
+        <input type="text" id="pLink" placeholder="رابط المنتج (Affiliate Link)">
+        <input type="text" id="pImg" placeholder="رابط الصورة">
+        <select id="pCategory">
+            <option value="mobiles">موبايلات</option>
+            <option value="clothes">ملابس</option>
+            <option value="shoes">أحذية</option>
+            <option value="watches">ساعات</option>
+            <option value="electronics">إلكترونيات</option>
+        </select>
+        <button onclick="addProduct()">➕ إضافة المنتج</button>
+        <button onclick="showHome()" style="margin-top: 10px; background: #777;">عودة</button>
     </div>
 
     <!-- الشريط السفلي -->
     <div class="bottom-nav">
-        <a href="#" class="active" onclick="showHome()">🏠<br>الرئيسية</a>
-        <a href="#" onclick="showCart()">🛒<br>السلة</a>
-        <a href="#" onclick="showAccount()">👤<br>حسابي</a>
+        <a class="active" onclick="showHome()">🏠<br>الرئيسية</a>
+        <a onclick="showCart()">🛒<br>السلة</a>
+        <a onclick="showAccount()">👤<br>حسابي</a>
     </div>
 
     <script>
-        // بيانات المنتجات (هنغير الروابط لاحقاً بروابطك الحقيقية من أمازون وعلي بابا)
-        const products = [
-            { id: 1, name: "Samsung Smart TV 32\"", category: "electronics", price: "8,599", oldPrice: "9,999", discount: "14%", store: "Amazon", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة 32 بوصة - Smart TV - دقة HD - واي فاي مدمج" },
-            { id: 2, name: "Oraimo SpaceBuds Lite", category: "mobiles", price: "699", oldPrice: "899", discount: "22%", store: "AliExpress", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "سماعات بلوتوث - عزل ضوضاء - بطارية 24 ساعة - مقاومة للماء" },
-            { id: 3, name: "Oraimo SpaceBuds Z", category: "mobiles", price: "799", oldPrice: "1,099", discount: "27%", store: "Amazon", img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "سماعات لاسلكية - ANC - شحن سريع - تصميم مريح" },
-            { id: 4, name: "Apple AirPods 5 ANC", category: "mobiles", price: "8,999", oldPrice: "10,500", discount: "15%", store: "Amazon", img: "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "عزل ضوضاء نشط - صوت مكاني - بطارية 30 ساعة - شحن لاسلكي" },
-            { id: 5, name: "حذاء رياضي رجالي", category: "clothes", price: "850", oldPrice: "1,200", discount: "29%", store: "AliExpress", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "خفيف الوزن - مقاوم للماء - نعل مرن - مناسب للجري" },
-            { id: 6, name: "ساعة ذكية رياضية", category: "watches", price: "1,500", oldPrice: "2,000", discount: "25%", store: "Amazon", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة AMOLED - تتبع النوم - قياس نبضات القلب - بطارية 7 أيام" },
-            { id: 7, name: "لابتوب للألعاب", category: "electronics", price: "25,000", oldPrice: "28,000", discount: "10%", store: "Amazon", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "معالج i7 - كارت شاشة RTX - رام 16GB - SSD 512GB" },
-            { id: 8, name: "كاميرا احترافية", category: "electronics", price: "18,000", oldPrice: "20,000", discount: "10%", store: "AliExpress", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "دقة 24 ميجا بكسل - تصوير 4K - عدسة قابلة للتغيير" },
-            { id: 9, name: "خلاط كهربائي للمطبخ", category: "home", price: "900", oldPrice: "1,200", discount: "25%", store: "Amazon", img: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "قوة 1000 واط - 5 سرعات - وعاء زجاجي - شفرات ستانلس ستيل" },
-            { id: 10, name: "قميص رجالي كلاسيك", category: "clothes", price: "350", oldPrice: "500", discount: "30%", store: "AliExpress", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "قطن 100% - مقاسات متعددة - ألوان مختلفة - مناسب للعمل" }
+        // ==========================================
+        // 1. قاعدة بيانات المنتجات (هنستخدم localStorage عشان نبدأ)
+        // ==========================================
+        let defaultProducts = [
+            { id: 1, name: "موبايل سامسونج جالاكسي A56", category: "mobiles", price: 6999, oldPrice: 9999, discount: "30%", store: "Amazon", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة 6.5 بوصة - كاميرا 64 ميجا - بطارية 5000 mAh" },
+            { id: 2, name: "ساعة ذكية متعددة المزايا", category: "watches", price: 799, oldPrice: 999, discount: "20%", store: "AliExpress", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "شاشة AMOLED - تتبع النوم - قياس نبضات القلب" },
+            { id: 3, name: "سماعة بلوتوث عالية الجودة", category: "electronics", price: 499, oldPrice: 999, discount: "50%", store: "Amazon", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "عزل ضوضاء - بطارية 24 ساعة - مقاومة للماء" },
+            { id: 4, name: "حذاء رياضي مريح", category: "shoes", price: 599, oldPrice: 999, discount: "40%", store: "AliExpress", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "خفيف الوزن - نعل مرن - مناسب للجري" },
+            { id: 5, name: "لابتوب ماك بوك اير M2", category: "electronics", price: 45000, oldPrice: 52000, discount: "10%", store: "Amazon", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "معالج M2 - رام 8GB - SSD 256GB - شاشة 13 بوصة" },
+            { id: 6, name: "تيشيرت قطن رجالي", category: "clothes", price: 250, oldPrice: 400, discount: "35%", store: "AliExpress", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "قطن 100% - مقاسات متعددة - ألوان مختلفة" }
         ];
 
-        let currentCategory = 'all';
+        // تحميل المنتجات من التخزين أو استخدام الافتراضية
+        let products = JSON.parse(localStorage.getItem('dgn_products')) || defaultProducts;
+        let cart = JSON.parse(localStorage.getItem('dgn_cart')) || [];
+        let currentDetailId = null;
 
-        // 1. عرض المنتجات
+        function saveProducts() { localStorage.setItem('dgn_products', JSON.stringify(products)); }
+        function saveCart() { localStorage.setItem('dgn_cart', JSON.stringify(cart)); }
+
+        // ==========================================
+        // 2. عرض المنتجات
+        // ==========================================
         function displayProducts(productsToShow) {
             const grid = document.getElementById('productsGrid');
             if (productsToShow.length === 0) {
                 grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #777;">لا توجد نتائج مطابقة</p>`;
                 return;
             }
+            const favs = JSON.parse(localStorage.getItem('dgn_favs')) || [];
+            
             grid.innerHTML = productsToShow.map(p => `
                 <div class="product-card" onclick="showProductDetail(${p.id})">
+                    <button class="fav-btn ${favs.includes(p.id) ? 'active' : ''}" onclick="toggleFav(${p.id}, event)">❤️</button>
                     <img src="${p.img}" alt="${p.name}">
                     <h3>${p.name}</h3>
-                    <div class="price">${p.price} جنيه</div>
-                    <div class="old-price">${p.oldPrice} جنيه</div>
+                    <div class="price">${p.price} ج.م</div>
+                    <div class="old-price">${p.oldPrice} ج.م</div>
                     <div class="discount">خصم ${p.discount}</div>
                     <div class="store-name">المتجر: ${p.store}</div>
                     <button onclick="event.stopPropagation(); window.open('${p.link}', '_blank')">شاهد المنتج</button>
@@ -193,11 +237,12 @@
             `).join('');
         }
 
-        // 2. فلترة المنتجات
-        function filterProducts(category) {
-            currentCategory = category;
+        // ==========================================
+        // 3. الفلترة والبحث
+        // ==========================================
+        function filterProducts(category, event) {
             document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if(event) event.target.classList.add('active');
             
             if (category === 'all') {
                 displayProducts(products);
@@ -208,83 +253,176 @@
             }
         }
 
-        // 3. البحث
         function searchProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const filtered = products.filter(p => p.name.toLowerCase().includes(query));
             displayProducts(filtered);
         }
 
-        // 4. صفحة تفاصيل المنتج
+        // ==========================================
+        // 4. المفضلة
+        // ==========================================
+        function toggleFav(id, event) {
+            event.stopPropagation();
+            let favs = JSON.parse(localStorage.getItem('dgn_favs')) || [];
+            
+            if (favs.includes(id)) {
+                favs = favs.filter(favId => favId !== id);
+                event.target.classList.remove('active');
+            } else {
+                favs.push(id);
+                event.target.classList.add('active');
+            }
+            localStorage.setItem('dgn_favs', JSON.stringify(favs));
+        }
+
+        function showFavorites() {
+            let favs = JSON.parse(localStorage.getItem('dgn_favs')) || [];
+            if (favs.length === 0) {
+                alert('مفيش منتجات في المفضلة لسه! ❤️');
+            } else {
+                const favProducts = products.filter(p => favs.includes(p.id));
+                alert(`عندك ${favProducts.length} منتجات في المفضلة:\n` + favProducts.map(p => p.name).join('\n'));
+            }
+        }
+
+        // ==========================================
+        // 5. السلة
+        // ==========================================
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            saveCart();
+            alert(`تمت إضافة ${product.name} للسلة!`);
+        }
+
+        function addToCartFromDetail() {
+            if(currentDetailId) addToCart(currentDetailId);
+        }
+
+        function showCart() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('productDetailPage').style.display = 'none';
+            document.getElementById('accountPage').style.display = 'none';
+            document.getElementById('adminPage').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'block';
+
+            const list = document.getElementById('cartItemsList');
+            let total = 0;
+            if (cart.length === 0) {
+                list.innerHTML = '<p style="text-align: center; color: #777;">السلة فاضية</p>';
+                document.getElementById('cartTotal').innerText = 'الإجمالي: 0 ج.م';
+                return;
+            }
+            list.innerHTML = cart.map((item, index) => {
+                total += item.price;
+                return `<div class="cart-item">
+                    <span>${item.name} - ${item.price} ج.م</span>
+                    <button onclick="removeFromCart(${index})">حذف</button>
+                </div>`;
+            }).join('');
+            document.getElementById('cartTotal').innerText = `الإجمالي: ${total} ج.م`;
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            saveCart();
+            showCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert('السلة فاضية!');
+                return;
+            }
+            alert('تم إرسال طلبك بنجاح! (تجريبي) ✅');
+            cart = [];
+            saveCart();
+            showHome();
+        }
+
+        // ==========================================
+        // 6. تفاصيل المنتج
+        // ==========================================
         function showProductDetail(id) {
             const product = products.find(p => p.id === id);
+            currentDetailId = id;
             document.getElementById('homePage').style.display = 'none';
-            document.getElementById('productDetailPage').style.display = 'block';
+            document.getElementById('cartPage').style.display = 'none';
             document.getElementById('accountPage').style.display = 'none';
-            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('adminPage').style.display = 'none';
+            document.getElementById('productDetailPage').style.display = 'block';
 
             document.getElementById('detailImg').src = product.img;
             document.getElementById('detailName').innerText = product.name;
-            document.getElementById('detailPrice').innerText = `${product.price} جنيه (بدلاً من ${product.oldPrice} جنيه)`;
+            document.getElementById('detailPrice').innerText = `${product.price} ج.م (بدلاً من ${product.oldPrice} ج.م)`;
             document.getElementById('detailStore').innerText = `المتجر: ${product.store}`;
             document.getElementById('detailSpecs').innerText = product.specs;
-            
-            const buyBtn = document.getElementById('detailBuyBtn');
-            buyBtn.onclick = () => window.open(product.link, '_blank');
+            document.getElementById('detailBuyBtn').onclick = () => window.open(product.link, '_blank');
         }
 
-        // 5. التنقل بين الصفحات
+        // ==========================================
+        // 7. التنقل والصفحات
+        // ==========================================
         function showHome() {
             document.getElementById('homePage').style.display = 'block';
             document.getElementById('productDetailPage').style.display = 'none';
             document.getElementById('accountPage').style.display = 'none';
-            document.getElementById('registerPage').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'none';
+            document.getElementById('adminPage').style.display = 'none';
+            displayProducts(products);
         }
 
         function showAccount() {
             document.getElementById('homePage').style.display = 'none';
             document.getElementById('productDetailPage').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'none';
+            document.getElementById('adminPage').style.display = 'none';
             document.getElementById('accountPage').style.display = 'block';
-            document.getElementById('registerPage').style.display = 'none';
         }
 
-        function toggleAuth() {
-            const login = document.getElementById('accountPage');
-            const reg = document.getElementById('registerPage');
-            if (login.style.display === 'block') {
-                login.style.display = 'none';
-                reg.style.display = 'block';
-            } else {
-                login.style.display = 'block';
-                reg.style.display = 'none';
+        function showAdmin() {
+            document.getElementById('homePage').style.display = 'none';
+            document.getElementById('productDetailPage').style.display = 'none';
+            document.getElementById('cartPage').style.display = 'none';
+            document.getElementById('accountPage').style.display = 'none';
+            document.getElementById('adminPage').style.display = 'block';
+        }
+
+        // ==========================================
+        // 8. لوحة التحكم (إضافة منتج)
+        // ==========================================
+        function addProduct() {
+            const name = document.getElementById('pName').value;
+            const price = parseFloat(document.getElementById('pPrice').value);
+            const oldPrice = parseFloat(document.getElementById('pOldPrice').value);
+            const discount = document.getElementById('pDiscount').value;
+            const link = document.getElementById('pLink').value;
+            const img = document.getElementById('pImg').value;
+            const category = document.getElementById('pCategory').value;
+
+            if (!name || !price || !link || !img) {
+                alert('يرجى ملء جميع الحقول المطلوبة');
+                return;
             }
-        }
 
-        function login() {
-            const email = document.getElementById('loginEmail').value;
-            const pass = document.getElementById('loginPass').value;
-            if (email && pass) {
-                alert(`أهلاً بك في DGN Store! تم تسجيل الدخول.`);
-                showHome();
-            } else {
-                alert("يرجى إدخال البريد وكلمة المرور");
-            }
-        }
+            const newProduct = {
+                id: Date.now(),
+                name: name,
+                category: category,
+                price: price,
+                oldPrice: oldPrice || price,
+                discount: discount || '0%',
+                store: link.includes('amazon') ? 'Amazon' : 'AliExpress',
+                img: img,
+                link: link,
+                specs: 'منتج جديد - تفاصيل قريباً'
+            };
 
-        function register() {
-            const name = document.getElementById('regName').value;
-            const email = document.getElementById('regEmail').value;
-            const pass = document.getElementById('regPass').value;
-            if (name && email && pass) {
-                alert(`تم إنشاء حسابك بنجاح يا ${name}!`);
-                showAccount();
-            } else {
-                alert("يرجى ملء جميع الحقول");
-            }
-        }
-
-        function showCart() {
-            alert("قائمة المفضلة/السلة هتتفعل في المرحلة الرابعة من خطة التطوير الخاصة بك 😉");
+            products.unshift(newProduct);
+            saveProducts();
+            alert('تمت إضافة المنتج بنجاح! ✅');
+            showHome();
         }
 
         // تشغيل عند التحميل
