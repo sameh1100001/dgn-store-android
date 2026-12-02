@@ -5,39 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>DGN STORE - منصة التسوق الذكية</title>
     <style>
-        /* ===== المتغيرات والأساسيات ===== */
-        :root {
-            --primary: #4b0082;
-            --primary-light: #6a0dad;
-            --secondary: #ffd700;
-            --danger: #dc3545;
-            --success: #28a745;
-            --bg: #f4f4f9;
-            --card-bg: #ffffff;
-            --text: #333;
-            --text-light: #777;
-        }
-
+        :root { --primary: #4b0082; --primary-light: #6a0dad; --secondary: #ffd700; --danger: #dc3545; --success: #28a745; --bg: #f4f4f9; --card-bg: #ffffff; --text: #333; --text-light: #777; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background-color: var(--bg); color: var(--text); padding-bottom: 70px; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; cursor: pointer; }
-
-        /* ===== الهيدر ===== */
         header { background: var(--primary); color: white; padding: 12px 15px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.2); }
         .logo { font-size: 20px; font-weight: bold; color: var(--secondary); letter-spacing: 1px; }
         .header-icons { display: flex; gap: 15px; font-size: 20px; cursor: pointer; }
-
-        /* ===== البحث ===== */
         .search-container { padding: 10px 15px; background: var(--primary); }
         .search-container input { width: 100%; padding: 10px 15px; border: none; border-radius: 25px; outline: none; font-size: 14px; }
-
-        /* ===== التصنيفات ===== */
         .categories-nav { display: flex; overflow-x: auto; gap: 8px; padding: 12px 15px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); scrollbar-width: none; }
         .categories-nav::-webkit-scrollbar { display: none; }
         .category-btn { padding: 8px 16px; border: 1px solid #ddd; border-radius: 20px; background: white; cursor: pointer; transition: 0.3s; font-size: 13px; white-space: nowrap; }
         .category-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* ===== السلايدر ===== */
         .slider-container { position: relative; margin: 15px; border-radius: 12px; overflow: hidden; height: 160px; box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
         .slider { display: flex; transition: transform 0.5s ease-in-out; height: 100%; }
         .slide { min-width: 100%; height: 100%; position: relative; }
@@ -48,12 +28,9 @@
         .slider-dots { position: absolute; bottom: 10px; width: 100%; display: flex; justify-content: center; gap: 5px; }
         .dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.5); cursor: pointer; }
         .dot.active { background: white; }
-
-        /* ===== شبكة المنتجات ===== */
         .section-title { padding: 10px 15px; margin-top: 5px; }
         .section-title h2 { font-size: 18px; color: var(--primary); }
         .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 15px; }
-        
         .product-card { background: var(--card-bg); border-radius: 10px; padding: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.1); text-align: center; position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 240px; transition: transform 0.2s; }
         .product-card:active { transform: scale(0.98); }
         .product-card img { width: 100%; height: 110px; object-fit: contain; margin-bottom: 8px; border-radius: 5px; }
@@ -64,14 +41,10 @@
         .product-card .store-name { font-size: 10px; color: var(--text-light); margin-bottom: 5px; }
         .product-card button { background: var(--primary); color: white; border: none; padding: 8px; width: 100%; border-radius: 5px; cursor: pointer; font-size: 12px; margin-top: 5px; }
         .product-card button:active { background: var(--primary-light); }
-        
         .fav-btn { position: absolute; top: 5px; left: 5px; background: none; border: none; font-size: 22px; cursor: pointer; color: #ccc; z-index: 10; transition: 0.2s; }
         .fav-btn.active { color: var(--danger); }
-
-        /* ===== باقي الصفحات ===== */
         #productDetailPage, .account-container, .cart-container, .admin-container { display: none; background: white; margin: 15px; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
         .back-btn { background: #eee; padding: 8px 15px; border: none; border-radius: 5px; cursor: pointer; margin-bottom: 15px; }
-        
         .detail-content { display: flex; flex-direction: column; gap: 15px; text-align: center; }
         .detail-content img { width: 200px; height: 200px; object-fit: contain; margin: 0 auto; }
         .detail-info h2 { color: var(--primary); font-size: 20px; margin-bottom: 10px; }
@@ -80,19 +53,15 @@
         .detail-info .specs { color: var(--text-light); font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
         .buy-btn { background: #ff9900; color: white; padding: 12px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
         .add-cart-btn { background: var(--primary); color: white; padding: 12px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
-
         .account-container h2, .cart-container h2, .admin-container h2 { color: var(--primary); text-align: center; margin-bottom: 15px; }
         .account-container input, .admin-container input, .admin-container select { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 5px; font-size: 14px; }
         .account-menu { display: flex; flex-direction: column; gap: 10px; }
         .account-menu button { padding: 12px; background: var(--bg); border: none; border-radius: 8px; cursor: pointer; font-size: 15px; text-align: right; }
-
         .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #eee; }
         .cart-item button { background: var(--danger); color: white; border: none; padding: 4px 8px; border-radius: 5px; cursor: pointer; font-size: 12px; }
         .cart-total { text-align: left; font-size: 18px; font-weight: bold; margin-top: 15px; color: var(--primary); }
         .checkout-btn { background: var(--success); color: white; padding: 12px; border: none; border-radius: 5px; font-size: 16px; cursor: pointer; width: 100%; margin-top: 10px; }
         .admin-container button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; }
-
-        /* ===== الشريط السفلي ===== */
         .bottom-nav { position: fixed; bottom: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; }
         .bottom-nav a { color: var(--text-light); text-align: center; font-size: 11px; cursor: pointer; }
         .bottom-nav a i { font-size: 20px; display: block; margin-bottom: 3px; }
@@ -101,7 +70,6 @@
 </head>
 <body>
 
-    <!-- الهيدر -->
     <header>
         <div class="logo">DGN STORE</div>
         <div class="header-icons">
@@ -110,12 +78,10 @@
         </div>
     </header>
 
-    <!-- البحث -->
     <div class="search-container">
         <input type="text" id="searchInput" placeholder="ابحث عن أي منتج..." onkeyup="searchProducts()">
     </div>
 
-    <!-- التصنيفات -->
     <div class="categories-nav">
         <button class="category-btn active" onclick="filterProducts('all', event)">الكل</button>
         <button class="category-btn" onclick="filterProducts('mobiles', event)">موبايلات</button>
@@ -126,9 +92,7 @@
         <button class="category-btn" onclick="filterProducts('deals', event)">عروض 🔥</button>
     </div>
 
-    <!-- الصفحة الرئيسية -->
     <div id="homePage">
-        <!-- السلايدر -->
         <div class="slider-container">
             <div class="slider" id="slider">
                 <div class="slide">
@@ -147,13 +111,10 @@
             <div class="slider-dots" id="dots"></div>
         </div>
 
-        <div class="section-title">
-            <h2>🔥 المنتجات والعروض</h2>
-        </div>
+        <div class="section-title"><h2>🔥 المنتجات والعروض</h2></div>
         <div class="products-grid" id="productsGrid"></div>
     </div>
 
-    <!-- تفاصيل المنتج -->
     <div id="productDetailPage">
         <button class="back-btn" onclick="showHome()">🔙 عودة</button>
         <div class="detail-content">
@@ -169,10 +130,9 @@
         </div>
     </div>
 
-    <!-- الحساب -->
     <div id="accountPage" class="account-container">
         <h2>سامح سيد</h2>
-        <div class="email" style="text-align:center; color:#777; margin-bottom:15px;">sameh@gmail.com</div>
+        <div style="text-align:center; color:#777; margin-bottom:15px;">sameh@gmail.com</div>
         <div class="account-menu">
             <button onclick="showFavorites()">❤️ المفضلة</button>
             <button onclick="alert('طلباتك هتظهر هنا قريباً')">📦 طلباتي</button>
@@ -180,7 +140,6 @@
         </div>
     </div>
 
-    <!-- السلة -->
     <div id="cartPage" class="cart-container">
         <h2>🛒 سلة المشتريات</h2>
         <div id="cartItemsList"></div>
@@ -188,7 +147,6 @@
         <button class="checkout-btn" onclick="checkout()">إتمام الطلب</button>
     </div>
 
-    <!-- لوحة التحكم -->
     <div id="adminPage" class="admin-container">
         <h2>لوحة التحكم (إضافة منتج)</h2>
         <input type="text" id="pName" placeholder="اسم المنتج">
@@ -208,7 +166,6 @@
         <button onclick="showHome()" style="margin-top: 10px; background: #777;">عودة</button>
     </div>
 
-    <!-- الشريط السفلي -->
     <div class="bottom-nav">
         <a class="active" onclick="showHome()">🏠<br>الرئيسية</a>
         <a onclick="showCart()">🛒<br>السلة</a>
@@ -216,9 +173,6 @@
     </div>
 
     <script>
-        // ==========================================
-        // 1. قاعدة بيانات المنتجات
-        // ==========================================
         let defaultProducts = [
             { id: 1, name: "موبايل سامسونج جالاكسي A56", category: "mobiles", price: 6999, oldPrice: 9999, discount: "30%", store: "Amazon", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة 6.5 بوصة - كاميرا 64 ميجا - بطارية 5000 mAh" },
             { id: 2, name: "ساعة ذكية متعددة المزايا", category: "watches", price: 799, oldPrice: 999, discount: "20%", store: "AliExpress", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "شاشة AMOLED - تتبع النوم - قياس نبضات القلب" },
@@ -227,9 +181,7 @@
             { id: 5, name: "لابتوب ماك بوك اير M2", category: "electronics", price: 45000, oldPrice: 52000, discount: "10%", store: "Amazon", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "معالج M2 - رام 8GB - SSD 256GB - شاشة 13 بوصة" },
             { id: 6, name: "تيشيرت قطن رجالي", category: "clothes", price: 250, oldPrice: 400, discount: "35%", store: "AliExpress", img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "قطن 100% - مقاسات متعددة - ألوان مختلفة" },
             { id: 7, name: "آيفون 15 برو ماكس", category: "mobiles", price: 55000, oldPrice: 60000, discount: "8%", store: "Amazon", img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة 6.7 بوصة - كاميرا 48 ميجا - معالج A17 Pro" },
-            { id: 8, name: "ساعة أبل واتش سيريس 9", category: "watches", price: 18000, oldPrice: 20000, discount: "10%", store: "Amazon", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة Retina - تتبع اللياقة - مقاومة للماء" },
-            { id: 9, name: "حقيبة ظهر للابتوب", category: "clothes", price: 450, oldPrice: 700, discount: "35%", store: "AliExpress", img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop", link: "https://www.aliexpress.com", specs: "مقاومة للماء - جيوب متعددة - تصميم عصري" },
-            { id: 10, name: "تلفزيون سامسونج 55 بوصة", category: "electronics", price: 15000, oldPrice: 18000, discount: "16%", store: "Amazon", img: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "4K UHD - Smart TV - HDR" }
+            { id: 8, name: "ساعة أبل واتش سيريس 9", category: "watches", price: 18000, oldPrice: 20000, discount: "10%", store: "Amazon", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=300&fit=crop", link: "https://www.amazon.eg", specs: "شاشة Retina - تتبع اللياقة - مقاومة للماء" }
         ];
 
         let products = JSON.parse(localStorage.getItem('dgn_products')) || defaultProducts;
@@ -239,40 +191,26 @@
         function saveProducts() { localStorage.setItem('dgn_products', JSON.stringify(products)); }
         function saveCart() { localStorage.setItem('dgn_cart', JSON.stringify(cart)); }
 
-        // ==========================================
-        // 2. السلايدر
-        // ==========================================
         let currentSlide = 0;
         const slides = document.querySelectorAll('.slide');
         const dotsContainer = document.getElementById('dots');
-        
         slides.forEach((_, i) => {
             const dot = document.createElement('div');
             dot.className = 'dot' + (i === 0 ? ' active' : '');
             dot.onclick = () => goToSlide(i);
             dotsContainer.appendChild(dot);
         });
-
         function goToSlide(index) {
             currentSlide = index;
             document.getElementById('slider').style.transform = `translateX(-${currentSlide * 100}%)`;
-            document.querySelectorAll('.dot').forEach((dot, i) => {
-                dot.className = 'dot' + (i === currentSlide ? ' active' : '');
-            });
+            document.querySelectorAll('.dot').forEach((dot, i) => { dot.className = 'dot' + (i === currentSlide ? ' active' : ''); });
         }
+        setInterval(() => { currentSlide = (currentSlide + 1) % slides.length; goToSlide(currentSlide); }, 3000);
 
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % slides.length;
-            goToSlide(currentSlide);
-        }, 3500);
-
-        // ==========================================
-        // 3. عرض المنتجات
-        // ==========================================
         function displayProducts(productsToShow) {
             const grid = document.getElementById('productsGrid');
             if (productsToShow.length === 0) {
-                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #777; padding: 20px;">لا توجد نتائج مطابقة</p>`;
+                grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #777;">لا توجد نتائج مطابقة</p>`;
                 return;
             }
             const favs = JSON.parse(localStorage.getItem('dgn_favs')) || [];
@@ -284,15 +222,12 @@
                     <div class="price">${p.price} ج.م</div>
                     <div class="old-price">${p.oldPrice} ج.م</div>
                     <div class="discount">خصم ${p.discount}</div>
-                    <div class="store-name">المتجر: ${p.store}</div>
+                    <div class="store-name">${p.store}</div>
                     <button onclick="event.stopPropagation(); window.open('${p.link}', '_blank')">شاهد المنتج</button>
                 </div>
             `).join('');
         }
 
-        // ==========================================
-        // 4. الفلترة والبحث
-        // ==========================================
         function filterProducts(category, event) {
             document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
             if(event) event.target.classList.add('active');
@@ -306,9 +241,6 @@
             displayProducts(products.filter(p => p.name.toLowerCase().includes(query)));
         }
 
-        // ==========================================
-        // 5. المفضلة
-        // ==========================================
         function toggleFav(id, event) {
             event.stopPropagation();
             let favs = JSON.parse(localStorage.getItem('dgn_favs')) || [];
@@ -326,14 +258,10 @@
             }
         }
 
-        // ==========================================
-        // 6. السلة
-        // ==========================================
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             cart.push(product);
             saveCart();
-            playSound();
             alert(`تمت إضافة ${product.name} للسلة!`);
         }
 
@@ -368,9 +296,6 @@
             cart = []; saveCart(); showHome();
         }
 
-        // ==========================================
-        // 7. تفاصيل المنتج
-        // ==========================================
         function showProductDetail(id) {
             const product = products.find(p => p.id === id);
             currentDetailId = id;
@@ -388,9 +313,6 @@
             window.scrollTo(0, 0);
         }
 
-        // ==========================================
-        // 8. التنقل
-        // ==========================================
         function showHome() {
             document.getElementById('homePage').style.display = 'block';
             document.getElementById('productDetailPage').style.display = 'none';
@@ -400,6 +322,7 @@
             displayProducts(products);
             window.scrollTo(0, 0);
         }
+
         function showAccount() {
             document.getElementById('homePage').style.display = 'none';
             document.getElementById('productDetailPage').style.display = 'none';
@@ -408,6 +331,7 @@
             document.getElementById('accountPage').style.display = 'block';
             window.scrollTo(0, 0);
         }
+
         function showAdmin() {
             document.getElementById('homePage').style.display = 'none';
             document.getElementById('productDetailPage').style.display = 'none';
@@ -417,9 +341,6 @@
             window.scrollTo(0, 0);
         }
 
-        // ==========================================
-        // 9. لوحة التحكم
-        // ==========================================
         function addProduct() {
             const name = document.getElementById('pName').value;
             const price = parseFloat(document.getElementById('pPrice').value);
@@ -440,20 +361,7 @@
             showHome();
         }
 
-        // ==========================================
-        // 10. الصوت
-        // ==========================================
-        function playSound() {
-            try {
-                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                const oscillator = audioCtx.createOscillator();
-                const gainNode = audioCtx.createGain();
-                oscillator.connect(gainNode);
-                gainNode.connect(audioCtx.destination);
-                oscillator.type = 'sine';
-                oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
-                oscillator.frequency.exponentialRampToValueAtTime(1200, audioCtx.currentTime + 0.1);
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.
+        displayProducts(products);
+    </script>
+</body>
+</html>
