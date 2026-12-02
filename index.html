@@ -8,8 +8,8 @@
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 
         :root {
-            --primary: #4b0082; /* البنفسجي بتاعك */
-            --secondary: #f68b1e; /* البرتقالي */
+            --primary: #4b0082;
+            --secondary: #f68b1e;
             --bg: #f4f4f9;
             --text: #333;
             --card-bg: #ffffff;
@@ -25,7 +25,7 @@
         body {
             background-color: var(--bg);
             color: var(--text);
-            padding-bottom: 80px; /* مساحة للشريط السفلي */
+            padding-bottom: 80px;
         }
 
         a { text-decoration: none; color: inherit; }
@@ -58,7 +58,6 @@
             border: none;
             outline: none;
             font-size: 16px;
-            font-family: 'Cairo', sans-serif;
         }
 
         /* البنرات */
@@ -84,8 +83,6 @@
             color: white;
             text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
         }
-        .banner-text h2 { font-size: 28px; font-weight: 900; }
-        .banner-text p { font-size: 16px; }
 
         /* الأقسام */
         .categories {
@@ -118,9 +115,6 @@
             font-size: 24px;
             font-weight: 900;
             color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 10px;
         }
 
         .products-grid {
@@ -139,6 +133,7 @@
             display: flex;
             flex-direction: column;
             border: 1px solid #eee;
+            animation: popIn 0.5s ease-out forwards;
         }
         .product-card:hover {
             transform: translateY(-5px);
@@ -148,7 +143,6 @@
             position: relative;
             padding-top: 100%;
             overflow: hidden;
-            background: #f9f9f9;
         }
         .product-image img {
             position: absolute;
@@ -196,16 +190,7 @@
             gap: 8px;
             margin-bottom: 10px;
         }
-        .current-price {
-            font-size: 16px;
-            font-weight: 900;
-            color: var(--primary);
-        }
-        .old-price {
-            font-size: 12px;
-            color: #999;
-            text-decoration: line-through;
-        }
+        .current-price { font-size: 16px; font-weight: 900; color: var(--primary); }
         .btn-buy {
             display: block;
             text-align: center;
@@ -216,6 +201,7 @@
             font-weight: bold;
             font-size: 14px;
             transition: background 0.3s;
+            cursor: pointer;
         }
         .btn-buy:hover { background: #360061; }
 
@@ -239,37 +225,56 @@
             color: #777;
             font-size: 12px;
             font-weight: bold;
-            transition: color 0.3s;
+            cursor: pointer;
         }
         .nav-item:hover, .nav-item.active { color: var(--primary); }
         .nav-item span { font-size: 20px; margin-bottom: 2px; }
 
-        /* أنيميشن */
-        @keyframes slideIn {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
+        /* النوافذ المنبثقة (Modals) */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
         }
-        @keyframes popIn {
-            0% { transform: scale(0.8); opacity: 0; }
-            100% { transform: scale(1); opacity: 1; }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            animation: popIn 0.3s ease-out;
         }
-        .product-card { animation: popIn 0.5s ease-out forwards; }
+        .close-btn {
+            position: absolute;
+            top: 10px; left: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        .modal h2 { color: var(--primary); margin-bottom: 15px; }
+        .modal p { margin-bottom: 15px; line-height: 1.6; }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+        @keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر -->
     <header>
         <div class="logo">DGN <span>STORE</span></div>
         <div style="font-size: 20px;">⚙️</div>
     </header>
 
-    <!-- البحث -->
     <div class="search-container">
         <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
     </div>
 
-    <!-- البنر الرئيسي (سيارات) -->
     <div class="banner">
         <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=400&fit=crop" alt="عروض السيارات">
         <div class="banner-text">
@@ -278,117 +283,67 @@
         </div>
     </div>
 
-    <!-- الأقسام -->
     <div class="categories" id="categories">
-        <button class="cat-btn active" onclick="filterCategory('all')">الكل</button>
-        <button class="cat-btn" onclick="filterCategory('cars')">السيارات</button>
-        <button class="cat-btn" onclick="filterCategory('watches')">ساعات</button>
-        <button class="cat-btn" onclick="filterCategory('mobiles')">موبايلات</button>
-        <button class="cat-btn" onclick="filterCategory('clothes')">ملابس</button>
+        <button class="cat-btn active" onclick="filterCategory('all', event)">الكل</button>
+        <button class="cat-btn" onclick="filterCategory('cars', event)">السيارات</button>
+        <button class="cat-btn" onclick="filterCategory('watches', event)">ساعات</button>
+        <button class="cat-btn" onclick="filterCategory('mobiles', event)">موبايلات</button>
+        <button class="cat-btn" onclick="filterCategory('clothes', event)">ملابس</button>
     </div>
 
-    <!-- المنتجات -->
     <div class="section-title">🔥 المنتجات والعروض</div>
-    <div class="products-grid" id="productGrid">
-        <!-- المنتجات هتتولد هنا بالجافاسكريبت -->
-    </div>
+    <div class="products-grid" id="productGrid"></div>
 
     <!-- الشريط السفلي -->
     <div class="bottom-nav">
-        <div class="nav-item active"><span>🏠</span> الرئيسية</div>
-        <div class="nav-item"><span>🛒</span> السلة</div>
-        <div class="nav-item"><span>👤</span> حسابي</div>
+        <div class="nav-item active" onclick="alert('أنت في الصفحة الرئيسية!')"><span>🏠</span> الرئيسية</div>
+        <div class="nav-item" onclick="openCart()"><span>🛒</span> السلة <span id="cartCount" style="color:var(--secondary); font-size:10px;">(0)</span></div>
+        <div class="nav-item" onclick="openAccount()"><span>👤</span> حسابي</div>
+    </div>
+
+    <!-- نافذة السلة -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('cartModal')">&times;</span>
+            <h2>🛒 سلة المشتريات</h2>
+            <div id="cartItems" style="text-align: right; margin-bottom: 15px; font-size: 14px;"></div>
+            <p style="font-weight: bold; font-size: 18px; color: var(--primary);">الإجمالي التقريبي: <span id="cartTotal">0</span> ج.م</p>
+            <p style="font-size: 12px; color: #777; margin-top: 10px;">(ملاحظة: الشراء الفعلي يتم من خلال المتجر الأصلي)</p>
+        </div>
+    </div>
+
+    <!-- نافذة الحساب -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('accountModal')">&times;</span>
+            <h2>👤 حسابك</h2>
+            <p style="font-weight: bold;">مرحباً بك في DGN Store!</p>
+            <p>أنت الآن في حساب <b>سامح سيد</b>.</p>
+            <div style="background: #f0f0f0; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                <p>💼 <b>حالة الحساب:</b> تاجر معتمد (Affiliate)</p>
+                <p>💳 <b>أرباحك الحالية:</b> تظهر في لوحة تحكم JForce</p>
+                <p>📈 <b>أداؤك:</b> ممتاز (بدأت تسوق)</p>
+            </div>
+            <a href="https://jforce.jumia.com.eg" target="_blank" style="display: block; margin-top: 15px; background: var(--primary); color: white; padding: 10px; border-radius: 10px;">اذهب للوحة تحكم جوميا</a>
+        </div>
     </div>
 
     <script>
-        // صوت النقر
         const clickSound = new Audio('https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3');
+        
+        let cart = [];
 
-        // داتا المنتجات
         const products = [
-            { 
-                id: 1, 
-                name: "تصفح كل عروض السيارات من جوميا", 
-                category: "cars", 
-                price: "أفضل الأسعار", 
-                oldPrice: null, 
-                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "Jumia" 
-            },
-            { 
-                id: 2, 
-                name: "ساعة أبل واتش سيريس 9", 
-                category: "watches", 
-                price: "18000 ج.م", 
-                oldPrice: "20000 ج.م", 
-                img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", // مؤقتاً بنفس لينك السيارات
-                store: "Amazon" 
-            },
-            { 
-                id: 3, 
-                name: "موبايل سامسونج جالاكسي A56", 
-                category: "mobiles", 
-                price: "6999 ج.م", 
-                oldPrice: "9999 ج.م", 
-                img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "Amazon" 
-            },
-            { 
-                id: 4, 
-                name: "ساعة ذكية متعددة المزايا", 
-                category: "watches", 
-                price: "799 ج.م", 
-                oldPrice: "999 ج.م", 
-                img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "AliExpress" 
-            },
-            { 
-                id: 5, 
-                name: "سماعة بلوتوث عالية الجودة", 
-                category: "electronics", 
-                price: "499 ج.م", 
-                oldPrice: "999 ج.م", 
-                img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "Amazon" 
-            },
-            { 
-                id: 6, 
-                name: "حذاء رياضي مريح", 
-                category: "clothes", 
-                price: "599 ج.م", 
-                oldPrice: "999 ج.م", 
-                img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "AliExpress" 
-            },
-            { 
-                id: 7, 
-                name: "لابتوب ماك بوك اير M2", 
-                category: "electronics", 
-                price: "45000 ج.م", 
-                oldPrice: "52000 ج.م", 
-                img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "Amazon" 
-            },
-            { 
-                id: 8, 
-                name: "آيفون 15 برو ماكس", 
-                category: "mobiles", 
-                price: "55000 ج.م", 
-                oldPrice: "60000 ج.م", 
-                img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop", 
-                link: "https://jmia.io/zf8TPL4", 
-                store: "Amazon" 
-            }
+            { id: 1, name: "تصفح كل عروض السيارات من جوميا", category: "cars", price: 0, oldPrice: null, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Jumia" },
+            { id: 2, name: "ساعة أبل واتش سيريس 9", category: "watches", price: 18000, oldPrice: 20000, img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 3, name: "موبايل سامسونج جالاكسي A56", category: "mobiles", price: 6999, oldPrice: 9999, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 4, name: "ساعة ذكية متعددة المزايا", category: "watches", price: 799, oldPrice: 999, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "AliExpress" },
+            { id: 5, name: "سماعة بلوتوث عالية الجودة", category: "electronics", price: 499, oldPrice: 999, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 6, name: "حذاء رياضي مريح", category: "clothes", price: 599, oldPrice: 999, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "AliExpress" },
+            { id: 7, name: "لابتوب ماك بوك اير M2", category: "electronics", price: 45000, oldPrice: 52000, img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 8, name: "آيفون 15 برو ماكس", category: "mobiles", price: 55000, oldPrice: 60000, img: "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" }
         ];
 
-        // دالة عرض المنتجات
         function displayProducts(items) {
             const grid = document.getElementById('productGrid');
             grid.innerHTML = '';
@@ -398,11 +353,8 @@
                 card.className = 'product-card';
                 card.style.animationDelay = `${index * 0.1}s`;
                 
-                // حساب نسبة الخصم لو فيه سعر قديم
-                let discountHTML = '';
-                if (product.oldPrice) {
-                    discountHTML = `<span class="old-price">${product.oldPrice}</span>`;
-                }
+                let priceDisplay = product.price > 0 ? `${product.price} ج.م` : 'عروض مميزة';
+                let oldPriceHTML = product.oldPrice ? `<span class="old-price" style="text-decoration: line-through; color:#999; font-size:12px;">${product.oldPrice} ج.م</span>` : '';
 
                 card.innerHTML = `
                     <div class="product-image">
@@ -412,27 +364,25 @@
                     <div class="product-info">
                         <h3>${product.name}</h3>
                         <div class="price-row">
-                            <span class="current-price">${product.price}</span>
-                            ${discountHTML}
+                            <span class="current-price">${priceDisplay}</span>
+                            ${oldPriceHTML}
                         </div>
-                        <a href="${product.link}" target="_blank" class="btn-buy" onclick="playSound()">شاهد المنتج</a>
+                        <button class="btn-buy" onclick="addToCart(${product.id}, event)">أضف للسلة</button>
+                        <a href="${product.link}" target="_blank" class="btn-buy" style="margin-top:5px; background:var(--secondary);" onclick="playSound()">شاهد المنتج</a>
                     </div>
                 `;
                 grid.appendChild(card);
             });
         }
 
-        // تشغيل الصوت عند الضغط
         function playSound() {
             clickSound.currentTime = 0;
-            clickSound.play().catch(e => console.log("الصوت محتاج تفاعل من المستخدم"));
+            clickSound.play().catch(e => console.log("Audio play prevented"));
         }
 
-        // فلترة الأقسام
-        function filterCategory(category) {
-            // تغيير شكل الزرار النشط
+        function filterCategory(category, event) {
             document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            if(event) event.target.classList.add('active');
 
             if (category === 'all') {
                 displayProducts(products);
@@ -442,16 +392,53 @@
             }
         }
 
-        // البحث
         function filterProducts() {
             const query = document.getElementById('searchInput').value.toLowerCase();
             const filtered = products.filter(p => p.name.toLowerCase().includes(query));
             displayProducts(filtered);
         }
 
-        // تشغيل أول مرة
-        displayProducts(products);
+        // السلة
+        function addToCart(id, event) {
+            event.stopPropagation();
+            playSound();
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            document.getElementById('cartCount').innerText = `(${cart.length})`;
+            alert('تمت الإضافة للسلة بنجاح!');
+        }
 
+        function openCart() {
+            playSound();
+            const modal = document.getElementById('cartModal');
+            const itemsDiv = document.getElementById('cartItems');
+            const totalSpan = document.getElementById('cartTotal');
+            
+            modal.style.display = 'flex';
+            itemsDiv.innerHTML = '';
+            let total = 0;
+
+            if (cart.length === 0) {
+                itemsDiv.innerHTML = '<p>السلة فارغة حالياً.</p>';
+            } else {
+                cart.forEach((item, index) => {
+                    itemsDiv.innerHTML += `<div style="border-bottom:1px solid #eee; padding:5px 0;">${index+1}. ${item.name} - ${item.price > 0 ? item.price + ' ج.م' : 'عرض'}</div>`;
+                    total += item.price;
+                });
+            }
+            totalSpan.innerText = total;
+        }
+
+        function openAccount() {
+            playSound();
+            document.getElementById('accountModal').style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        displayProducts(products);
     </script>
 </body>
 </html>
