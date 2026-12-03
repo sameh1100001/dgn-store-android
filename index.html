@@ -26,7 +26,7 @@ body{background:var(--bg);color:var(--text-main);padding-bottom:90px; -webkit-ta
 a{text-decoration:none;color:inherit;}
 button{cursor:pointer;border:0;font-family:'Cairo', sans-serif;outline:none;}
 
-/* ==== الهيدر (تم تكبير الأبعاد) ==== */
+/* ==== الهيدر ==== */
 header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 4px 12px #0003;}
 .logo{font-size:24px;font-weight:900;letter-spacing:1px;}
 .logo span{color:var(--orange);}
@@ -39,12 +39,12 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 /* ==== شارة التاجر ==== */
 .trust-badge{background:#e8f5e9;color:#2e7d32;text-align:center;padding:8px;font-size:13px;font-weight:bold;display:flex;justify-content:center;align-items:center;gap:6px;box-shadow:0 2px 4px #0001;}
 
-/* ==== البحث (تم تكبيره) ==== */
+/* ==== البحث ==== */
 .search{background:var(--purple);padding:15px 5%;}
 .search input{width:100%;padding:15px 20px;border:0;border-radius:30px;font-size:16px;outline:none;box-shadow:0 4px 8px #0002;transition:box-shadow 0.3s;}
 .search input:focus{box-shadow:0 0 0 4px #ffffff44;}
 
-/* ==== السلايدر (تم زيادة الأبعاد) ==== */
+/* ==== السلايدر ==== */
 .hero-slider{position:relative;margin:20px 5%;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #0003;background:#111; touch-action: pan-y;}
 .slides{display:flex;transition:transform .5s cubic-bezier(0.25, 1, 0.5, 1);height:240px;}
 .slide{min-width:100%;position:relative;display:flex;align-items:flex-end;}
@@ -55,7 +55,7 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .slider-nav.prev{left:15px;}
 .slider-nav.next{right:15px;}
 
-/* ==== الأقسام (مسافات أفضل) ==== */
+/* ==== الأقسام ==== */
 .section{padding:20px 5%;}
 .heading{font-size:20px;color:var(--purple);font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px;}
 .categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;}
@@ -63,7 +63,7 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .category span{font-size:28px;}
 .category.active{border-color:var(--purple);background:var(--purple-light);color:var(--purple);font-weight:bold;transform: translateY(-3px);box-shadow:0 6px 12px #6410a522;}
 
-/* ==== المنتجات (أبعاد أكبر وأوضح) ==== */
+/* ==== المنتجات ==== */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
 .product{background:white;border-radius:15px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:0.3s; box-shadow:0 3px 8px #0001;}
 .product:hover{box-shadow:0 8px 20px rgba(0,0,0,0.12); transform: translateY(-4px);}
@@ -74,13 +74,13 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .p-title{font-size:14px;margin-bottom:8px;line-height:1.4;height:40px;overflow:hidden;font-weight:700;color:#222;}
 .p-rating{font-size:12px;color:var(--text-muted);margin-bottom:8px; display:flex; align-items:center; gap:4px;}
 
-/* ==== الأسعار (تكبير الخط) ==== */
+/* ==== الأسعار ==== */
 .p-price-area{margin-top:auto;}
 .p-disc{background:var(--jumia-green);color:white;font-size:11px;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;font-weight:bold;}
 .p-price{font-size:22px;font-weight:900;color:#d32f2f; margin-bottom:4px;}
 .p-old{font-size:13px;color:#999;text-decoration:line-through;margin-bottom:8px;}
 
-/* ==== الأزرار (تكبير مساحة اللمس) ==== */
+/* ==== الأزرار ==== */
 .p-actions{display:flex;gap:8px;margin-top:10px;}
 .p-buy{background:var(--jumia-orange);color:white;flex:1;padding:12px 6px;border-radius:10px;text-align:center;font-size:14px;font-weight:700;transition:0.2s;display:flex;justify-content:center;align-items:center;gap:5px;}
 .p-buy:hover{background:#e07b1a;}
@@ -151,6 +151,7 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
   <div class="slider-dots" id="dots"></div>
 </div>
 
+<!-- قسم الأقسام -->
 <section class="section" id="categories">
   <div class="heading">🛍️ تسوق حسب القسم</div>
   <div class="categories">
@@ -194,6 +195,9 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 </div>
 
 <script>
+// ==========================================
+// 🍞 التنبيهات
+// ==========================================
 function showToast(message, type = 'success') {
     const container = document.getElementById('toast-container');
     const toast = document.createElement('div');
@@ -206,6 +210,9 @@ function showToast(message, type = 'success') {
     }, 3000);
 }
 
+// ==========================================
+// 🖼️ السلايدر
+// ==========================================
 const slidesData = [
   { img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80", title: "خصومات تصل لـ 70%", subtitle: "عروض الجمعة البيضاء - تسوق الآن" },
   { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80", title: "ألعاب أطفال ممتعة", subtitle: "أقل سعر في مصر - هدايا لأولادك" },
@@ -253,7 +260,7 @@ sliderEl.addEventListener("touchend", e => {
 }, {passive: true});
 
 // ==========================================
-// 🛒 قاعدة بيانات المنتجات (تم تحديث الروابط والأقسام بناءً على صورك)
+// 🛒 قاعدة بيانات المنتجات (تم دمج كل الروابط والأقسام من صورك)
 // ==========================================
 const products = [
   // قسم السيارات
@@ -280,6 +287,9 @@ const products = [
   { id:11, name:"تخفيضات اليوم السريعة", category:"الكل", price:"90.00", oldPrice:"150.00", discount:"-40%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/rVhHsRf" }
 ];
 
+// ==========================================
+// ⚙️ كود التشغيل الأساسي
+// ==========================================
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let favs = JSON.parse(localStorage.getItem("favs")) || [];
 let currentCategory = "الكل";
@@ -380,6 +390,7 @@ function renderFavs() {
   }).join("");
 }
 
+// تشغيل الموقع
 renderSlides();
 render();
 </script>
