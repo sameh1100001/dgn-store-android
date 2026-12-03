@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- إضافة وسوم SEO لتحسين ظهور الموقع في عجوجل -->
-<meta name="description" content="أفضل عروض وخصومات جوميا الحصرية على السيارات، الموبايلات، والمطبخ. تسوق الآن بأفضل الأسعار من تاجر معتمد.">
+<meta name="description" content="أرخص متجر أونلاين في مصر. عروض جوميا الحصرية، لعب أطفال، أدوات مطبخ، وإكسسوارات بأقل الأسعار. تسوق الآن!">
 <title>TREND LINK | أرخص عروض جوميا اليوم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
@@ -16,6 +15,7 @@
     --jumia-orange: #f68b1e;
     --jumia-green: #00a651;
     --whatsapp: #25D366;
+    --fun-pink: #ff4081;
 }
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo', sans-serif;}
 body{background:var(--bg);color:#333;padding-bottom:80px; -webkit-tap-highlight-color: transparent;}
@@ -46,10 +46,10 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
 .slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events: none;}
 .slide-label{position:absolute;bottom:0;left:0;right:0;padding:15px;background:linear-gradient(to top, #000d, #0000);color:white;font-weight:700;font-size:16px;pointer-events: none;}
 .slide-label small{display:block;color:#ddd;font-weight:400;font-size:12px;margin-top:3px;}
-.slider-nav{position:absolute;top:50%;transform:translateY(-50%);background:#0008;color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:2;transition:0.3s;}
+.slider-nav{position:absolute;top:50%;transform:translateY(-50%);background:#0008;color:white;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;z-index:2;transition:0.3s; cursor:pointer;}
 .slider-nav:hover{background:#000c;}
-.slider-nav.prev{right:10px;}
-.slider-nav.next{left:10px;}
+.slider-nav.prev{left:10px;}
+.slider-nav.next{right:10px;}
 .slider-dots{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:2;}
 .slider-dots span{width:8px;height:8px;border-radius:50%;background:#fff8;cursor:pointer;transition:.3s;}
 .slider-dots span.active{background:var(--orange);width:22px;border-radius:4px;}
@@ -57,42 +57,44 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
 /* الأقسام */
 .section{padding:15px 4%;}
 .heading{font-size:18px;color:var(--purple);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:5px;}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px;}
-.category{background:white;padding:10px;border-radius:12px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:5px;color:#333;font-size:12px;transition:0.3s;font-weight:600;}
-.category span{font-size:24px;}
+.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:15px;}
+.category{background:white;padding:10px 5px;border-radius:12px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:5px;color:#333;font-size:11px;transition:0.3s;font-weight:600;}
+.category span{font-size:26px;}
 .category.active{border-color:var(--purple);background:#f0e6ff;color:var(--purple);font-weight:bold;transform: translateY(-2px);box-shadow:0 4px 8px #6410a522;}
 
 /* المنتجات */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
-.product{background:white;border-radius:10px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:0.3s;}
-.product:hover{box-shadow:0 4px 12px #0001;}
-.img-wrap{width:100%;height:150px;background:#f0f0f0;position:relative;overflow:hidden;}
+.product{background:white;border-radius:12px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:0.3s;}
+.product:hover{box-shadow:0 6px 15px rgba(0,0,0,0.1); transform: translateY(-3px);}
+.img-wrap{width:100%;height:160px;background:#f9f9f9;position:relative;overflow:hidden; display:flex; align-items:center; justify-content:center;}
 .img-wrap img{width:100%;height:100%;object-fit:contain;padding:10px;transition:transform .3s;}
-.product:hover .img-wrap img{transform:scale(1.05);}
+.product:hover .img-wrap img{transform:scale(1.08);}
 .img-wrap .loader{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:11px;}
 .p-info{padding:10px;display:flex;flex-direction:column;flex:1;}
 .p-title{font-size:13px;margin-bottom:5px;line-height:1.4;height:36px;overflow:hidden;font-weight:700;color:#222;}
-.p-rating{font-size:11px;color:#888;margin-bottom:5px;}
+.p-rating{font-size:11px;color:#888;margin-bottom:5px; display:flex; align-items:center; gap:3px;}
 .p-rating span{color:#f5a623;}
 
 /* الأسعار */
 .p-price-area{margin-top:auto;}
 .p-disc{background:var(--jumia-green);color:white;font-size:10px;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:4px;font-weight:bold;}
-.p-price{font-size:17px;font-weight:900;color:#333;}
+.p-price{font-size:18px;font-weight:900;color:#d32f2f;}
 .p-old{font-size:12px;color:#999;text-decoration:line-through;margin-bottom:5px;}
 
 /* الأزرار */
 .p-actions{display:flex;gap:5px;margin-top:8px;}
-.p-buy{background:var(--jumia-orange);color:white;flex:1;padding:9px 4px;border-radius:6px;text-align:center;font-size:12px;font-weight:700;transition:0.2s;display:flex;justify-content:center;align-items:center;gap:4px;}
+.p-buy{background:var(--jumia-orange);color:white;flex:1;padding:10px 4px;border-radius:8px;text-align:center;font-size:12px;font-weight:700;transition:0.2s;display:flex;justify-content:center;align-items:center;gap:4px;}
 .p-buy:hover{background:#e07b1a;}
-.p-add{background:#190d32;color:white;width:36px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:0.2s;}
+.p-add{background:#190d32;color:white;width:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:22px;transition:0.2s;}
 .p-add:hover{background:var(--purple);}
-.fav-btn{position:absolute;top:8px;right:8px;background:white;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0001;font-size:18px;z-index:2;transition:0.2s;}
+.p-share{background:#eee;color:#555;width:38px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px;transition:0.2s;}
+.p-share:hover{background:#ddd;}
+.fav-btn{position:absolute;top:8px;right:8px;background:white;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 5px #0001;font-size:20px;z-index:2;transition:0.2s; cursor:pointer;}
 .fav-btn:hover{transform:scale(1.1);}
 
 /* الشريط السفلي */
 .mobile{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:10px;box-shadow:0 -2px 10px #0001;z-index:100;}
-.mobile button{background:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:0.2s;font-weight:600;}
+.mobile button{background:none;color:#888;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:0.2s;font-weight:600; cursor:pointer;}
 .mobile button.active, .mobile button:hover{color:var(--purple);}
 .mobile span{font-size:22px;}
 
@@ -106,13 +108,14 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
 .modal-box{background:white;width:100%;max-width:400px;border-radius:15px;padding:20px;max-height:85vh;overflow-y:auto; position:relative;}
 .cart-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;font-size:14px;align-items:center;gap:10px;}
 .cart-row img{width:50px;height:50px;object-fit:contain;border-radius:6px;background:#f9f9f9;border:1px solid #eee;}
-.close{background:#eee;padding:6px 12px;border-radius:6px;float:left;font-weight:bold;color:#555;font-size:14px;}
+.close{background:#eee;padding:6px 12px;border-radius:6px;float:left;font-weight:bold;color:#555;font-size:14px; cursor:pointer;}
 .close:hover{background:#ddd;}
 
 /* تحسينات للشاشات الصغيرة */
 @media (max-width: 360px) {
     .products{grid-template-columns:1fr;}
     .img-wrap{height:180px;}
+    .categories{grid-template-columns:repeat(4,1fr);}
 }
 </style>
 </head>
@@ -123,11 +126,10 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
   <div class="head-actions">
     <button onclick="showModal('favModal')">♡ <span id="favCount">0</span></button>
     <button onclick="showModal('cartModal')">🛒 <span id="cartCount">0</span></button>
-    <a href="https://jforce.jumia.com.eg/" target="_blank" class="account">حسابي</a>
+    <a href="https://jforce.jumia.com.eg/login" target="_blank" class="account">حسابي</a>
   </div>
 </header>
 
-<!-- شارة التاجر المعتمد -->
 <div class="trust-badge">
   <span>✅</span> تسوق بأمان - تاجر معتمد على جوميا
 </div>
@@ -136,11 +138,10 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
   <input type="search" placeholder="🔎 ابحث عن منتج..." oninput="searchProducts(this.value)">
 </div>
 
-<!-- ======== السلايدر ======== -->
 <div class="hero-slider" id="heroSlider">
   <div class="slides" id="slides"></div>
-  <button class="slider-nav prev" onclick="nextSlide()">‹</button> 
-  <button class="slider-nav next" onclick="prevSlide()">›</button>
+  <button class="slider-nav prev" onclick="prevSlide()">‹</button> 
+  <button class="slider-nav next" onclick="nextSlide()">›</button>
   <div class="slider-dots" id="dots"></div>
 </div>
 
@@ -151,16 +152,16 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
     <button class="category" onclick="filterCategory('سيارات', this)"><span>🚗</span><b>سيارات</b></button>
     <button class="category" onclick="filterCategory('موبايل', this)"><span>📱</span><b>موبايلات</b></button>
     <button class="category" onclick="filterCategory('مطبخ', this)"><span>🍳</span><b>مطبخ</b></button>
+    <button class="category" onclick="filterCategory('لعب أطفال', this)"><span>🧸</span><b>أطفال</b></button>
     <button class="category" onclick="filterCategory('إكسسوارات', this)"><span>💍</span><b>إكسسوارات</b></button>
   </div>
 </section>
 
 <section class="section" id="products">
-  <div class="heading" id="sectionTitle">🔥 أرخص العروض</div>
+  <div class="heading" id="sectionTitle">🔥 عروض اليوم - أرخص الأسعار</div>
   <div class="products" id="grid"></div>
 </section>
 
-<!-- زر الواتساب العائم -->
 <a href="https://wa.me/201000000000" target="_blank" class="whatsapp-float">💬</a>
 
 <div class="mobile">
@@ -170,7 +171,6 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
   <button onclick="showModal('favModal')"><span>❤️</span>المفضلة</button>
 </div>
 
-<!-- نافذة السلة -->
 <div class="modal" id="cartModal">
   <div class="modal-box">
     <button class="close" onclick="closeModal('cartModal')">✕ إغلاق</button>
@@ -179,7 +179,6 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
   </div>
 </div>
 
-<!-- نافذة المفضلة -->
 <div class="modal" id="favModal">
   <div class="modal-box">
     <button class="close" onclick="closeModal('favModal')">✕ إغلاق</button>
@@ -190,13 +189,13 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
 
 <script>
 // ==========================================
-// 🖼️ سلايدر الصور (معدل ليدعم اللمس والاتجاه)
+// 🖼️ سلايدر العروض (عروض اليوم)
 // ==========================================
 const slidesData = [
-  { img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80", title: "إضاءة ليد داخلية", subtitle: "إضاءة أمامية احترافية للسيارة" },
-  { img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80", title: "حامل موبايل مغناطيسي", subtitle: "تثبيت قوي وآمن" },
-  { img: "https://images.unsplash.com/photo-1600661653561-629509216228?w=800&q=80", title: "مساحة زجاج مزدوجة", subtitle: "أداء عالي في كل الظروف" },
-  { img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=800&q=80", title: "شاحن سيارة سريع", subtitle: "3 مخارج USB" }
+  { img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80", title: "خصومات تصل لـ 70%", subtitle: "عروض الجمعة البيضاء - تسوق الآن" },
+  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80", title: "ألعاب أطفال ممتعة", subtitle: "أقل سعر في مصر - هدايا لأولادك" },
+  { img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80", title: "كل مستلزمات المطبخ", subtitle: "أدوات عالية الجودة بأقل تكلفة" },
+  { img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80", title: "كل شيء لسيارتك", subtitle: "إكسسوارات وإضاءات مميزة" }
 ];
 
 let currentSlide = 0;
@@ -210,7 +209,7 @@ function renderSlides() {
 
   slidesEl.innerHTML = slidesData.map(s => `
     <div class="slide">
-      <img src="${s.img}" alt="${s.title}" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${Math.random()}/800/400'">
+      <img src="${s.img}" alt="${s.title}" onerror="this.onerror=null;this.src='https://via.placeholder.com/800x400?text=عرض+خاص'">
       <div class="slide-label">
         ${s.title}
         <small>${s.subtitle}</small>
@@ -228,7 +227,6 @@ function renderSlides() {
 
 function goToSlide(i) {
   currentSlide = i;
-  // تصحيح الاتجاه للغة العربية (RTL)
   document.getElementById("slides").style.transform = `translateX(${i * 100}%)`;
   document.querySelectorAll(".slider-dots span").forEach((d, idx) =>
     d.classList.toggle("active", idx === i)
@@ -256,7 +254,6 @@ function restartAutoSlide() {
   startAutoSlide();
 }
 
-// دعم السحب باللمس (Swipe)
 const sliderEl = document.getElementById("heroSlider");
 sliderEl.addEventListener("touchstart", e => {
     startX = e.touches[0].clientX;
@@ -269,9 +266,9 @@ sliderEl.addEventListener("touchend", e => {
     let endX = e.changedTouches[0].clientX;
     let diff = startX - endX;
     
-    if(diff > 50) { // سحب لليسار -> التالي
+    if(diff < -50) { 
         nextSlide();
-    } else if(diff < -50) { // سحب لليمين -> السابق
+    } else if(diff > 50) { 
         prevSlide();
     }
     isDragging = false;
@@ -279,21 +276,37 @@ sliderEl.addEventListener("touchend", e => {
 }, {passive: true});
 
 // ==========================================
-// 🛒 قاعدة بيانات المنتجات
+// 🛒 قاعدة بيانات المنتجات (تمت التوسعة والأسعار رخيصة)
 // ==========================================
 const products = [
-  { id:1, name:"إضاءة ليد داخلية للسيارة", category:"سيارات", price:"20.00", oldPrice:"50.00", discount:"-60%", rating:"4.1", reviews:"32", img:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
-  { id:2, name:"حامل موبايل مغناطيسي للسيارة", category:"سيارات", price:"45.00", oldPrice:"120.00", discount:"-62%", rating:"4.5", reviews:"110", img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80", link:"https://jmia.io/5RpMKps" },
-  { id:3, name:"مساحة زجاج سيارة مزدوجة", category:"سيارات", price:"65.00", oldPrice:"100.00", discount:"-35%", rating:"4.2", reviews:"45", img:"https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
-  { id:4, name:"شاحن سيارة سريع 3 مخارج", category:"سيارات", price:"85.00", oldPrice:"150.00", discount:"-43%", rating:"4.6", reviews:"88", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/5RpMKps" },
-  { id:5, name:"عطر سيارة معلق فاخر", category:"سيارات", price:"30.00", oldPrice:"60.00", discount:"-50%", rating:"4.3", reviews:"22", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
-  { id:6, name:"شريط لاصق دابل فيس", category:"إكسسوارات", price:"23.64", oldPrice:"100.00", discount:"-76%", rating:"3.9", reviews:"21", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:7, name:"سماعة بلوتوث لاسلكية", category:"موبايل", price:"450.00", oldPrice:"600.00", discount:"-25%", rating:"4.5", reviews:"120", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:8, name:"شاحن سريع للموبايل", category:"موبايل", price:"150.00", oldPrice:"200.00", discount:"-25%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:9, name:"سماعة أذن سلكية", category:"موبايل", price:"50.00", oldPrice:"80.00", discount:"-37%", rating:"4.2", reviews:"65", img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:10, name:"مقشرة خضار وفواكه ستانلس", category:"مطبخ", price:"25.00", oldPrice:"45.00", discount:"-44%", rating:"4.2", reviews:"33", img:"https://images.unsplash.com/photo-1584285403775-9b3c7c4a3e3b?w=400&q=80", link:"https://jmia.io/dLWHs16" },
-  { id:11, name:"طقم أدوات مطبخ متكامل", category:"مطبخ", price:"320.00", oldPrice:"450.00", discount:"-28%", rating:"4.4", reviews:"88", img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&q=80", link:"https://jmia.io/dLWHs16" },
-  { id:12, name:"مازورة قياس الجسم", category:"إكسسوارات", price:"35.99", oldPrice:"100.00", discount:"-64%", rating:"3.8", reviews:"6", img:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=80", link:"https://jmia.io/BU5ZEpR" }
+  // قسم السيارات
+  { id:1, name:"إضاءة ليد داخلية للسيارة", category:"سيارات", price:"15.00", oldPrice:"50.00", discount:"-70%", rating:"4.1", reviews:"32", img:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
+  { id:2, name:"حامل موبايل مغناطيسي للسيارة", category:"سيارات", price:"25.00", oldPrice:"80.00", discount:"-68%", rating:"4.5", reviews:"110", img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80", link:"https://jmia.io/5RpMKps" },
+  { id:3, name:"مساحة زجاج سيارة مزدوجة", category:"سيارات", price:"35.00", oldPrice:"70.00", discount:"-50%", rating:"4.2", reviews:"45", img:"https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
+  { id:4, name:"شاحن سيارة سريع 3 مخارج", category:"سيارات", price:"45.00", oldPrice:"100.00", discount:"-55%", rating:"4.6", reviews:"88", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/5RpMKps" },
+  { id:5, name:"عطر سيارة معلق فاخر", category:"سيارات", price:"20.00", oldPrice:"50.00", discount:"-60%", rating:"4.3", reviews:"22", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
+
+  // قسم الموبايل
+  { id:6, name:"سماعة بلوتوث لاسلكية", category:"موبايل", price:"250.00", oldPrice:"450.00", discount:"-44%", rating:"4.5", reviews:"120", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:7, name:"شاحن سريع 20 واط", category:"موبايل", price:"90.00", oldPrice:"150.00", discount:"-40%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:8, name:"سماعة أذن سلكية أصلية", category:"موبايل", price:"30.00", oldPrice:"60.00", discount:"-50%", rating:"4.2", reviews:"65", img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:9, name:"جراب شفاف لجميع الموبايلات", category:"موبايل", price:"15.00", oldPrice:"35.00", discount:"-57%", rating:"4.0", reviews:"88", img:"https://images.unsplash.com/photo-1541877944-ac82a091518a?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+
+  // قسم المطبخ
+  { id:10, name:"مقشرة خضار ستانلس", category:"مطبخ", price:"18.00", oldPrice:"40.00", discount:"-55%", rating:"4.2", reviews:"33", img:"https://images.unsplash.com/photo-1584285403775-9b3c7c4a3e3b?w=400&q=80", link:"https://jmia.io/dLWHs16" },
+  { id:11, name:"طقم أدوات مطبخ 5 قطع", category:"مطبخ", price:"120.00", oldPrice:"250.00", discount:"-52%", rating:"4.4", reviews:"88", img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&q=80", link:"https://jmia.io/dLWHs16" },
+  { id:12, name:"خلاط يدوي سريع", category:"مطبخ", price:"150.00", oldPrice:"280.00", discount:"-46%", rating:"4.1", reviews:"42", img:"https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&q=80", link:"https://jmia.io/dLWHs16" },
+
+  // قسم لعب أطفال
+  { id:13, name:"عروسة دبدوب كبيرة", category:"لعب أطفال", price:"45.00", oldPrice:"100.00", discount:"-55%", rating:"4.8", reviews:"150", img:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+  { id:14, name:"مكعبات بناء 100 قطعة", category:"لعب أطفال", price:"70.00", oldPrice:"140.00", discount:"-50%", rating:"4.7", reviews:"95", img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+  { id:15, name:"سيارة تحكم ريموت", category:"لعب أطفال", price:"85.00", oldPrice:"180.00", discount:"-53%", rating:"4.3", reviews:"60", img:"https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+  { id:16, name:"لعبة مطبخ صغيرة", category:"لعب أطفال", price:"50.00", oldPrice:"120.00", discount:"-58%", rating:"4.5", reviews:"40", img:"https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+
+  // قسم إكسسوارات
+  { id:17, name:"شريط لاصق دابل فيس", category:"إكسسوارات", price:"15.00", oldPrice:"40.00", discount:"-62%", rating:"3.9", reviews:"21", img:"https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:18, name:"مازورة قياس الجسم", category:"إكسسوارات", price:"20.00", oldPrice:"50.00", discount:"-60%", rating:"3.8", reviews:"6", img:"https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+  { id:19, name:"ساعة يد كلاسيكية", category:"إكسسوارات", price:"60.00", oldPrice:"150.00", discount:"-60%", rating:"4.4", reviews:"77", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link:"https://jmia.io/BU5ZEpR" }
 ];
 
 // ==========================================
@@ -308,7 +321,7 @@ function render() {
   const grid = document.getElementById("grid");
   const title = document.getElementById("sectionTitle");
 
-  title.innerText = currentCategory === "الكل" ? "🔥 أرخص العروض" : "🔥 أفضل منتجات " + currentCategory;
+  title.innerText = currentCategory === "الكل" ? "🔥 عروض اليوم - أرخص الأسعار" : "🔥 أفضل منتجات " + currentCategory;
 
   const filtered = products.filter(p =>
     (currentCategory === "الكل" || p.category === currentCategory) &&
@@ -327,27 +340,38 @@ function render() {
       <button class="fav-btn" onclick="toggleFav(${p.id})" style="color:${isFav ? 'red' : '#ccc'}">${isFav ? '♥' : '♡'}</button>
       <div class="img-wrap">
         <div class="loader">⏳ جاري التحميل...</div>
-        <img src="${p.img}" alt="${p.name}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.onerror=null;this.src='https://picsum.photos/seed/${p.id}/400/300';this.previousElementSibling.style.display='none'">
+        <img src="${p.img}" alt="${p.name}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300?text=صورة+المنتج';this.previousElementSibling.style.display='none'">
       </div>
       <div class="p-info">
         <div class="p-title">${p.name}</div>
-        <div class="p-rating">⭐ ${p.rating} (${p.reviews})</div>
+        <div class="p-rating"><span>⭐</span> ${p.rating} (${p.reviews})</div>
         <div class="p-price-area">
           <div class="p-disc">${p.discount}</div>
           <div class="p-price">${p.price} جنيه</div>
           <div class="p-old">${p.oldPrice} جنيه</div>
         </div>
         <div class="p-actions">
-          <!-- زر شاهد العرض -->
-          <a href="${p.link}" target="_blank" class="p-buy">اشترِ الآن</a>
-          <!-- زر الإضافة للسلة -->
+          <a href="${p.link}" target="_blank" class="p-buy">🛒 شاهد العرض</a>
           <button class="p-add" onclick="addToCart(${p.id})">+</button>
+          <button class="p-share" onclick="shareProduct('${p.name}', '${p.link}')">↗</button>
         </div>
       </div>
     </div>`;
   }).join("");
 
   updateCounts();
+}
+
+function shareProduct(name, link) {
+  if (navigator.share) {
+    navigator.share({
+      title: 'TREND LINK - عرض رائع!',
+      text: 'شوف المنتج ده: ' + name + ' - عليه خصم كبير!',
+      url: link
+    }).catch(console.error);
+  } else {
+    navigator.clipboard.writeText(link).then(() => alert("تم نسخ الرابط!"));
+  }
 }
 
 function filterCategory(cat, btn) {
@@ -408,9 +432,9 @@ function renderCart() {
   box.innerHTML = cart.map(id => {
     const p = products.find(x => x.id === id);
     return `<div class="cart-row">
-      <img src="${p.img}" onerror="this.src='https://picsum.photos/seed/${p.id}/80/80'">
+      <img src="${p.img}" onerror="this.src='https://via.placeholder.com/80?text=No+Img'">
       <span style="flex:1;font-weight:600">${p.name}</span>
-      <button onclick="removeFromCart(${id})" style="color:#e74c3c;background:none;font-size:18px">✕</button>
+      <button onclick="removeFromCart(${id})" style="color:#e74c3c;background:none;font-size:18px; cursor:pointer;">✕</button>
     </div>`;
   }).join("");
 }
@@ -419,28 +443,3 @@ function removeFromCart(id) {
   cart = cart.filter(c => c !== id);
   saveData();
   renderCart();
-}
-
-function renderFavs() {
-  const box = document.getElementById("favItems");
-  if (favs.length === 0) {
-    box.innerHTML = "<p style='text-align:center;color:#888;margin-top:20px'>لا توجد منتجات في المفضلة 💔</p>";
-    return;
-  }
-  box.innerHTML = favs.map(id => {
-    const p = products.find(x => x.id === id);
-    return `<div class="cart-row">
-      <img src="${p.img}" onerror="this.src='https://picsum.photos/seed/${p.id}/80/80'">
-      <span style="flex:1;font-weight:600">${p.name}</span>
-      <button onclick="toggleFav(${id}); renderFavs();" style="color:#e74c3c;background:none;font-size:18px">✕</button>
-    </div>`;
-  }).join("");
-}
-
-// تشغيل الموقع
-renderSlides();
-render();
-</script>
-
-</body>
-</html>
