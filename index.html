@@ -443,3 +443,28 @@ function removeFromCart(id) {
   cart = cart.filter(c => c !== id);
   saveData();
   renderCart();
+}
+
+function renderFavs() {
+  const box = document.getElementById("favItems");
+  if (favs.length === 0) {
+    box.innerHTML = "<p style='text-align:center;color:#888;margin-top:20px'>لا توجد منتجات في المفضلة 💔</p>";
+    return;
+  }
+  box.innerHTML = favs.map(id => {
+    const p = products.find(x => x.id === id);
+    return `<div class="cart-row">
+      <img src="${p.img}" onerror="this.src='https://via.placeholder.com/80?text=No+Img'">
+      <span style="flex:1;font-weight:600">${p.name}</span>
+      <button onclick="toggleFav(${id}); renderFavs();" style="color:#e74c3c;background:none;font-size:18px; cursor:pointer;">✕</button>
+    </div>`;
+  }).join("");
+}
+
+// تشغيل الموقع
+renderSlides();
+render();
+</script>
+
+</body>
+</html>
