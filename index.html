@@ -1,182 +1,546 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#15112b">
-<title>Trend Link - أفضل أسعار</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#190d32">
+<title>TREND LINK | أفضل أسعار</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
+:root{
+--dark:#190d32;
+--purple:#6410a5;
+--purple2:#842ee0;
+--orange:#ff8a35;
+--bg:#f6f4fa;
+--white:#fff;
+--text:#29243a;
+--muted:#888;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--purple:#7045e8;--dark:#15112b;--orange:#ff8a35}
-body{font-family:Cairo,sans-serif;background:#f5f4fa;color:#25223a}
+body{font-family:Cairo,sans-serif;background:var(--bg);color:var(--text)}
 a{text-decoration:none;color:inherit}
 button,input{font-family:inherit}
-header{background:var(--dark);color:white;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-.logo{font-size:23px;font-weight:900;white-space:nowrap}.logo span{color:var(--orange)}
-nav{display:flex;gap:15px;font-size:12px}
-nav a:hover{color:#ffb36f}
-.header-actions{display:flex;gap:7px;align-items:center}
-.header-actions button{padding:8px 11px;border:0;border-radius:8px;cursor:pointer}
-.account-btn{display:inline-block;background:var(--orange);color:white;padding:8px 12px;border-radius:8px;font-weight:bold;font-size:12px;white-space:nowrap}
-.search{background:var(--purple);padding:15px 5%}
-.search input{width:100%;padding:14px;border:0;border-radius:30px;outline:none;font-size:14px}
-.hero{margin:22px 5%;padding:35px;border-radius:22px;color:white;background:linear-gradient(120deg,#21143e,#7045e8,#ff8735);display:flex;justify-content:space-between;align-items:center;gap:15px;overflow:hidden}
-.hero h1{font-size:clamp(26px,5vw,42px)}
-.hero p{margin:12px 0 20px}
-.hero-icon{font-size:75px;animation:float 3s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.btn{display:inline-block;background:var(--orange);color:white;padding:10px 18px;border-radius:10px;font-weight:bold}
-.section{padding:20px 5%}
-.heading{margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.categories{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.category{background:white;border:1px solid #eee;border-radius:14px;padding:15px 4px;text-align:center;cursor:pointer;transition:.2s}
-.category:hover{transform:translateY(-3px);border-color:var(--purple)}
-.category span{display:block;font-size:28px}.category b{font-size:11px}
-.ad{margin:20px 5%;padding:22px;background:linear-gradient(110deg,#21143e,#7045e8);color:white;text-align:center;border-radius:16px}
-.ad p{font-size:12px}
-.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.product{background:white;border-radius:15px;overflow:hidden;box-shadow:0 4px 15px #0001;transition:.2s}
-.product:hover{transform:translateY(-4px)}
-.product img{width:100%;height:165px;object-fit:cover;background:#eee}
-.info{padding:12px}.info h3{font-size:13px;margin:7px 0}.info p{font-size:11px;color:#888}
-.tag{color:var(--purple);font-size:11px}
+button{cursor:pointer}
+header{
+background:var(--dark);color:white;padding:14px 5%;
+display:flex;justify-content:space-between;align-items:center;
+gap:12px;position:sticky;top:0;z-index:50
+}
+.logo{font-size:24px;font-weight:900;white-space:nowrap}
+.logo span{color:var(--orange)}
+nav{display:flex;gap:17px;font-size:13px}
+nav a:hover{color:var(--orange)}
+.head-actions{display:flex;gap:8px;align-items:center}
+.head-actions button,.account{
+border:0;padding:9px 12px;border-radius:9px;font-weight:bold
+}
+.head-actions button{background:white;color:var(--purple)}
+.account{background:var(--orange);color:white}
+.search{background:var(--purple);padding:16px 5%}
+.search input{
+width:100%;padding:15px 20px;border:0;border-radius:35px;
+outline:none;font-size:15px
+}
+.hero{
+margin:22px 5%;height:260px;border-radius:23px;
+overflow:hidden;position:relative;color:white;
+background:#261341
+}
+.slides{
+display:flex;width:300%;height:100%;
+animation:slide 18s infinite
+}
+.slide{
+width:33.333%;height:100%;flex-shrink:0;
+display:flex;align-items:center;justify-content:space-between;
+padding:35px 7%;
+background-size:cover;background-position:center;
+position:relative
+}
+.slide:before{
+content:"";position:absolute;inset:0;
+background:linear-gradient(90deg,#160d2bcc,#35105266)
+}
+.slide-content{position:relative;z-index:1}
+.slide h1{font-size:clamp(25px,5vw,40px)}
+.slide p{margin:10px 0 20px}
+.slide .emoji{font-size:75px;position:relative;z-index:1}
+@keyframes slide{
+0%,28%{transform:translateX(0)}
+33%,61%{transform:translateX(33.333%)}
+66%,94%{transform:translateX(66.666%)}
+100%{transform:translateX(0)}
+}
+.btn{
+display:inline-block;background:var(--orange);
+color:white;padding:10px 20px;border-radius:10px;font-weight:bold
+}
+.section{padding:22px 5%}
+.heading{
+display:flex;justify-content:space-between;
+align-items:center;margin-bottom:18px;gap:10px
+}
+.heading h2{font-size:22px;color:var(--purple)}
+.categories{
+display:grid;grid-template-columns:repeat(6,1fr);gap:12px
+}
+.category{
+border:2px solid #eee;background:white;border-radius:16px;
+padding:14px 5px;text-align:center;transition:.2s
+}
+.category span{display:block;font-size:29px}
+.category b{font-size:12px}
+.category.active,.category:hover{
+border-color:var(--purple);background:#f0e6ff;
+transform:translateY(-3px)
+}
+.ad{
+margin:20px 5%;padding:23px;border-radius:17px;
+text-align:center;color:white;
+background:linear-gradient(110deg,var(--dark),var(--purple2))
+}
+.ad h2{font-size:21px}
+.ad p{font-size:13px;margin-top:6px}
+.ad a{
+display:inline-block;background:var(--orange);
+padding:8px 20px;border-radius:8px;margin-top:12px
+}
+.products{
+display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px
+}
+.product{
+background:white;border-radius:16px;overflow:hidden;
+box-shadow:0 4px 15px #0000000c;transition:.2s
+}
+.product:hover{transform:translateY(-5px)}
+.product img{
+width:100%;height:175px;object-fit:cover;background:#eee
+}
+.info{padding:12px}
+.tag{font-size:11px;color:var(--purple);font-weight:bold}
+.info h3{font-size:14px;margin:6px 0}
+.info p{font-size:11px;color:var(--muted);min-height:24px}
 .actions{display:flex;gap:7px;margin-top:12px}
-.buy{background:var(--purple);color:white;padding:8px;border-radius:8px;text-align:center;flex:1;font-size:11px}
-.fav{border:0;background:#eee9ff;color:var(--purple);padding:7px;border-radius:8px;cursor:pointer}
-.stores{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.store{background:white;border-radius:13px;padding:15px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.store b{font-size:12px}.store a{background:#eee9ff;color:var(--purple);padding:8px;border-radius:8px;font-size:11px;white-space:nowrap}
-.promo{margin:20px 5%;padding:22px;background:#ff9b45;color:white;border-radius:15px}
-.promo a{background:white;color:#a94f10;padding:8px 13px;border-radius:8px;display:inline-block;margin-top:10px}
-.panel{background:white;margin:20px 5%;padding:20px;border-radius:15px}
-.panel p{font-size:12px;color:#777;line-height:2}
-footer{background:var(--dark);color:white;text-align:center;padding:30px 5%;margin-top:25px}
+.buy,.add{
+border:0;padding:9px 5px;border-radius:8px;
+font-size:11px;text-align:center;flex:1
+}
+.buy{background:var(--purple);color:white}
+.add{background:#eee7ff;color:var(--purple);font-weight:bold}
+.fav{
+border:0;background:#fff0f0;color:#d44;
+border-radius:8px;padding:7px 10px;font-size:17px
+}
+.stores{
+display:grid;grid-template-columns:repeat(2,1fr);gap:12px
+}
+.store{
+background:white;border-radius:13px;padding:15px;
+display:flex;justify-content:space-between;align-items:center;gap:10px
+}
+.store b{font-size:13px}
+.store a{
+background:#eee7ff;color:var(--purple);
+padding:8px 12px;border-radius:8px;font-size:12px
+}
+.promo{
+margin:20px 5%;padding:25px;border-radius:17px;
+color:white;background:linear-gradient(120deg,#ff7c27,#ffae55)
+}
+.promo p{font-size:13px;margin:7px 0}
+.promo a{
+display:inline-block;background:white;color:#9a4c10;
+padding:9px 17px;border-radius:9px;margin-top:8px
+}
+.panel{
+background:white;margin:20px 5%;padding:22px;border-radius:16px
+}
+.panel p{font-size:13px;line-height:2;color:#777}
+footer{
+background:var(--dark);color:white;text-align:center;
+padding:30px 5%;margin-top:30px
+}
 footer p{font-size:12px;color:#ccc;margin-top:8px}
-.mobile{display:none}
-@media(max-width:750px){nav{display:none}.categories{grid-template-columns:repeat(3,1fr)}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.stores{grid-template-columns:1fr}.hero{padding:23px}}
-@media(max-width:430px){.mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:white;z-index:20;justify-content:space-around;padding:9px 2%;box-shadow:0 -3px 12px #0001}.mobile a,.mobile button{border:0;background:none;color:var(--purple);font-size:10px;text-align:center;font-family:inherit}.mobile a span,.mobile button span{display:block}body{padding-bottom:60px}.header-actions button{font-size:11px}}
+.mobile{
+display:none;position:fixed;bottom:0;left:0;right:0;
+background:white;z-index:60;justify-content:space-around;
+padding:9px 3%;box-shadow:0 -3px 15px #0002
+}
+.mobile button{
+border:0;background:none;color:var(--purple);
+font-size:11px;font-family:inherit
+}
+.mobile span{display:block}
+.modal{
+display:none;position:fixed;inset:0;background:#0009;
+z-index:100;align-items:center;justify-content:center;padding:15px
+}
+.modal.active{display:flex}
+.modal-box{
+background:white;width:100%;max-width:430px;
+max-height:85vh;overflow:auto;border-radius:18px;padding:22px
+}
+.modal-head{
+display:flex;justify-content:space-between;align-items:center;
+margin-bottom:17px
+}
+.close{
+border:0;background:#eee;padding:7px 12px;border-radius:8px
+}
+.cart-row{
+display:flex;justify-content:space-between;align-items:center;
+gap:10px;padding:12px 0;border-bottom:1px solid #eee
+}
+.cart-row button{
+border:0;background:#ffe5e5;color:#c33;
+padding:6px 10px;border-radius:7px
+}
+.empty{text-align:center;padding:25px;color:#888}
+.modal-action{
+display:block;text-align:center;background:var(--purple);
+color:white;padding:12px;border-radius:9px;margin-top:15px
+}
+@media(max-width:850px){
+nav{display:none}
+.categories{grid-template-columns:repeat(3,1fr)}
+.products{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+header{padding:12px 4%}
+.logo{font-size:20px}
+.account{font-size:11px;padding:8px}
+.head-actions button{font-size:11px;padding:8px}
+.hero{height:220px;margin:16px 4%}
+.slide{padding:22px 6%}
+.slide .emoji{font-size:48px}
+.categories{grid-template-columns:repeat(3,1fr);gap:7px}
+.category{padding:11px 3px}
+.products{gap:10px}
+.product img{height:140px}
+.info{padding:9px}
+.info h3{font-size:12px}
+.stores{grid-template-columns:1fr}
+.section{padding:18px 4%}
+.mobile{display:flex}
+body{padding-bottom:65px}
+.heading h2{font-size:19px}
+}
 </style>
 </head>
+
 <body>
+
 <header>
 <a href="#home" class="logo">TREND <span>LINK</span></a>
 <nav>
-<a href="#home">الرئيسية</a><a href="#categories">الأقسام</a><a href="#products">المنتجات</a><a href="#stores">جوميا</a><a href="#contact">تواصل معنا</a>
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#products">المنتجات</a>
+<a href="#stores">جوميا</a>
+<a href="#contact">تواصل معنا</a>
 </nav>
-<div class="header-actions">
-<button onclick="showFav()" aria-label="المفضلة">♡ <span id="count">0</span></button>
-<a class="account-btn" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer">حسابي</a>
+<div class="head-actions">
+<button onclick="showFav()">♡ <span id="favCount">0</span></button>
+<button onclick="showCart()">🛒 <span id="cartCount">0</span></button>
+<a class="account" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener">حسابي</a>
 </div>
 </header>
 
-<div class="search"><input id="search" placeholder="🔎 ابحث عن منتج..." oninput="render()"></div>
+<div class="search">
+<input id="search" type="search" placeholder="🔎 ابحث عن منتج أو قسم..." oninput="render()">
+</div>
 
 <section class="hero" id="home">
-<div><h1>كل الترندات في مكان واحد 🔥</h1><p>اكتشف المنتجات والعروض المميزة</p><a href="#products" class="btn">تسوق الآن</a></div>
-<div class="hero-icon">🛍️</div>
+<div class="slides">
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200')">
+<div class="slide-content">
+<h1>عروض السيارات 🚘</h1>
+<p>اكتشف إكسسوارات ومستلزمات السيارات</p>
+<a class="btn" href="#products">اكتشف العروض</a>
+</div>
+<div class="emoji">🚗</div>
+</div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1200')">
+<div class="slide-content">
+<h1>عالم الموبايلات 📱</h1>
+<p>إكسسوارات وتقنيات جديدة</p>
+<a class="btn" href="#products">تسوق الآن</a>
+</div>
+<div class="emoji">📱</div>
+</div>
+<div class="slide" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200')">
+<div class="slide-content">
+<h1>أحدث المنتجات 🔥</h1>
+<p>اختيارات متنوعة وأسعار مميزة</p>
+<a class="btn" href="#products">شاهد المنتجات</a>
+</div>
+<div class="emoji">🛍️</div>
+</div>
+</div>
 </section>
 
 <section class="section" id="categories">
-<div class="heading"><h2>تسوق حسب القسم</h2></div>
-<div class="categories">
-<button class="category" onclick="filter('الكل')"><span>🛍️</span><b>الكل</b></button>
-<button class="category" onclick="filter('موبايل')"><span>📱</span><b>موبايل</b></button>
-<button class="category" onclick="filter('سيارات')"><span>🚗</span><b>سيارات</b></button>
-<button class="category" onclick="filter('ملابس')"><span>👕</span><b>ملابس</b></button>
-<button class="category" onclick="filter('ساعات')"><span>⌚</span><b>ساعات</b></button>
-<button class="category" onclick="filter('جيمينج')"><span>🎮</span><b>جيمينج</b></button>
-<button class="category" onclick="filter('منزل')"><span>🏠</span><b>منزل</b></button>
-<button class="category" onclick="filter('إكسسوارات')"><span>💍</span><b>إكسسوارات</b></button>
-<button class="category" onclick="filter('جمال')"><span>✨</span><b>جمال وعناية</b></button>
-<button class="category" onclick="filter('رياضة')"><span>⚽</span><b>رياضة</b></button>
-<button class="category" onclick="filter('أطفال')"><span>🧸</span><b>أطفال</b></button>
-<button class="category" onclick="filter('مطبخ')"><span>🍳</span><b>مطبخ</b></button>
+<div class="heading"><h2>🛍️ تسوق حسب القسم</h2></div>
+<div class="categories" id="categoryList">
+<button class="category active" onclick="filter('الكل',this)"><span>🛍️</span><b>الكل</b></button>
+<button class="category" onclick="filter('موبايل',this)"><span>📱</span><b>موبايلات</b></button>
+<button class="category" onclick="filter('سيارات',this)"><span>🚗</span><b>السيارات</b></button>
+<button class="category" onclick="filter('ملابس',this)"><span>👕</span><b>ملابس</b></button>
+<button class="category" onclick="filter('ساعات',this)"><span>⌚</span><b>ساعات</b></button>
+<button class="category" onclick="filter('جيمينج',this)"><span>🎮</span><b>جيمينج</b></button>
+<button class="category" onclick="filter('منزل',this)"><span>🏠</span><b>منزل</b></button>
+<button class="category" onclick="filter('إكسسوارات',this)"><span>💍</span><b>إكسسوارات</b></button>
+<button class="category" onclick="filter('جمال',this)"><span>✨</span><b>جمال وعناية</b></button>
+<button class="category" onclick="filter('رياضة',this)"><span>⚽</span><b>رياضة</b></button>
+<button class="category" onclick="filter('أطفال',this)"><span>🧸</span><b>أطفال</b></button>
+<button class="category" onclick="filter('مطبخ',this)"><span>🍳</span><b>مطبخ</b></button>
 </div>
 </section>
 
-<div class="ad"><h2>⭐ عروض مميزة</h2><p>اكتشف المنتجات والتخفيضات من المتاجر</p></div>
+<div class="ad">
+<h2>⭐ عروض Trend Link المميزة</h2>
+<p>اكتشف اختياراتنا من المنتجات والعروض</p>
+<a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener">اكتشف عروض جوميا</a>
+</div>
 
 <section class="section" id="products">
-<div class="heading"><h2>🔥 منتجات مختارة</h2><span id="result"></span></div>
+<div class="heading">
+<h2>🔥 المنتجات والعروض</h2>
+<span id="result"></span>
+</div>
 <div class="products" id="grid"></div>
 </section>
 
-<section class="promo">
-<h2>🎁 تخفيضات اليوم</h2><p>شاهد العروض المتاحة على جوميا</p>
-<a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener noreferrer">شاهد العروض</a>
-</section>
+<div class="promo">
+<h2>🎁 عروض وتخفيضات جوميا</h2>
+<p>اكتشف العروض المتاحة من خلال رابطنا</p>
+<a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener">شاهد العروض الآن ←</a>
+</div>
 
 <section class="section" id="stores">
-<div class="heading"><h2>روابط جوميا الستة</h2></div>
+<div class="heading"><h2>🔗 روابط جوميا المعتمدة</h2></div>
 <div class="stores">
-<div class="store"><b>🔥 تخفيضات اليوم</b><a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
-<div class="store"><b>🏠 الأجهزة المنزلية</b><a href="https://jmia.io/dLWHs16" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
-<div class="store"><b>🎮 ألعاب التحكم</b><a href="https://jmia.io/ZTHNmYF" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
-<div class="store"><b>💍 منظمات الإكسسوارات</b><a href="https://jmia.io/BU5ZEpR" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
-<div class="store"><b>🚘 منتجات السيارات</b><a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
-<div class="store"><b>🚗 إكسسوارات السيارات</b><a href="https://jmia.io/5RpMKps" target="_blank" rel="noopener noreferrer">افتح الرابط</a></div>
+<div class="store"><b>🔥 تخفيضات اليوم</b><a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener">افتح الرابط</a></div>
+<div class="store"><b>🏠 الأجهزة المنزلية</b><a href="https://jmia.io/dLWHs16" target="_blank" rel="noopener">افتح الرابط</a></div>
+<div class="store"><b>🎮 ألعاب التحكم</b><a href="https://jmia.io/ZTHNmYF" target="_blank" rel="noopener">افتح الرابط</a></div>
+<div class="store"><b>💍 الإكسسوارات</b><a href="https://jmia.io/BU5ZEpR" target="_blank" rel="noopener">افتح الرابط</a></div>
+<div class="store"><b>🚘 منتجات السيارات</b><a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener">افتح الرابط</a></div>
+<div class="store"><b>🚗 إكسسوارات السيارات</b><a href="https://jmia.io/5RpMKps" target="_blank" rel="noopener">افتح الرابط</a></div>
 </div>
 </section>
 
-<div class="ad"><h2>📢 أعلن معنا</h2><p>مساحة مخصصة للإعلانات التجارية مستقبلاً</p></div>
+<div class="ad">
+<h2>📢 أعلن معنا</h2>
+<p>مساحات إعلانية للعلامات التجارية والمتاجر</p>
+<a href="#contact">تواصل للإعلان</a>
+</div>
 
 <section class="panel">
-<h2>عن Trend Link</h2>
-<p>منصة لاكتشاف المنتجات والعروض من المتاجر المختلفة. ينتقل العميل إلى موقع البائع لإتمام الشراء، ولا نعالج المدفوعات داخل الموقع.</p>
+<h2>💜 عن Trend Link</h2>
+<p>
+Trend Link منصة لاكتشاف المنتجات والعروض من المتاجر المختلفة.
+نساعدك على الوصول إلى المنتجات من خلال روابط المتاجر.
+إتمام الطلب والدفع والشحن يتم على موقع البائع نفسه.
+قد نحصل على عمولة عند إتمام عملية شراء مؤهلة عبر روابطنا.
+</p>
 </section>
+
 <section class="panel" id="contact">
 <h2>📩 تواصل معنا</h2>
-<p>للاستفسارات والإعلانات والشراكات التجارية. أضف وسيلة التواصل الحقيقية الخاصة بك قبل النشر.</p>
+<p>للاستفسارات والإعلانات والشراكات التجارية.</p>
+<p>أضف بريدك أو رقم واتساب الحقيقي هنا قبل نشر الموقع.</p>
 </section>
-<footer><div class="logo">TREND <span>LINK</span></div><p>أفضل أسعار ومنتجات في مكان واحد</p><p>© 2026 Trend Link</p></footer>
+
+<footer>
+<div class="logo">TREND <span>LINK</span></div>
+<p>أفضل أسعار ومنتجات في مكان واحد</p>
+<p>© 2026 TREND LINK - جميع الحقوق محفوظة</p>
+</footer>
 
 <div class="mobile">
-<a href="#home">🏠<span>الرئيسية</span></a>
-<a href="#categories">📂<span>الأقسام</span></a>
-<a href="#products">🛍️<span>المنتجات</span></a>
+<button onclick="location.href='#home'">🏠<span>الرئيسية</span></button>
+<button onclick="location.href='#categories'">📂<span>الأقسام</span></button>
+<button onclick="location.href='#products'">🛍️<span>المنتجات</span></button>
+<button onclick="showCart()">🛒<span>السلة <b id="mobileCart">0</b></span></button>
 <button onclick="showFav()">❤️<span>المفضلة</span></button>
-<a href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer">👤<span>حسابي</span></a>
+</div>
+
+<div class="modal" id="cartModal">
+<div class="modal-box">
+<div class="modal-head">
+<h2>🛒 سلة التسوق</h2>
+<button class="close" onclick="closeModal('cartModal')">✕</button>
+</div>
+<div id="cartItems"></div>
+<a id="cartBuy" class="modal-action" href="#" target="_blank" rel="noopener">الانتقال إلى جوميا</a>
+<p style="font-size:11px;color:#888;margin-top:10px">
+السلة للتجربة فقط. لا يتم إرسال الطلب أو الدفع من داخل Trend Link.
+</p>
+</div>
+</div>
+
+<div class="modal" id="favModal">
+<div class="modal-box">
+<div class="modal-head">
+<h2>❤️ المفضلة</h2>
+<button class="close" onclick="closeModal('favModal')">✕</button>
+</div>
+<div id="favItems"></div>
+</div>
 </div>
 
 <script>
+const links={
+offers:"https://jmia.io/rVhHsRf",
+home:"https://jmia.io/dLWHs16",
+gaming:"https://jmia.io/ZTHNmYF",
+accessories:"https://jmia.io/BU5ZEpR",
+cars:"https://jmia.io/zf8TPL4",
+carAccessories:"https://jmia.io/5RpMKps"
+};
+
 const products=[
-{name:"سماعة بلوتوث",cat:"موبايل",desc:"إكسسوارات صوتية لاسلكية",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",link:"https://jmia.io/rVhHsRf"},
-{name:"ساعة ذكية",cat:"ساعات",desc:"إكسسوارات رياضية",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",link:"https://jmia.io/dLWHs16"},
-{name:"إكسسوارات سيارات",cat:"سيارات",desc:"مستلزمات السيارة",img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600",link:"https://jmia.io/5RpMKps"},
-{name:"نظارة شمس",cat:"ملابس",desc:"إكسسوارات الموضة",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",link:"https://jmia.io/BU5ZEpR"},
-{name:"أجهزة منزلية",cat:"منزل",desc:"منتجات المنزل",img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",link:"https://jmia.io/dLWHs16"},
-{name:"ألعاب وجيمينج",cat:"جيمينج",desc:"ألعاب وترفيه",img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",link:"https://jmia.io/ZTHNmYF"},
-{name:"حقيبة نسائية",cat:"ملابس",desc:"موضة وإكسسوارات",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",link:"https://jmia.io/BU5ZEpR"},
-{name:"إكسسوارات موبايل",cat:"موبايل",desc:"ملحقات الهواتف",img:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600",link:"https://jmia.io/rVhHsRf"},
-{name:"منظم إكسسوارات",cat:"إكسسوارات",desc:"تنظيم وحفظ الإكسسوارات",img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600",link:"https://jmia.io/BU5ZEpR"},
-{name:"أداة مطبخ",cat:"مطبخ",desc:"أدوات عملية للمطبخ",img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600",link:"https://jmia.io/dLWHs16"},
-{name:"حذاء رياضي",cat:"رياضة",desc:"اختيارات للرياضة والحركة",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",link:"https://jmia.io/rVhHsRf"},
-{name:"منتجات عناية",cat:"جمال",desc:"منتجات العناية الشخصية",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",link:"https://jmia.io/rVhHsRf"},
-{name:"لعبة أطفال",cat:"أطفال",desc:"ألعاب وهدايا للأطفال",img:"https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600",link:"https://jmia.io/ZTHNmYF"}
+{name:"سماعة بلوتوث",cat:"موبايل",desc:"إكسسوارات صوتية لاسلكية",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600",link:links.offers},
+{name:"ساعة ذكية",cat:"ساعات",desc:"إكسسوارات رياضية",img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600",link:links.home},
+{name:"إكسسوارات سيارات",cat:"سيارات",desc:"مستلزمات السيارة",img:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600",link:links.carAccessories},
+{name:"نظارة شمس",cat:"ملابس",desc:"إكسسوارات الموضة",img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=600",link:links.accessories},
+{name:"أجهزة منزلية",cat:"منزل",desc:"منتجات المنزل",img:"https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600",link:links.home},
+{name:"ألعاب وجيمينج",cat:"جيمينج",desc:"ألعاب وترفيه",img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=600",link:links.gaming},
+{name:"حقيبة نسائية",cat:"ملابس",desc:"موضة وإكسسوارات",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600",link:links.accessories},
+{name:"إكسسوارات موبايل",cat:"موبايل",desc:"ملحقات الهواتف",img:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600",link:links.offers},
+{name:"منظم إكسسوارات",cat:"إكسسوارات",desc:"تنظيم وحفظ الإكسسوارات",img:"https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=600",link:links.accessories},
+{name:"أداة مطبخ",cat:"مطبخ",desc:"أدوات عملية للمطبخ",img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=600",link:links.home},
+{name:"حذاء رياضي",cat:"رياضة",desc:"اختيارات للرياضة والحركة",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600",link:links.offers},
+{name:"منتجات عناية",cat:"جمال",desc:"منتجات العناية الشخصية",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600",link:links.offers},
+{name:"لعبة أطفال",cat:"أطفال",desc:"ألعاب وهدايا للأطفال",img:"https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=600",link:links.gaming},
+{name:"سماعة ألعاب",cat:"جيمينج",desc:"ملحقات للألعاب",img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=600",link:links.gaming},
+{name:"حامل هاتف للسيارة",cat:"سيارات",desc:"إكسسوارات قيادة",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=600",link:links.carAccessories},
+{name:"حذاء موضة",cat:"ملابس",desc:"اختيارات عصرية",img:"https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=600",link:links.offers},
+{name:"إكسسوارات رياضية",cat:"رياضة",desc:"مستلزمات النشاط",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600",link:links.offers},
+{name:"منتجات منزلية",cat:"منزل",desc:"أفكار عملية للمنزل",img:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600",link:links.home}
 ];
+
+function readStorage(key,fallback){
+try{
+const data=JSON.parse(localStorage.getItem(key));
+return Array.isArray(data)?data:fallback;
+}catch(e){return fallback;}
+}
+
 let category="الكل";
-let favorites=JSON.parse(localStorage.getItem("trendFav")||"[]");
+let favorites=readStorage("trendFav",[]);
+let cart=readStorage("trendCart",[]);
 let onlyFav=false;
+
+function save(){
+localStorage.setItem("trendFav",JSON.stringify(favorites));
+localStorage.setItem("trendCart",JSON.stringify(cart));
+}
+
 function render(){
- const q=document.getElementById("search").value.toLowerCase().trim();
- const list=products.filter(p=>(category==="الكل"||p.cat===category)&&(`${p.name} ${p.desc} ${p.cat}`).toLowerCase().includes(q)&&(!onlyFav||favorites.includes(p.name)));
- document.getElementById("result").textContent=list.length+" منتجات";
- document.getElementById("count").textContent=favorites.length;
- document.getElementById("grid").innerHTML=list.map(p=>`
- <article class="product">
- <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/600x400?text=Trend+Link'">
- <div class="info"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p>
- <div class="actions"><a class="buy" href="${p.link}" target="_blank" rel="noopener noreferrer">شاهد المنتج ←</a>
- <button class="fav" onclick="toggleFav('${p.name}')">${favorites.includes(p.name)?"♥":"♡"}</button></div>
- </div></article>`).join("")||"<p>لا توجد منتجات في هذا القسم.</p>";
+const q=document.getElementById("search").value.toLowerCase().trim();
+const list=products.filter(p=>
+(category==="الكل"||p.cat===category)&&
+(`${p.name} ${p.desc} ${p.cat}`).toLowerCase().includes(q)&&
+(!onlyFav||favorites.includes(p.name))
+);
+
+document.getElementById("result").textContent=list.length+" منتجات";
+document.getElementById("favCount").textContent=favorites.length;
+document.getElementById("cartCount").textContent=cart.length;
+document.getElementById("mobileCart").textContent=cart.length;
+
+document.getElementById("grid").innerHTML=list.map(p=>`
+<article class="product">
+<img src="${p.img}" alt="${p.name}" loading="lazy"
+onerror="this.src='https://placehold.co/600x400?text=Trend+Link'">
+<div class="info">
+<span class="tag">${p.cat}</span>
+<h3>${p.name}</h3>
+<p>${p.desc}</p>
+<div class="actions">
+<a class="buy" href="${p.link}" target="_blank" rel="noopener">شاهد العرض ←</a>
+<button class="add" onclick="addCart('${p.name}')">+ السلة</button>
+<button class="fav" onclick="toggleFav('${p.name}')">${favorites.includes(p.name)?"♥":"♡"}</button>
+</div>
+</div>
+</article>
+`).join("")||"<p>لا توجد منتجات في هذا القسم.</p>";
 }
-function filter(c){category=c;onlyFav=false;render();document.getElementById("products").scrollIntoView({behavior:"smooth"});}
-function toggleFav(n){
- favorites=favorites.includes(n)?favorites.filter(x=>x!==n):[...favorites,n];
- localStorage.setItem("trendFav",JSON.stringify(favorites));render();
+
+function filter(c,el){
+category=c;
+onlyFav=false;
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+if(el)el.classList.add("active");
+render();
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
 }
-function showFav(){onlyFav=!onlyFav;category="الكل";render();document.getElementById("products").scrollIntoView({behavior:"smooth"});}
+
+function toggleFav(name){
+favorites=favorites.includes(name)?
+favorites.filter(x=>x!==name):[...favorites,name];
+save();
+render();
+}
+
+function addCart(name){
+if(!cart.includes(name))cart.push(name);
+save();
+render();
+alert("تمت إضافة المنتج إلى السلة ❤️");
+}
+
+function showCart(){
+const box=document.getElementById("cartItems");
+if(!cart.length){
+box.innerHTML='<div class="empty">🛒 السلة فارغة حاليًا</div>';
+}else{
+box.innerHTML=cart.map(name=>{
+const p=products.find(x=>x.name===name);
+return `<div class="cart-row">
+<span>${p?p.name:name}</span>
+<button onclick="removeCart('${name}')">حذف</button>
+</div>`;
+}).join("");
+}
+const first=products.find(p=>cart.includes(p.name));
+document.getElementById("cartBuy").href=first?first.link:links.offers;
+document.getElementById("cartBuy").style.display=cart.length?"block":"none";
+document.getElementById("cartModal").classList.add("active");
+}
+
+function removeCart(name){
+cart=cart.filter(x=>x!==name);
+save();
+render();
+showCart();
+}
+
+function showFav(){
+onlyFav=!onlyFav;
+category="الكل";
+document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+document.querySelector(".category").classList.add("active");
+render();
+if(onlyFav){
+document.getElementById("products").scrollIntoView({behavior:"smooth"});
+}
+}
+
+function closeModal(id){
+document.getElementById(id).classList.remove("active");
+}
+
+document.querySelectorAll(".modal").forEach(m=>{
+m.addEventListener("click",e=>{
+if(e.target===m)m.classList.remove("active");
+});
+});
+
 render();
 </script>
 </body>
