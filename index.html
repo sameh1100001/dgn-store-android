@@ -12,41 +12,34 @@ body{background:var(--bg);color:#333;padding-bottom:70px}
 a{text-decoration:none;color:inherit}
 button{cursor:pointer;border:0;font-family:Cairo}
 
-/* الهيدر */
+/* الهيدر والبحث */
 header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
 .logo{font-size:22px;font-weight:900}.logo span{color:var(--orange)}
 .head-actions{display:flex;gap:8px;align-items:center}
 .head-actions button,.account{background:white;color:var(--purple);padding:8px 12px;border-radius:8px;font-weight:bold;font-size:14px}
 .account{background:var(--orange);color:white}
-
-/* البحث */
 .search{background:var(--purple);padding:12px 4%}
 .search input{width:100%;padding:12px 15px;border:0;border-radius:25px;font-size:15px;outline:none}
-
-/* السلايدر */
-.hero{margin:15px 4%;border-radius:15px;overflow:hidden;position:relative;height:200px;display:flex;align-items:center;padding:20px;color:white;background:linear-gradient(90deg,#160d2be6,#35105266),url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800') center/cover}
-.hero h1{font-size:24px;margin-bottom:8px}
-.hero a{background:var(--orange);padding:8px 15px;border-radius:8px;display:inline-block;margin-top:10px;font-weight:bold}
 
 /* الأقسام */
 .section{padding:15px 4%}
 .heading{font-size:18px;color:var(--purple);font-weight:800;margin-bottom:12px}
-.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.category{background:white;padding:12px;border-radius:12px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:5px;color:#333}
-.category span{font-size:24px}.category b{font-size:12px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:15px}
+.category{background:white;padding:10px;border-radius:12px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:5px;color:#333;font-size:12px}
+.category span{font-size:22px}
 .category.active{border-color:var(--purple);background:#f0e6ff;color:var(--purple)}
 
-/* المنتجات (تصميم جوميا) */
+/* المنتجات */
 .products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .product{background:white;border-radius:10px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column}
-.p-img{width:100%;height:160px;object-fit:contain;padding:10px;background:white}
+.p-img{width:100%;height:150px;object-fit:contain;padding:10px;background:white}
 .p-info{padding:10px;display:flex;flex-direction:column;flex:1}
-.p-title{font-size:13px;margin-bottom:5px;line-height:1.4;height:36px;overflow:hidden}
+.p-title{font-size:12px;margin-bottom:5px;line-height:1.4;height:34px;overflow:hidden;font-weight:600}
 .p-rating{font-size:11px;color:#888;margin-bottom:5px}.p-rating span{color:#f5a623}
 
-/* الأسعار والخصومات */
+/* الأسعار */
 .p-price-area{margin-top:auto}
-.p-disc{background:var(--jumia-green);color:white;font-size:10px;padding:2px 5px;border-radius:3px;display:inline-block;margin-bottom:2px}
+.p-disc{background:var(--jumia-green);color:white;font-size:10px;padding:2px 5px;border-radius:3px;display:inline-block;margin-bottom:2px;font-weight:bold}
 .p-price{font-size:16px;font-weight:800;color:#333}
 .p-old{font-size:12px;color:#999;text-decoration:line-through;margin-bottom:5px}
 
@@ -84,31 +77,23 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
   <input type="search" placeholder="🔎 ابحث عن منتج..." oninput="searchProducts(this.value)">
 </div>
 
-<div class="hero" id="home">
-  <div>
-    <h1>عالم الموبايلات 📱</h1>
-    <p>إكسسوارات وتقنيات جديدة بأفضل الأسعار</p>
-    <a href="#products">تسوق الآن</a>
-  </div>
-</div>
-
 <section class="section" id="categories">
   <div class="heading">🛍️ تسوق حسب القسم</div>
   <div class="categories">
     <button class="category active" onclick="filterCategory('الكل', this)"><span>🛍️</span><b>الكل</b></button>
-    <button class="category" onclick="filterCategory('موبايل', this)"><span>📱</span><b>موبايلات</b></button>
     <button class="category" onclick="filterCategory('سيارات', this)"><span>🚗</span><b>سيارات</b></button>
-    <button class="category" onclick="filterCategory('ساعات', this)"><span>⌚</span><b>ساعات</b></button>
+    <button class="category" onclick="filterCategory('موبايل', this)"><span>📱</span><b>موبايلات</b></button>
+    <button class="category" onclick="filterCategory('مطبخ', this)"><span>🍳</span><b>مطبخ</b></button>
+    <button class="category" onclick="filterCategory('إكسسوارات', this)"><span>💍</span><b>إكسسوارات</b></button>
   </div>
 </section>
 
 <section class="section" id="products">
-  <div class="heading">🔥 المنتجات والعروض</div>
+  <div class="heading" id="sectionTitle">🔥 أرخص العروض</div>
   <div class="products" id="grid"></div>
 </section>
 
 <div class="mobile">
-  <button onclick="location.href='#home'"><span>🏠</span>الرئيسية</button>
   <button onclick="location.href='#categories'"><span>📂</span>الأقسام</button>
   <button onclick="location.href='#products'"><span>🛍️</span>المنتجات</button>
   <button onclick="showModal('cartModal')"><span>🛒</span>السلة</button>
@@ -133,11 +118,86 @@ header{background:var(--dark);color:white;padding:12px 4%;display:flex;justify-c
 
 <script>
 // ==========================================
-// 1. بيانات المنتجات (الأسعار والصور هنا)
+// قاعدة بيانات المنتجات (أضفت أقسام متنوعة)
 // ==========================================
 const products = [
+  // --- قسم السيارات (إضاءات، شواحن، مساحات) ---
   {
     id: 1,
+    name: "إضاءة ليد داخلية للسيارة",
+    category: "سيارات",
+    price: "20.00",
+    oldPrice: "50.00",
+    discount: "-60%",
+    rating: "4.1",
+    reviews: "32",
+    img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80", 
+    link: "https://jmia.io/zf8TPL4" 
+  },
+  {
+    id: 2,
+    name: "حامل موبايل مغناطيسي للسيارة",
+    category: "سيارات",
+    price: "45.00",
+    oldPrice: "120.00",
+    discount: "-62%",
+    rating: "4.5",
+    reviews: "110",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80", 
+    link: "https://jmia.io/5RpMKps" 
+  },
+  {
+    id: 3,
+    name: "مساحة زجاج سيارة مزدوجة",
+    category: "سيارات",
+    price: "65.00",
+    oldPrice: "100.00",
+    discount: "-35%",
+    rating: "4.2",
+    reviews: "45",
+    img: "https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", 
+    link: "https://jmia.io/zf8TPL4" 
+  },
+  {
+    id: 4,
+    name: "شاحن سيارة سريع 3 مخارج",
+    category: "سيارات",
+    price: "85.00",
+    oldPrice: "150.00",
+    discount: "-43%",
+    rating: "4.6",
+    reviews: "88",
+    img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", 
+    link: "https://jmia.io/5RpMKps" 
+  },
+  {
+    id: 5,
+    name: "عطر سيارة معلق فاخر",
+    category: "سيارات",
+    price: "30.00",
+    oldPrice: "60.00",
+    discount: "-50%",
+    rating: "4.3",
+    reviews: "22",
+    img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", 
+    link: "https://jmia.io/zf8TPL4" 
+  },
+
+  // --- قسم الموبايلات ---
+  {
+    id: 6,
+    name: "شريط لاصق دابل فيس",
+    category: "إكسسوارات",
+    price: "23.64",
+    oldPrice: "100.00",
+    discount: "-76%",
+    rating: "3.9",
+    reviews: "21",
+    img: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80", 
+    link: "https://jmia.io/rVhHsRf" 
+  },
+  {
+    id: 7,
     name: "سماعة بلوتوث لاسلكية",
     category: "موبايل",
     price: "450.00",
@@ -149,31 +209,7 @@ const products = [
     link: "https://jmia.io/rVhHsRf" 
   },
   {
-    id: 2,
-    name: "ساعة ذكية رياضية",
-    category: "ساعات",
-    price: "899.00",
-    oldPrice: "1200.00",
-    discount: "-15%",
-    rating: "4.2",
-    reviews: "85",
-    img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80",
-    link: "https://jmia.io/rVhHsRf"
-  },
-  {
-    id: 3,
-    name: "إكسسوارات سيارة متعددة",
-    category: "سيارات",
-    price: "250.00",
-    oldPrice: "300.00",
-    discount: "-10%",
-    rating: "4.8",
-    reviews: "210",
-    img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=400&q=80",
-    link: "https://jmia.io/zf8TPL4"
-  },
-  {
-    id: 4,
+    id: 8,
     name: "شاحن سريع للموبايل",
     category: "موبايل",
     price: "150.00",
@@ -185,33 +221,59 @@ const products = [
     link: "https://jmia.io/rVhHsRf"
   },
   {
-    id: 5,
-    name: "حقيبة ظهر عملية",
+    id: 9,
+    name: "سماعة أذن سلكية",
     category: "موبايل",
-    price: "320.00",
-    oldPrice: "400.00",
-    discount: "-20%",
-    rating: "4.6",
-    reviews: "95",
-    img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80",
+    price: "50.00",
+    oldPrice: "80.00",
+    discount: "-37%",
+    rating: "4.2",
+    reviews: "65",
+    img: "https://images.unsplash.com/photo-1599669454699-248893623440?w=400&q=80",
     link: "https://jmia.io/rVhHsRf"
   },
+
+  // --- قسم المطبخ والإكسسوارات ---
   {
-    id: 6,
-    name: "نظارة شمسية عصرية",
-    category: "ساعات",
-    price: "180.00",
-    oldPrice: "250.00",
+    id: 10,
+    name: "مقشرة خضار وفواكه ستانلس",
+    category: "مطبخ",
+    price: "25.00",
+    oldPrice: "45.00",
+    discount: "-44%",
+    rating: "4.2",
+    reviews: "33",
+    img: "https://images.unsplash.com/photo-1584285403775-9b3c7c4a3e3b?w=400&q=80", 
+    link: "https://jmia.io/dLWHs16" 
+  },
+  {
+    id: 11,
+    name: "طقم أدوات مطبخ متكامل",
+    category: "مطبخ",
+    price: "320.00",
+    oldPrice: "450.00",
     discount: "-28%",
-    rating: "4.1",
-    reviews: "60",
-    img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&q=80",
-    link: "https://jmia.io/BU5ZEpR"
+    rating: "4.4",
+    reviews: "88",
+    img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&q=80", 
+    link: "https://jmia.io/dLWHs16" 
+  },
+  {
+    id: 12,
+    name: "مازورة قياس الجسم",
+    category: "إكسسوارات",
+    price: "35.99",
+    oldPrice: "100.00",
+    discount: "-64%",
+    rating: "3.8",
+    reviews: "6",
+    img: "https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=400&q=80", 
+    link: "https://jmia.io/BU5ZEpR" 
   }
 ];
 
 // ==========================================
-// 2. كود تشغيل الموقع
+// كود التشغيل
 // ==========================================
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let favs = JSON.parse(localStorage.getItem("favs")) || [];
@@ -220,10 +282,21 @@ let searchQuery = "";
 
 function render() {
   const grid = document.getElementById("grid");
+  const title = document.getElementById("sectionTitle");
+  
+  // تغيير عنوان القسم
+  if(currentCategory === "الكل") title.innerText = "🔥 أرخص العروض";
+  else title.innerText = "🔥 أفضل منتجات " + currentCategory;
+
   const filtered = products.filter(p => 
     (currentCategory === "الكل" || p.category === currentCategory) && 
     p.name.includes(searchQuery)
   );
+
+  if(filtered.length === 0) {
+    grid.innerHTML = "<p style='text-align:center;color:#888;grid-column:1/-1'>لا توجد منتجات في هذا القسم.</p>";
+    return;
+  }
 
   grid.innerHTML = filtered.map(p => {
     const isFav = favs.includes(p.id);
