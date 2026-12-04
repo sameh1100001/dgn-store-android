@@ -3,442 +3,392 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#4a148c">
-<title>DGN STORE | متجرك الاحترافي</title>
+<meta name="theme-color" content="#2e0a4e">
+<title>DGN Store | تسوق بذكاء</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <style>
+    /* ================= الألوان والخطوط ================= */
     :root {
-        --primary: #4a148c;
-        --primary-light: #7c43bd;
-        --accent: #ff8f00;
-        --bg: #f8f9fa;
+        --primary: #2e0a4e; /* بنفسجي ملكي */
+        --primary-light: #5c2c82;
+        --accent: #ff8f00; /* برتقالي ذهبي */
+        --bg: #f4f6f9;
         --white: #ffffff;
-        --text-main: #2d3436;
-        --text-muted: #636e72;
-        --danger: #d63031;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --danger: #ef4444;
         --whatsapp: #25D366;
-        --shadow: 0 4px 15px rgba(0,0,0,0.05);
+        --shadow: 0 4px 20px rgba(0,0,0,0.06);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text-main); padding-bottom: 75px; overflow-x: hidden; }
-    a { text-decoration: none; color: inherit; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 80px; overflow-x: hidden; }
     button { border: none; background: none; cursor: pointer; font-family: inherit; outline: none; }
+    a { text-decoration: none; color: inherit; }
 
-    /* ====== إدارة الشاشات ====== */
-    .view { display: none; animation: fadeIn 0.3s ease; }
-    .view.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-    /* ====== الهيدر والبحث ====== */
+    /* ================= الهيدر ================= */
     .header {
-        background: var(--primary); padding: 15px 15px 20px 15px;
-        border-radius: 0 0 20px 20px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 15px 20px 25px 20px;
+        border-radius: 0 0 25px 25px;
+        position: sticky; top: 0; z-index: 100;
+        box-shadow: 0 4px 15px rgba(46, 10, 78, 0.2);
     }
     .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-    .logo { color: white; font-size: 22px; font-weight: 900; letter-spacing: 1px; }
+    .logo { color: white; font-size: 24px; font-weight: 900; letter-spacing: 1px; }
     .logo span { color: var(--accent); }
     
     .search-box {
-        position: relative; width: 100%; background: var(--white); border-radius: 30px;
-        display: flex; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border-radius: 12px; display: flex; align-items: center;
+        padding: 10px 15px; border: 1px solid rgba(255,255,255,0.2);
     }
-    .search-icon { padding: 0 15px; color: var(--text-muted); font-size: 18px; }
-    .search-box input { width: 100%; padding: 12px 10px 12px 0; border: none; font-size: 14px; background: transparent; outline: none; }
+    .search-box i { color: rgba(255,255,255,0.7); }
+    .search-box input {
+        background: transparent; border: none; color: white;
+        width: 100%; padding: 0 10px; font-size: 14px;
+    }
+    .search-box input::placeholder { color: rgba(255,255,255,0.6); }
 
-    /* ====== السلايدر (الصورة المتحركة) ====== */
-    .hero-section { padding: 15px 15px 0 15px; }
-    .slider-container { position: relative; width: 100%; height: 180px; border-radius: 15px; overflow: hidden; box-shadow: var(--shadow); background: #eee; }
-    .slider-track { display: flex; height: 100%; transition: transform 0.4s ease-in-out; }
+    /* ================= السلايدر (الخيال) ================= */
+    .slider-container {
+        margin: 20px 20px 15px 20px;
+        border-radius: 20px; overflow: hidden; height: 170px;
+        position: relative; box-shadow: var(--shadow);
+    }
+    .slider-track { display: flex; height: 100%; transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
     .slide { min-width: 100%; height: 100%; position: relative; }
     .slide img { width: 100%; height: 100%; object-fit: cover; }
     .slide-overlay {
-        position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
-        display: flex; flex-direction: column; justify-content: flex-end; padding: 15px; color: white;
+        position: absolute; inset: 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.8), transparent);
+        display: flex; flex-direction: column; justify-content: center;
+        padding: 20px; color: white;
     }
-    .slide-overlay h2 { font-size: 18px; font-weight: 900; margin-bottom: 5px; text-shadow: 1px 1px 2px #000; }
-    
-    /* نقاط السلايدر */
-    .slider-dots { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; }
-    .dot { width: 8px; height: 8px; background: rgba(255,255,255,0.5); border-radius: 50%; transition: 0.3s; }
-    .dot.active { background: var(--accent); width: 20px; border-radius: 4px; }
+    .slide-overlay h2 { font-size: 22px; font-weight: 900; margin-bottom: 5px; }
+    .slide-overlay p { font-size: 13px; background: var(--danger); padding: 3px 10px; border-radius: 5px; width: fit-content; font-weight: bold; }
 
-    /* ====== الأقسام (بالصور) ====== */
-    .categories-wrapper { padding: 15px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .cat-item {
-        background: var(--white); padding: 10px 5px; border-radius: 12px; text-align: center;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.04); cursor: pointer; border: 2px solid transparent;
-        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
-        transition: 0.2s;
-    }
-    .cat-item.active { border-color: var(--primary); background: #f3e5f5; transform: translateY(-2px); }
-    .cat-item img { width: 40px; height: 40px; object-fit: contain; }
-    .cat-item span { font-size: 12px; font-weight: 700; color: var(--text-main); }
-
-    /* ====== شريط العروض المحدودة ====== */
-    .flash-sale-bar {
-        background: var(--white); margin: 0 15px 15px 15px; padding: 12px 15px; border-radius: 12px;
+    /* ================= شريط العروض المحدودة ================= */
+    .flash-bar {
+        margin: 0 20px 20px 20px; background: var(--white);
+        padding: 10px 15px; border-radius: 12px;
         display: flex; justify-content: space-between; align-items: center;
         box-shadow: var(--shadow); border-right: 4px solid var(--danger);
     }
-    .flash-title { font-weight: 800; color: var(--danger); font-size: 14px; }
-    .timer { display: flex; gap: 5px; direction: ltr; }
-    .time-box { background: var(--danger); color: white; padding: 3px 8px; border-radius: 4px; font-size: 13px; font-weight: bold; }
+    .flash-title { color: var(--danger); font-weight: 800; font-size: 14px; display: flex; align-items: center; gap: 5px; }
+    .timer { display: flex; gap: 4px; direction: ltr; }
+    .timer span { background: var(--danger); color: white; padding: 2px 6px; border-radius: 4px; font-size: 13px; font-weight: bold; }
 
-    /* ====== شبكة المنتجات ====== */
-    .section-header { display: flex; justify-content: space-between; align-items: center; padding: 0 15px 10px 15px; }
-    .section-title { font-size: 18px; font-weight: 900; color: var(--primary); }
+    /* ================= الأقسام ================= */
+    .section-title { margin: 0 20px 15px 20px; font-size: 18px; font-weight: 900; color: var(--primary); display: flex; align-items: center; gap: 8px; }
     
-    .product-grid { padding: 0 15px 20px 15px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .product-card { background: var(--white); border-radius: 12px; padding: 10px; box-shadow: var(--shadow); display: flex; flex-direction: column; position: relative; }
-    .product-img { width: 100%; aspect-ratio: 1/1; background: #f5f5f5; border-radius: 8px; overflow: hidden; margin-bottom: 10px; }
-    .product-img img { width: 100%; height: 100%; object-fit: cover; }
-    
-    .p-title { font-size: 13px; font-weight: 700; margin-bottom: 5px; height: 36px; overflow: hidden; line-height: 1.4; }
-    .p-price { font-size: 16px; font-weight: 900; color: var(--primary); }
-    .p-old { font-size: 11px; color: var(--text-muted); text-decoration: line-through; margin-right: 5px; }
-    .p-disc { background: #ffebee; color: var(--danger); font-size: 10px; font-weight: 800; padding: 2px 5px; border-radius: 4px; display: inline-block; margin-bottom: 5px; width: fit-content; }
-    
-    .btn-add { width: 100%; background: var(--primary); color: white; padding: 8px; border-radius: 8px; font-weight: 700; font-size: 13px; display: flex; justify-content: center; align-items: center; gap: 5px; margin-top: auto; }
-
-    /* ====== شريط التنقل السفلي ====== */
-    .bottom-nav {
-        position: fixed; bottom: 0; left: 0; right: 0; background: var(--white);
-        display: flex; justify-content: space-around; padding: 12px 0;
-        box-shadow: 0 -4px 15px rgba(0,0,0,0.05); z-index: 1000; border-radius: 20px 20px 0 0;
+    .categories-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 0 20px 20px 20px; }
+    .cat-item {
+        background: var(--white); padding: 12px 5px; border-radius: 16px;
+        text-align: center; box-shadow: var(--shadow); cursor: pointer;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+        transition: 0.2s; border: 2px solid transparent;
     }
-    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--text-muted); font-size: 11px; font-weight: 700; gap: 4px; cursor: pointer; }
-    .nav-item i { font-size: 20px; }
+    .cat-item.active { border-color: var(--primary); background: #f8f4fc; transform: translateY(-2px); }
+    .cat-item i { font-size: 24px; color: var(--primary); }
+    .cat-item span { font-size: 11px; font-weight: 700; color: var(--text); }
+
+    /* ================= المنتجات ================= */
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 0 20px 20px 20px; }
+    .product-card {
+        background: var(--white); border-radius: 16px; padding: 10px;
+        box-shadow: var(--shadow); position: relative;
+        display: flex; flex-direction: column;
+    }
+    .product-img {
+        width: 100%; aspect-ratio: 1/1; background: #f9f9f9;
+        border-radius: 12px; overflow: hidden; margin-bottom: 10px; position: relative;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s; }
+    .product-card:hover .product-img img { transform: scale(1.05); }
+    
+    .discount-badge {
+        position: absolute; top: 8px; right: 8px;
+        background: var(--danger); color: white;
+        font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 6px;
+    }
+
+    .p-title { font-size: 13px; font-weight: 700; line-height: 1.4; height: 36px; overflow: hidden; margin-bottom: 6px; }
+    .p-price-row { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; margin-top: auto; }
+    .p-price { font-size: 18px; font-weight: 900; color: var(--primary); }
+    .p-old { font-size: 11px; color: var(--muted); text-decoration: line-through; }
+    
+    .add-btn {
+        background: #f0e6ff; color: var(--primary);
+        padding: 10px; border-radius: 10px; font-weight: 800; font-size: 13px;
+        display: flex; justify-content: center; align-items: center; gap: 5px;
+        transition: 0.2s;
+    }
+    .add-btn:active { background: var(--primary); color: white; transform: scale(0.98); }
+
+    /* ================= شريط التنقل السفلي ================= */
+    .bottom-nav {
+        position: fixed; bottom: 0; left: 0; right: 0;
+        background: var(--white); display: flex; justify-content: space-around;
+        padding: 12px 0; box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+        z-index: 1000; border-radius: 20px 20px 0 0;
+    }
+    .nav-item { display: flex; flex-direction: column; align-items: center; color: var(--muted); font-size: 11px; font-weight: 700; gap: 4px; transition: 0.3s; }
+    .nav-item i { font-size: 22px; }
     .nav-item.active { color: var(--primary); transform: translateY(-3px); }
+    .nav-badge {
+        position: absolute; top: -5px; right: -8px;
+        background: var(--danger); color: white; font-size: 10px;
+        width: 18px; height: 18px; border-radius: 50%;
+        display: flex; justify-content: center; align-items: center;
+    }
 
-    /* ====== صفحة حسابي ====== */
-    .profile-view { padding: 20px 15px; }
-    .login-box { background: var(--white); padding: 30px 20px; border-radius: 15px; text-align: center; box-shadow: var(--shadow); }
-    .login-box i { font-size: 50px; color: var(--primary); margin-bottom: 15px; }
-    .login-box h2 { margin-bottom: 20px; color: var(--primary); font-size: 20px; }
-    .input-group { margin-bottom: 15px; text-align: right; }
-    .input-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
-    .input-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; outline: none; }
-    .btn-primary { width: 100%; background: var(--primary); color: white; padding: 12px; border-radius: 8px; font-weight: 800; border: none; cursor: pointer; font-family: inherit; font-size: 16px; }
-    
-    .user-menu { display: none; background: var(--white); border-radius: 15px; padding: 20px; box-shadow: var(--shadow); }
-    .user-info { display: flex; align-items: center; gap: 15px; border-bottom: 1px solid #eee; padding-bottom: 20px; margin-bottom: 15px; }
-    .user-avatar { width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; font-weight: 900; }
-    .menu-list { list-style: none; }
-    .menu-list li { padding: 15px 0; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 15px; cursor: pointer; }
-    .menu-list li i.fa-chevron-left { color: var(--text-muted); }
-
-    /* ====== النوافذ (السلة) ====== */
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; justify-content: center; align-items: flex-end; z-index: 2000; backdrop-filter: blur(3px); }
+    /* ================= السلة (النافذة المنبثقة) ================= */
+    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: none; justify-content: center; align-items: flex-end; z-index: 2000; }
     .modal.active { display: flex; }
-    .modal-content { background: var(--white); width: 100%; max-width: 500px; border-radius: 24px 24px 0 0; padding: 25px 20px; max-height: 85vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+    .modal-content {
+        background: var(--white); width: 100%; max-width: 500px;
+        border-radius: 25px 25px 0 0; padding: 25px 20px;
+        max-height: 85vh; overflow-y: auto;
+        animation: slideUp 0.3s ease;
+    }
     @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 15px; margin-bottom: 15px; }
+    
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
     .modal-header h2 { font-size: 20px; color: var(--primary); font-weight: 900; }
-    .close-btn { font-size: 24px; color: var(--text-muted); }
+    .close-btn { font-size: 24px; color: var(--muted); }
     
-    .cart-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f1f2f6; }
-    .cart-item img { width: 60px; height: 60px; border-radius: 8px; object-fit: cover; }
-    .cart-item-details { flex: 1; }
-    .cart-item-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
-    .cart-item-price { font-size: 16px; color: var(--primary); font-weight: 800; }
+    .cart-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+    .cart-item img { width: 60px; height: 60px; border-radius: 10px; object-fit: cover; }
+    .cart-details { flex: 1; }
+    .cart-details h4 { font-size: 14px; margin-bottom: 5px; }
+    .cart-details .price { font-size: 15px; color: var(--primary); font-weight: 900; }
     
-    .total-box { margin-top: 20px; padding-top: 15px; border-top: 2px dashed #eee; }
-    .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin-bottom: 15px; color: var(--primary); }
-    .btn-checkout { width: 100%; background: var(--whatsapp); color: white; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800; display: flex; justify-content: center; align-items: center; gap: 10px; }
+    .qty-controls { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 5px 10px; border-radius: 15px; }
+    .qty-controls button { font-size: 16px; font-weight: 900; color: var(--primary); }
+    .qty-controls span { font-size: 14px; font-weight: bold; }
 
-    #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: var(--text-main); color: white; padding: 12px 25px; border-radius: 30px; font-size: 14px; font-weight: bold; z-index: 3000; display: none; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+    .cart-summary { margin-top: 20px; padding-top: 20px; border-top: 2px dashed #e5e7eb; }
+    .summary-row { display: flex; justify-content: space-between; font-size: 20px; font-weight: 900; margin-bottom: 20px; color: var(--primary); }
+    .btn-checkout {
+        width: 100%; background: var(--whatsapp); color: white;
+        padding: 15px; border-radius: 15px; font-size: 16px; font-weight: 900;
+        display: flex; justify-content: center; align-items: center; gap: 10px;
+        box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
 </style>
 </head>
 <body>
 
-<div id="toast"></div>
+<!-- الهيدر -->
+<header class="header">
+    <div class="top-bar">
+        <div class="logo">DGN <span>Store</span></div>
+        <div style="color: white; font-size: 20px;"><i class="fa-regular fa-bell"></i></div>
+    </div>
+    <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="ابحث عن منتجك المفضل..." id="searchInput" oninput="searchProducts()">
+    </div>
+</header>
 
-<!-- ==================== 1. الشاشة الرئيسية ==================== -->
-<div id="view-home" class="view active">
-    <header class="header">
-        <div class="top-bar">
-            <div class="logo">DGN <span>STORE</span></div>
-            <div class="header-icons">
-                <i class="fa-solid fa-bell" style="color:white; font-size:20px;"></i>
+<!-- السلايدر -->
+<div class="slider-container">
+    <div class="slider-track" id="sliderTrack">
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80">
+            <div class="slide-overlay">
+                <h2>خصومات كبرى</h2>
+                <p>تخفيضات تصل لـ 70%</p>
             </div>
         </div>
-        <div class="search-box">
-            <span class="search-icon"><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" id="searchInput" placeholder="ابحث عن أي منتج..." oninput="handleSearch()">
-        </div>
-    </header>
-
-    <!-- السلايدر (الصورة المتحركة) -->
-    <div class="hero-section">
-        <div class="slider-container">
-            <div class="slider-track" id="sliderTrack">
-                <!-- سيتم تعبئتها بالجافاسكريبت -->
-            </div>
-            <div class="slider-dots" id="sliderDots"></div>
-        </div>
-    </div>
-
-    <!-- الأقسام -->
-    <div class="categories-wrapper" id="categoriesBox"></div>
-
-    <!-- شريط العروض المحدودة -->
-    <div class="flash-sale-bar">
-        <div class="flash-title">⚡ عروض محدودة</div>
-        <div class="timer" id="countdown">
-            <span class="time-box" id="hours">02</span> :
-            <span class="time-box" id="minutes">15</span> :
-            <span class="time-box" id="seconds">30</span>
-        </div>
-    </div>
-
-    <!-- المنتجات -->
-    <div class="section-header">
-        <div class="section-title">🔥 المنتجات والعروض</div>
-    </div>
-    <main class="product-grid" id="productsGrid"></main>
-</div>
-
-<!-- ==================== 2. شاشة حسابي ==================== -->
-<div id="view-profile" class="view profile-view">
-    <h2 style="margin-bottom: 20px; color: var(--primary); font-weight:900;">حسابي</h2>
-    
-    <div class="login-box" id="loginBox">
-        <i class="fa-solid fa-circle-user"></i>
-        <h2>مرحباً بك</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px; font-size: 14px;">سجل دخولك للاستمتاع بتجربة تسوق أفضل</p>
-        
-        <div class="input-group">
-            <label>الاسم بالكامل</label>
-            <input type="text" id="loginName" placeholder="مثال: سامح سيد">
-        </div>
-        <div class="input-group">
-            <label>رقم الهاتف / الإيميل</label>
-            <input type="text" id="loginEmail" placeholder="مثال: 010xxxxxxxx">
-        </div>
-        <button class="btn-primary" onclick="doLogin()">دخول</button>
-    </div>
-
-    <div class="user-menu" id="userMenuBox">
-        <div class="user-info">
-            <div class="user-avatar" id="userAvatar">S</div>
-            <div>
-                <h3 id="userNameDisplay" style="font-size: 16px;">اسم المستخدم</h3>
-                <p id="userEmailDisplay" style="font-size: 12px; color: var(--text-muted);">user@email.com</p>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80">
+            <div class="slide-overlay">
+                <h2>أحدث الموبايلات</h2>
+                <p>تسوق الآن</p>
             </div>
         </div>
-        <ul class="menu-list">
-            <li><span><i class="fa-solid fa-box" style="margin-left: 10px; color: var(--primary);"></i> طلباتي</span> <i class="fa-solid fa-chevron-left"></i></li>
-            <li onclick="switchView('home', document.querySelectorAll('.nav-item')[0])"><span><i class="fa-solid fa-heart" style="margin-left: 10px; color: var(--danger);"></i> المفضلة</span> <i class="fa-solid fa-chevron-left"></i></li>
-            <li onclick="doLogout()" style="color: var(--danger);"><span><i class="fa-solid fa-arrow-right-from-bracket" style="margin-left: 10px;"></i> تسجيل خروج</span></li>
-        </ul>
+        <div class="slide">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80">
+            <div class="slide-overlay">
+                <h2>أحذية رياضية</h2>
+                <p>أفضل الأسعار</p>
+            </div>
+        </div>
     </div>
 </div>
 
-<!-- ==================== 3. شريط التنقل السفلي ==================== -->
+<!-- شريط العروض -->
+<div class="flash-bar">
+    <div class="flash-title"><i class="fa-solid fa-bolt"></i> عروض محدودة</div>
+    <div class="timer" id="countdown">
+        <span id="h">02</span>:<span id="m">15</span>:<span id="s">30</span>
+    </div>
+</div>
+
+<!-- الأقسام -->
+<div class="section-title">🗂️ تسوق حسب القسم</div>
+<div class="categories-grid" id="categoriesBox"></div>
+
+<!-- المنتجات -->
+<div class="section-title">🔥 المنتجات والعروض</div>
+<div class="products-grid" id="productsGrid"></div>
+
+<!-- شريط التنقل السفلي -->
 <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchView('home', this)">
+    <div class="nav-item active" onclick="window.scrollTo(0,0)">
         <i class="fa-solid fa-house"></i><span>الرئيسية</span>
-    </button>
-    <button class="nav-item" onclick="openModal('cartModal')">
-        <i class="fa-solid fa-cart-shopping"></i><span>السلة</span>
-    </button>
-    <button class="nav-item" onclick="switchView('profile', this)">
+    </div>
+    <div class="nav-item" onclick="openCart()">
+        <i class="fa-solid fa-cart-shopping" style="position:relative;">
+            <span class="nav-badge" id="cartCount">0</span>
+        </i>
+        <span>السلة</span>
+    </div>
+    <div class="nav-item">
         <i class="fa-solid fa-user"></i><span>حسابي</span>
-    </button>
+    </div>
 </nav>
 
-<!-- ==================== نافذة السلة ==================== -->
+<!-- نافذة السلة -->
 <div class="modal" id="cartModal">
     <div class="modal-content">
         <div class="modal-header">
             <h2>سلة المشتريات</h2>
-            <button class="close-btn" onclick="closeModal('cartModal')">✕</button>
+            <button class="close-btn" onclick="closeCart()"><i class="fa-solid fa-xmark"></i></button>
         </div>
-        <div id="cartItemsList"></div>
-        <div class="total-box" id="cartSummary" style="display:none;">
-            <div class="total-row">
+        <div id="cartList"></div>
+        <div class="cart-summary" id="cartSummary" style="display:none;">
+            <div class="summary-row">
                 <span>الإجمالي:</span>
-                <span id="cartTotal">0 ج.م</span>
+                <span id="totalPrice">0 ج.م</span>
             </div>
             <button class="btn-checkout" onclick="checkoutWhatsApp()">
-                <i class="fa-brands fa-whatsapp" style="font-size: 20px;"></i> إتمام الطلب واتساب
+                <i class="fa-brands fa-whatsapp" style="font-size: 22px;"></i> إتمام الطلب واتساب
             </button>
         </div>
     </div>
 </div>
 
 <script>
-    // ==================== 1. إعدادات السلايدر (الصورة المتحركة) ====================
-    const sliderImages = [
-        { img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80", text: "خصومات تصل لـ 70%" },
-        { img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80", text: "أحدث الموبايلات" },
-        { img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&q=80", text: "أحذية رياضية" }
-    ];
-    let currentSlide = 0;
-
-    function initSlider() {
-        const track = document.getElementById('sliderTrack');
-        const dotsContainer = document.getElementById('sliderDots');
-        
-        // بناء السلايدر
-        track.innerHTML = sliderImages.map(s => `
-            <div class="slide">
-                <img src="${s.img}" alt="banner">
-                <div class="slide-overlay"><h2>${s.text}</h2></div>
-            </div>
-        `).join('');
-
-        // بناء النقاط
-        dotsContainer.innerHTML = sliderImages.map((_, i) => `
-            <div class="dot ${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></div>
-        `).join('');
-
-        // تشغيل التمرير التلقائي
-        setInterval(() => {
-            currentSlide = (currentSlide + 1) % sliderImages.length;
-            goToSlide(currentSlide);
-        }, 3000);
-    }
-
-    function goToSlide(index) {
-        currentSlide = index;
-        document.getElementById('sliderTrack').style.transform = `translateX(${index * 100}%)`;
-        document.querySelectorAll('.dot').forEach((dot, i) => {
-            dot.classList.toggle('active', i === index);
-        });
-    }
-
-    // ==================== 2. الأقسام (بالصور) ====================
+    // ================= البيانات =================
     const categories = [
-        { id: 'all', name: 'عرض الكل', img: 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png' },
-        { id: 'mobiles', name: 'موبايلات', img: 'https://cdn-icons-png.flaticon.com/512/545/545245.png' },
-        { id: 'clothes', name: 'ملابس', img: 'https://cdn-icons-png.flaticon.com/512/3050/3050234.png' },
-        { id: 'shoes', name: 'أحذية', img: 'https://cdn-icons-png.flaticon.com/512/2598/2598957.png' },
-        { id: 'watches', name: 'ساعات', img: 'https://cdn-icons-png.flaticon.com/512/2966/2966334.png' },
-        { id: 'home', name: 'منزلية', img: 'https://cdn-icons-png.flaticon.com/512/1652/1652127.png' }
+        { id: 'all', name: 'عرض الكل', icon: 'fa-border-all' },
+        { id: 'mobiles', name: 'موبايلات', icon: 'fa-mobile-screen' },
+        { id: 'clothes', name: 'ملابس', icon: 'fa-shirt' },
+        { id: 'shoes', name: 'أحذية', icon: 'fa-shoe-prints' },
+        { id: 'watches', name: 'ساعات', icon: 'fa-clock' },
+        { id: 'home', name: 'منزلية', icon: 'fa-house-chimney' },
+        { id: 'misc', name: 'منوعات', icon: 'fa-gift' }
     ];
 
-    // ==================== 3. المنتجات ====================
     const products = [
-        { id: 1, name: "موبايل سامسونج جالاكسي A56", cat: "mobiles", price: 6999, old: 9999, discount: 30, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80" },
-        { id: 2, name: "سماعة بلوتوث عالية الجودة", cat: "mobiles", price: 499, old: 999, discount: 50, img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80" },
-        { id: 3, name: "ساعة ذكية متعددة المزايا", cat: "watches", price: 799, old: 1999, discount: 40, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80" },
-        { id: 4, name: "حذاء رياضي مريح", cat: "shoes", price: 599, old: 1499, discount: 60, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" },
-        { id: 5, name: "قميص رجالي كلاسيك", cat: "clothes", price: 350, old: 500, discount: 20, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80" },
-        { id: 6, name: "مقلاة هوائية منزلية", cat: "home", price: 2500, old: 3500, discount: 15, img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea6?w=400&q=80" }
+        { id: 1, name: "موبايل سامسونج جالاكسي S23", cat: "mobiles", price: 25000, old: 30000, disc: 16, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80" },
+        { id: 2, name: "سماعة بلوتوث لاسلكية", cat: "mobiles", price: 1200, old: 1800, disc: 33, img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80" },
+        { id: 3, name: "ساعة ذكية Smart Watch", cat: "watches", price: 1800, old: 2500, disc: 28, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&q=80" },
+        { id: 4, name: "حذاء رياضي مريح", cat: "shoes", price: 599, old: 1499, disc: 60, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80" },
+        { id: 5, name: "قميص رجالي كلاسيك", cat: "clothes", price: 350, old: 500, disc: 30, img: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&q=80" },
+        { id: 6, name: "قلاية هوائية منزلية", cat: "home", price: 2500, old: 3500, disc: 28, img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea6?w=400&q=80" },
+        { id: 7, name: "عطر رجالي فاخر", cat: "misc", price: 850, old: 1200, disc: 29, img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&q=80" },
+        { id: 8, name: "حقيبة ظهر عملية", cat: "misc", price: 450, old: 700, disc: 35, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80" }
     ];
 
-    // ==================== المتغيرات ====================
     let currentCat = 'all';
     let searchQuery = '';
     let cart = JSON.parse(localStorage.getItem('dgn_cart')) || [];
-    let currentUser = JSON.parse(localStorage.getItem('dgn_user')) || null;
 
-    // ==================== التنقل ====================
-    function switchView(viewName, navElement) {
-        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-        document.getElementById('view-' + viewName).classList.add('active');
-        
-        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-        navElement.classList.add('active');
+    // ================= 1. السلايدر =================
+    let slideIndex = 0;
+    setInterval(() => {
+        const track = document.getElementById('sliderTrack');
+        if(!track) return;
+        slideIndex = (slideIndex + 1) % 3; // 3 صور
+        track.style.transform = `translateX(${slideIndex * -100}%)`;
+    }, 3500);
 
-        if (viewName === 'profile') checkUser();
-        window.scrollTo(0, 0);
-    }
-
-    // ==================== الحساب ====================
-    function checkUser() {
-        if (currentUser) {
-            document.getElementById('loginBox').style.display = 'none';
-            document.getElementById('userMenuBox').style.display = 'block';
-            document.getElementById('userNameDisplay').innerText = currentUser.name;
-            document.getElementById('userEmailDisplay').innerText = currentUser.email;
-            document.getElementById('userAvatar').innerText = currentUser.name.charAt(0).toUpperCase();
-        } else {
-            document.getElementById('loginBox').style.display = 'block';
-            document.getElementById('userMenuBox').style.display = 'none';
-        }
-    }
-
-    function doLogin() {
-        const name = document.getElementById('loginName').value;
-        const email = document.getElementById('loginEmail').value;
-        if (!name || !email) { showToast("يرجى إدخال البيانات!"); return; }
-        currentUser = { name, email };
-        localStorage.setItem('dgn_user', JSON.stringify(currentUser));
-        checkUser();
-        showToast("تم تسجيل الدخول!");
-    }
-
-    function doLogout() {
-        currentUser = null;
-        localStorage.removeItem('dgn_user');
-        checkUser();
-        showToast("تم تسجيل الخروج");
-    }
-
-    // ==================== المنتجات والأقسام ====================
+    // ================= 2. الأقسام =================
     function renderCategories() {
         const box = document.getElementById('categoriesBox');
         box.innerHTML = categories.map(c => `
             <div class="cat-item ${c.id === currentCat ? 'active' : ''}" onclick="setCat('${c.id}')">
-                <img src="${c.img}" alt="${c.name}">
+                <i class="fa-solid ${c.icon}"></i>
                 <span>${c.name}</span>
             </div>
         `).join('');
     }
 
-    function renderProducts(filtered = products) {
+    // ================= 3. المنتجات =================
+    function renderProducts() {
         const grid = document.getElementById('productsGrid');
+        let filtered = products;
+        
+        if (currentCat !== 'all') filtered = filtered.filter(p => p.cat === currentCat);
+        if (searchQuery) filtered = filtered.filter(p => p.name.includes(searchQuery));
+
         if (filtered.length === 0) {
-            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 20px; color: #777;">لا توجد منتجات مطابقة.</div>`;
+            grid.innerHTML = `<div style="grid-column: 1/-1; text-align: center; color: var(--muted); padding: 30px;">لا توجد منتجات مطابقة</div>`;
             return;
         }
 
         grid.innerHTML = filtered.map(p => `
             <div class="product-card">
                 <div class="product-img">
+                    <div class="discount-badge">-${p.disc}%</div>
                     <img src="${p.img}" alt="${p.name}">
                 </div>
-                <div class="p-disc">خصم ${p.discount}%</div>
                 <div class="p-title">${p.name}</div>
-                <div>
+                <div class="p-price-row">
                     <span class="p-price">${p.price} ج.م</span>
                     <span class="p-old">${p.old} ج.م</span>
                 </div>
-                <button class="btn-add" onclick="addToCart(${p.id})">
+                <button class="add-btn" onclick="addToCart(${p.id})">
                     <i class="fa-solid fa-cart-plus"></i> أضف للسلة
                 </button>
             </div>
         `).join('');
     }
 
-    function setCat(catId) {
-        currentCat = catId;
+    function setCat(id) {
+        currentCat = id;
         renderCategories();
-        if (catId === 'all') renderProducts(products);
-        else renderProducts(products.filter(p => p.cat === catId));
+        renderProducts();
     }
 
-    function handleSearch() {
+    function searchProducts() {
         searchQuery = document.getElementById('searchInput').value.trim();
-        renderProducts(products.filter(p => p.name.includes(searchQuery)));
+        renderProducts();
     }
 
-    // ==================== السلة ====================
+    // ================= 4. السلة =================
     function addToCart(id) {
         const existing = cart.find(item => item.id === id);
         if (existing) existing.qty += 1;
         else cart.push({ id: id, qty: 1 });
         
         saveCart();
-        showToast("تمت الإضافة للسلة!");
+        updateCartBadge();
+        alert("تمت إضافة المنتج للسلة بنجاح!");
     }
 
     function saveCart() {
         localStorage.setItem('dgn_cart', JSON.stringify(cart));
+    }
+
+    function updateCartBadge() {
+        const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+        document.getElementById('cartCount').innerText = totalQty;
+    }
+
+    function openCart() {
+        document.getElementById('cartModal').classList.add('active');
+        renderCart();
+    }
+
+    function closeCart() {
+        document.getElementById('cartModal').classList.remove('active');
     }
 
     function changeQty(id, change) {
@@ -448,23 +398,16 @@
             if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
         }
         saveCart();
+        updateCartBadge();
         renderCart();
     }
 
-    function openModal(id) {
-        if(id === 'cartModal') renderCart();
-        document.getElementById(id).classList.add('active');
-    }
-    function closeModal(id) {
-        document.getElementById(id).classList.remove('active');
-    }
-
     function renderCart() {
-        const list = document.getElementById('cartItemsList');
+        const list = document.getElementById('cartList');
         const summaryBox = document.getElementById('cartSummary');
-        
+
         if (cart.length === 0) {
-            list.innerHTML = `<div style="text-align: center; color: #777; padding: 30px;">السلة فارغة</div>`;
+            list.innerHTML = `<p style="text-align:center; padding: 20px; color: var(--muted);">السلة فارغة 🛒</p>`;
             summaryBox.style.display = 'none';
             return;
         }
@@ -472,68 +415,61 @@
         let total = 0;
         list.innerHTML = cart.map(item => {
             const p = products.find(prod => prod.id === item.id);
-            total += (p.price * item.qty);
+            total += p.price * item.qty;
             return `
                 <div class="cart-item">
-                    <img src="${p.img}" alt="">
-                    <div class="cart-item-details">
-                        <h4 class="cart-item-title">${p.name}</h4>
-                        <div class="cart-item-price">${p.price} ج.م</div>
+                    <img src="${p.img}">
+                    <div class="cart-details">
+                        <h4>${p.name}</h4>
+                        <div class="price">${p.price} ج.م</div>
                     </div>
-                    <div style="display:flex; align-items:center; gap:8px; background:#f1f2f6; padding:4px 10px; border-radius:15px;">
-                        <button onclick="changeQty(${p.id}, 1)" style="font-weight:bold; font-size:16px;">+</button>
+                    <div class="qty-controls">
+                        <button onclick="changeQty(${p.id}, 1)">+</button>
                         <span>${item.qty}</span>
-                        <button onclick="changeQty(${p.id}, -1)" style="font-weight:bold; font-size:16px;">-</button>
+                        <button onclick="changeQty(${p.id}, -1)">-</button>
                     </div>
                 </div>
             `;
         }).join('');
 
-        document.getElementById('cartTotal').innerText = `${total} ج.م`;
+        document.getElementById('totalPrice').innerText = `${total} ج.م`;
         summaryBox.style.display = 'block';
     }
 
+    // ================= 5. واتساب والمؤقت =================
     function checkoutWhatsApp() {
         if (cart.length === 0) return;
         const phone = "201000000000"; // ضع رقمك هنا
-        let message = "مرحباً DGN Store،\nأود طلب:\n\n";
+        let message = "مرحباً DGN Store،\nأود طلب المنتجات التالية:\n\n";
+        let total = 0;
         
         cart.forEach(item => {
             const p = products.find(prod => prod.id === item.id);
-            message += `- ${p.name} (الكمية: ${item.qty}) = ${p.price * item.qty} ج.م\n`;
+            message += `▪️ ${p.name}\n   الكمية: ${item.qty} | السعر: ${p.price * item.qty} ج.م\n\n`;
+            total += p.price * item.qty;
         });
-
+        
+        message += `---------------------\n💰 الإجمالي: ${total} ج.م`;
         window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, '_blank');
     }
 
-    // ==================== الإشعارات والمؤقت ====================
-    function showToast(msg) {
-        const toast = document.getElementById('toast');
-        toast.innerText = msg; toast.style.display = 'block';
-        setTimeout(() => { toast.style.display = 'none'; }, 2500);
-    }
-
-    function startCountdown() {
-        let hours = 2, minutes = 15, seconds = 30;
+    function startTimer() {
+        let h = 2, m = 15, s = 30;
         setInterval(() => {
-            seconds--;
-            if (seconds < 0) {
-                seconds = 59;
-                minutes--;
-                if (minutes < 0) { minutes = 59; hours--; }
-            }
-            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
-            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
-            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+            s--;
+            if(s < 0) { s = 59; m--; if(m < 0) { m = 59; h--; } }
+            document.getElementById('h').innerText = h.toString().padStart(2, '0');
+            document.getElementById('m').innerText = m.toString().padStart(2, '0');
+            document.getElementById('s').innerText = s.toString().padStart(2, '0');
         }, 1000);
     }
 
-    // ==================== التشغيل ====================
-    initSlider();
+    // ================= التشغيل الأولي =================
     renderCategories();
     renderProducts();
-    checkUser();
-    startCountdown();
+    updateCartBadge();
+    startTimer();
+
 </script>
 </body>
 </html>
