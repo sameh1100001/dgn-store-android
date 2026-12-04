@@ -2,473 +2,396 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="أرخص متجر أونلاين في مصر. عروض جوميا الحصرية، لعب أطفال، أدوات مطبخ، وإكسسوارات بأقل الأسعار. تسوق الآن!">
-<title>TREND LINK | أرخص عروض جوميا اليوم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#1a0b2e">
+<title>DGN STORE | متجرك الأول للعروض</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ==== المتغيرات الأساسية (ألوان جديدة) ==== */
-:root{
-    --dark: #1a0b2e;
-    --purple: #6410a5;
-    --purple-light: #f0e6ff;
-    --orange: #ff8a35;
-    --bg: #f8f9fa;
-    --jumia-orange: #f68b1e;
-    --jumia-green: #00a651;
-    --whatsapp: #25D366;
-    --danger: #e74c3c;
-    --text-main: #222;
-    --text-muted: #777;
-}
-
-/* حركة تمرير ناعمة للصفحة بالكامل */
-html { scroll-behavior: smooth; }
-
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo', sans-serif;}
-body{background: linear-gradient(135deg, #f8f9fa 0%, #f0e6ff 100%); color:var(--text-main); padding-bottom:90px; -webkit-tap-highlight-color: transparent;}
-a{text-decoration:none;color:inherit;}
-button{cursor:pointer;border:0;font-family:'Cairo', sans-serif;outline:none;}
-
-/* ==== الهيدر ==== */
-header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 4px 12px #0003;}
-.logo{font-size:24px;font-weight:900;letter-spacing:1px;}
-.logo span{color:var(--orange);}
-.head-actions{display:flex;gap:10px;align-items:center;}
-.head-actions button,.account{background:white;color:var(--purple);padding:10px 14px;border-radius:10px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;transition:0.3s;box-shadow:0 2px 5px #0002;}
-.head-actions button:hover{background:#f0f0f0; transform: scale(1.05);}
-.account{background:var(--orange);color:white;}
-.account:hover{background:#e07b1a;}
-
-/* تأثير النبض لأيقونة السلة */
-@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.3); color: var(--orange); } 100% { transform: scale(1); } }
-.pulse { animation: pulse 0.4s ease-in-out; }
-
-/* ==== شارة التاجر ==== */
-.trust-badge{background:#e8f5e9;color:#2e7d32;text-align:center;padding:8px;font-size:13px;font-weight:bold;display:flex;justify-content:center;align-items:center;gap:6px;box-shadow:0 2px 4px #0001;}
-
-/* ==== البحث ==== */
-.search{background:var(--purple);padding:15px 5%;}
-.search input{width:100%;padding:15px 20px;border:0;border-radius:30px;font-size:16px;outline:none;box-shadow:0 4px 8px #0002;transition:box-shadow 0.3s;}
-.search input:focus{box-shadow:0 0 0 4px #ffffff44;}
-
-/* ==== السلايدر ==== */
-.hero-slider{position:relative;margin:20px 5%;border-radius:18px;overflow:hidden;box-shadow:0 6px 20px #0003;background:#111; touch-action: pan-y;}
-.slides{display:flex;transition:transform .5s cubic-bezier(0.25, 1, 0.5, 1);height:240px;}
-.slide{min-width:100%;position:relative;display:flex;align-items:flex-end;}
-.slide img{width:100%;height:100%;object-fit:cover;display:block;pointer-events: none;}
-.slide-label{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(to top, #000d, #0000);color:white;font-weight:700;font-size:18px;pointer-events: none;}
-.slide-label small{display:block;color:#ddd;font-weight:400;font-size:14px;margin-top:5px;}
-.slider-nav{position:absolute;top:50%;transform:translateY(-50%);background:#0008;color:white;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:2;transition:0.3s; cursor:pointer;}
-.slider-nav.prev{left:15px;}
-.slider-nav.next{right:15px;}
-
-/* ==== الأقسام (شريط ثابت + ألوان جديدة) ==== */
-.section{padding:20px 5%;}
-.heading{font-size:20px;color:var(--purple);font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px;}
-
-.categories-wrapper {
-    position: sticky;
-    top: 70px; /* ليبقى تحت الهيدر */
-    z-index: 40;
-    background: rgba(248, 249, 250, 0.95);
-    backdrop-filter: blur(5px);
-    padding: 10px 5%;
-    margin: 0 -5% 15px -5%;
-    border-bottom: 1px solid #eee;
-    box-shadow: 0 4px 6px -6px #0003;
-    overflow-x: auto; /* للسماح بالتمرير الأفقي إذا زادت الأقسام */
-    white-space: nowrap;
-    -webkit-overflow-scrolling: touch;
-}
-.categories-wrapper::-webkit-scrollbar { display: none; }
-
-.categories{display:flex;gap:12px;}
-.category{background:white;padding:12px 5px;border-radius:14px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:6px;color:#333;font-size:12px;transition:0.3s;font-weight:600; box-shadow:0 2px 6px #0001; min-width: 75px;}
-.category span{font-size:28px;}
-.category:hover { transform: translateY(-3px); box-shadow:0 6px 12px #0002; }
-.category.active{border-color:var(--purple);background:var(--purple-light);color:var(--purple);font-weight:bold;transform: translateY(-3px);box-shadow:0 6px 12px #6410a522;}
-
-/* ألوان مختلفة لكل قسم */
-.category:nth-child(1).active { background: #e3f2fd; color: #1976d2; border-color: #1976d2; }
-.category:nth-child(2).active { background: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
-.category:nth-child(3).active { background: #fff3e0; color: #e65100; border-color: #e65100; }
-.category:nth-child(4).active { background: #fce4ec; color: #c2185b; border-color: #c2185b; }
-.category:nth-child(5).active { background: #f3e5f5; color: #7b1fa2; border-color: #7b1fa2; }
-.category:nth-child(6).active { background: #e0f7fa; color: #00838f; border-color: #00838f; }
-.category:nth-child(7).active { background: #fff8e1; color: #f57f17; border-color: #f57f17; }
-.category:nth-child(8).active { background: #ffebee; color: #d32f2f; border-color: #d32f2f; }
-
-/* ==== المنتجات (تحسينات بصرية) ==== */
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px; transition: opacity 0.3s ease;}
-.product{background:white;border-radius:15px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:0.3s; box-shadow:0 3px 8px #0001;}
-.product:hover{box-shadow:0 8px 20px rgba(0,0,0,0.15); transform: translateY(-5px);}
-.img-wrap{width:100%;height:180px;background:#f9f9f9;position:relative;overflow:hidden; display:flex; align-items:center; justify-content:center;}
-.img-wrap img{width:100%;height:100%;object-fit:contain;padding:15px;transition:transform .3s;}
-.product:hover .img-wrap img{transform:scale(1.1);}
-.p-info{padding:12px;display:flex;flex-direction:column;flex:1;}
-.p-title{font-size:14px;margin-bottom:8px;line-height:1.4;height:40px;overflow:hidden;font-weight:700;color:#222;}
-.p-rating{font-size:12px;color:var(--text-muted);margin-bottom:8px; display:flex; align-items:center; gap:4px;}
-
-/* ==== الأسعار ==== */
-.p-price-area{margin-top:auto;}
-.p-disc{background:var(--jumia-green);color:white;font-size:11px;padding:3px 8px;border-radius:4px;display:inline-block;margin-bottom:6px;font-weight:bold;}
-.p-price{font-size:22px;font-weight:900;color:#d32f2f; margin-bottom:4px;}
-.p-old{font-size:13px;color:#999;text-decoration:line-through;margin-bottom:8px;}
-
-/* ==== الأزرار ==== */
-.p-actions{display:flex;gap:8px;margin-top:10px;}
-.p-buy{background:var(--jumia-orange);color:white;flex:1;padding:12px 6px;border-radius:10px;text-align:center;font-size:14px;font-weight:700;transition:0.2s;display:flex;justify-content:center;align-items:center;gap:5px;}
-.p-buy:hover{background:#e07b1a; transform: scale(1.02);}
-.p-add{background:var(--dark);color:white;width:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:0.2s;}
-.p-add:hover{background:var(--purple);}
-.p-share{background:#eee;color:#555;width:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:0.2s;}
-.fav-btn{position:absolute;top:10px;right:10px;background:white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002;font-size:22px;z-index:2;transition:0.2s; cursor:pointer; border: 1px solid #eee;}
-.fav-btn.active{color:var(--danger); border-color: #ffcccc; transform: scale(1.1);}
-
-/* ==== الشريط السفلي ==== */
-.mobile{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;box-shadow:0 -3px 15px #0002;z-index:100;}
-.mobile button{background:none;color:var(--text-muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:0.2s;font-weight:600; cursor:pointer;}
-.mobile button.active, .mobile button:hover{color:var(--purple); transform: translateY(-2px);}
-.mobile span{font-size:26px;}
-
-/* ==== زر الواتساب العائم ==== */
-.whatsapp-float{position:fixed;bottom:90px;left:20px;background:var(--whatsapp);color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 15px #25d36688;z-index:99;transition:0.3s;}
-.whatsapp-float:hover{transform:scale(1.1) rotate(10deg);}
-
-/* ==== النوافذ المنبثقة ==== */
-.modal{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:20px; backdrop-filter: blur(3px);}
-.modal.active{display:flex; animation: fadeIn 0.3s;}
-@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
-.modal-box{background:white;width:100%;max-width:420px;border-radius:18px;padding:25px;max-height:85vh;overflow-y:auto; position:relative; animation: slideUp 0.3s;}
-@keyframes slideUp { from{transform:translateY(30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
-.cart-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #eee;font-size:15px;align-items:center;gap:12px;}
-.cart-row img{width:70px;height:70px;object-fit:contain;border-radius:10px;background:#f9f9f9;border:1px solid #eee;padding: 6px;}
-.close{background:#eee;padding:8px 16px;border-radius:8px;float:left;font-weight:bold;color:#555;font-size:15px; cursor:pointer; transition: 0.2s;}
-.close:hover{background:#ddd; color:var(--danger);}
-
-/* ==== إشعارات التنبيه (Toast) ==== */
-#toast-container{position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:9999;display:flex;flex-direction:column;gap:10px;width:90%;max-width:350px;pointer-events:none;}
-.toast{background:var(--dark);color:white;padding:15px 20px;border-radius:10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 6px 15px rgba(0,0,0,0.2);animation: slideDown 0.3s forwards;}
-.toast.success{background:#2e7d32;}
-.toast.error{background:var(--danger);}
-@keyframes slideDown { from{transform:translateY(-20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
-
-/* ==== تحسينات للشاشات الصغيرة ==== */
-@media (max-width: 360px) {
-    .products{grid-template-columns:1fr;}
-    .img-wrap{height:200px;}
-}
+    :root {
+        --primary: #4a148c;
+        --primary-light: #7c43bd;
+        --accent: #ff6d00;
+        --bg-color: #f4f7f6;
+        --card-bg: #ffffff;
+        --text-main: #2d3436;
+        --text-muted: #636e72;
+        --success: #00b894;
+        --danger: #d63031;
+        --whatsapp: #25D366;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.06);
+        --shadow-md: 0 8px 24px rgba(0,0,0,0.1);
+        --radius: 16px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg-color); color: var(--text-main); padding-bottom: 90px; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; border: none; background: none; font-family: 'Cairo', sans-serif; outline: none; }
+    .top-header { background: var(--primary); color: white; padding: 15px 5%; position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-sm); }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+    .logo span { color: var(--accent); }
+    .header-actions { display: flex; gap: 12px; }
+    .icon-btn { background: rgba(255,255,255,0.15); color: white; width: 42px; height: 42px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 20px; position: relative; transition: 0.3s; }
+    .icon-btn:active { transform: scale(0.9); background: rgba(255,255,255,0.3); }
+    .badge { position: absolute; top: -2px; right: -2px; background: var(--danger); color: white; font-size: 11px; font-weight: bold; width: 20px; height: 20px; border-radius: 50%; display: flex; justify-content: center; align-items: center; border: 2px solid var(--primary); }
+    .search-container { padding: 15px 5%; background: var(--primary); }
+    .search-box { position: relative; width: 100%; }
+    .search-box input { width: 100%; padding: 14px 20px 14px 45px; border-radius: 30px; border: none; font-size: 15px; background: white; box-shadow: var(--shadow-sm); }
+    .search-box i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 20px; }
+    .categories-scroll { display: flex; overflow-x: auto; gap: 12px; padding: 15px 5%; background: var(--card-bg); box-shadow: 0 4px 10px rgba(0,0,0,0.03); scrollbar-width: none; position: sticky; top: 72px; z-index: 999; }
+    .categories-scroll::-webkit-scrollbar { display: none; }
+    .cat-btn { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: 70px; padding: 10px; border-radius: 12px; background: var(--bg-color); color: var(--text-muted); transition: 0.3s; font-weight: 700; font-size: 12px; }
+    .cat-btn span { font-size: 24px; }
+    .cat-btn.active { background: var(--primary-light); color: white; transform: translateY(-3px); box-shadow: 0 6px 15px rgba(124, 67, 189, 0.3); }
+    .products-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; padding: 20px 5%; }
+    @media (min-width: 768px) { .products-grid { grid-template-columns: repeat(3, 1fr); } }
+    .product-card { background: var(--card-bg); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-sm); position: relative; display: flex; flex-direction: column; transition: 0.3s; }
+    .product-card:active { transform: scale(0.98); }
+    .img-container { width: 100%; height: 180px; background: #e0e0e0; position: relative; overflow: hidden; }
+    .img-container img { width: 100%; height: 100%; object-fit: contain; padding: 10px; background: white; position: relative; z-index: 2; transition: 0.3s; }
+    .skeleton { position: absolute; inset: 0; background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: loading 1.5s infinite; z-index: 1; }
+    @keyframes loading { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    .product-info { padding: 12px; display: flex; flex-direction: column; flex: 1; }
+    .product-title { font-size: 13px; font-weight: 700; line-height: 1.4; height: 38px; overflow: hidden; margin-bottom: 8px; }
+    .product-price-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .price { font-size: 18px; font-weight: 900; color: var(--primary); }
+    .old-price { font-size: 12px; color: var(--text-muted); text-decoration: line-through; }
+    .discount-badge { background: rgba(214, 48, 49, 0.1); color: var(--danger); font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
+    .action-row { display: flex; gap: 8px; margin-top: auto; }
+    .btn-buy { flex: 1; background: var(--accent); color: white; padding: 10px; border-radius: 8px; font-size: 13px; font-weight: 700; display: flex; justify-content: center; align-items: center; gap: 5px; transition: 0.3s; }
+    .btn-buy:active { background: #e65100; }
+    .btn-icon { width: 38px; height: 38px; border-radius: 8px; background: var(--bg-color); color: var(--text-main); display: flex; justify-content: center; align-items: center; font-size: 18px; transition: 0.3s; }
+    .btn-icon:active { background: #e0e0e0; }
+    .btn-icon.add-cart { background: var(--primary); color: white; }
+    .fav-btn { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; background: rgba(255,255,255,0.9); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 18px; color: var(--text-muted); z-index: 3; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: 0.3s; }
+    .fav-btn.active { color: var(--danger); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card-bg); display: flex; justify-content: space-around; padding: 10px; box-shadow: 0 -4px 20px rgba(0,0,0,0.08); z-index: 1000; border-top: 1px solid #eee; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; gap: 5px; color: var(--text-muted); font-size: 11px; font-weight: 700; transition: 0.3s; }
+    .nav-item i { font-size: 24px; }
+    .nav-item.active { color: var(--primary); transform: translateY(-3px); }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 2000; display: none; justify-content: center; align-items: flex-end; }
+    @media (min-width: 768px) { .modal-overlay { align-items: center; } }
+    .modal-overlay.active { display: flex; animation: fadeIn 0.3s ease; }
+    .modal-content { background: var(--card-bg); width: 100%; max-width: 500px; border-radius: 24px 24px 0 0; padding: 20px; max-height: 85vh; overflow-y: auto; animation: slideUp 0.3s ease; }
+    @media (min-width: 768px) { .modal-content { border-radius: 24px; } }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+    .close-modal { font-size: 24px; color: var(--text-muted); }
+    .cart-item { display: flex; align-items: center; gap: 15px; padding: 15px 0; border-bottom: 1px solid #f0f0f0; }
+    .cart-item img { width: 60px; height: 60px; object-fit: contain; border-radius: 8px; border: 1px solid #eee; padding: 5px; }
+    .cart-item-details { flex: 1; }
+    .cart-item-title { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+    .cart-item-price { font-size: 16px; font-weight: 900; color: var(--primary); }
+    .remove-btn { color: var(--danger); font-size: 20px; }
+    .cart-summary { margin-top: 20px; padding-top: 20px; border-top: 2px dashed #eee; }
+    .total-row { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; margin-bottom: 20px; }
+    .btn-checkout { width: 100%; background: var(--whatsapp); color: white; padding: 15px; border-radius: 12px; font-size: 16px; font-weight: 800; display: flex; justify-content: center; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4); }
+    #toast-box { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 3000; display: flex; flex-direction: column; gap: 10px; pointer-events: none; }
+    .toast-msg { background: #333; color: white; padding: 12px 24px; border-radius: 30px; font-size: 14px; font-weight: 600; box-shadow: 0 4px 12px rgba(0,0,0,0.2); display: flex; align-items: center; gap: 8px; animation: slideDown 0.3s forwards; }
+    .toast-msg.success { background: var(--success); }
+    .toast-msg.error { background: var(--danger); }
+    #backToTop { position: fixed; bottom: 100px; right: 20px; width: 45px; height: 45px; background: var(--primary); color: white; border-radius: 50%; display: none; justify-content: center; align-items: center; font-size: 24px; box-shadow: var(--shadow-md); z-index: 900; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { transform: translateY(50px); } to { transform: translateY(0); } }
+    @keyframes slideDown { from { transform: translateY(-20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .icon { font-style: normal; }
 </style>
 </head>
 <body>
 
-<div id="toast-container"></div>
+<div id="toast-box"></div>
 
-<header>
-  <div class="logo">TREND <span>LINK</span></div>
-  <div class="head-actions">
-    <button onclick="showModal('favModal')">♡ <span id="favCount">0</span></button>
-    <button id="cartBtn" onclick="showModal('cartModal')">🛒 <span id="cartCount">0</span></button>
-    <a href="https://jforce.jumia.com.eg/login" target="_blank" class="account">حسابي</a>
-  </div>
+<header class="top-header">
+    <div class="logo">DGN <span>STORE</span></div>
+    <div class="header-actions">
+        <button class="icon-btn" onclick="openModal('favModal')">
+            <span class="icon">🤍</span>
+            <span class="badge" id="favBadge">0</span>
+        </button>
+        <button class="icon-btn" onclick="openModal('cartModal')">
+            <span class="icon">🛒</span>
+            <span class="badge" id="cartBadge">0</span>
+        </button>
+    </div>
 </header>
 
-<div class="trust-badge">
-  <span>✅</span> تسوق بأمان - تاجر معتمد على جوميا
+<div class="search-container">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." oninput="handleSearch()">
+        <span class="icon">🔍</span>
+    </div>
 </div>
 
-<div class="search">
-  <input type="search" placeholder="🔎 ابحث عن منتج..." oninput="searchProducts(this.value)">
+<nav class="categories-scroll" id="categoriesNav"></nav>
+
+<main class="products-grid" id="productsGrid"></main>
+
+<nav class="bottom-nav">
+    <button class="nav-item active" onclick="window.scrollTo({top:0, behavior:'smooth'})"><span class="icon">🏠</span><span>الرئيسية</span></button>
+    <button class="nav-item" onclick="document.getElementById('categoriesNav').scrollIntoView({behavior:'smooth'})"><span class="icon">🗂️</span><span>الأقسام</span></button>
+    <button class="nav-item" onclick="openModal('cartModal')"><span class="icon">🛍️</span><span>السلة</span></button>
+    <button class="nav-item" onclick="openModal('favModal')"><span class="icon">❤️</span><span>المفضلة</span></button>
+</nav>
+
+<button id="backToTop" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<div class="modal-overlay" id="cartModal" onclick="closeIfOutside(event, 'cartModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>سلة المشتريات 🛒</h2>
+            <button class="close-modal" onclick="closeModal('cartModal')">✕</button>
+        </div>
+        <div id="cartItemsList"></div>
+        <div class="cart-summary" id="cartSummary" style="display:none;">
+            <div class="total-row"><span>الإجمالي:</span><span id="cartTotal">0.00 جنيه</span></div>
+            <button class="btn-checkout" onclick="checkoutWhatsApp()"><span class="icon">💬</span> إتمام الطلب عبر واتساب</button>
+        </div>
+    </div>
 </div>
 
-<div class="hero-slider" id="heroSlider">
-  <div class="slides" id="slides"></div>
-  <button class="slider-nav prev" onclick="prevSlide()">‹</button> 
-  <button class="slider-nav next" onclick="nextSlide()">›</button>
-  <div class="slider-dots" id="dots"></div>
-</div>
-
-<!-- قسم الأقسام الجديد (شريط ثابت) -->
-<section class="categories-wrapper" id="categories">
-  <div class="categories">
-    <button class="category active" onclick="filterCategory('الكل', this)"><span>🛍️</span><b>الكل</b></button>
-    <button class="category" onclick="filterCategory('موبايلات', this)"><span>📱</span><b>موبايلات</b></button>
-    <button class="category" onclick="filterCategory('سيارات', this)"><span>🚗</span><b>سيارات</b></button>
-    <button class="category" onclick="filterCategory('المنوعات', this)"><span>🎁</span><b>المنوعات</b></button>
-    <button class="category" onclick="filterCategory('إكسسوارات', this)"><span>💍</span><b>إكسسوارات</b></button>
-    <button class="category" onclick="filterCategory('أطفال', this)"><span>🧸</span><b>أطفال</b></button>
-    <button class="category" onclick="filterCategory('أجهزة منزلية', this)"><span>📺</span><b>منزلية</b></button>
-    <button class="category" onclick="filterCategory('ملابس', this)"><span>👕</span><b>ملابس</b></button>
-  </div>
-</section>
-
-<section class="section" id="products">
-  <div class="heading" id="sectionTitle">🔥 عروض اليوم - أرخص الأسعار</div>
-  <div class="products" id="grid"></div>
-</section>
-
-<a href="https://wa.me/201000000000" target="_blank" class="whatsapp-float">💬</a>
-
-<div class="mobile">
-  <button onclick="location.href='#categories'"><span>📂</span>الأقسام</button>
-  <button onclick="location.href='#products'"><span>🛍️</span>المنتجات</button>
-  <button onclick="showModal('cartModal')"><span>🛒</span>السلة</button>
-  <button onclick="showModal('favModal')"><span>❤️</span>المفضلة</button>
-</div>
-
-<div class="modal" id="cartModal" onclick="closeIfOutside(event, 'cartModal')">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('cartModal')">✕ إغلاق</button>
-    <h2 style="margin-bottom:15px;color:var(--purple)">🛒 سلة المشتريات</h2>
-    <div id="cartItems"></div>
-  </div>
-</div>
-
-<div class="modal" id="favModal" onclick="closeIfOutside(event, 'favModal')">
-  <div class="modal-box">
-    <button class="close" onclick="closeModal('favModal')">✕ إغلاق</button>
-    <h2 style="margin-bottom:15px;color:var(--purple)">❤️ قائمة المفضلة</h2>
-    <div id="favItems"></div>
-  </div>
+<div class="modal-overlay" id="favModal" onclick="closeIfOutside(event, 'favModal')">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>قائمة المفضلة ❤️</h2>
+            <button class="close-modal" onclick="closeModal('favModal')">✕</button>
+        </div>
+        <div id="favItemsList"></div>
+    </div>
 </div>
 
 <script>
 // ==========================================
-// 🍞 التنبيهات
+// 🗄️ قاعدة البيانات (تم توسيعها بـ 27 منتج)
 // ==========================================
-function showToast(message, type = 'success') {
-    const container = document.getElementById('toast-container');
-    const toast = document.createElement('div');
-    toast.className = `toast ${type}`;
-    toast.innerHTML = type === 'success' ? `✅ ${message}` : `⚠️ ${message}`;
-    container.appendChild(toast);
-    setTimeout(() => {
-        toast.style.animation = 'slideUp 0.3s reverse forwards';
-        setTimeout(() => toast.remove(), 300);
-    }, 3000);
-}
-
-// ==========================================
-// 🖼️ السلايدر
-// ==========================================
-const slidesData = [
-  { img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80", title: "خصومات تصل لـ 70%", subtitle: "عروض الجمعة البيضاء - تسوق الآن" },
-  { img: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80", title: "ألعاب أطفال ممتعة", subtitle: "أقل سعر في مصر - هدايا لأولادك" },
-  { img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80", title: "كل مستلزمات المطبخ", subtitle: "أدوات عالية الجودة بأقل تكلفة" },
-  { img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=800&q=80", title: "كل شيء لسيارتك", subtitle: "إكسسوارات وإضاءات مميزة" }
+const categories = [
+    { id: 'all', name: 'الكل', icon: '🛍️' },
+    { id: 'mobiles', name: 'موبايلات', icon: '📱' },
+    { id: 'cars', name: 'سيارات', icon: '🚗' },
+    { id: 'misc', name: 'المنوعات', icon: '🎁' },
+    { id: 'accessories', name: 'إكسسوارات', icon: '💍' },
+    { id: 'kids', name: 'أطفال', icon: '🧸' },
+    { id: 'home', name: 'منزلية', icon: '📺' },
+    { id: 'clothes', name: 'ملابس', icon: '👕' }
 ];
 
-let currentSlide = 0;
-let slideTimer = null;
-let startX = 0;
-let isDragging = false;
-
-function renderSlides() {
-  const slidesEl = document.getElementById("slides");
-  const dotsEl = document.getElementById("dots");
-  slidesEl.innerHTML = slidesData.map(s => `
-    <div class="slide">
-      <img src="${s.img}" alt="${s.title}" onerror="this.onerror=null;this.src='https://via.placeholder.com/800x400?text=عرض+خاص'">
-      <div class="slide-label">${s.title}<small>${s.subtitle}</small></div>
-    </div>
-  `).join("");
-  dotsEl.innerHTML = slidesData.map((_, i) => `<span class="${i === 0 ? 'active' : ''}" onclick="goToSlide(${i})"></span>`).join("");
-  goToSlide(0);
-  startAutoSlide();
-}
-function goToSlide(i) {
-  currentSlide = i;
-  document.getElementById("slides").style.transform = `translateX(${i * 100}%)`;
-  document.querySelectorAll(".slider-dots span").forEach((d, idx) => d.classList.toggle("active", idx === i));
-}
-function nextSlide() { goToSlide((currentSlide + 1) % slidesData.length); restartAutoSlide(); }
-function prevSlide() { goToSlide((currentSlide - 1 + slidesData.length) % slidesData.length); restartAutoSlide(); }
-function startAutoSlide() { slideTimer = setInterval(nextSlide, 4000); }
-function restartAutoSlide() { clearInterval(slideTimer); startAutoSlide(); }
-
-const sliderEl = document.getElementById("heroSlider");
-sliderEl.addEventListener("touchstart", e => { startX = e.touches[0].clientX; isDragging = true; clearInterval(slideTimer); }, {passive: true});
-sliderEl.addEventListener("touchend", e => {
-    if(!isDragging) return;
-    let endX = e.changedTouches[0].clientX;
-    let diff = startX - endX;
-    if(diff < -50) { nextSlide(); } else if(diff > 50) { prevSlide(); }
-    isDragging = false;
-    restartAutoSlide();
-}, {passive: true});
-
-// ==========================================
-// 🛒 قاعدة بيانات المنتجات (تمت إضافة المنوعات وتحديث الأسعار)
-// ==========================================
 const products = [
-  // قسم موبايلات
-  { id:12, name:"هواتف سامسونج جيدة - المتجر الرسمي", category:"موبايلات", price:"2500.00", oldPrice:"3000.00", discount:"-16%", rating:"4.6", reviews:"210", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80", link:"https://jmia.io/YOOSxKN" },
+    // --- موبايلات (3 منتجات) ---
+    { id: 1, title: "هواتف سامسونج جيدة - المتجر الرسمي", category: "mobiles", price: 2500, oldPrice: 3000, discount: 16, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80", link: "https://jmia.io/YOOSxKN" },
+    { id: 2, title: "سماعات بلوتوث لاسلكية Airpods", category: "mobiles", price: 450, oldPrice: 800, discount: 43, img: "https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400&q=80", link: "#" },
+    { id: 3, title: "شاحن سريع 20 واط - أصلي", category: "mobiles", price: 180, oldPrice: 300, discount: 40, img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link: "#" },
+    
+    // --- سيارات (4 منتجات) ---
+    { id: 4, title: "مجموعات مراوح التبريد الكهربائية للسيارة", category: "cars", price: 35, oldPrice: 70, discount: 50, img: "https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", link: "https://jmia.io/i514mdp" },
+    { id: 5, title: "مثبتات مصابيح أمامية للسيارات", category: "cars", price: 45, oldPrice: 100, discount: 55, img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link: "https://jmia.io/oXxXPoD" },
+    { id: 6, title: "إكسسوارات السيارات المتنوعة", category: "cars", price: 25, oldPrice: 80, discount: 68, img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80", link: "https://jmia.io/5RpMKps" },
+    { id: 7, title: "كاميرا مراقبة للسيارة (Dashcam)", category: "cars", price: 650, oldPrice: 1200, discount: 45, img: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&q=80", link: "#" },
 
-  // قسم السيارات
-  { id:1, name:"مجموعات مراوح التبريد الكهربائية", category:"سيارات", price:"35.00", oldPrice:"70.00", discount:"-50%", rating:"4.2", reviews:"45", img:"https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", link:"https://jmia.io/i514mdp" },
-  { id:2, name:"مثبتات مصابيح أمامية للسيارات", category:"سيارات", price:"45.00", oldPrice:"100.00", discount:"-55%", rating:"4.6", reviews:"88", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/oXxXPoD" },
-  { id:3, name:"سيارة فئة (عروض خاصة)", category:"سيارات", price:"150.00", oldPrice:"300.00", discount:"-50%", rating:"4.1", reviews:"32", img:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&q=80", link:"https://jmia.io/zf8TPL4" },
-  { id:4, name:"إكسسوارات السيارات المتنوعة", category:"سيارات", price:"25.00", oldPrice:"80.00", discount:"-68%", rating:"4.5", reviews:"110", img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=400&q=80", link:"https://jmia.io/5RpMKps" },
+    // --- المنوعات (3 منتجات) ---
+    { id: 8, title: "تخفيضات اليوم السريعة - تشكيلة منوعات", category: "misc", price: 90, oldPrice: 150, discount: 40, img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&q=80", link: "https://jmia.io/rVhHsRf" },
+    { id: 9, title: "عروض بيع بالتجزئة - مستلزمات متنوعة", category: "misc", price: 85, oldPrice: 170, discount: 50, img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80", link: "https://jmia.io/rVhHsRf" },
+    { id: 10, title: "عطر رجالي فاخر 100 مل", category: "misc", price: 350, oldPrice: 600, discount: 41, img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&q=80", link: "#" },
 
-  // قسم إكسسوارات
-  { id:5, name:"منظمات إكسسوارات", category:"إكسسوارات", price:"45.00", oldPrice:"100.00", discount:"-55%", rating:"4.8", reviews:"150", img:"https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=400&q=80", link:"https://jmia.io/BU5ZEpR" },
+    // --- إكسسوارات (3 منتجات) ---
+    { id: 11, title: "منظمات إكسسوارات وعلب تخزين", category: "accessories", price: 45, oldPrice: 100, discount: 55, img: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=400&q=80", link: "https://jmia.io/BU5ZEpR" },
+    { id: 12, title: "ساعة يد كلاسيكية أنيقة", category: "accessories", price: 280, oldPrice: 500, discount: 44, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link: "#" },
+    { id: 13, title: "نظارة شمسية بولارايزد", category: "accessories", price: 120, oldPrice: 250, discount: 52, img: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400&q=80", link: "#" },
 
-  // قسم أطفال
-  { id:6, name:"ألعاب سكن وغواصات يتم التحكم فيها", category:"أطفال", price:"120.00", oldPrice:"250.00", discount:"-52%", rating:"4.4", reviews:"88", img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&q=80", link:"https://jmia.io/ZTHNmYF" },
-  { id:7, name:"علاقات ملابس أطفال", category:"أطفال", price:"70.00", oldPrice:"140.00", discount:"-50%", rating:"4.7", reviews:"95", img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=80", link:"https://jmia.io/uTpT0NW" },
+    // --- أطفال (3 منتجات) ---
+    { id: 14, title: "ألعاب سكن وغواصات يتم التحكم فيها عن بعد", category: "kids", price: 120, oldPrice: 250, discount: 52, img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&q=80", link: "https://jmia.io/ZTHNmYF" },
+    { id: 15, title: "علاقات ملابس أطفال - عروض جملة", category: "kids", price: 70, oldPrice: 140, discount: 50, img: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=80", link: "https://jmia.io/uTpT0NW" },
+    { id: 16, title: "مكعبات بناء تعليمية للأطفال", category: "kids", price: 150, oldPrice: 280, discount: 46, img: "https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?w=400&q=80", link: "#" },
 
-  // قسم أجهزة منزلية
-  { id:8, name:"الأجهزة المنزلية الصغيرة والكبيرة", category:"أجهزة منزلية", price:"250.00", oldPrice:"450.00", discount:"-44%", rating:"4.5", reviews:"120", img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", link:"https://jmia.io/dLWHs16" },
-  
-  // قسم ملابس
-  { id:9, name:"ملابس الكبار - المتجر الرسمي", category:"ملابس", price:"150.00", oldPrice:"300.00", discount:"-50%", rating:"4.4", reviews:"77", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link:"https://jmia.io/yE7BwtA" },
-  { id:10, name:"ملابس أنيقة - المتجر الرسمي", category:"ملابس", price:"200.00", oldPrice:"350.00", discount:"-43%", rating:"4.3", reviews:"60", img:"https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80", link:"https://jmia.io/Wjn1LxP" },
-  
-  // 🌟 قسم المنوعات الجديد (تمت إضافة منتجات له)
-  { id:13, name:"تخفيضات اليوم السريعة - منوعات", category:"المنوعات", price:"90.00", oldPrice:"150.00", discount:"-40%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:14, name:"عروض بيع بالتجزئة - تشكيلة متنوعة", category:"المنوعات", price:"85.00", oldPrice:"170.00", discount:"-50%", rating:"4.2", reviews:"65", img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
-  { id:15, name:"هدايا وأفكار جديدة للمنزل", category:"المنوعات", price:"110.00", oldPrice:"200.00", discount:"-45%", rating:"4.5", reviews:"120", img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=80", link:"https://jmia.io/dLWHs16" }
+    // --- منزلية (4 منتجات) ---
+    { id: 17, title: "الأجهزة المنزلية الصغيرة والكبيرة", category: "home", price: 250, oldPrice: 450, discount: 44, img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=80", link: "https://jmia.io/dLWHs16" },
+    { id: 18, title: "خلاط كهربائي 500 واط", category: "home", price: 850, oldPrice: 1300, discount: 34, img: "https://images.unsplash.com/photo-1589733955941-5eeaf752f6dd?w=400&q=80", link: "#" },
+    { id: 19, title: "قلاية هوائية بدون زيت", category: "home", price: 1800, oldPrice: 2500, discount: 28, img: "https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?w=400&q=80", link: "#" },
+    { id: 20, title: "طقم سكاكين مطبخ ستانلس ستيل", category: "home", price: 220, oldPrice: 400, discount: 45, img: "https://images.unsplash.com/photo-1593618998160-e34014e67546?w=400&q=80", link: "#" },
+    
+    // --- ملابس (4 منتجات) ---
+    { id: 21, title: "ملابس الكبار - المتجر الرسمي", category: "clothes", price: 150, oldPrice: 300, discount: 50, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link: "https://jmia.io/yE7BwtA" },
+    { id: 22, title: "ملابس أنيقة - المتجر الرسمي", category: "clothes", price: 200, oldPrice: 350, discount: 43, img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80", link: "https://jmia.io/Wjn1LxP" },
+    { id: 23, title: "تيشيرت قطني رجالي", category: "clothes", price: 120, oldPrice: 200, discount: 40, img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&q=80", link: "#" },
+    { id: 24, title: "بنطلون جينز نسائي", category: "clothes", price: 350, oldPrice: 500, discount: 30, img: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=400&q=80", link: "#" },
+    { id: 25, title: "حذاء رياضي مريح", category: "clothes", price: 450, oldPrice: 700, discount: 35, img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=80", link: "#" },
+    
+    // --- عروض إضافية ---
+    { id: 26, title: "حقيبة ظهر عملية للمناسبات والسفر", category: "misc", price: 250, oldPrice: 400, discount: 37, img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&q=80", link: "#" },
+    { id: 27, title: "ساعة ذكية Smart Watch", category: "mobiles", price: 600, oldPrice: 1100, discount: 45, img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link: "#" }
 ];
 
 // ==========================================
-// ⚙️ كود التشغيل الأساسي وتأثيرات الانتقال
+// ⚙️ حالة التطبيق (State)
 // ==========================================
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
-let favs = JSON.parse(localStorage.getItem("favs")) || [];
-let currentCategory = "الكل";
-let searchQuery = "";
+let currentCategory = 'all';
+let searchQuery = '';
+let cart = JSON.parse(localStorage.getItem('dgn_cart')) || [];
+let favorites = JSON.parse(localStorage.getItem('dgn_favs')) || [];
 
-function render() {
-  const grid = document.getElementById("grid");
-  const title = document.getElementById("sectionTitle");
-  title.innerText = currentCategory === "الكل" ? "🔥 عروض اليوم - أرخص الأسعار" : "🔥 أفضل منتجات " + currentCategory;
-
-  const filtered = products.filter(p =>
-    (currentCategory === "الكل" || p.category === currentCategory) &&
-    p.name.includes(searchQuery)
-  );
-
-  if (filtered.length === 0) {
-    grid.innerHTML = "<p style='text-align:center;color:#888;grid-column:1/-1;padding:20px'>لا توجد منتجات تطابق بحثك.</p>";
-    return;
-  }
-
-  grid.innerHTML = filtered.map(p => {
-    const isFav = favs.includes(p.id);
-    return `
-    <div class="product" style="animation: fadeIn 0.5s ease forwards;">
-      <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
-      <div class="img-wrap">
-        <div class="loader">⏳ جاري التحميل...</div>
-        <img src="${p.img}" alt="${p.name}" loading="lazy" onload="this.previousElementSibling.style.display='none'" onerror="this.onerror=null;this.src='https://via.placeholder.com/400x300?text=صورة+المنتج';this.previousElementSibling.style.display='none'">
-      </div>
-      <div class="p-info">
-        <div class="p-title">${p.name}</div>
-        <div class="p-rating"><span>⭐</span> ${p.rating} (${p.reviews})</div>
-        <div class="p-price-area">
-          <div class="p-disc">${p.discount}</div>
-          <div class="p-price">${p.price} جنيه</div>
-          <div class="p-old">${p.oldPrice} جنيه</div>
-        </div>
-        <div class="p-actions">
-          <a href="${p.link}" target="_blank" class="p-buy">🛒 شاهد العرض</a>
-          <button class="p-add" onclick="addToCart(${p.id})" title="أضف للسلة">+</button>
-          <button class="p-share" onclick="shareProduct('${p.name}', '${p.link}')" title="مشاركة">↗</button>
-        </div>
-      </div>
-    </div>`;
-  }).join("");
-
-  updateCounts();
+// ==========================================
+// 🚀 تهيئة التطبيق (Initialization)
+// ==========================================
+function init() {
+    renderCategories();
+    renderProducts();
+    updateBadges();
+    window.addEventListener('scroll', () => {
+        document.getElementById('backToTop').style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
 }
 
-// دالة تصفية الأقسام مع تأثير الانتقال الناعم (Page Transition)
-function filterCategory(cat, btn) {
-  currentCategory = cat;
-  document.querySelectorAll('.category').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  
-  const grid = document.getElementById("grid");
-  grid.style.opacity = 0; // إخفاء المنتجات القديمة
-  
-  setTimeout(() => {
-      render(); // تحديث المنتجات
-      grid.style.opacity = 1; // إظهار المنتجات الجديدة
-  }, 200); // تأخير بسيط جداً لإعطاء إحساس بتحميل صفحة جديدة
+// ==========================================
+// 🎨 رسم الواجهة (UI Rendering)
+// ==========================================
+function renderCategories() {
+    const nav = document.getElementById('categoriesNav');
+    nav.innerHTML = categories.map(cat => `
+        <button class="cat-btn ${cat.id === currentCategory ? 'active' : ''}" onclick="setCategory('${cat.id}')">
+            <span class="icon">${cat.icon}</span>
+            <span>${cat.name}</span>
+        </button>
+    `).join('');
 }
 
-function searchProducts(val) { 
-    searchQuery = val; 
-    const grid = document.getElementById("grid");
-    grid.style.opacity = 0;
-    setTimeout(() => { render(); grid.style.opacity = 1; }, 150);
+function renderProducts() {
+    const grid = document.getElementById('productsGrid');
+    let filtered = products;
+    if (currentCategory !== 'all') filtered = filtered.filter(p => p.category === currentCategory);
+    if (searchQuery) filtered = filtered.filter(p => p.title.includes(searchQuery));
+
+    if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; color:var(--text-muted);"><span style="font-size:50px;">🔍</span><h3 style="margin-top:15px;">لا توجد منتجات مطابقة</h3></div>`;
+        return;
+    }
+
+    grid.innerHTML = filtered.map(product => {
+        const isFav = favorites.includes(product.id);
+        return `
+        <div class="product-card" style="animation: fadeIn 0.4s ease;">
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${product.id})">${isFav ? '❤️' : '🤍'}</button>
+            <div class="img-container">
+                <div class="skeleton"></div>
+                <img src="${product.img}" alt="${product.title}" loading="lazy" onload="this.previousElementSibling.style.display='none'; this.style.opacity=1;" style="opacity:0;">
+            </div>
+            <div class="product-info">
+                <h3 class="product-title">${product.title}</h3>
+                <div class="product-price-row">
+                    <span class="price">${product.price} ج.م</span>
+                    <span class="old-price">${product.oldPrice} ج.م</span>
+                    <span class="discount-badge">-${product.discount}%</span>
+                </div>
+                <div class="action-row">
+                    <a href="${product.link}" target="_blank" class="btn-buy"><span class="icon">🛒</span> شاهد العرض</a>
+                    <button class="btn-icon add-cart" onclick="addToCart(${product.id})" title="أضف للسلة">+</button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
 }
 
-function shareProduct(name, link) {
-  if (navigator.share) {
-    navigator.share({ title: 'TREND LINK - عرض رائع!', text: 'شوف المنتج ده: ' + name + ' - عليه خصم كبير!', url: link }).catch(console.error);
-  } else {
-    navigator.clipboard.writeText(link).then(() => { showToast("تم نسخ الرابط بنجاح!", "success"); });
-  }
-}
+// ==========================================
+// 🔄 التفاعلات (Interactions)
+// ==========================================
+function setCategory(catId) { currentCategory = catId; renderCategories(); renderProducts(); }
+function handleSearch() { searchQuery = document.getElementById('searchInput').value.trim(); renderProducts(); }
 
-// تأثير النبض عند إضافة منتج للسلة
+// ==========================================
+// 🛒 السلة والمفضلة
+// ==========================================
 function addToCart(id) {
-  if (!cart.includes(id)) {
-    cart.push(id); saveData(); 
-    showToast("تمت إضافة المنتج إلى السلة بنجاح!");
-    
-    // كود إضافة تأثير النبض لأيقونة السلة
-    const cartBtn = document.getElementById("cartBtn");
-    cartBtn.classList.add("pulse");
-    setTimeout(() => cartBtn.classList.remove("pulse"), 400);
-    
-  } else { showToast("هذا المنتج موجود بالفعل في السلة!", "error"); }
+    if (!cart.includes(id)) { cart.push(id); saveState(); showToast("تم إضافة المنتج للسلة بنجاح!", "success"); } 
+    else { showToast("المنتج موجود في السلة بالفعل", "error"); }
 }
-
-function removeFromCart(id) { cart = cart.filter(c => c !== id); saveData(); renderCart(); showToast("تم حذف المنتج من السلة", "error"); }
-
+function removeFromCart(id) { cart = cart.filter(item => item !== id); saveState(); renderCartModal(); showToast("تم الحذف من السلة", "error"); }
 function toggleFav(id) {
-  if (favs.includes(id)) { favs = favs.filter(f => f !== id); showToast("تم إزالة المنتج من المفضلة", "error"); }
-  else { 
-      favs.push(id); 
-      showToast("تم إضافة المنتج للمفضلة ❤️"); 
-      // تأثير النبض للمفضلة
-      const favBtn = document.querySelector('.head-actions button:first-child');
-      favBtn.classList.add("pulse");
-      setTimeout(() => favBtn.classList.remove("pulse"), 400);
-  }
-  saveData(); render();
+    if (favorites.includes(id)) { favorites = favorites.filter(item => item !== id); showToast("تم الإزالة من المفضلة", "error"); } 
+    else { favorites.push(id); showToast("تم الإضافة للمفضلة ❤️", "success"); }
+    saveState(); renderProducts();
+}
+function saveState() {
+    localStorage.setItem('dgn_cart', JSON.stringify(cart));
+    localStorage.setItem('dgn_favs', JSON.stringify(favorites));
+    updateBadges();
+}
+function updateBadges() {
+    document.getElementById('cartBadge').innerText = cart.length;
+    document.getElementById('favBadge').innerText = favorites.length;
 }
 
-function saveData() { localStorage.setItem("cart", JSON.stringify(cart)); localStorage.setItem("favs", JSON.stringify(favs)); updateCounts(); }
-function updateCounts() { document.getElementById("cartCount").innerText = cart.length; document.getElementById("favCount").innerText = favs.length; }
-function showModal(id) { if (id === 'cartModal') renderCart(); if (id === 'favModal') renderFavs(); document.getElementById(id).classList.add('active'); }
-function closeModal(id) { document.getElementById(id).classList.remove('active'); }
-function closeIfOutside(event, id) { if (event.target.id === id) { closeModal(id); } }
-
-function renderCart() {
-  const box = document.getElementById("cartItems");
-  if (cart.length === 0) { box.innerHTML = "<p style='text-align:center;color:#888;margin-top:20px'>السلة فارغة 🛒</p>"; return; }
-  box.innerHTML = cart.map(id => {
-    const p = products.find(x => x.id === id);
-    return `<div class="cart-row"><img src="${p.img}" onerror="this.src='https://via.placeholder.com/80?text=No+Img'"><span style="flex:1;font-weight:600">${p.name}</span><button onclick="removeFromCart(${id})" style="color:var(--danger);background:none;font-size:20px; cursor:pointer;">✕</button></div>`;
-  }).join("");
+// ==========================================
+// 🪟 النوافذ المنبثقة (Modals)
+// ==========================================
+function openModal(id) {
+    if (id === 'cartModal') renderCartModal();
+    if (id === 'favModal') renderFavModal();
+    document.getElementById(id).classList.add('active');
+    document.body.style.overflow = 'hidden';
 }
-function renderFavs() {
-  const box = document.getElementById("favItems");
-  if (favs.length === 0) { box.innerHTML = "<p style='text-align:center;color:#888;margin-top:20px'>لا توجد منتجات في المفضلة 💔</p>"; return; }
-  box.innerHTML = favs.map(id => {
-    const p = products.find(x => x.id === id);
-    return `<div class="cart-row"><img src="${p.img}" onerror="this.src='https://via.placeholder.com/80?text=No+Img'"><span style="flex:1;font-weight:600">${p.name}</span><button onclick="toggleFav(${id}); renderFavs();" style="color:var(--danger);background:none;font-size:20px; cursor:pointer;">✕</button></div>`;
-  }).join("");
+function closeModal(id) { document.getElementById(id).classList.remove('active'); document.body.style.overflow = 'auto'; }
+function closeIfOutside(event, id) { if (event.target.id === id) closeModal(id); }
+
+function renderCartModal() {
+    const list = document.getElementById('cartItemsList');
+    const summary = document.getElementById('cartSummary');
+    if (cart.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:40px 20px;"><span style="font-size:50px;">🛒</span><h3 style="margin-top:15px; color:var(--text-muted)">السلة فارغة</h3></div>`;
+        summary.style.display = 'none';
+        return;
+    }
+    let total = 0;
+    list.innerHTML = cart.map(id => {
+        const p = products.find(prod => prod.id === id);
+        total += p.price;
+        return `<div class="cart-item"><img src="${p.img}" alt="${p.title}"><div class="cart-item-details"><h4 class="cart-item-title">${p.title}</h4><span class="cart-item-price">${p.price} ج.م</span></div><button class="remove-btn" onclick="removeFromCart(${p.id})">✕</button></div>`;
+    }).join('');
+    document.getElementById('cartTotal').innerText = `${total.toFixed(2)} جنيه`;
+    summary.style.display = 'block';
 }
 
-// تشغيل الموقع
-renderSlides();
-render();
+function renderFavModal() {
+    const list = document.getElementById('favItemsList');
+    if (favorites.length === 0) {
+        list.innerHTML = `<div style="text-align:center; padding:40px 20px;"><span style="font-size:50px;">💔</span><h3 style="margin-top:15px; color:var(--text-muted)">لا توجد منتجات مفضلة</h3></div>`;
+        return;
+    }
+    list.innerHTML = favorites.map(id => {
+        const p = products.find(prod => prod.id === id);
+        return `<div class="cart-item"><img src="${p.img}" alt="${p.title}"><div class="cart-item-details"><h4 class="cart-item-title">${p.title}</h4><span class="cart-item-price">${p.price} ج.م</span></div><button class="remove-btn" onclick="toggleFav(${p.id}); renderFavModal();">✕</button></div>`;
+    }).join('');
+}
+
+// ==========================================
+// 💬 إتمام الطلب عبر واتساب
+// ==========================================
+function checkoutWhatsApp() {
+    if (cart.length === 0) return;
+    
+    // ⚠️ ضع رقم واتساب الخاص بك هنا
+    const phoneNumber = "201000000000"; 
+    
+    let message = "مرحباً DGN STORE،\nأود طلب المنتجات التالية:\n\n";
+    let total = 0;
+
+    cart.forEach(id => {
+        const p = products.find(prod => prod.id === id);
+        message += `🔹 ${p.title}\n   السعر: ${p.price} ج.م\n\n`;
+        total += p.price;
+    });
+
+    message += `---------------------\n💰 *الإجمالي: ${total.toFixed(2)} جنيه*\n\nيرجى تأكيد الطلب وإرسال تفاصيل الشحن.`;
+    window.open(`https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`, '_blank');
+}
+
+// ==========================================
+// 🔔 التنبيهات
+// ==========================================
+function showToast(msg, type) {
+    const box = document.getElementById('toast-box');
+    const toast = document.createElement('div');
+    toast.className = `toast-msg ${type}`;
+    toast.innerHTML = type === 'success' ? `✅ ${msg}` : `⚠️ ${msg}`;
+    box.appendChild(toast);
+    setTimeout(() => { toast.style.animation = 'slideDown 0.3s reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+init();
 </script>
-
 </body>
 </html>
