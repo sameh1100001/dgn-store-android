@@ -7,13 +7,13 @@
 <title>TREND LINK | أرخص عروض جوميا اليوم</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-/* ==== المتغيرات الأساسية ==== */
+/* ==== المتغيرات الأساسية (ألوان جديدة) ==== */
 :root{
-    --dark: #190d32;
+    --dark: #1a0b2e;
     --purple: #6410a5;
     --purple-light: #f0e6ff;
     --orange: #ff8a35;
-    --bg: #f6f4fa;
+    --bg: #f8f9fa;
     --jumia-orange: #f68b1e;
     --jumia-green: #00a651;
     --whatsapp: #25D366;
@@ -21,8 +21,12 @@
     --text-main: #222;
     --text-muted: #777;
 }
+
+/* حركة تمرير ناعمة للصفحة بالكامل */
+html { scroll-behavior: smooth; }
+
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo', sans-serif;}
-body{background:var(--bg);color:var(--text-main);padding-bottom:90px; -webkit-tap-highlight-color: transparent;}
+body{background: linear-gradient(135deg, #f8f9fa 0%, #f0e6ff 100%); color:var(--text-main); padding-bottom:90px; -webkit-tap-highlight-color: transparent;}
 a{text-decoration:none;color:inherit;}
 button{cursor:pointer;border:0;font-family:'Cairo', sans-serif;outline:none;}
 
@@ -32,9 +36,13 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .logo span{color:var(--orange);}
 .head-actions{display:flex;gap:10px;align-items:center;}
 .head-actions button,.account{background:white;color:var(--purple);padding:10px 14px;border-radius:10px;font-weight:700;font-size:15px;display:flex;align-items:center;gap:6px;transition:0.3s;box-shadow:0 2px 5px #0002;}
-.head-actions button:hover{background:#f0f0f0;}
+.head-actions button:hover{background:#f0f0f0; transform: scale(1.05);}
 .account{background:var(--orange);color:white;}
 .account:hover{background:#e07b1a;}
+
+/* تأثير النبض لأيقونة السلة */
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.3); color: var(--orange); } 100% { transform: scale(1); } }
+.pulse { animation: pulse 0.4s ease-in-out; }
 
 /* ==== شارة التاجر ==== */
 .trust-badge{background:#e8f5e9;color:#2e7d32;text-align:center;padding:8px;font-size:13px;font-weight:bold;display:flex;justify-content:center;align-items:center;gap:6px;box-shadow:0 2px 4px #0001;}
@@ -55,21 +63,49 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .slider-nav.prev{left:15px;}
 .slider-nav.next{right:15px;}
 
-/* ==== الأقسام ==== */
+/* ==== الأقسام (شريط ثابت + ألوان جديدة) ==== */
 .section{padding:20px 5%;}
 .heading{font-size:20px;color:var(--purple);font-weight:800;margin-bottom:15px;display:flex;align-items:center;gap:8px;}
-.categories{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:20px;}
-.category{background:white;padding:12px 5px;border-radius:14px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:6px;color:#333;font-size:12px;transition:0.3s;font-weight:600; box-shadow:0 2px 6px #0001;}
+
+.categories-wrapper {
+    position: sticky;
+    top: 70px; /* ليبقى تحت الهيدر */
+    z-index: 40;
+    background: rgba(248, 249, 250, 0.95);
+    backdrop-filter: blur(5px);
+    padding: 10px 5%;
+    margin: 0 -5% 15px -5%;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 4px 6px -6px #0003;
+    overflow-x: auto; /* للسماح بالتمرير الأفقي إذا زادت الأقسام */
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+.categories-wrapper::-webkit-scrollbar { display: none; }
+
+.categories{display:flex;gap:12px;}
+.category{background:white;padding:12px 5px;border-radius:14px;text-align:center;border:1px solid #eee;display:flex;flex-direction:column;align-items:center;gap:6px;color:#333;font-size:12px;transition:0.3s;font-weight:600; box-shadow:0 2px 6px #0001; min-width: 75px;}
 .category span{font-size:28px;}
+.category:hover { transform: translateY(-3px); box-shadow:0 6px 12px #0002; }
 .category.active{border-color:var(--purple);background:var(--purple-light);color:var(--purple);font-weight:bold;transform: translateY(-3px);box-shadow:0 6px 12px #6410a522;}
 
-/* ==== المنتجات ==== */
-.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;}
+/* ألوان مختلفة لكل قسم */
+.category:nth-child(1).active { background: #e3f2fd; color: #1976d2; border-color: #1976d2; }
+.category:nth-child(2).active { background: #e8f5e9; color: #2e7d32; border-color: #2e7d32; }
+.category:nth-child(3).active { background: #fff3e0; color: #e65100; border-color: #e65100; }
+.category:nth-child(4).active { background: #fce4ec; color: #c2185b; border-color: #c2185b; }
+.category:nth-child(5).active { background: #f3e5f5; color: #7b1fa2; border-color: #7b1fa2; }
+.category:nth-child(6).active { background: #e0f7fa; color: #00838f; border-color: #00838f; }
+.category:nth-child(7).active { background: #fff8e1; color: #f57f17; border-color: #f57f17; }
+.category:nth-child(8).active { background: #ffebee; color: #d32f2f; border-color: #d32f2f; }
+
+/* ==== المنتجات (تحسينات بصرية) ==== */
+.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px; transition: opacity 0.3s ease;}
 .product{background:white;border-radius:15px;overflow:hidden;border:1px solid #eee;position:relative;display:flex;flex-direction:column;transition:0.3s; box-shadow:0 3px 8px #0001;}
-.product:hover{box-shadow:0 8px 20px rgba(0,0,0,0.12); transform: translateY(-4px);}
+.product:hover{box-shadow:0 8px 20px rgba(0,0,0,0.15); transform: translateY(-5px);}
 .img-wrap{width:100%;height:180px;background:#f9f9f9;position:relative;overflow:hidden; display:flex; align-items:center; justify-content:center;}
 .img-wrap img{width:100%;height:100%;object-fit:contain;padding:15px;transition:transform .3s;}
-.product:hover .img-wrap img{transform:scale(1.08);}
+.product:hover .img-wrap img{transform:scale(1.1);}
 .p-info{padding:12px;display:flex;flex-direction:column;flex:1;}
 .p-title{font-size:14px;margin-bottom:8px;line-height:1.4;height:40px;overflow:hidden;font-weight:700;color:#222;}
 .p-rating{font-size:12px;color:var(--text-muted);margin-bottom:8px; display:flex; align-items:center; gap:4px;}
@@ -83,27 +119,29 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 /* ==== الأزرار ==== */
 .p-actions{display:flex;gap:8px;margin-top:10px;}
 .p-buy{background:var(--jumia-orange);color:white;flex:1;padding:12px 6px;border-radius:10px;text-align:center;font-size:14px;font-weight:700;transition:0.2s;display:flex;justify-content:center;align-items:center;gap:5px;}
-.p-buy:hover{background:#e07b1a;}
+.p-buy:hover{background:#e07b1a; transform: scale(1.02);}
 .p-add{background:var(--dark);color:white;width:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:24px;transition:0.2s;}
 .p-add:hover{background:var(--purple);}
 .p-share{background:#eee;color:#555;width:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:0.2s;}
 .fav-btn{position:absolute;top:10px;right:10px;background:white;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px #0002;font-size:22px;z-index:2;transition:0.2s; cursor:pointer; border: 1px solid #eee;}
-.fav-btn.active{color:var(--danger); border-color: #ffcccc;}
+.fav-btn.active{color:var(--danger); border-color: #ffcccc; transform: scale(1.1);}
 
 /* ==== الشريط السفلي ==== */
 .mobile{position:fixed;bottom:0;left:0;right:0;background:white;display:flex;justify-content:space-around;padding:12px;box-shadow:0 -3px 15px #0002;z-index:100;}
 .mobile button{background:none;color:var(--text-muted);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:4px;transition:0.2s;font-weight:600; cursor:pointer;}
-.mobile button.active, .mobile button:hover{color:var(--purple);}
+.mobile button.active, .mobile button:hover{color:var(--purple); transform: translateY(-2px);}
 .mobile span{font-size:26px;}
 
 /* ==== زر الواتساب العائم ==== */
 .whatsapp-float{position:fixed;bottom:90px;left:20px;background:var(--whatsapp);color:white;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 6px 15px #25d36688;z-index:99;transition:0.3s;}
-.whatsapp-float:hover{transform:scale(1.1);}
+.whatsapp-float:hover{transform:scale(1.1) rotate(10deg);}
 
 /* ==== النوافذ المنبثقة ==== */
 .modal{display:none;position:fixed;inset:0;background:#0009;z-index:200;align-items:center;justify-content:center;padding:20px; backdrop-filter: blur(3px);}
 .modal.active{display:flex; animation: fadeIn 0.3s;}
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
 .modal-box{background:white;width:100%;max-width:420px;border-radius:18px;padding:25px;max-height:85vh;overflow-y:auto; position:relative; animation: slideUp 0.3s;}
+@keyframes slideUp { from{transform:translateY(30px);opacity:0;} to{transform:translateY(0);opacity:1;} }
 .cart-row{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #eee;font-size:15px;align-items:center;gap:12px;}
 .cart-row img{width:70px;height:70px;object-fit:contain;border-radius:10px;background:#f9f9f9;border:1px solid #eee;padding: 6px;}
 .close{background:#eee;padding:8px 16px;border-radius:8px;float:left;font-weight:bold;color:#555;font-size:15px; cursor:pointer; transition: 0.2s;}
@@ -114,12 +152,12 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
 .toast{background:var(--dark);color:white;padding:15px 20px;border-radius:10px;font-size:15px;font-weight:600;display:flex;align-items:center;gap:10px;box-shadow:0 6px 15px rgba(0,0,0,0.2);animation: slideDown 0.3s forwards;}
 .toast.success{background:#2e7d32;}
 .toast.error{background:var(--danger);}
+@keyframes slideDown { from{transform:translateY(-20px);opacity:0;} to{transform:translateY(0);opacity:1;} }
 
 /* ==== تحسينات للشاشات الصغيرة ==== */
 @media (max-width: 360px) {
     .products{grid-template-columns:1fr;}
     .img-wrap{height:200px;}
-    .categories{grid-template-columns:repeat(4,1fr);}
 }
 </style>
 </head>
@@ -131,7 +169,7 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
   <div class="logo">TREND <span>LINK</span></div>
   <div class="head-actions">
     <button onclick="showModal('favModal')">♡ <span id="favCount">0</span></button>
-    <button onclick="showModal('cartModal')">🛒 <span id="cartCount">0</span></button>
+    <button id="cartBtn" onclick="showModal('cartModal')">🛒 <span id="cartCount">0</span></button>
     <a href="https://jforce.jumia.com.eg/login" target="_blank" class="account">حسابي</a>
   </div>
 </header>
@@ -151,12 +189,13 @@ header{background:var(--dark);color:white;padding:15px 5%;display:flex;justify-c
   <div class="slider-dots" id="dots"></div>
 </div>
 
-<!-- قسم الأقسام -->
-<section class="section" id="categories">
-  <div class="heading">🛍️ تسوق حسب القسم</div>
+<!-- قسم الأقسام الجديد (شريط ثابت) -->
+<section class="categories-wrapper" id="categories">
   <div class="categories">
     <button class="category active" onclick="filterCategory('الكل', this)"><span>🛍️</span><b>الكل</b></button>
+    <button class="category" onclick="filterCategory('موبايلات', this)"><span>📱</span><b>موبايلات</b></button>
     <button class="category" onclick="filterCategory('سيارات', this)"><span>🚗</span><b>سيارات</b></button>
+    <button class="category" onclick="filterCategory('المنوعات', this)"><span>🎁</span><b>المنوعات</b></button>
     <button class="category" onclick="filterCategory('إكسسوارات', this)"><span>💍</span><b>إكسسوارات</b></button>
     <button class="category" onclick="filterCategory('أطفال', this)"><span>🧸</span><b>أطفال</b></button>
     <button class="category" onclick="filterCategory('أجهزة منزلية', this)"><span>📺</span><b>منزلية</b></button>
@@ -260,9 +299,12 @@ sliderEl.addEventListener("touchend", e => {
 }, {passive: true});
 
 // ==========================================
-// 🛒 قاعدة بيانات المنتجات (تم دمج كل الروابط والأقسام من صورك)
+// 🛒 قاعدة بيانات المنتجات (تمت إضافة المنوعات وتحديث الأسعار)
 // ==========================================
 const products = [
+  // قسم موبايلات
+  { id:12, name:"هواتف سامسونج جيدة - المتجر الرسمي", category:"موبايلات", price:"2500.00", oldPrice:"3000.00", discount:"-16%", rating:"4.6", reviews:"210", img:"https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=80", link:"https://jmia.io/YOOSxKN" },
+
   // قسم السيارات
   { id:1, name:"مجموعات مراوح التبريد الكهربائية", category:"سيارات", price:"35.00", oldPrice:"70.00", discount:"-50%", rating:"4.2", reviews:"45", img:"https://images.unsplash.com/photo-1600661653561-629509216228?w=400&q=80", link:"https://jmia.io/i514mdp" },
   { id:2, name:"مثبتات مصابيح أمامية للسيارات", category:"سيارات", price:"45.00", oldPrice:"100.00", discount:"-55%", rating:"4.6", reviews:"88", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/oXxXPoD" },
@@ -283,12 +325,14 @@ const products = [
   { id:9, name:"ملابس الكبار - المتجر الرسمي", category:"ملابس", price:"150.00", oldPrice:"300.00", discount:"-50%", rating:"4.4", reviews:"77", img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=80", link:"https://jmia.io/yE7BwtA" },
   { id:10, name:"ملابس أنيقة - المتجر الرسمي", category:"ملابس", price:"200.00", oldPrice:"350.00", discount:"-43%", rating:"4.3", reviews:"60", img:"https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&q=80", link:"https://jmia.io/Wjn1LxP" },
   
-  // عروض عامة
-  { id:11, name:"تخفيضات اليوم السريعة", category:"الكل", price:"90.00", oldPrice:"150.00", discount:"-40%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=400&q=80", link:"https://jmia.io/rVhHsRf" }
+  // 🌟 قسم المنوعات الجديد (تمت إضافة منتجات له)
+  { id:13, name:"تخفيضات اليوم السريعة - منوعات", category:"المنوعات", price:"90.00", oldPrice:"150.00", discount:"-40%", rating:"4.0", reviews:"50", img:"https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:14, name:"عروض بيع بالتجزئة - تشكيلة متنوعة", category:"المنوعات", price:"85.00", oldPrice:"170.00", discount:"-50%", rating:"4.2", reviews:"65", img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=80", link:"https://jmia.io/rVhHsRf" },
+  { id:15, name:"هدايا وأفكار جديدة للمنزل", category:"المنوعات", price:"110.00", oldPrice:"200.00", discount:"-45%", rating:"4.5", reviews:"120", img:"https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=400&q=80", link:"https://jmia.io/dLWHs16" }
 ];
 
 // ==========================================
-// ⚙️ كود التشغيل الأساسي
+// ⚙️ كود التشغيل الأساسي وتأثيرات الانتقال
 // ==========================================
 let cart = JSON.parse(localStorage.getItem("cart")) || [];
 let favs = JSON.parse(localStorage.getItem("favs")) || [];
@@ -313,7 +357,7 @@ function render() {
   grid.innerHTML = filtered.map(p => {
     const isFav = favs.includes(p.id);
     return `
-    <div class="product">
+    <div class="product" style="animation: fadeIn 0.5s ease forwards;">
       <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${p.id})">${isFav ? '♥' : '♡'}</button>
       <div class="img-wrap">
         <div class="loader">⏳ جاري التحميل...</div>
@@ -339,6 +383,28 @@ function render() {
   updateCounts();
 }
 
+// دالة تصفية الأقسام مع تأثير الانتقال الناعم (Page Transition)
+function filterCategory(cat, btn) {
+  currentCategory = cat;
+  document.querySelectorAll('.category').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  
+  const grid = document.getElementById("grid");
+  grid.style.opacity = 0; // إخفاء المنتجات القديمة
+  
+  setTimeout(() => {
+      render(); // تحديث المنتجات
+      grid.style.opacity = 1; // إظهار المنتجات الجديدة
+  }, 200); // تأخير بسيط جداً لإعطاء إحساس بتحميل صفحة جديدة
+}
+
+function searchProducts(val) { 
+    searchQuery = val; 
+    const grid = document.getElementById("grid");
+    grid.style.opacity = 0;
+    setTimeout(() => { render(); grid.style.opacity = 1; }, 150);
+}
+
 function shareProduct(name, link) {
   if (navigator.share) {
     navigator.share({ title: 'TREND LINK - عرض رائع!', text: 'شوف المنتج ده: ' + name + ' - عليه خصم كبير!', url: link }).catch(console.error);
@@ -347,26 +413,35 @@ function shareProduct(name, link) {
   }
 }
 
-function filterCategory(cat, btn) {
-  currentCategory = cat;
-  document.querySelectorAll('.category').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-
-function searchProducts(val) { searchQuery = val; render(); }
-
+// تأثير النبض عند إضافة منتج للسلة
 function addToCart(id) {
   if (!cart.includes(id)) {
-    cart.push(id); saveData(); showToast("تمت إضافة المنتج إلى السلة بنجاح!");
+    cart.push(id); saveData(); 
+    showToast("تمت إضافة المنتج إلى السلة بنجاح!");
+    
+    // كود إضافة تأثير النبض لأيقونة السلة
+    const cartBtn = document.getElementById("cartBtn");
+    cartBtn.classList.add("pulse");
+    setTimeout(() => cartBtn.classList.remove("pulse"), 400);
+    
   } else { showToast("هذا المنتج موجود بالفعل في السلة!", "error"); }
 }
+
 function removeFromCart(id) { cart = cart.filter(c => c !== id); saveData(); renderCart(); showToast("تم حذف المنتج من السلة", "error"); }
+
 function toggleFav(id) {
   if (favs.includes(id)) { favs = favs.filter(f => f !== id); showToast("تم إزالة المنتج من المفضلة", "error"); }
-  else { favs.push(id); showToast("تم إضافة المنتج للمفضلة ❤️"); }
+  else { 
+      favs.push(id); 
+      showToast("تم إضافة المنتج للمفضلة ❤️"); 
+      // تأثير النبض للمفضلة
+      const favBtn = document.querySelector('.head-actions button:first-child');
+      favBtn.classList.add("pulse");
+      setTimeout(() => favBtn.classList.remove("pulse"), 400);
+  }
   saveData(); render();
 }
+
 function saveData() { localStorage.setItem("cart", JSON.stringify(cart)); localStorage.setItem("favs", JSON.stringify(favs)); updateCounts(); }
 function updateCounts() { document.getElementById("cartCount").innerText = cart.length; document.getElementById("favCount").innerText = favs.length; }
 function showModal(id) { if (id === 'cartModal') renderCart(); if (id === 'favModal') renderFavs(); document.getElementById(id).classList.add('active'); }
