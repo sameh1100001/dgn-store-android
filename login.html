@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - DGN STORE</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f9; text-align: center; padding-top: 50px; }
+        .login-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 350px; margin: auto; }
+        input { width: 90%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; text-align: center; }
+        button { width: 100%; padding: 12px; background-color: #5a189a; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; }
+        button:hover { background-color: #3c096c; }
+    </style>
+</head>
+<body>
+
+    <div class="login-box">
+        <h2>أهلاً بك في DGN STORE</h2>
+        <p>برجاء إدخال رقم الموبايل للدخول</p>
+        <input type="tel" id="phoneInput" placeholder="01xxxxxxxxx" required>
+        <button onclick="login()">دخول</button>
+    </div>
+
+    <script>
+        // رابط جوجل سكريبت (سيبه زي ما هو لو لسه معملتهوش)
+        const scriptURL = 'ضع_الرابط_هنا';
+
+        // رقم الموبايل بتاعك (الأدمن)
+        const adminPhone = "01158004119"; 
+
+        function login() {
+            let phone = document.getElementById("phoneInput").value;
+
+            // التأكد إن الرقم 11 رقم
+            if (phone.length < 11) {
+                alert("برجاء إدخال رقم صحيح (11 رقم)");
+                return;
+            }
+
+            // حفظ الرقم في المتصفح فوراً
+            localStorage.setItem("userPhone", phone);
+
+            // محاولة إرسال الرقم لجوجل شيتس (لو الرابط متحط)
+            if (scriptURL !== 'ضع_الرابط_هنا') {
+                let formData = new FormData();
+                formData.append('phone', phone);
+                fetch(scriptURL, { method: 'POST', body: formData })
+                .catch(error => console.log('Error saving to sheet:', error));
+            }
+            
+            // التوجيه حسب الرقم
+            if (phone === adminPhone) {
+                alert("أهلاً بك يا مدير المتجر!");
+                window.location.href = "admin.html"; // أو خليها index.html لو مش عامل صفحة أدمن
+            } else {
+                alert("تم تسجيل الدخول بنجاح!");
+                window.location.href = "index.html"; // صفحة المتجر
+            }
+        }
+    </script>
+</body>
+</html>
