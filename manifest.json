@@ -1,21 +1,24 @@
 {
-  "name": "DGN STORE",
-  "short_name": "DGN",
+  "name": "DGN STORE - متجر دي جي إن",
+  "short_name": "DGN STORE",
   "description": "منصة التسوق الذكية",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#4b0082",
   "theme_color": "#4b0082",
+  "orientation": "portrait",
   "icons": [
     {
-      "src": "https://via.placeholder.com/192x192/4b0082/ffffff?text=DGN",
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
-      "src": "https://via.placeholder.com/512x512/4b0082/ffffff?text=DGN",
+      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
