@@ -3,64 +3,236 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - DGN STORE</title>
+    <title>DGN STORE - متجرك الذكي</title>
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- 🔒 كود الحماية المعدل -->
+    <script>
+        // بنستنى لحد ما الصفحة تحمل خالص عشان نمنع اللوب
+        window.onload = function() {
+            let userPhone = localStorage.getItem("userPhone");
+            // لو مفيش رقم محفوظ، نوديه لصفحة الدخول
+            if (!userPhone || userPhone === "null" || userPhone === "") {
+                window.location.replace("login.html");
+            }
+        };
+    </script>
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-        body { font-family: 'Cairo', sans-serif; background-color: #f4f4f9; text-align: center; padding-top: 50px; margin: 0;}
-        .login-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 350px; margin: auto; }
-        h2 { color: #4b0082; }
-        input { width: 90%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; text-align: center; outline: none;}
-        input:focus { border-color: #4b0082; }
-        button { width: 100%; padding: 12px; background-color: #4b0082; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; }
-        button:hover { background-color: #3c096c; }
+        :root { --primary: #4b0082; --secondary: #f68b1e; --bg: #f4f4f9; --text: #333; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* الهيدر */
+        header { background: linear-gradient(135deg, var(--primary), #6a1b9a); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 24px; font-weight: 900; }
+        .logo span { color: var(--secondary); }
+        
+        .search-container { padding: 15px 20px; background: var(--primary); }
+        .search-container input { width: 100%; padding: 12px 20px; border-radius: 30px; border: none; outline: none; font-size: 16px; }
+
+        /* البنر */
+        .banner { margin: 20px; border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .banner img { width: 100%; display: block; }
+        .banner-text { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
+
+        /* الأقسام */
+        .categories { display: flex; gap: 10px; padding: 0 20px 20px 20px; overflow-x: auto; scrollbar-width: none; }
+        .categories::-webkit-scrollbar { display: none; }
+        .cat-btn { padding: 10px 20px; border-radius: 30px; background: white; border: 2px solid #ddd; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* المنتجات */
+        .section-title { padding: 20px; font-size: 24px; font-weight: 900; color: var(--primary); }
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 0 20px; }
+        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
+        .product-image { position: relative; padding-top: 100%; }
+        .product-image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        .store-badge { position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 4px 8px; border-radius: 10px; font-size: 11px; }
+        .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
+        .product-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+        .price-row { margin-bottom: 10px; }
+        .current-price { font-size: 16px; font-weight: 900; color: var(--primary); }
+        .btn-buy { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 10px; font-weight: bold; font-size: 14px; border: none; width: 100%; cursor: pointer; margin-top: 5px;}
+        .btn-buy.orange { background: var(--secondary); }
+
+        /* الشريط السفلي */
+        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; }
+        .nav-item { display: flex; flex-direction: column; align-items: center; color: #777; font-size: 12px; font-weight: bold; cursor: pointer; }
+        .nav-item.active { color: var(--primary); }
+        .nav-item span { font-size: 20px; margin-bottom: 2px; }
+
+        /* النوافذ المنبثقة */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; position: relative; }
+        .close-btn { position: absolute; top: 10px; left: 10px; font-size: 24px; cursor: pointer; color: #999; background: none; border: none; }
     </style>
 </head>
 <body>
 
-    <div class="login-box">
-        <h2>أهلاً بك في DGN STORE</h2>
-        <p>برجاء إدخال رقم الموبايل للدخول</p>
-        <input type="tel" id="phoneInput" placeholder="01xxxxxxxxx" required>
-        <button onclick="login()">دخول</button>
+    <header>
+        <div class="logo">DGN <span>STORE</span></div>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
+    </div>
+
+    <div class="banner">
+        <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&h=400&fit=crop" alt="عروض حصرية">
+        <div class="banner-text">
+            <h2>عروض حصرية</h2>
+            <p>أقوى الخصومات</p>
+        </div>
+    </div>
+
+    <!-- أزرار التصنيفات -->
+    <div class="categories">
+        <button class="cat-btn active" onclick="filterCategory('all', event)">الكل</button>
+        <button class="cat-btn" onclick="filterCategory('offers', event)">عروض</button>
+        <button class="cat-btn" onclick="filterCategory('appliances', event)">أجهزة منزلية</button>
+        <button class="cat-btn" onclick="filterCategory('cars', event)">سيارات</button>
+        <button class="cat-btn" onclick="filterCategory('clothing', event)">ملابس</button>
+        <button class="cat-btn" onclick="filterCategory('toys', event)">ألعاب</button>
+        <button class="cat-btn" onclick="filterCategory('accessories', event)">إكسسوارات</button>
+        <button class="cat-btn" onclick="filterCategory('mobiles', event)">موبايلات</button>
+    </div>
+
+    <div class="section-title">🔥 المنتجات والعروض</div>
+    <div class="products-grid" id="productGrid"></div>
+
+    <!-- الشريط السفلي -->
+    <div class="bottom-nav">
+        <div class="nav-item active"><span>🏠</span> الرئيسية</div>
+        <div class="nav-item" onclick="openCart()"><span>🛒</span> السلة <span id="cartCount">(0)</span></div>
+        <div class="nav-item" onclick="openAccount()"><span>👤</span> حسابي</div>
+    </div>
+
+    <!-- نافذة السلة -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:15px;">🛒 سلة المشتريات</h2>
+            <div id="cartItems" style="text-align: right; margin-bottom: 15px;"></div>
+            <p style="font-weight: bold; color: var(--primary);">الإجمالي: <span id="cartTotal">0</span> ج.م</p>
+        </div>
+    </div>
+
+    <!-- نافذة الحساب -->
+    <div id="accountModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeModal('accountModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:15px;">👤 حسابك</h2>
+            <p style="font-weight:bold;">مرحباً بك في متجرنا!</p>
+            
+            <div style="background:#f0f0f0; padding:15px; border-radius:10px; margin-top:15px; text-align:right;">
+                <p>💼 <b>الحالة:</b> مسوق معتمد</p>
+                <p>💳 <b>أرباحك:</b> تظهر في لوحة JForce</p>
+            </div>
+            
+            <!-- زرار لوحة التحكم (مخفي افتراضياً وميظهرش غير للأدمن) -->
+            <a id="adminBtn" href="https://jforce.jumia.com.eg" target="_blank" style="display:none; margin-top:15px; background:var(--primary); color:white; padding:10px; border-radius:10px; text-align:center; font-weight:bold;">اذهب للوحة التحكم</a>
+            
+            <!-- زرار تسجيل الخروج -->
+            <button onclick="logout()" style="display:block; width:100%; margin-top:15px; background:#dc3545; color:white; padding:10px; border-radius:10px; border:none; cursor:pointer; font-weight:bold; font-family:'Cairo';">تسجيل الخروج</button>
+        </div>
     </div>
 
     <script>
-        // ⚠️ حط هنا رابط الـ Web App بتاعك من Google Apps Script (لو مش عايز تربطه، سيبه زي ما هو)
-        const scriptURL = 'ضع_الرابط_هنا'; 
+        let cart = [];
+        
+        const products = [
+            { id: 1, name: "تخفيضات اليوم السريعة", category: "offers", price: 0, img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&h=400&fit=crop", link: "https://jmia.io/rVhHsRf", store: "Jumia" },
+            { id: 2, name: "الأجهزة المنزلية الصغيرة والكبيرة", category: "appliances", price: 0, img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&h=400&fit=crop", link: "https://jmia.io/dLWHs16", store: "Jumia" },
+            { id: 3, name: "ألعاب سفن وغواصات يتم التحكم فيها عن بعد", category: "toys", price: 0, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop", link: "https://jmia.io/ZTHNmYF", store: "Jumia" },
+            { id: 4, name: "منظمات الإكسسوارات", category: "accessories", price: 0, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=400&fit=crop", link: "https://jmia.io/BU5ZEpR", store: "Jumia" },
+            { id: 5, name: "عروض السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Jumia" },
+            { id: 6, name: "إكسسوارات السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=400&h=400&fit=crop", link: "https://jmia.io/5RpMKps", store: "Jumia" },
+            { id: 7, name: "مثبتات مصابيح السيارات الأمامية", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400&h=400&fit=crop", link: "https://jmia.io/oXxXPoD", store: "Jumia" },
+            { id: 8, name: "عروض بيع بالتجزئة - علاقات ملابس أطفال", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400&h=400&fit=crop", link: "https://jmia.io/uTpT0NW", store: "Jumia" },
+            { id: 9, name: "ملابس الكبار - المتجر الرسمي", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=400&fit=crop", link: "https://jmia.io/yE7BwtA", store: "Jumia" },
+            { id: 10, name: "هواتف سامسونج جيدة - المتجر الرسمي", category: "mobiles", price: 0, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", link: "https://jmia.io/YOOSxKN", store: "Jumia" },
+            { id: 11, name: "ملابس أنيقة - المتجر الرسمي", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop", link: "https://jmia.io/Wjn1LxP", store: "Jumia" },
+            { id: 12, name: "مراوح التبريد الكهربائية للسيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", link: "https://jmia.io/i514mdp", store: "Jumia" }
+        ];
 
-        function login() {
-            // بنشيل أي مسافات من الرقم
-            let phone = document.getElementById("phoneInput").value.trim(); 
-
-            // التأكد إن الرقم 11 رقم بالظبط
-            if (phone.length !== 11) {
-                alert("برجاء إدخال رقم صحيح (11 رقم بالظبط)");
-                return;
-            }
-
-            // حفظ الرقم في المتصفح
-            localStorage.setItem("userPhone", phone);
-
-            // إرسال الرقم لجوجل شيتس لو الرابط موجود
-            if (scriptURL !== 'ضع_الرابط_هنا') {
-                let formData = new FormData();
-                formData.append('phone', phone);
-                
-                fetch(scriptURL, { 
-                    method: 'POST', 
-                    body: formData,
-                    mode: 'no-cors' 
-                })
-                .then(() => console.log('تم إرسال الرقم بنجاح'))
-                .catch(error => console.log('Error:', error));
-            }
-            
-            // رسالة النجاح والتوجيه
-            alert("تم تسجيل الدخول بنجاح!");
-            
-            // السطر ده أفضل من href عشان يمنع مشاكل الرجوع للخلف
-            window.location.replace("index.html"); 
+        function displayProducts(items) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            items.forEach(p => {
+                grid.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <span class="store-badge">${p.store}</span>
+                            <img src="${p.img}" alt="${p.name}">
+                        </div>
+                        <div class="product-info">
+                            <h3>${p.name}</h3>
+                            <div class="price-row">
+                                <span class="current-price">${p.price > 0 ? p.price + ' ج.م' : 'تصفح العرض'}</span>
+                            </div>
+                            <button class="btn-buy" onclick="addToCart(${p.id})">أضف للسلة</button>
+                            <a href="${p.link}" target="_blank" class="btn-buy orange">شاهد المنتج</a>
+                        </div>
+                    </div>
+                `;
+            });
         }
+
+        function filterCategory(category, event) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+            if (category === 'all') displayProducts(products);
+            else displayProducts(products.filter(p => p.category === category));
+        }
+
+        function filterProducts() {
+            const q = document.getElementById('searchInput').value.toLowerCase();
+            displayProducts(products.filter(p => p.name.toLowerCase().includes(q)));
+        }
+
+        function addToCart(id) {
+            const p = products.find(prod => prod.id === id);
+            window.open(p.link, '_blank');
+        }
+
+        function openCart() {
+            const modal = document.getElementById('cartModal');
+            const items = document.getElementById('cartItems');
+            const total = document.getElementById('cartTotal');
+            modal.style.display = 'flex';
+            items.innerHTML = '<p style="font-size:14px; color:#666;">يمكنك تصفح المنتجات والشراء مباشرة من خلال متجر Jumia عبر زر "شاهد المنتج".</p>';
+            total.innerText = '0';
+        }
+
+        // فتح نافذة الحساب مع فحص إذا كان المستخدم هو الأدمن
+        function openAccount() {
+            document.getElementById('accountModal').style.display = 'flex';
+            
+            let savedPhone = localStorage.getItem("userPhone");
+            let adminPhone = "01158004119"; // 🔴 رقمك هنا
+            
+            if (savedPhone === adminPhone) {
+                document.getElementById('adminBtn').style.display = 'block';
+            } else {
+                document.getElementById('adminBtn').style.display = 'none';
+            }
+        }
+
+        // دالة تسجيل الخروج
+        function logout() {
+            localStorage.removeItem("userPhone");
+            window.location.replace("login.html");
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        // عرض المنتجات عند تحميل الصفحة
+        displayProducts(products);
     </script>
 </body>
 </html>
