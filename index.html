@@ -5,19 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DGN STORE - متجرك الذكي</title>
     <link rel="manifest" href="manifest.json">
-    
-    <!-- 🔒 كود الحماية المعدل -->
-    <script>
-        // بنستنى لحد ما الصفحة تحمل خالص عشان نمنع اللوب
-        window.onload = function() {
-            let userPhone = localStorage.getItem("userPhone");
-            // لو مفيش رقم محفوظ، نوديه لصفحة الدخول
-            if (!userPhone || userPhone === "null" || userPhone === "") {
-                window.location.replace("login.html");
-            }
-        };
-    </script>
-
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
         :root { --primary: #4b0082; --secondary: #f68b1e; --bg: #f4f4f9; --text: #333; }
@@ -39,9 +26,8 @@
         .banner-text { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
 
         /* الأقسام */
-        .categories { display: flex; gap: 10px; padding: 0 20px 20px 20px; overflow-x: auto; scrollbar-width: none; }
-        .categories::-webkit-scrollbar { display: none; }
-        .cat-btn { padding: 10px 20px; border-radius: 30px; background: white; border: 2px solid #ddd; font-weight: bold; cursor: pointer; white-space: nowrap; }
+        .categories { display: flex; gap: 10px; padding: 0 20px 20px 20px; overflow-x: auto; }
+        .cat-btn { padding: 10px 20px; border-radius: 30px; background: white; border: 2px solid #ddd; font-weight: bold; cursor: pointer; }
         .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
         /* المنتجات */
@@ -52,7 +38,7 @@
         .product-image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
         .store-badge { position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 4px 8px; border-radius: 10px; font-size: 11px; }
         .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-        .product-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; line-height: 1.4; }
+        .product-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
         .price-row { margin-bottom: 10px; }
         .current-price { font-size: 16px; font-weight: 900; color: var(--primary); }
         .btn-buy { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 10px; font-weight: bold; font-size: 14px; border: none; width: 100%; cursor: pointer; margin-top: 5px;}
@@ -81,22 +67,17 @@
     </div>
 
     <div class="banner">
-        <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&h=400&fit=crop" alt="عروض حصرية">
+        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=400&fit=crop" alt="عروض السيارات">
         <div class="banner-text">
-            <h2>عروض حصرية</h2>
+            <h2>عروض السيارات</h2>
             <p>أقوى الخصومات</p>
         </div>
     </div>
 
-    <!-- أزرار التصنيفات -->
     <div class="categories">
         <button class="cat-btn active" onclick="filterCategory('all', event)">الكل</button>
-        <button class="cat-btn" onclick="filterCategory('offers', event)">عروض</button>
-        <button class="cat-btn" onclick="filterCategory('appliances', event)">أجهزة منزلية</button>
-        <button class="cat-btn" onclick="filterCategory('cars', event)">سيارات</button>
-        <button class="cat-btn" onclick="filterCategory('clothing', event)">ملابس</button>
-        <button class="cat-btn" onclick="filterCategory('toys', event)">ألعاب</button>
-        <button class="cat-btn" onclick="filterCategory('accessories', event)">إكسسوارات</button>
+        <button class="cat-btn" onclick="filterCategory('cars', event)">السيارات</button>
+        <button class="cat-btn" onclick="filterCategory('watches', event)">ساعات</button>
         <button class="cat-btn" onclick="filterCategory('mobiles', event)">موبايلات</button>
     </div>
 
@@ -125,37 +106,22 @@
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('accountModal')">×</button>
             <h2 style="color:var(--primary); margin-bottom:15px;">👤 حسابك</h2>
-            <p style="font-weight:bold;">مرحباً بك في متجرنا!</p>
-            
+            <p style="font-weight:bold;">مرحباً سامح سيد!</p>
             <div style="background:#f0f0f0; padding:15px; border-radius:10px; margin-top:15px; text-align:right;">
-                <p>💼 <b>الحالة:</b> مسوق معتمد</p>
+                <p>💼 <b>الحالة:</b> تاجر معتمد</p>
                 <p>💳 <b>أرباحك:</b> تظهر في لوحة JForce</p>
             </div>
-            
-            <!-- زرار لوحة التحكم (مخفي افتراضياً وميظهرش غير للأدمن) -->
-            <a id="adminBtn" href="https://jforce.jumia.com.eg" target="_blank" style="display:none; margin-top:15px; background:var(--primary); color:white; padding:10px; border-radius:10px; text-align:center; font-weight:bold;">اذهب للوحة التحكم</a>
-            
-            <!-- زرار تسجيل الخروج -->
-            <button onclick="logout()" style="display:block; width:100%; margin-top:15px; background:#dc3545; color:white; padding:10px; border-radius:10px; border:none; cursor:pointer; font-weight:bold; font-family:'Cairo';">تسجيل الخروج</button>
+            <a href="https://jforce.jumia.com.eg" target="_blank" style="display:block; margin-top:15px; background:var(--primary); color:white; padding:10px; border-radius:10px; text-align:center;">اذهب للوحة التحكم</a>
         </div>
     </div>
 
     <script>
         let cart = [];
-        
         const products = [
-            { id: 1, name: "تخفيضات اليوم السريعة", category: "offers", price: 0, img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=400&h=400&fit=crop", link: "https://jmia.io/rVhHsRf", store: "Jumia" },
-            { id: 2, name: "الأجهزة المنزلية الصغيرة والكبيرة", category: "appliances", price: 0, img: "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=400&h=400&fit=crop", link: "https://jmia.io/dLWHs16", store: "Jumia" },
-            { id: 3, name: "ألعاب سفن وغواصات يتم التحكم فيها عن بعد", category: "toys", price: 0, img: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=400&h=400&fit=crop", link: "https://jmia.io/ZTHNmYF", store: "Jumia" },
-            { id: 4, name: "منظمات الإكسسوارات", category: "accessories", price: 0, img: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400&h=400&fit=crop", link: "https://jmia.io/BU5ZEpR", store: "Jumia" },
-            { id: 5, name: "عروض السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Jumia" },
-            { id: 6, name: "إكسسوارات السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=400&h=400&fit=crop", link: "https://jmia.io/5RpMKps", store: "Jumia" },
-            { id: 7, name: "مثبتات مصابيح السيارات الأمامية", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1502877338535-766e1452684a?w=400&h=400&fit=crop", link: "https://jmia.io/oXxXPoD", store: "Jumia" },
-            { id: 8, name: "عروض بيع بالتجزئة - علاقات ملابس أطفال", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=400&h=400&fit=crop", link: "https://jmia.io/uTpT0NW", store: "Jumia" },
-            { id: 9, name: "ملابس الكبار - المتجر الرسمي", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=400&h=400&fit=crop", link: "https://jmia.io/yE7BwtA", store: "Jumia" },
-            { id: 10, name: "هواتف سامسونج جيدة - المتجر الرسمي", category: "mobiles", price: 0, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", link: "https://jmia.io/YOOSxKN", store: "Jumia" },
-            { id: 11, name: "ملابس أنيقة - المتجر الرسمي", category: "clothing", price: 0, img: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop", link: "https://jmia.io/Wjn1LxP", store: "Jumia" },
-            { id: 12, name: "مراوح التبريد الكهربائية للسيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop", link: "https://jmia.io/i514mdp", store: "Jumia" }
+            { id: 1, name: "تصفح كل عروض السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Jumia" },
+            { id: 2, name: "ساعة أبل واتش سيريس 9", category: "watches", price: 18000, img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 3, name: "موبايل سامسونج جالاكسي A56", category: "mobiles", price: 6999, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
+            { id: 4, name: "ساعة ذكية متعددة المزايا", category: "watches", price: 799, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "AliExpress" }
         ];
 
         function displayProducts(items) {
@@ -171,7 +137,7 @@
                         <div class="product-info">
                             <h3>${p.name}</h3>
                             <div class="price-row">
-                                <span class="current-price">${p.price > 0 ? p.price + ' ج.م' : 'تصفح العرض'}</span>
+                                <span class="current-price">${p.price > 0 ? p.price + ' ج.م' : 'عروض مميزة'}</span>
                             </div>
                             <button class="btn-buy" onclick="addToCart(${p.id})">أضف للسلة</button>
                             <a href="${p.link}" target="_blank" class="btn-buy orange">شاهد المنتج</a>
@@ -195,7 +161,9 @@
 
         function addToCart(id) {
             const p = products.find(prod => prod.id === id);
-            window.open(p.link, '_blank');
+            cart.push(p);
+            document.getElementById('cartCount').innerText = `(${cart.length})`;
+            alert('تمت الإضافة للسلة!');
         }
 
         function openCart() {
@@ -203,35 +171,18 @@
             const items = document.getElementById('cartItems');
             const total = document.getElementById('cartTotal');
             modal.style.display = 'flex';
-            items.innerHTML = '<p style="font-size:14px; color:#666;">يمكنك تصفح المنتجات والشراء مباشرة من خلال متجر Jumia عبر زر "شاهد المنتج".</p>';
-            total.innerText = '0';
+            items.innerHTML = cart.length === 0 ? '<p>السلة فارغة</p>' : cart.map((item, i) => `<div>${i+1}. ${item.name} - ${item.price} ج.م</div>`).join('');
+            total.innerText = cart.reduce((sum, item) => sum + item.price, 0);
         }
 
-        // فتح نافذة الحساب مع فحص إذا كان المستخدم هو الأدمن
         function openAccount() {
             document.getElementById('accountModal').style.display = 'flex';
-            
-            let savedPhone = localStorage.getItem("userPhone");
-            let adminPhone = "01158004119"; // 🔴 رقمك هنا
-            
-            if (savedPhone === adminPhone) {
-                document.getElementById('adminBtn').style.display = 'block';
-            } else {
-                document.getElementById('adminBtn').style.display = 'none';
-            }
-        }
-
-        // دالة تسجيل الخروج
-        function logout() {
-            localStorage.removeItem("userPhone");
-            window.location.replace("login.html");
         }
 
         function closeModal(id) {
             document.getElementById(id).style.display = 'none';
         }
 
-        // عرض المنتجات عند تحميل الصفحة
         displayProducts(products);
     </script>
 </body>
