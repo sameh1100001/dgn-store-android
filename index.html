@@ -1,189 +1,364 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGN STORE - متجرك الذكي</title>
-    <link rel="manifest" href="manifest.json">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-        :root { --primary: #4b0082; --secondary: #f68b1e; --bg: #f4f4f9; --text: #333; }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 80px; }
-        a { text-decoration: none; color: inherit; }
-        
-        /* الهيدر */
-        header { background: linear-gradient(135deg, var(--primary), #6a1b9a); color: white; padding: 15px 20px; position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
-        .logo { font-size: 24px; font-weight: 900; }
-        .logo span { color: var(--secondary); }
-        
-        .search-container { padding: 15px 20px; background: var(--primary); }
-        .search-container input { width: 100%; padding: 12px 20px; border-radius: 30px; border: none; outline: none; font-size: 16px; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4b0082">
+<title>DGN STORE - أفضل الأسعار</title>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-        /* البنر */
-        .banner { margin: 20px; border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
-        .banner img { width: 100%; display: block; }
-        .banner-text { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
-
-        /* الأقسام */
-        .categories { display: flex; gap: 10px; padding: 0 20px 20px 20px; overflow-x: auto; }
-        .cat-btn { padding: 10px 20px; border-radius: 30px; background: white; border: 2px solid #ddd; font-weight: bold; cursor: pointer; }
-        .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
-
-        /* المنتجات */
-        .section-title { padding: 20px; font-size: 24px; font-weight: 900; color: var(--primary); }
-        .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 0 20px; }
-        .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
-        .product-image { position: relative; padding-top: 100%; }
-        .product-image img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
-        .store-badge { position: absolute; top: 10px; right: 10px; background: var(--secondary); color: white; padding: 4px 8px; border-radius: 10px; font-size: 11px; }
-        .product-info { padding: 12px; display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; }
-        .product-info h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
-        .price-row { margin-bottom: 10px; }
-        .current-price { font-size: 16px; font-weight: 900; color: var(--primary); }
-        .btn-buy { display: block; text-align: center; background: var(--primary); color: white; padding: 10px; border-radius: 10px; font-weight: bold; font-size: 14px; border: none; width: 100%; cursor: pointer; margin-top: 5px;}
-        .btn-buy.orange { background: var(--secondary); }
-
-        /* الشريط السفلي */
-        .bottom-nav { position: fixed; bottom: 0; left: 0; width: 100%; background: white; display: flex; justify-content: space-around; padding: 10px 0; box-shadow: 0 -2px 10px rgba(0,0,0,0.1); z-index: 100; }
-        .nav-item { display: flex; flex-direction: column; align-items: center; color: #777; font-size: 12px; font-weight: bold; cursor: pointer; }
-        .nav-item.active { color: var(--primary); }
-        .nav-item span { font-size: 20px; margin-bottom: 2px; }
-
-        /* النوافذ المنبثقة */
-        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 1000; justify-content: center; align-items: center; }
-        .modal-content { background: white; padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; position: relative; }
-        .close-btn { position: absolute; top: 10px; left: 10px; font-size: 24px; cursor: pointer; color: #999; background: none; border: none; }
-    </style>
+<style>
+:root {
+ --primary:#4b0082;
+ --secondary:#f68b1e;
+ --bg:#f4f4f9;
+ --text:#292333;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,sans-serif}
+body{background:var(--bg);color:var(--text);padding-bottom:85px}
+button,input{font-family:inherit}
+a{text-decoration:none;color:inherit}
+header{
+ background:linear-gradient(120deg,#31005e,#6a1b9a);
+ color:white;padding:15px 18px;
+ display:flex;align-items:center;justify-content:space-between;
+ position:sticky;top:0;z-index:100;
+}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:#ffad35}
+.header-small{font-size:11px;color:#eee}
+.search-container{background:var(--primary);padding:12px 15px}
+.search-container input{
+ width:100%;border:0;border-radius:30px;
+ padding:13px 18px;font-size:15px;outline:none
+}
+.banner{
+ margin:15px;border-radius:18px;overflow:hidden;
+ height:190px;position:relative;background:#25103b
+}
+.banner img{width:100%;height:100%;object-fit:cover;opacity:.68}
+.banner-text{
+ position:absolute;right:20px;top:50%;
+ transform:translateY(-50%);color:white
+}
+.banner-text h2{font-size:25px;font-weight:900}
+.banner-text p{font-size:14px}
+.banner-text a{
+ display:inline-block;background:var(--secondary);
+ padding:7px 18px;border-radius:20px;margin-top:8px;font-weight:bold
+}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;margin:15px
+}
+.feature{
+ background:white;padding:12px 5px;border-radius:12px;
+ text-align:center;font-size:12px;font-weight:bold
+}
+.feature b{display:block;font-size:22px}
+.categories{
+ display:flex;gap:8px;overflow-x:auto;padding:8px 15px 15px;
+ scrollbar-width:none
+}
+.cat-btn{
+ white-space:nowrap;border:1px solid #ddd;background:white;
+ padding:9px 16px;border-radius:25px;font-weight:bold;
+ cursor:pointer
+}
+.cat-btn.active{background:var(--primary);color:white;border-color:var(--primary)}
+.section-title{
+ padding:17px 15px 12px;font-size:20px;
+ font-weight:900;color:var(--primary)
+}
+.products-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px;padding:0 12px
+}
+.product-card{
+ background:white;border-radius:15px;overflow:hidden;
+ box-shadow:0 3px 12px #0000000c;
+ display:flex;flex-direction:column;min-width:0
+}
+.product-image{height:155px;position:relative;background:#eee}
+.product-image img{width:100%;height:100%;object-fit:cover}
+.store-badge{
+ position:absolute;top:8px;right:8px;
+ background:var(--secondary);color:white;
+ padding:3px 9px;border-radius:10px;font-size:10px
+}
+.discount{
+ position:absolute;top:8px;left:8px;
+ background:#e53935;color:white;
+ padding:3px 7px;border-radius:8px;font-size:10px
+}
+.product-info{
+ padding:10px;display:flex;flex-direction:column;flex:1
+}
+.product-info h3{font-size:13px;line-height:1.8;min-height:45px}
+.price{color:var(--primary);font-size:17px;font-weight:900;margin-top:5px}
+.old-price{font-size:11px;color:#999;text-decoration:line-through}
+.price-note{font-size:9px;color:#888;margin:2px 0 8px}
+.btn{
+ display:block;text-align:center;border:0;border-radius:9px;
+ padding:8px 5px;font-size:12px;font-weight:bold;
+ cursor:pointer;margin-top:5px
+}
+.btn-buy{background:var(--primary);color:white}
+.btn-orange{background:var(--secondary);color:white}
+.empty{text-align:center;padding:35px;color:#777;grid-column:1/-1}
+.bottom-nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:white;display:flex;justify-content:space-around;
+ padding:9px 0;box-shadow:0 -3px 15px #0002;z-index:200
+}
+.nav-item{
+ display:flex;flex-direction:column;align-items:center;
+ color:#777;font-size:11px;font-weight:bold;cursor:pointer
+}
+.nav-item span{font-size:21px}
+.nav-item.active{color:var(--primary)}
+.modal{
+ display:none;position:fixed;inset:0;background:#0009;
+ z-index:1000;align-items:center;justify-content:center;padding:15px
+}
+.modal-content{
+ background:white;width:100%;max-width:420px;
+ border-radius:18px;padding:22px;max-height:85vh;overflow:auto;
+ position:relative
+}
+.close-btn{
+ position:absolute;left:15px;top:8px;
+ border:0;background:none;font-size:28px;color:#777;cursor:pointer
+}
+.cart-line{
+ display:flex;justify-content:space-between;gap:8px;
+ padding:10px 0;border-bottom:1px solid #eee;font-size:12px
+}
+.remove-btn{color:red;border:0;background:none;cursor:pointer}
+.footer{
+ margin:25px 15px 15px;padding:20px;background:white;
+ text-align:center;border-radius:15px;font-size:12px;color:#666
+}
+.footer strong{color:var(--primary)}
+@media(min-width:650px){
+ .products-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding:0 20px}
+ .product-image{height:190px}
+ .banner{height:260px}
+}
+</style>
 </head>
+
 <body>
 
-    <header>
-        <div class="logo">DGN <span>STORE</span></div>
-    </header>
+<header>
+ <div>
+  <div class="logo">DGN <span>STORE</span></div>
+  <div class="header-small">كل اللي بتدور عليه في مكان واحد</div>
+ </div>
+ <div>🛍️</div>
+</header>
 
-    <div class="search-container">
-        <input type="text" id="searchInput" placeholder="ابحث عن منتج..." onkeyup="filterProducts()">
-    </div>
+<div class="search-container">
+ <input id="searchInput" placeholder="🔍 ابحث عن منتج أو قسم..." oninput="renderProducts()">
+</div>
 
-    <div class="banner">
-        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=800&h=400&fit=crop" alt="عروض السيارات">
-        <div class="banner-text">
-            <h2>عروض السيارات</h2>
-            <p>أقوى الخصومات</p>
-        </div>
-    </div>
+<div class="banner">
+ <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&auto=format&fit=crop" alt="عروض السيارات">
+ <div class="banner-text">
+  <h2>عروض لا تفوتك 🔥</h2>
+  <p>اختيارات مميزة وأسعار منافسة</p>
+  <a href="#products">اكتشف المنتجات</a>
+ </div>
+</div>
 
-    <div class="categories">
-        <button class="cat-btn active" onclick="filterCategory('all', event)">الكل</button>
-        <button class="cat-btn" onclick="filterCategory('cars', event)">السيارات</button>
-        <button class="cat-btn" onclick="filterCategory('watches', event)">ساعات</button>
-        <button class="cat-btn" onclick="filterCategory('mobiles', event)">موبايلات</button>
-    </div>
+<div class="features">
+ <div class="feature"><b>🚚</b>الشراء من المتجر الأصلي</div>
+ <div class="feature"><b>💰</b>عروض وأسعار متنوعة</div>
+ <div class="feature"><b>🎁</b>منتجات لكل أفراد الأسرة</div>
+</div>
 
-    <div class="section-title">🔥 المنتجات والعروض</div>
-    <div class="products-grid" id="productGrid"></div>
+<div class="section-title">🛒 تسوق حسب القسم</div>
+<div class="categories" id="categories">
+ <button class="cat-btn active" onclick="chooseCategory('all',this)">الكل</button>
+ <button class="cat-btn" onclick="chooseCategory('mobiles',this)">📱 الموبايلات</button>
+ <button class="cat-btn" onclick="chooseCategory('cars',this)">🚘 السيارات</button>
+ <button class="cat-btn" onclick="chooseCategory('watches',this)">⌚ الساعات</button>
+ <button class="cat-btn" onclick="chooseCategory('men',this)">👔 رجالي</button>
+ <button class="cat-btn" onclick="chooseCategory('women',this)">👛 حريمي</button>
+ <button class="cat-btn" onclick="chooseCategory('gaming',this)">🎮 ألعاب</button>
+ <button class="cat-btn" onclick="chooseCategory('electronics',this)">🎧 إلكترونيات</button>
+</div>
 
-    <!-- الشريط السفلي -->
-    <div class="bottom-nav">
-        <div class="nav-item active"><span>🏠</span> الرئيسية</div>
-        <div class="nav-item" onclick="openCart()"><span>🛒</span> السلة <span id="cartCount">(0)</span></div>
-        <div class="nav-item" onclick="openAccount()"><span>👤</span> حسابي</div>
-    </div>
+<div class="section-title" id="products">🔥 أحدث المنتجات والعروض</div>
+<div class="products-grid" id="productGrid"></div>
 
-    <!-- نافذة السلة -->
-    <div id="cartModal" class="modal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('cartModal')">×</button>
-            <h2 style="color:var(--primary); margin-bottom:15px;">🛒 سلة المشتريات</h2>
-            <div id="cartItems" style="text-align: right; margin-bottom: 15px;"></div>
-            <p style="font-weight: bold; color: var(--primary);">الإجمالي: <span id="cartTotal">0</span> ج.م</p>
-        </div>
-    </div>
+<div class="footer">
+ <strong>DGN STORE</strong>
+ <p>متجرك الذكي لاكتشاف المنتجات والعروض</p>
+ <p>الشراء والدفع يتمان من خلال موقع البائع الأصلي.</p>
+ <p>الأسعار استرشادية وقد تتغير حسب البائع والتوافر.</p>
+ <p>بعض روابط المنتجات روابط تسويقية وقد نحصل على عمولة عند الشراء.</p>
+</div>
 
-    <!-- نافذة الحساب -->
-    <div id="accountModal" class="modal">
-        <div class="modal-content">
-            <button class="close-btn" onclick="closeModal('accountModal')">×</button>
-            <h2 style="color:var(--primary); margin-bottom:15px;">👤 حسابك</h2>
-            <p style="font-weight:bold;">مرحباً سامح سيد!</p>
-            <div style="background:#f0f0f0; padding:15px; border-radius:10px; margin-top:15px; text-align:right;">
-                <p>💼 <b>الحالة:</b> تاجر معتمد</p>
-                <p>💳 <b>أرباحك:</b> تظهر في لوحة JForce</p>
-            </div>
-            <a href="https://jforce.jumia.com.eg" target="_blank" style="display:block; margin-top:15px; background:var(--primary); color:white; padding:10px; border-radius:10px; text-align:center;">اذهب للوحة التحكم</a>
-        </div>
-    </div>
+<div class="bottom-nav">
+ <div class="nav-item active" onclick="window.scrollTo({top:0,behavior:'smooth'})"><span>🏠</span>الرئيسية</div>
+ <div class="nav-item" onclick="openCart()"><span>🛒</span>السلة <small id="cartCount">0</small></div>
+ <div class="nav-item" onclick="openAccount()"><span>👤</span>حسابي</div>
+</div>
 
-    <script>
-        let cart = [];
-        const products = [
-            { id: 1, name: "تصفح كل عروض السيارات", category: "cars", price: 0, img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Jumia" },
-            { id: 2, name: "ساعة أبل واتش سيريس 9", category: "watches", price: 18000, img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
-            { id: 3, name: "موبايل سامسونج جالاكسي A56", category: "mobiles", price: 6999, img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "Amazon" },
-            { id: 4, name: "ساعة ذكية متعددة المزايا", category: "watches", price: 799, img: "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=400&h=400&fit=crop", link: "https://jmia.io/zf8TPL4", store: "AliExpress" }
-        ];
+<div class="modal" id="cartModal">
+ <div class="modal-content">
+  <button class="close-btn" onclick="closeModal('cartModal')">×</button>
+  <h2 style="color:#4b0082;margin-bottom:15px">🛒 سلة المنتجات</h2>
+  <div id="cartItems"></div>
+  <hr style="margin:15px 0">
+  <b>الإجمالي الاسترشادي: <span id="cartTotal">0</span> جنيه</b>
+  <p style="font-size:11px;color:#777;margin-top:12px">السلة للمعاينة فقط. لإتمام الشراء اضغط على شاهد المنتج.</p>
+ </div>
+</div>
 
-        function displayProducts(items) {
-            const grid = document.getElementById('productGrid');
-            grid.innerHTML = '';
-            items.forEach(p => {
-                grid.innerHTML += `
-                    <div class="product-card">
-                        <div class="product-image">
-                            <span class="store-badge">${p.store}</span>
-                            <img src="${p.img}" alt="${p.name}">
-                        </div>
-                        <div class="product-info">
-                            <h3>${p.name}</h3>
-                            <div class="price-row">
-                                <span class="current-price">${p.price > 0 ? p.price + ' ج.م' : 'عروض مميزة'}</span>
-                            </div>
-                            <button class="btn-buy" onclick="addToCart(${p.id})">أضف للسلة</button>
-                            <a href="${p.link}" target="_blank" class="btn-buy orange">شاهد المنتج</a>
-                        </div>
-                    </div>
-                `;
-            });
-        }
+<div class="modal" id="accountModal">
+ <div class="modal-content">
+  <button class="close-btn" onclick="closeModal('accountModal')">×</button>
+  <h2 style="color:#4b0082">👤 أهلاً بك في DGN STORE</h2>
+  <p style="margin-top:15px">تصفح العروض واختر المنتجات المناسبة لك.</p>
+  <a href="https://jforce.jumia.com.eg" target="_blank" rel="noopener" class="btn btn-buy">لوحة تحكم جوميا JForce</a>
+ </div>
+</div>
 
-        function filterCategory(category, event) {
-            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
-            if(event) event.target.classList.add('active');
-            if (category === 'all') displayProducts(products);
-            else displayProducts(products.filter(p => p.category === category));
-        }
+<script>
+const affiliateLinks = [
+ "https://jmia.io/zf8TPL4",
+ "https://jmia.io/BU5ZEp",
+ "https://jmia.io/ZTHNmYF",
+ "https://jmia.io/dLWHs16",
+ "https://jmia.io/j4AT6eL",
+ "https://jmia.io/kvi4K62",
+ "https://jmia.io/v9WUavR",
+ "https://jmia.io/chdaAT4",
+ "https://jmia.io/cljC7rf"
+];
 
-        function filterProducts() {
-            const q = document.getElementById('searchInput').value.toLowerCase();
-            displayProducts(products.filter(p => p.name.toLowerCase().includes(q)));
-        }
+const products = [
+{id:1,name:"كابل شحن Type-C سريع",category:"mobiles",price:89,old:199,img:"https://images.unsplash.com/photo-1583394838336-acd977736f90?w=500",link:0,store:"Jumia"},
+{id:2,name:"باور بانك 10000mAh",category:"mobiles",price:534,old:750,img:"https://images.unsplash.com/photo-1609592806596-b43badae8c9b?w=500",link:1,store:"Jumia"},
+{id:3,name:"سماعة بلوتوث لاسلكية",category:"electronics",price:266,old:650,img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500",link:2,store:"Jumia"},
+{id:4,name:"شاحن سريع 67W",category:"mobiles",price:320,old:600,img:"https://images.unsplash.com/photo-1591290619762-c588b3f1c2a1?w=500",link:3,store:"Jumia"},
+{id:5,name:"حامل موبايل للسيارة",category:"cars",price:349,old:999,img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500",link:4,store:"Jumia"},
+{id:6,name:"ساعة ذكية رياضية",category:"watches",price:1049,old:2100,img:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500",link:5,store:"Jumia"},
+{id:7,name:"جهاز FM بلوتوث للسيارة",category:"cars",price:284,old:568,img:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=500",link:6,store:"Jumia"},
+{id:8,name:"سماعة رأس لاسلكية",category:"electronics",price:2000,old:4999,img:"https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500",link:7,store:"Jumia"},
+{id:9,name:"حامل موبايل مكتبي",category:"mobiles",price:126,old:253,img:"https://images.unsplash.com/photo-1586953208448-b95a79798f07?w=500",link:8,store:"Jumia"},
+{id:10,name:"ساعة ذكية للرجال",category:"watches",price:1189,old:1499,img:"https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=500",link:5,store:"Jumia"},
+{id:11,name:"شاحن سيارة USB مزدوج",category:"cars",price:550,old:700,img:"https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=500",link:4,store:"Jumia"},
+{id:12,name:"سماعات أذن رياضية",category:"electronics",price:450,old:700,img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500",link:2,store:"Jumia"},
+{id:13,name:"جراب موبايل أنيق",category:"mobiles",price:170,old:250,img:"https://images.unsplash.com/photo-1603313011101-320f26a4f6f6?w=500",link:3,store:"Jumia"},
+{id:14,name:"كابل شحن متعدد الاستخدام",category:"mobiles",price:141,old:283,img:"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500",link:1,store:"Jumia"},
+{id:15,name:"حامل مغناطيسي للسيارة",category:"cars",price:800,old:1000,img:"https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=500",link:6,store:"Jumia"},
+{id:16,name:"ساعة ذكية نسائية",category:"watches",price:899,old:1200,img:"https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=500",link:5,store:"Jumia"},
+{id:17,name:"محفظة رجالي جلد",category:"men",price:350,old:550,img:"https://images.unsplash.com/photo-1627123424574-724758594e93?w=500",link:7,store:"Jumia"},
+{id:18,name:"نظارة شمسية رجالي",category:"men",price:299,old:450,img:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500",link:8,store:"Jumia"},
+{id:19,name:"شنطة يد حريمي",category:"women",price:650,old:950,img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=500",link:1,store:"Jumia"},
+{id:20,name:"ساعة أنيقة حريمي",category:"women",price:750,old:1100,img:"https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=500",link:2,store:"Jumia"},
+{id:21,name:"سوار وإكسسوار نسائي",category:"women",price:199,old:350,img:"https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=500",link:3,store:"Jumia"},
+{id:22,name:"محفظة رجالي عملية",category:"men",price:280,old:420,img:"https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500",link:4,store:"Jumia"},
+{id:23,name:"يد تحكم ألعاب لاسلكية",category:"gaming",price:1250,old:1700,img:"https://images.unsplash.com/photo-1592840496694-26d035b52b48?w=500",link:5,store:"Jumia"},
+{id:24,name:"سماعة ألعاب Gaming",category:"gaming",price:950,old:1400,img:"https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=500",link:6,store:"Jumia"},
+{id:25,name:"إضاءة RGB للألعاب",category:"gaming",price:450,old:650,img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500",link:7,store:"Jumia"},
+{id:26,name:"قاعدة شحن يد تحكم",category:"gaming",price:399,old:600,img:"https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500",link:8,store:"Jumia"},
+{id:27,name:"كاميرا ويب للكمبيوتر",category:"electronics",price:550,old:800,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",link:0,store:"Jumia"},
+{id:28,name:"كيبورد وماوس لاسلكي",category:"electronics",price:419,old:550,img:"https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500",link:1,store:"Jumia"},
+{id:29,name:"حامل سماعات مكتبي",category:"gaming",price:350,old:500,img:"https://images.unsplash.com/photo-1599669454699-248893623440?w=500",link:2,store:"Jumia"},
+{id:30,name:"حامل موبايل قابل للتعديل",category:"mobiles",price:199,old:300,img:"https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=500",link:3,store:"Jumia"}
+];
 
-        function addToCart(id) {
-            const p = products.find(prod => prod.id === id);
-            cart.push(p);
-            document.getElementById('cartCount').innerText = `(${cart.length})`;
-            alert('تمت الإضافة للسلة!');
-        }
+let cart=[];
+let activeCategory="all";
 
-        function openCart() {
-            const modal = document.getElementById('cartModal');
-            const items = document.getElementById('cartItems');
-            const total = document.getElementById('cartTotal');
-            modal.style.display = 'flex';
-            items.innerHTML = cart.length === 0 ? '<p>السلة فارغة</p>' : cart.map((item, i) => `<div>${i+1}. ${item.name} - ${item.price} ج.م</div>`).join('');
-            total.innerText = cart.reduce((sum, item) => sum + item.price, 0);
-        }
+function renderProducts(){
+ const q=document.getElementById("searchInput").value.trim().toLowerCase();
+ const list=products.filter(p=>
+  (activeCategory==="all"||p.category===activeCategory)&&
+  p.name.toLowerCase().includes(q)
+ );
+ const grid=document.getElementById("productGrid");
+ if(!list.length){
+  grid.innerHTML='<div class="empty">لا توجد منتجات مطابقة للبحث 🔍</div>';
+  return;
+ }
+ grid.innerHTML=list.map(p=>`
+ <div class="product-card">
+  <div class="product-image">
+   <span class="store-badge">${p.store}</span>
+   <span class="discount">عرض</span>
+   <img src="${p.img}" alt="${p.name}" loading="lazy"
+    onerror="this.src='https://placehold.co/400x400?text=DGN+STORE'">
+  </div>
+  <div class="product-info">
+   <h3>${p.name}</h3>
+   <div class="price">${p.price.toLocaleString("en-US")} ج.م</div>
+   <div class="old-price">${p.old.toLocaleString("en-US")} ج.م</div>
+   <div class="price-note">سعر استرشادي - تحقق من السعر عند البائع</div>
+   <button class="btn btn-buy" onclick="addToCart(${p.id})">🛒 أضف للسلة</button>
+   <a class="btn btn-orange" href="${affiliateLinks[p.link]}" target="_blank" rel="noopener noreferrer">شاهد العرض ←</a>
+  </div>
+ </div>`).join("");
+}
 
-        function openAccount() {
-            document.getElementById('accountModal').style.display = 'flex';
-        }
+function chooseCategory(category,btn){
+ activeCategory=category;
+ document.querySelectorAll(".cat-btn").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderProducts();
+}
 
-        function closeModal(id) {
-            document.getElementById(id).style.display = 'none';
-        }
+function addToCart(id){
+ const p=products.find(x=>x.id===id);
+ cart.push(p);
+ updateCart();
+ alert("تمت إضافة المنتج للسلة 🛒");
+}
 
-        displayProducts(products);
-    </script>
+function updateCart(){
+ document.getElementById("cartCount").textContent=cart.length;
+}
+
+function openCart(){
+ const modal=document.getElementById("cartModal");
+ const items=document.getElementById("cartItems");
+ items.innerHTML=cart.length?cart.map((p,i)=>`
+ <div class="cart-line">
+  <span>${p.name}<br><b>${p.price} ج.م</b></span>
+  <button class="remove-btn" onclick="removeCart(${i})">حذف ✖</button>
+ </div>`).join(""):"<p>السلة فارغة حالياً</p>";
+ document.getElementById("cartTotal").textContent=
+ cart.reduce((s,p)=>s+p.price,0).toLocaleString("en-US");
+ modal.style.display="flex";
+}
+
+function removeCart(index){
+ cart.splice(index,1);
+ updateCart();
+ openCart();
+}
+
+function openAccount(){
+ document.getElementById("accountModal").style.display="flex";
+}
+
+function closeModal(id){
+ document.getElementById(id).style.display="none";
+}
+
+document.querySelectorAll(".modal").forEach(m=>{
+ m.addEventListener("click",e=>{
+  if(e.target===m)m.style.display="none";
+ });
+});
+
+renderProducts();
+</script>
 </body>
 </html>
