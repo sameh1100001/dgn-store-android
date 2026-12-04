@@ -29,18 +29,19 @@
         const scriptURL = 'ضع_الرابط_هنا'; 
 
         function login() {
-            let phone = document.getElementById("phoneInput").value;
+            // بنشيل أي مسافات من الرقم
+            let phone = document.getElementById("phoneInput").value.trim(); 
 
-            // التأكد إن الرقم 11 رقم
-            if (phone.length < 11) {
-                alert("برجاء إدخال رقم صحيح (11 رقم)");
+            // التأكد إن الرقم 11 رقم بالظبط
+            if (phone.length !== 11) {
+                alert("برجاء إدخال رقم صحيح (11 رقم بالظبط)");
                 return;
             }
 
             // حفظ الرقم في المتصفح
             localStorage.setItem("userPhone", phone);
 
-            // إرسال الرقم لجوجل شيتس
+            // إرسال الرقم لجوجل شيتس لو الرابط موجود
             if (scriptURL !== 'ضع_الرابط_هنا') {
                 let formData = new FormData();
                 formData.append('phone', phone);
@@ -54,9 +55,11 @@
                 .catch(error => console.log('Error:', error));
             }
             
-            // التوجيه لصفحة المتجر
+            // رسالة النجاح والتوجيه
             alert("تم تسجيل الدخول بنجاح!");
-            window.location.href = "index.html"; 
+            
+            // السطر ده أفضل من href عشان يمنع مشاكل الرجوع للخلف
+            window.location.replace("index.html"); 
         }
     </script>
 </body>
