@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGN STORE - التطبيق الذكي المتكامل</title>
+    <title>DGN STORE - المتجر التفاعلي والألعاب</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 
         :root {
             --primary: #4b0082;
-            --primary-dark: #320057;
+            --primary-dark: #2c004f;
             --secondary: #f68b1e;
             --bg: #f4f5fa;
             --card: #ffffff;
@@ -37,7 +37,7 @@
             background: rgba(255,255,255,0.16); color: #fff; font-size: 22px; font-weight: 900;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
-        .logo { font-size: 20px; font-weight: 900; cursor: pointer; letter-spacing: 0.3px; }
+        .logo { font-size: 20px; font-weight: 900; cursor: pointer; }
         .logo span { color: var(--secondary); }
 
         .header-left { display: flex; align-items: center; gap: 8px; }
@@ -51,7 +51,7 @@
         }
         .coins-badge span { color: #ffd700; }
 
-        /* القائمة الجانبية للثلاث نقط */
+        /* القائمة الجانبية */
         .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 800; }
         .side-drawer {
             position: fixed; top: 0; right: -290px; width: 280px; height: 100%;
@@ -84,6 +84,35 @@
             padding: 9px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
         }
 
+        /* لقطة "العب الآن" البارزة */
+        .play-spot {
+            margin: 14px 16px 6px;
+            background: linear-gradient(135deg, #2c004f, var(--primary), #7e22ce);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 16px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(75, 0, 130, 0.25);
+        }
+        .play-spot-text h3 { font-size: 17px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
+        .play-spot-text p { font-size: 12px; color: #f3e8ff; line-height: 1.4; }
+        .play-now-btn {
+            background: linear-gradient(135deg, var(--secondary), #ffae42);
+            color: #fff; border: none; border-radius: 16px;
+            padding: 11px 16px; font-size: 13px; font-weight: 900;
+            cursor: pointer; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(246, 139, 30, 0.45);
+            animation: pulsePlay 1.8s infinite;
+        }
+        @keyframes pulsePlay {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
         /* الصفحات */
         .page { display: none; animation: fadeUp 0.22s ease; }
         .page.active { display: block; }
@@ -102,15 +131,15 @@
         }
 
         /* شريط العروض السريعة */
-        .quick-strip-wrap { padding: 14px 16px 4px; }
+        .quick-strip-wrap { padding: 12px 16px 4px; }
         .section-head {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 8px 16px 12px; font-size: 18px; font-weight: 900; color: var(--primary);
+            padding: 10px 16px 10px; font-size: 18px; font-weight: 900; color: var(--primary);
         }
         .quick-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
         .quick-card {
             min-width: 132px; background: var(--card); border-radius: 14px; overflow: hidden;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.06); flex-shrink: 0; border: 2px solid transparent;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06); flex-shrink: 0; border: 2px solid transparent; cursor: pointer;
         }
         .quick-card:hover { border-color: var(--secondary); }
         .quick-card img { width: 100%; height: 86px; object-fit: cover; display: block; }
@@ -121,25 +150,25 @@
 
         /* بنر رئيسي */
         .hero-banner {
-            margin: 12px 16px 16px; border-radius: 18px; overflow: hidden; position: relative;
+            margin: 12px 16px 14px; border-radius: 18px; overflow: hidden; position: relative;
             box-shadow: 0 8px 20px rgba(0,0,0,0.12);
         }
-        .hero-banner img { width: 100%; height: 185px; object-fit: cover; display: block; }
+        .hero-banner img { width: 100%; height: 180px; object-fit: cover; display: block; }
         .hero-overlay {
             position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.2), rgba(35,0,65,0.78));
             display: flex; flex-direction: column; justify-content: center; padding: 0 20px; color: #fff;
         }
-        .hero-overlay h2 { font-size: 21px; font-weight: 900; margin-bottom: 4px; }
-        .hero-overlay p { font-size: 13px; color: #ffe58f; margin-bottom: 10px; }
+        .hero-overlay h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+        .hero-overlay p { font-size: 12px; color: #ffe58f; margin-bottom: 8px; }
         .hero-tag {
             align-self: flex-start; background: var(--secondary); color: #fff;
-            padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800;
+            padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 800;
         }
 
         /* أزرار الأقسام */
         .cat-row { display: flex; gap: 8px; padding: 0 16px 14px; overflow-x: auto; }
         .cat-pill {
-            padding: 8px 15px; border-radius: 25px; background: var(--card);
+            padding: 8px 14px; border-radius: 25px; background: var(--card);
             border: 1.5px solid #e0e0ea; font-size: 12px; font-weight: 800;
             color: var(--text); white-space: nowrap; cursor: pointer;
         }
@@ -196,24 +225,59 @@
             text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* لعبة بطاقات المفاجآت */
-        .cards-game-box {
+        /* صناديق الألعاب */
+        .game-panel {
             background: var(--card); margin: 14px 16px; padding: 16px; border-radius: 18px;
             box-shadow: 0 4px 14px rgba(0,0,0,0.06);
         }
-        .cards-game-box h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
-        .cards-game-box p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+        .game-panel h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+        .game-panel p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+        /* سلم وتعبان */
+        .snl-board {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+            background: #f8f5ff; padding: 10px; border-radius: 14px; border: 2px solid #e2d4ff;
+            margin-bottom: 12px;
+        }
+        .snl-cell {
+            aspect-ratio: 1 / 1; border-radius: 10px; background: #fff;
+            border: 1px solid #ddd6fe; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+            position: relative; text-align: center; padding: 2px;
+        }
+        .snl-cell.ladder { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+        .snl-cell.snake { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+        .snl-cell.player-here {
+            background: var(--secondary); color: #fff; border-color: var(--primary);
+            transform: scale(1.04); box-shadow: 0 3px 8px rgba(246,139,30,0.4);
+        }
+        .snl-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .dice-box {
+            background: var(--primary); color: #ffd700; font-weight: 900; font-size: 14px;
+            padding: 8px 14px; border-radius: 12px;
+        }
+
+        /* لعبة الأسئلة */
+        .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .quiz-opt-btn {
+            text-align: right; padding: 10px 14px; border-radius: 12px;
+            border: 1.5px solid #e2e4f0; background: #fafafe; font-size: 13px;
+            font-weight: 700; cursor: pointer; transition: 0.15s;
+        }
+        .quiz-opt-btn:hover { border-color: var(--primary); background: #f3e8ff; }
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+        /* بطاقات المفاجآت */
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .mystery-card {
             background: linear-gradient(135deg, var(--primary), #7e22ce);
-            color: #fff; border-radius: 14px; padding: 20px 8px; text-align: center;
+            color: #fff; border-radius: 14px; padding: 18px 8px; text-align: center;
             font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
-            transition: transform 0.2s;
         }
-        .mystery-card:hover { transform: translateY(-3px); }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
 
-        /* عناصر عائمة منظمة */
+        /* عناصر عائمة */
         .float-btn {
             position: fixed; z-index: 260; cursor: pointer; display: flex;
             flex-direction: column; align-items: center;
@@ -241,7 +305,7 @@
             box-shadow: 0 4px 12px rgba(75, 0, 130, 0.4);
         }
 
-        /* شريط التنقل السفلي (4 أزرار فقط) */
+        /* شريط التنقل السفلي */
         .bottom-bar {
             position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
             display: flex; justify-content: space-around; padding: 9px 0;
@@ -307,12 +371,13 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
-            <h3>أقسام وتخصصات التطبيق</h3>
+            <h3>أقسام وألعاب المتجر</h3>
             <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
 
-        <div class="drawer-group">التنقل الأساسي</div>
+        <div class="drawer-group">التنقل والألعاب</div>
         <div class="drawer-item active" onclick="goPage('home', true)">🏠 الرئيسية والعروض</div>
+        <div class="drawer-item" onclick="goPage('games', true)">🎮 مركز الألعاب (سلم وتعبان + أسئلة)</div>
         <div class="drawer-item" onclick="goPage('wishlist', true)">❤️ المفضلة (<span id="drawerFavCount">0</span>)</div>
 
         <div class="drawer-group">التخصصات والأقسام</div>
@@ -323,7 +388,7 @@
         <div class="drawer-item" onclick="goPage('mobiles', true)">📱 الموبايلات والتقنية</div>
         <div class="drawer-item" onclick="goPage('gallery', true)">🖼️ معرض الصور الإضافية</div>
 
-        <div class="drawer-group">الألعاب والحساب</div>
+        <div class="drawer-group">المكافآت والحساب</div>
         <div class="drawer-item" onclick="toggleDrawer(); openModal('wheelModal')">🎡 عجلة الحظ اليومية</div>
         <div class="drawer-item" onclick="toggleDrawer(); openModal('auctionModal')">⚡ المزاد الحي</div>
         <div class="drawer-item" onclick="toggleDrawer(); openModal('accountModal')">👤 حسابي ومستواي</div>
@@ -337,13 +402,22 @@
 
     <!-- 1. الرئيسية -->
     <main id="page-home" class="page active">
+        <!-- لقطة "العب الآن" البارزة -->
+        <div class="play-spot">
+            <div class="play-spot-text">
+                <h3>🎮 العب الآن واكسب عملات!</h3>
+                <p>سلم وتعبان، تحدي الأسئلة، وبطاقات المفاجآت داخل المتجر</p>
+            </div>
+            <button class="play-now-btn" onclick="goPage('games')">العب الآن ▶</button>
+        </div>
+
         <div class="quick-strip-wrap">
             <div class="section-head" style="padding: 0 0 10px 0;">✨ عروض سريعة مختارة</div>
             <div class="quick-strip" id="quickStrip"></div>
         </div>
 
         <div class="hero-banner">
-            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة عرض البنر')">
+            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10)">
                 <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=400&fit=crop" alt="عروض المتجر">
                 <div class="hero-overlay">
                     <span class="hero-tag">تشكيلة جديدة ومميزة</span>
@@ -355,6 +429,7 @@
 
         <div class="cat-row">
             <button class="cat-pill active" onclick="goPage('home')">الكل</button>
+            <button class="cat-pill" onclick="goPage('games')">🎮 الألعاب</button>
             <button class="cat-pill" onclick="goPage('accessories')">💍 إكسسوارات نسائية</button>
             <button class="cat-pill" onclick="goPage('loungewear')">🌙 أزياء ليلية نسائية</button>
             <button class="cat-pill" onclick="goPage('cars')">🚗 السيارات</button>
@@ -366,9 +441,9 @@
         <div class="section-head">🔥 أحدث المنتجات</div>
         <div class="grid-products" id="homeGrid"></div>
 
-        <!-- لعبة بطاقات المفاجآت -->
-        <div class="cards-game-box">
-            <h3>🃏 لعبة بطاقات المفاجآت اليومية</h3>
+        <!-- بطاقات المفاجآت في الرئيسية -->
+        <div class="game-panel">
+            <h3>🃏 بطاقات المفاجآت اليومية</h3>
             <p>اختر بطاقة واحدة لكسب عملات إضافية ونقاط خبرة (XP):</p>
             <div class="mystery-row" id="mysteryRow">
                 <div class="mystery-card" onclick="pickMysteryCard(0, this)">بطاقة 1<br>🎁</div>
@@ -382,7 +457,36 @@
         <div class="gallery-grid" id="homeGallery"></div>
     </main>
 
-    <!-- 2. صفحة الإكسسوارات النسائية -->
+    <!-- 2. صفحة مركز الألعاب (سلم وتعبان + لعبة الأسئلة) -->
+    <section id="page-games" class="page">
+        <div class="sub-header">
+            <h2>🎮 مركز ألعاب DGN STORE</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>العب سلم وتعبان وجاوب الأسئلة لجمع عملات ونقاط XP بدون الخروج من المتجر.</p>
+        </div>
+
+        <!-- لعبة سلم وتعبان -->
+        <div class="game-panel">
+            <h3>🪜 لعبة سلم وتعبان (من 1 إلى 25)</h3>
+            <p>🪜 السلم يطلعك خطوات للأمام • 🐍 التعبان يرجعك للوراء • الوصول للمربع 25 يكسبك +60 🪙</p>
+            <div class="snl-board" id="snlBoard"></div>
+            <div class="snl-controls">
+                <button class="btn-main" style="width:auto; padding:9px 18px;" onclick="rollSnlDice()">🎲 ارمِ النرد</button>
+                <div class="dice-box" id="snlStatus">المربع: 1 / 25</div>
+            </div>
+        </div>
+
+        <!-- لعبة الأسئلة -->
+        <div class="game-panel">
+            <h3>❓ لعبة الأسئلة الذكية</h3>
+            <p id="quizQuestionText" style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:8px;"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p id="quizFeedback" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:10px; min-height:20px;"></p>
+            <button class="btn-sec" style="margin-top:10px; border:none; cursor:pointer;" onclick="nextQuizQuestion()">سؤال جديد ▶</button>
+        </div>
+    </section>
+
+    <!-- 3. الإكسسوارات النسائية -->
     <section id="page-accessories" class="page">
         <div class="sub-header">
             <h2>💍 قسم الإكسسوارات النسائية</h2>
@@ -392,7 +496,7 @@
         <div class="grid-products" id="accessoriesGrid"></div>
     </section>
 
-    <!-- 3. صفحة الأزياء والملابس الليلية النسائية -->
+    <!-- 4. الأزياء والملابس الليلية النسائية -->
     <section id="page-loungewear" class="page">
         <div class="sub-header">
             <h2>🌙 قسم الأزياء والملابس الليلية النسائية</h2>
@@ -402,7 +506,7 @@
         <div class="grid-products" id="loungewearGrid"></div>
     </section>
 
-    <!-- 4. السيارات -->
+    <!-- 5. السيارات -->
     <section id="page-cars" class="page">
         <div class="sub-header">
             <h2>🚗 قسم السيارات والإكسسوارات</h2>
@@ -412,7 +516,7 @@
         <div class="grid-products" id="carsGrid"></div>
     </section>
 
-    <!-- 5. الساعات -->
+    <!-- 6. الساعات -->
     <section id="page-watches" class="page">
         <div class="sub-header">
             <h2>⌚ قسم الساعات الذكية</h2>
@@ -422,7 +526,7 @@
         <div class="grid-products" id="watchesGrid"></div>
     </section>
 
-    <!-- 6. الموبايلات -->
+    <!-- 7. الموبايلات -->
     <section id="page-mobiles" class="page">
         <div class="sub-header">
             <h2>📱 قسم الموبايلات والتقنية</h2>
@@ -432,7 +536,7 @@
         <div class="grid-products" id="mobilesGrid"></div>
     </section>
 
-    <!-- 7. معرض الصور الإضافية الكامل -->
+    <!-- 8. معرض الصور الإضافية -->
     <section id="page-gallery" class="page">
         <div class="sub-header">
             <h2>🖼️ معرض الصور الإضافية الكامل</h2>
@@ -442,7 +546,7 @@
         <div class="gallery-grid" id="fullGallery"></div>
     </section>
 
-    <!-- 8. صفحة المفضلة -->
+    <!-- 9. صفحة المفضلة -->
     <section id="page-wishlist" class="page">
         <div class="sub-header">
             <h2>❤️ المنتجات المفضلة</h2>
@@ -470,10 +574,10 @@
         <div class="float-tag">الحظ</div>
     </div>
 
-    <!-- الشريط السفلي (4 أزرار فقط) -->
+    <!-- الشريط السفلي -->
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
-        <div class="bar-item" id="nav-wishlist" onclick="goPage('wishlist')"><span>❤️</span><span>المفضلة</span></div>
+        <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>العب الآن</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
         <div class="bar-item" onclick="openModal('accountModal')"><span>👤</span><span>حسابي</span></div>
     </nav>
@@ -539,12 +643,13 @@
         const WHATSAPP_TEXT = encodeURIComponent("أهلاً بك في DGN STORE، أود الاستفسار عن العروض والمنتجات.");
         document.getElementById("wa-float").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
 
-        const STORAGE_KEY = "DGN_STORE_STATE_V1";
+        const STORAGE_KEY = "DGN_STORE_STATE_V2";
 
         const defaultState = {
             coins: 100,
             xp: 0,
             auctionPrice: 1200,
+            snlPos: 1,
             cart: [],
             wishlist: [],
             mysteryPicked: false
@@ -552,6 +657,8 @@
 
         let state = loadState();
         let wheelDeg = 0;
+        let currentQuizIdx = 0;
+        let quizAnswered = false;
 
         function loadState() {
             try {
@@ -590,19 +697,126 @@
             document.getElementById("accFavs").innerText = state.wishlist.length;
         }
 
-        function rewardUser(coinsDelta, xpDelta, reason = "") {
+        function rewardUser(coinsDelta, xpDelta) {
             state.coins = Math.max(0, state.coins + coinsDelta);
             state.xp += xpDelta;
             saveState();
             syncHud();
         }
 
+        /* سلم وتعبان (مربعات 1 إلى 25) */
+        const ladders = { 3: 11, 8: 17, 14: 22 };
+        const snakes = { 12: 5, 19: 9, 24: 13 };
+
+        function renderSnlBoard() {
+            const board = document.getElementById("snlBoard");
+            let html = "";
+            for (let i = 1; i <= 25; i++) {
+                let cls = "snl-cell";
+                let sub = "";
+                if (ladders[i]) { cls += " ladder"; sub = `🪜→${ladders[i]}`; }
+                if (snakes[i]) { cls += " snake"; sub = `🐍→${snakes[i]}`; }
+                if (i === 25) sub = "🏆 فوز";
+                if (state.snlPos === i) cls += " player-here";
+                html += `<div class="${cls}"><span>${i}</span><small>${sub}</small>${state.snlPos === i ? "🧍" : ""}</div>`;
+            }
+            board.innerHTML = html;
+            document.getElementById("snlStatus").innerText = `المربع: ${state.snlPos} / 25`;
+        }
+
+        function rollSnlDice() {
+            const dice = Math.floor(Math.random() * 6) + 1;
+            let nextPos = state.snlPos + dice;
+            let msg = `🎲 رميت ${dice} • `;
+
+            if (nextPos >= 25) {
+                state.snlPos = 1;
+                rewardUser(60, 35);
+                renderSnlBoard();
+                document.getElementById("snlStatus").innerText = `🎉 وصلت للنهاية! +60 🪙 • عدت لـ 1`;
+                return;
+            }
+
+            if (ladders[nextPos]) {
+                msg += `🪜 سلم من ${nextPos} إلى ${ladders[nextPos]}!`;
+                nextPos = ladders[nextPos];
+                rewardUser(15, 10);
+            } else if (snakes[nextPos]) {
+                msg += `🐍 تعبان من ${nextPos} إلى ${snakes[nextPos]}!`;
+                nextPos = snakes[nextPos];
+            } else {
+                msg += `تقدمت إلى ${nextPos}`;
+                rewardUser(5, 5);
+            }
+
+            state.snlPos = nextPos;
+            saveState();
+            renderSnlBoard();
+            document.getElementById("snlStatus").innerText = msg;
+        }
+
+        /* لعبة الأسئلة */
+        const quizBank = [
+            {
+                q: "ما الميزة الأساسية التي تساعدك على حفظ عملاتك وسلتك داخل التطبيق؟",
+                opts: ["الحفظ المحلي (localStorage)", "مسح سجل المتصفح كل ثانية", "إغلاق الصفحة فوراً"],
+                ans: 0
+            },
+            {
+                q: "أي قسم في DGN STORE مخصص للأطقم والأساور والحلي النسائية؟",
+                opts: ["قسم السيارات", "قسم الإكسسوارات النسائية", "المزاد الحي فقط"],
+                ans: 1
+            },
+            {
+                q: "كيف ترفع مستواك وتصل إلى رتبة VIP داخل التطبيق؟",
+                opts: ["بجمع نقاط الخبرة (XP) من الألعاب والتفاعل", "بتقليل رصيد العملات", "بتجاهل المهام والألعاب"],
+                ans: 0
+            },
+            {
+                q: "أين يظهر زر (العب الآن) للوصول السريع إلى سلم وتعبان والأسئلة؟",
+                opts: ["في أعلى الصفحة الرئيسية وفي الشريط السفلي", "مخفي خارج الصفحة", "غير موجود"],
+                ans: 0
+            }
+        ];
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            document.getElementById("quizQuestionText").innerText = `سؤال ${(currentQuizIdx % quizBank.length) + 1}: ${item.q}`;
+            document.getElementById("quizFeedback").innerText = "";
+            document.getElementById("quizOptions").innerHTML = item.opts.map((opt, idx) => `
+                <button class="quiz-opt-btn" onclick="answerQuiz(${idx}, this)">${opt}</button>
+            `).join("");
+        }
+
+        function answerQuiz(idx, btn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            const buttons = document.querySelectorAll(".quiz-opt-btn");
+            if (idx === item.ans) {
+                btn.classList.add("correct");
+                rewardUser(20, 15);
+                document.getElementById("quizFeedback").innerText = "✅ إجابة صحيحة! ربحت +20 🪙 و +15 XP";
+            } else {
+                btn.classList.add("wrong");
+                buttons[item.ans].classList.add("correct");
+                document.getElementById("quizFeedback").innerText = "❌ إجابة غير صحيحة، جرّب السؤال التالي!";
+            }
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx += 1;
+            renderQuizQuestion();
+        }
+
+        /* بيانات المتجر */
         const quickOffers = [
+            { title: "العب الآن", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop", page: "games" },
             { title: "إكسسوارات نسائية", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=200&fit=crop", page: "accessories" },
             { title: "أزياء ليلية نسائية", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=200&fit=crop", page: "loungewear" },
             { title: "عروض السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=300&h=200&fit=crop", page: "cars" },
-            { title: "ساعات ذكية", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=200&fit=crop", page: "watches" },
-            { title: "موبايلات وتقنية", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=200&fit=crop", page: "mobiles" }
+            { title: "ساعات ذكية", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=200&fit=crop", page: "watches" }
         ];
 
         const products = [
@@ -672,9 +886,7 @@
             { title: "سيارة رياضية", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { title: "ساعة ذكية", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { title: "هاتف حديث", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { title: "سماعات صوت", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { title: "إكسسوارات تقنية", img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { title: "عروض مختارة", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" }
+            { title: "سماعات صوت", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" }
         ];
 
         function toggleDrawer() {
@@ -693,9 +905,13 @@
 
             document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
             if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
-            if (pageId === "wishlist") document.getElementById("nav-wishlist")?.classList.add("active");
+            if (pageId === "games") document.getElementById("nav-games")?.classList.add("active");
 
             if (pageId === "wishlist") renderWishlist();
+            if (pageId === "games") {
+                renderSnlBoard();
+                renderQuizQuestion();
+            }
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -703,7 +919,7 @@
             const idx = state.wishlist.indexOf(id);
             if (idx === -1) {
                 state.wishlist.push(id);
-                rewardUser(3, 5, "إضافة للمفضلة");
+                rewardUser(3, 5);
             } else {
                 state.wishlist.splice(idx, 1);
             }
@@ -736,7 +952,7 @@
                             <div>
                                 <div class="prod-price">${p.price > 0 ? p.price + " ج.م" : "عرض خاص"}</div>
                                 <button class="btn-main" onclick="addToCart(${p.id})">أضف للسلة</button>
-                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, 'فتح رابط المنتج')">شاهد العرض</a>
+                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10)">شاهد العرض</a>
                             </div>
                         </div>
                     </article>
@@ -746,7 +962,7 @@
 
         function renderGalleryCards(list) {
             return list.map(g => `
-                <a href="${g.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" onclick="rewardUser(4, 8, 'تصفح صورة إضافية')">
+                <a href="${g.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" onclick="rewardUser(4, 8)">
                     <img src="${g.img}" alt="${g.title}" loading="lazy">
                     <div class="gallery-caption">${g.title}</div>
                 </a>
@@ -798,7 +1014,7 @@
             if (existing) existing.qty += 1;
             else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
 
-            rewardUser(5, 10, "إضافة منتج للسلة");
+            rewardUser(5, 10);
             renderCartModal();
             alert("تمت إضافة المنتج للسلة (+5 🪙 و +10 XP)");
         }
@@ -845,7 +1061,7 @@
                 return;
             }
             state.cart = [];
-            rewardUser(25, 40, "إتمام طلب");
+            rewardUser(25, 40);
             renderCartModal();
             alert("تم تسجيل طلبك وحصلت على +25 عملة و +40 نقطة XP!");
         }
@@ -860,7 +1076,7 @@
             const won = rewards[Math.floor(Math.random() * rewards.length)];
             el.classList.add("opened");
             el.innerHTML = `مبروك!<br>+${won} 🪙`;
-            rewardUser(won, 20, "بطاقة المفاجآت");
+            rewardUser(won, 20);
         }
 
         function openModal(id) {
@@ -880,7 +1096,7 @@
             setTimeout(() => {
                 const prizes = [40, 60, 100, 120];
                 const won = prizes[Math.floor(Math.random() * prizes.length)];
-                rewardUser(won, 25, "عجلة الحظ");
+                rewardUser(won, 25);
                 document.getElementById("wheelStatus").innerText = `🎉 ربحت ${won} عملة ذهبية و +25 XP!`;
                 btn.innerText = "تم الاستخدام";
             }, 3050);
@@ -899,6 +1115,8 @@
         }
 
         renderAllGrids();
+        renderSnlBoard();
+        renderQuizQuestion();
         syncHud();
     </script>
 </body>
