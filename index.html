@@ -9,7 +9,7 @@
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
         :root { --primary: #4b0082; --secondary: #f68b1e; --bg: #f4f4f9; --text: #333; }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        body { background-color: var(--bg); color: var(--text); padding-bottom: 90px; overflow-x: hidden; }
+        body { background-color: var(--bg); color: var(--text); padding-bottom: 100px; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
 
         /* الهيدر */
@@ -70,13 +70,33 @@
         .top-gallery { padding: 15px 20px 5px 20px; }
         .top-gallery-title { font-size: 15px; font-weight: 900; color: var(--primary); margin-bottom: 10px; }
         .gallery-strip { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; }
-        .gallery-card { min-width: 135px; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); flex-shrink: 0; border: 2px solid transparent; transition: 0.2s; }
+        .gallery-card { min-width: 140px; background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.08); flex-shrink: 0; border: 2px solid transparent; transition: 0.2s; }
         .gallery-card:hover { border-color: var(--secondary); }
-        .gallery-card img { width: 100%; height: 90px; object-fit: cover; display: block; }
+        .gallery-card img { width: 100%; height: 95px; object-fit: cover; display: block; }
         .gallery-card span { display: block; padding: 6px 8px; font-size: 12px; font-weight: 700; text-align: center; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
+        /* معرض الصور الإضافية الكثيرة */
+        .extra-photos-section { padding: 18px 20px; }
+        .extra-photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        .extra-photo-box {
+            position: relative; border-radius: 12px; overflow: hidden;
+            aspect-ratio: 1 / 1; background: #fff; box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        .extra-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
+        .extra-photo-box:hover img { transform: scale(1.06); }
+        .extra-photo-label {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.78));
+            color: #fff; font-size: 11px; font-weight: 700; padding: 12px 6px 5px;
+            text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+
         /* البنر */
-        .banner { margin: 15px 20px 20px; border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
+        .banner { margin: 15px 20px 18px; border-radius: 20px; overflow: hidden; position: relative; box-shadow: 0 10px 20px rgba(0,0,0,0.15); }
         .banner img { width: 100%; display: block; max-height: 210px; object-fit: cover; }
         .banner-text { position: absolute; top: 50%; right: 20px; transform: translateY(-50%); color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.7); }
 
@@ -86,7 +106,7 @@
         .cat-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
 
         /* المنتجات */
-        .section-title { padding: 8px 20px 16px; font-size: 20px; font-weight: 900; color: var(--primary); }
+        .section-title { padding: 8px 20px 14px; font-size: 20px; font-weight: 900; color: var(--primary); }
         .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px; padding: 0 20px; }
         .product-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column; }
         .product-image { position: relative; padding-top: 100%; display: block; }
@@ -116,7 +136,7 @@
         .nav-item span { font-size: 20px; margin-bottom: 2px; }
 
         /* الإضافات الجانبية العائمة */
-        .side-float { position: fixed; z-index: 140; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: transform 0.2s; }
+        .side-float { position: fixed; z-index: 250; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: transform 0.2s; }
         .side-float:active { transform: scale(0.92); }
         .float-tag { background: var(--primary); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 10px; margin-top: -6px; border: 1px solid var(--secondary); box-shadow: 0 2px 6px rgba(0,0,0,0.3); }
 
@@ -145,14 +165,14 @@
 
         #whatsapp-widget { left: 12px; bottom: 158px; }
         .mini-wa {
-            width: 48px; height: 48px; border-radius: 50%; background: #25D366;
+            width: 50px; height: 50px; border-radius: 50%; background: #25D366;
             border: 3px solid #fff; display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.45);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.55);
         }
 
         #hidden-treasure {
             position: fixed; right: 14px; top: 75px; font-size: 32px; cursor: pointer;
-            z-index: 180; display: none; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
+            z-index: 240; display: none; filter: drop-shadow(0 3px 8px rgba(0,0,0,0.3));
             animation: bounceGem 1.5s infinite;
         }
         @keyframes bounceGem { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
@@ -197,6 +217,7 @@
         <div class="drawer-item" onclick="navigateTo('cars', true)">🚗 تخصص السيارات والإكسسوارات</div>
         <div class="drawer-item" onclick="navigateTo('watches', true)">⌚ تخصص الساعات الذكية</div>
         <div class="drawer-item" onclick="navigateTo('mobiles', true)">📱 تخصص الموبايلات والتقنية</div>
+        <div class="drawer-item" onclick="navigateTo('gallery', true)">🖼️ معرض الصور الإضافية</div>
 
         <div class="drawer-group-title">المواضيع والأدلة</div>
         <div class="drawer-item" onclick="navigateTo('topics', true)">📰 مواضيع ومقالات التسوق</div>
@@ -235,11 +256,18 @@
             <button class="cat-btn" onclick="navigateTo('cars')">🚗 السيارات</button>
             <button class="cat-btn" onclick="navigateTo('watches')">⌚ ساعات</button>
             <button class="cat-btn" onclick="navigateTo('mobiles')">📱 موبايلات</button>
+            <button class="cat-btn" onclick="navigateTo('gallery')">🖼️ صور إضافية</button>
             <button class="cat-btn" onclick="navigateTo('topics')">📰 مواضيع</button>
         </div>
 
         <div class="section-title">🔥 أحدث المنتجات والعروض</div>
         <div class="products-grid" id="homeProductGrid"></div>
+
+        <!-- قسم صور إضافية مباشرة في الرئيسية -->
+        <div class="extra-photos-section">
+            <div class="section-title" style="padding: 0 0 12px 0;">🖼️ صور إضافية وعروض متنوعة</div>
+            <div class="extra-photos-grid" id="homeExtraPhotosGrid"></div>
+        </div>
     </main>
 
     <!-- ================= 2. صفحة تخصص السيارات ================= -->
@@ -272,7 +300,19 @@
         <div class="products-grid" id="mobilesProductGrid"></div>
     </section>
 
-    <!-- ================= 5. صفحة المواضيع والمقالات ================= -->
+    <!-- ================= 5. صفحة معرض الصور الإضافية ================= -->
+    <section id="page-gallery" class="page-view">
+        <div class="subpage-header">
+            <h2>🖼️ معرض الصور الإضافية الكامل</h2>
+            <button class="back-home-btn" onclick="navigateTo('home')">← الرئيسية</button>
+            <p>تصفح مجموعة كبيرة من صور المنتجات والعروض؛ اضغط على أي صورة لفتح الرابط.</p>
+        </div>
+        <div class="extra-photos-section">
+            <div class="extra-photos-grid" id="fullExtraPhotosGrid"></div>
+        </div>
+    </section>
+
+    <!-- ================= 6. صفحة المواضيع والمقالات ================= -->
     <section id="page-topics" class="page-view">
         <div class="subpage-header">
             <h2>📰 مواضيع ومقالات DGN STORE</h2>
@@ -288,14 +328,12 @@
         <div class="float-tag">عجلة الحظ</div>
     </div>
 
-    <!-- زر الواتساب (عدّل الرقم داخل متغير WHATSAPP_NUMBER في الكود بالأسفل) -->
-    <a id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer" class="side-float">
-        <div id="whatsapp-widget">
-            <div class="mini-wa">
-                <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            </div>
-            <div class="float-tag" style="background:#25D366; border-color:#fff;">واتساب</div>
+    <!-- زر الواتساب على الجنب الشمال فوق المزاد (عدّل WHATSAPP_NUMBER في الكود بالأسفل) -->
+    <a id="whatsapp-widget" href="#" target="_blank" rel="noopener noreferrer" class="side-float" title="تواصل عبر واتساب">
+        <div class="mini-wa">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         </div>
+        <div class="float-tag" style="background:#25D366; border-color:#fff;">واتساب</div>
     </a>
 
     <div class="side-float" id="auction-widget" onclick="openModal('auctionModal')">
@@ -308,12 +346,12 @@
     <!-- الشريط السفلي -->
     <div class="bottom-nav">
         <div class="nav-item active" onclick="navigateTo('home')"><span>🏠</span> الرئيسية</div>
-        <div class="nav-item" onclick="navigateTo('topics')"><span>📰</span> المواضيع</div>
+        <div class="nav-item" onclick="navigateTo('gallery')"><span>🖼️</span> الصور</div>
         <div class="nav-item" onclick="openCart()"><span>🛒</span> السلة <span id="cartCount">(0)</span></div>
         <div class="nav-item" onclick="openAccount()"><span>👤</span> حسابي</div>
     </div>
 
-    <!-- النوافذ المنبثقة (السلة / الحساب / العجلة / المزاد) -->
+    <!-- النوافذ المنبثقة -->
     <div id="cartModal" class="modal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeModal('cartModal')">×</button>
@@ -370,7 +408,7 @@
         // ضع رقم الواتساب الخاص بك هنا مسبوقاً بكود الدولة (مثال: 201012345678)
         const WHATSAPP_NUMBER = "201000000000";
         const WHATSAPP_MSG = encodeURIComponent("أهلاً DGN STORE أريد الاستفسار عن منتج");
-        document.getElementById("whatsappLink").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`;
+        document.getElementById("whatsapp-widget").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_MSG}`;
 
         let cart = [];
         let coins = 100;
@@ -381,7 +419,24 @@
             { title: "عروض السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { title: "ساعات سمارت", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { title: "أحدث الموبايلات", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { title: "سماعات وإكسسوار", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" }
+            { title: "سماعات وإكسسوار", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "ساعات كلاسيك", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=200&fit=crop", link: "https://jmia.io/zf8TPL4" }
+        ];
+
+        // صور إضافية كثيرة ومتنوعة
+        const extraPhotos = [
+            { title: "سيارة رياضية", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "مقصورة سيارة", img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "ساعة ذكية سوداء", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "ساعة يد عصرية", img: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "هاتف حديث", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "سماعة رأس", img: "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "إكسسوارات تقنية", img: "https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "نظارة وإكسسوار", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "حذاء رياضي", img: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "كاميرا احترافية", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "لابتوب وأجهزة", img: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "عروض مختارة", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" }
         ];
 
         const products = [
@@ -458,6 +513,15 @@
             `).join('');
         }
 
+        function createExtraPhotoCards(items) {
+            return items.map(item => `
+                <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="extra-photo-box" onclick="addCoins(5)">
+                    <img src="${item.img}" alt="${item.title}">
+                    <div class="extra-photo-label">${item.title}</div>
+                </a>
+            `).join('');
+        }
+
         function renderAllSections() {
             document.getElementById('topGalleryStrip').innerHTML = topGalleryItems.map(item => `
                 <a href="${item.link}" target="_blank" rel="noopener noreferrer" class="gallery-card" onclick="addCoins(5)">
@@ -470,6 +534,9 @@
             document.getElementById('carsProductGrid').innerHTML = createProductCards(products.filter(p => p.category === 'cars'));
             document.getElementById('watchesProductGrid').innerHTML = createProductCards(products.filter(p => p.category === 'watches'));
             document.getElementById('mobilesProductGrid').innerHTML = createProductCards(products.filter(p => p.category === 'mobiles'));
+
+            document.getElementById('homeExtraPhotosGrid').innerHTML = createExtraPhotoCards(extraPhotos.slice(0, 6));
+            document.getElementById('fullExtraPhotosGrid').innerHTML = createExtraPhotoCards(extraPhotos);
 
             document.getElementById('topicsContainer').innerHTML = topics.map(t => `
                 <div class="topic-card">
