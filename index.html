@@ -1,167 +1,290 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#160b2d">
-<meta name="description" content="DGN STORE منصة ذكية لاكتشاف المنتجات والعروض من متاجر متعددة.">
-<title>DGN STORE | اكتشف الأفضل</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#190e2b;--purple:#32105f;--violet:#6d35ad;--gold:#ffb02e;--orange:#ff7b22;--paper:#f7f5fb;--muted:#81798d;--line:#ece7f3;--green:#16a66a}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Cairo',Arial,sans-serif;padding-bottom:78px}a{text-decoration:none;color:inherit}button,input{font:inherit}button{cursor:pointer}
-.topline{background:#10071f;color:#e9ddff;text-align:center;padding:7px 12px;font-size:11px;font-weight:700}
-header{position:sticky;top:0;z-index:50;background:rgba(29,12,52,.97);backdrop-filter:blur(12px);color:#fff;padding:12px 4%;display:flex;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 24px #1b0c3028}
-.brand{display:flex;align-items:center;gap:9px;font-weight:900;font-size:23px;letter-spacing:.4px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,var(--gold),var(--orange));display:grid;place-items:center;color:#24113c;font-size:19px;box-shadow:0 5px 16px #ff9b2c44}.brand span{color:var(--gold)}
-.head-actions{display:flex;gap:7px}.head-btn{border:1px solid #ffffff38;background:#ffffff12;color:white;border-radius:25px;padding:8px 12px;font-size:12px;font-weight:800}
-.menu-btn{display:none;background:none;border:0;color:white;font-size:24px}
-.search-area{background:linear-gradient(110deg,#251044,#51218a);padding:13px 4% 18px}.searchbox{max-width:850px;margin:auto;background:white;border-radius:16px;padding:0 15px;display:flex;align-items:center;gap:10px;box-shadow:0 8px 24px #160a2b35}.searchbox input{width:100%;border:0;outline:0;padding:14px 0;font-size:14px;color:var(--ink)}.search-hint{color:#988da7;font-size:11px;white-space:nowrap}
-.hero{margin:18px 4% 14px;border-radius:24px;overflow:hidden;min-height:290px;position:relative;background:#211039;box-shadow:0 14px 35px #28113d26}.hero img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:.56}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#160b2dcc,#32105f55 70%,transparent)}.hero-content{position:relative;z-index:1;min-height:290px;padding:30px 6%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;color:white;max-width:620px}.eyebrow{color:var(--gold);font-size:12px;font-weight:900;letter-spacing:1px}.hero h1{font-size:clamp(27px,5vw,46px);line-height:1.3;margin:8px 0;font-weight:900}.hero p{font-size:14px;color:#f1eafa;margin:0 0 18px}.primary{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(100deg,var(--gold),var(--orange));color:#27133f;border:0;border-radius:13px;padding:11px 19px;font-weight:900;font-size:13px;box-shadow:0 7px 18px #ff9c2d3b}
-.trust-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 4% 17px}.trust{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 8px;text-align:center;font-size:11px;font-weight:800;color:var(--purple)}.trust b{display:block;font-size:20px;margin-bottom:2px}
-.section{padding:15px 4%}.section-title{display:flex;justify-content:space-between;align-items:end;gap:10px;margin-bottom:13px}.section-title h2{font-size:20px;margin:0;color:var(--purple);font-weight:900}.section-title p{font-size:11px;color:var(--muted);margin:2px 0 0}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.category{border:1px solid var(--line);background:#fff;border-radius:16px;padding:14px 5px;text-align:center;color:var(--purple);font-size:12px;font-weight:900;transition:.2s}.category:hover,.category.active{background:var(--purple);color:#fff;transform:translateY(-2px)}.category .emoji{display:block;font-size:25px;margin-bottom:5px}
-.promo{margin:10px 4% 18px;padding:16px;border-radius:17px;background:linear-gradient(110deg,#32105f,#7843b5);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;overflow:hidden}.promo strong{font-size:16px}.promo small{display:block;color:#e8dff3;font-size:11px;margin-top:3px}.promo-icon{font-size:35px}
-.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filter-select{border:1px solid var(--line);background:white;border-radius:10px;padding:8px 10px;color:var(--purple);font-size:12px;font-weight:700}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0;box-shadow:0 5px 18px #26103d09;transition:.2s}.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #26103d18}.photo{height:155px;position:relative;background:#eee;overflow:hidden}.photo img{width:100%;height:100%;object-fit:cover;display:block}.tag{position:absolute;top:9px;right:9px;background:var(--gold);color:#28143e;border-radius:8px;padding:4px 8px;font-size:10px;font-weight:900}.heart{position:absolute;top:8px;left:8px;border:0;border-radius:50%;width:32px;height:32px;background:#fffE;color:#8c3b69;font-size:17px}.card-body{padding:11px;display:flex;flex-direction:column;flex:1}.card h3{font-size:12px;line-height:1.7;margin:0 0 6px;min-height:41px}.price{font-size:14px;font-weight:900;color:var(--purple)}.old-price{font-size:10px;color:#999;text-decoration:line-through;margin-right:5px}.meta{font-size:10px;color:var(--muted);margin:4px 0 9px}.buy{display:block;text-align:center;background:var(--purple);color:white;border-radius:10px;padding:9px 5px;font-size:11px;font-weight:900;margin-top:auto}.buy:hover{background:var(--violet)}.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:white;border-radius:15px}
-.installment{margin:18px 4%;border-radius:20px;padding:20px;background:linear-gradient(130deg,#1e0c38,#532187);color:white;position:relative;overflow:hidden}.installment:after{content:"✦";position:absolute;left:18px;top:-28px;font-size:130px;color:#ffffff0c}.installment h2{margin:0 0 7px;font-size:19px}.installment p{font-size:12px;color:#eee3fa;line-height:1.9;margin:0}.installment ul{padding-right:19px;font-size:12px;line-height:2.1}.notice{background:#fff5e5;border:1px solid #ffe0a8;color:#79500c;border-radius:12px;padding:11px;font-size:11px;line-height:1.8;margin-top:10px}
-.about{margin:18px 4%;padding:18px;background:white;border:1px solid var(--line);border-radius:18px;text-align:center}.about h2{color:var(--purple);font-size:19px;margin:0 0 7px}.about p{font-size:12px;line-height:2;color:#655b70;margin:0}
-footer{background:#170b29;color:#ddd;text-align:center;padding:23px 5%;font-size:11px;line-height:2.2;margin-top:20px}footer b{color:var(--gold)}
-.whatsapp{position:fixed;left:15px;bottom:86px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:#20c765;color:#fff;font-size:25px;z-index:60;box-shadow:0 5px 16px #0003}
-.bottom{position:fixed;bottom:0;left:0;width:100%;height:69px;background:#fff;z-index:55;display:flex;justify-content:space-around;align-items:center;box-shadow:0 -5px 20px #1d0c2b14}.bottom button,.bottom a{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:1px;color:#82788d;font-size:10px;font-weight:800}.bottom span{font-size:20px}.bottom .on{color:var(--purple)}
-.drawer-bg{display:none;position:fixed;inset:0;background:#10051d99;z-index:80}.drawer{position:fixed;top:0;right:-310px;width:285px;height:100vh;background:#fff;z-index:81;padding:20px;transition:.25s;overflow:auto}.drawer.open{right:0}.drawer-bg.open{display:block}.drawer h3{color:var(--purple);border-bottom:1px solid var(--line);padding-bottom:10px}.drawer button{width:100%;text-align:right;border:0;background:#f7f3fb;padding:12px;border-radius:10px;margin:4px 0;color:var(--purple);font-weight:800}
-.modal{display:none;position:fixed;inset:0;background:#10051dbb;z-index:100;align-items:center;justify-content:center;padding:17px}.modal.show{display:flex}.modal-box{width:100%;max-width:440px;max-height:82vh;overflow:auto;background:white;border-radius:19px;padding:21px;position:relative}.modal-box h2{color:var(--purple);margin:0 0 13px}.close{position:absolute;left:14px;top:8px;border:0;background:none;font-size:27px;color:#777}.saved-row{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.saved-row a{color:var(--orange);font-weight:900}.account-info{background:#f5f0fa;border-radius:13px;padding:13px;font-size:12px;line-height:2}
-@media(min-width:650px){.products{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.photo{height:195px}.category-grid{grid-template-columns:repeat(8,1fr)}.hero,.hero-content{min-height:350px}.trust{padding:15px}.menu-btn{display:block}}
-@media(min-width:1000px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}.photo{height:210px}.section,.hero,.promo,.trust-row,.installment,.about{max-width:1250px;margin-left:auto;margin-right:auto}.products{max-width:1250px;margin:auto}.search-area{padding-left:max(4%,calc((100% - 1250px)/2));padding-right:max(4%,calc((100% - 1250px)/2))}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المتجر التفاعلي الذكي</title>
+    <style>
+        :root {
+            --primary: #ff5722;
+            --secondary: #1e293b;
+            --accent: #f59e0b;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { margin: 0; background-color: var(--bg); color: #333; padding-bottom: 50px; }
+        
+        /* الشريط العلوي */
+        header {
+            background: var(--secondary);
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .wallet {
+            background: rgba(255,255,255,0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .wallet span { color: var(--accent); font-size: 1.2rem; }
+
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; }
+
+        /* قسم الألعاب والمزاد */
+        .gamification-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .box {
+            background: var(--card);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            text-align: center;
+            border-top: 4px solid var(--primary);
+        }
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+        .btn:hover { background: #e64a19; transform: translateY(-2px); }
+        .btn:disabled { background: #ccc; cursor: not-allowed; transform: none; }
+
+        /* المزاد الاجتماعي */
+        .auction-price { font-size: 2rem; font-weight: bold; color: #10b981; margin: 10px 0; }
+        .old-price { text-decoration: line-through; color: #94a3b8; font-size: 1rem; }
+
+        /* أقسام المنتجات */
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto; padding-bottom: 5px; }
+        .tab {
+            background: white;
+            border: 1px solid #cbd5e1;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        .tab.active { background: var(--secondary); color: white; border-color: var(--secondary); }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .product-card {
+            background: var(--card);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-img {
+            width: 100%;
+            height: 160px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 12px;
+        }
+        .buy-link {
+            display: block;
+            text-align: center;
+            background: #10b981;
+            color: white;
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+        .buy-link:hover { background: #059669; }
+
+        /* الكنز المخفي */
+        #hidden-treasure {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 2.5rem;
+            cursor: pointer;
+            animation: bounce 1.5s infinite;
+            display: none;
+            z-index: 999;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 15px rgba(245, 158, 11, 0.5);
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+    </style>
 </head>
 <body>
-<div class="topline">DGN STORE • منتجات متنوعة من متاجر متعددة • قارن واختار قبل الشراء</div>
+
 <header>
-  <button class="menu-btn" onclick="toggleDrawer()" aria-label="القائمة">☰</button>
-  <a class="brand" href="#" onclick="home();return false"><span class="brand-mark">D</span><span style="color:white">DGN <span>STORE</span></span></a>
-  <div class="head-actions">
-    <button class="head-btn" onclick="openAccount()">👤 حسابي</button>
-    <button class="head-btn" onclick="openSaved()">♡ قائمتي <span id="savedCount">0</span></button>
-  </div>
+    <div class="logo">🔥 متجر العروض التفاعلي</div>
+    <div class="wallet">رصيدك: <span id="coins">100</span> عملة 🪙</div>
 </header>
-<div class="search-area"><div class="searchbox"><span>⌕</span><input id="search" type="search" placeholder="ابحث عن منتج أو قسم..." oninput="filterProducts()"><span class="search-hint">بحث سريع</span></div></div>
 
-<section class="hero">
-<img id="heroImg" src="https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1500&auto=format&fit=crop" alt="تسوق وعروض">
-<div class="hero-content"><span class="eyebrow">SMART SHOPPING • DGN STORE</span><h1 id="heroTitle">كل اختياراتك في مكان واحد</h1><p id="heroText">اكتشف المنتجات، قارن الخيارات، وانتقل للمتجر الأصلي لإتمام الشراء.</p><a class="primary" id="heroButton" href="https://www.jumia.com.eg/ar/" target="_blank" rel="noopener">اكتشف المنتجات <span>←</span></a></div>
-</section>
-<div class="trust-row">
-<div class="trust"><b>🔎</b>اكتشف بسهولة</div><div class="trust"><b>♡</b>احفظ المفضلة</div><div class="trust"><b>🔗</b>اشترِ من المتجر الأصلي</div>
+<div class="container">
+    <!-- منطقة التفاعل والألعاب -->
+    <div class="gamification-grid">
+        <!-- صندوق الحظ -->
+        <div class="box">
+            <h3>🎁 صندوق الحظ اليومي</h3>
+            <p>افتح الصندوق واكسب عملات مجانية لخفض الأسعار!</p>
+            <button class="btn" id="spin-btn" onclick="openLuckBox()">افتح الصندوق الآن</button>
+            <p id="luck-result" style="font-weight: bold; color: var(--primary); margin-top: 10px;"></p>
+        </div>
+
+        <!-- المزاد الاجتماعي -->
+        <div class="box" style="border-top-color: #10b981;">
+            <h3>⚡ المزاد الاجتماعي الحي</h3>
+            <p>ساعة ذكية رياضية - اضغط لخفض السعر للجميع باستخدام عملاتك!</p>
+            <div class="old-price">السعر الأصلي: 1,500 ج.م</div>
+            <div class="auction-price"><span id="current-price">1200</span> ج.م</div>
+            <button class="btn" style="background: #10b981;" onclick="dropPrice()">اخفض السعر 10 ج.م (تكلفة: 20 🪙)</button>
+        </div>
+    </div>
+
+    <!-- أقسام المتجر -->
+    <h2>تصفح الأقسام المميزة</h2>
+    <div class="tabs">
+        <div class="tab active" onclick="filterProducts('all', this)">الكل</div>
+        <div class="tab" onclick="filterProducts('electronics', this)">إلكترونيات ذكية</div>
+        <div class="tab" onclick="filterProducts('home', this)">أدوات منزلية</div>
+        <div class="tab" onclick="filterProducts('care', this)">العناية الشخصية</div>
+    </div>
+
+    <div class="products-grid" id="products-container"></div>
 </div>
 
-<section class="section">
-<div class="section-title"><div><h2>تسوق حسب القسم</h2><p>اختار القسم اللي يهمك</p></div></div>
-<div class="category-grid" id="categoryGrid">
-<button class="category active" onclick="chooseCategory('all',this)"><span class="emoji">✦</span>الكل</button>
-<button class="category" onclick="chooseCategory('cars',this)"><span class="emoji">🚗</span>السيارات</button>
-<button class="category" onclick="chooseCategory('mobiles',this)"><span class="emoji">📱</span>الموبايلات</button>
-<button class="category" onclick="chooseCategory('home',this)"><span class="emoji">🏠</span>المنزل</button>
-<button class="category" onclick="chooseCategory('fashion',this)"><span class="emoji">👕</span>الأزياء</button>
-<button class="category" onclick="chooseCategory('kids',this)"><span class="emoji">🧸</span>الأطفال</button>
-<button class="category" onclick="chooseCategory('beauty',this)"><span class="emoji">✨</span>الجمال</button>
-<button class="category" onclick="chooseCategory('accessories',this)"><span class="emoji">💎</span>الإكسسوارات</button>
-</div>
-</section>
-
-<div class="promo"><div><strong>اختيارات جديدة تستحق الاكتشاف</strong><small>الأسعار والتوافر يتغيران لدى المتجر، راجع التفاصيل قبل الشراء.</small></div><div class="promo-icon">✦</div></div>
-
-<section class="section" id="productsSection">
-<div class="section-title"><div><h2 id="productsHeading">منتجات مختارة لك</h2><p id="count">تصفح المنتجات وافتح تفاصيلها عند المتجر</p></div></div>
-<div class="toolbar">
-<select class="filter-select" id="sort" onchange="filterProducts()"><option value="default">الترتيب الافتراضي</option><option value="name">الاسم</option></select>
-<select class="filter-select" id="merchant" onchange="filterProducts()"><option value="all">كل المتاجر</option><option value="jumia">جوميا</option><option value="category">تصفح القسم</option></select>
-</div>
-<div class="products" id="productGrid"></div>
-</section>
-
-<section class="installment">
-<h2>💳 خيارات التقسيط ببطاقات المشتريات</h2>
-<p>قد تتوفر عروض تقسيط لدى بعض المتاجر أو البنوك بحسب البطاقة والمنتج ومدة التقسيط.</p>
-<ul><li>إمكانية التقسيط بدون مقدم عند توفر عرض مؤكد.</li><li>المدة والحد الائتماني حسب البنك والبطاقة.</li><li>راجع إجمالي المبلغ والرسوم وشروط العرض قبل تأكيد العملية.</li></ul>
-<div class="notice">DGN STORE لا يمنح تمويلاً ولا يستلم بيانات البطاقات. أي دفع أو تقسيط يتم مباشرة لدى المتجر أو جهة التمويل، ولا نضمن عدم وجود فوائد أو رسوم إلا إذا أكد العرض ذلك صراحة.</div>
-</section>
-
-<section class="about"><h2>DGN STORE | تسوق بذكاء</h2><p>منصة لاكتشاف المنتجات والعروض من متاجر متعددة. دورنا عرض الاختيارات وتسهيل الوصول إليها؛ أما تفاصيل المنتج والسعر والشحن والاسترجاع والدفع فتخضع لشروط المتجر الأصلي.</p></section>
-<footer><b>DGN STORE</b><br>منصة ذكية لاكتشاف المنتجات والعروض من متاجر متعددة<br>بعض الروابط قد تكون روابط تسويق بالعمولة، وقد نحصل على عمولة عند الشراء دون تكلفة إضافية عليك، وفق شروط برنامج الشراكة.<br>الأسعار والتوافر قابلة للتغيير لدى المتجر.<br>© 2026 DGN STORE</footer>
-
-<a class="whatsapp" href="https://wa.me/201158004119" target="_blank" rel="noopener" aria-label="واتساب">☎</a>
-<nav class="bottom">
-<button class="on" onclick="home()"><span>⌂</span>الرئيسية</button>
-<button onclick="openSaved()"><span>♡</span>المفضلة</button>
-<button onclick="openAccount()"><span>♙</span>حسابي</button>
-<a href="https://wa.me/201158004119" target="_blank" rel="noopener"><span>☏</span>واتساب</a>
-</nav>
-
-<div class="drawer-bg" id="drawerBg" onclick="toggleDrawer()"></div>
-<aside class="drawer" id="drawer"><button style="background:none;text-align:left;font-size:24px" onclick="toggleDrawer()">×</button><h3>أقسام DGN STORE</h3>
-<button onclick="chooseCategory('all')">✦ كل المنتجات</button><button onclick="chooseCategory('cars')">🚗 السيارات</button><button onclick="chooseCategory('mobiles')">📱 الموبايلات</button><button onclick="chooseCategory('home')">🏠 المنزل والمطبخ</button><button onclick="chooseCategory('fashion')">👕 الملابس والأزياء</button><button onclick="chooseCategory('kids')">🧸 الأطفال</button><button onclick="chooseCategory('beauty')">✨ الجمال والعناية</button><button onclick="chooseCategory('accessories')">💎 الإكسسوارات</button>
-</aside>
-
-<div class="modal" id="savedModal" onclick="outside(event,'savedModal')"><div class="modal-box"><button class="close" onclick="closeModal('savedModal')">×</button><h2>♡ منتجاتك المفضلة</h2><div id="savedItems"></div></div></div>
-<div class="modal" id="accountModal" onclick="outside(event,'accountModal')"><div class="modal-box"><button class="close" onclick="closeModal('accountModal')">×</button><h2>حساب صاحب DGN STORE</h2><div class="account-info">أهلاً بك في لوحة متجرك.<br>إدارة روابط التسويق بالعمولة ومتابعة الزيارات والعمولات تتم من لوحة برنامج الشراكة الرسمي، وليس من هذه الصفحة.</div><a class="buy" style="margin-top:14px" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener">فتح لوحة JForce</a><p style="font-size:11px;color:#777;line-height:1.8">هذه الصفحة لا تنشئ حساباً أو تسجل دخولاً ولا تعرض أرباحك الخاصة. لا تضع كلمة المرور أو بيانات البطاقة هنا.</p></div></div>
+<!-- أيقونة الكنز المخفي -->
+<div id="hidden-treasure" onclick="claimTreasure()" title="اضغط لجمع الكنز!">💎</div>
 
 <script>
-const JUMIA="https://www.jumia.com.eg/ar/";
-const products=[
-{id:1,n:"إكسسوارات وتجهيزات السيارات",c:"cars",tag:"سيارات",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=700&auto=format&fit=crop",url:"https://jmia.io/5RpMKps",merchant:"jumia"},
-{id:2,n:"حامل موبايل للسيارة",c:"cars",tag:"عملي",img:"https://images.unsplash.com/photo-1493238792000-8113da705763?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/catalog/?q=car+phone+holder",merchant:"category"},
-{id:3,n:"إضاءة ومستلزمات السيارة",c:"cars",tag:"إضاءة",img:"https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=700&auto=format&fit=crop",url:"https://jmia.io/oXxXPoD",merchant:"jumia"},
-{id:4,n:"مستلزمات قيادة ورحلات",c:"cars",tag:"رحلات",img:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=700&auto=format&fit=crop",url:"https://jmia.io/v9WUavR",merchant:"jumia"},
-{id:5,n:"كابل شحن Vidvie Type-C سريع",c:"mobiles",tag:"اختيار مميز",price:"89 جنيه عند الرصد",img:"https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/mobile-accessories/",merchant:"category"},
-{id:6,n:"حامل موبايل مكتبي قابل للطي",c:"mobiles",tag:"موبايلات",price:"199 جنيه عند الرصد",img:"https://images.unsplash.com/photo-1511709893782-9c9c4a4a3f2b?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/mobile-accessories/",merchant:"category"},
-{id:7,n:"سماعات وأجهزة صوت لاسلكية",c:"mobiles",tag:"صوتيات",img:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/mobile-accessories/",merchant:"category"},
-{id:8,n:"باور بانك وشواحن",c:"mobiles",tag:"شحن",img:"https://images.unsplash.com/photo-1609592806596-b43bada2f7f5?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/mobile-accessories/",merchant:"category"},
-{id:9,n:"هواتف سامسونج وموبايلات متنوعة",c:"mobiles",tag:"هواتف",img:"https://images.unsplash.com/photo-1511709893782-9c9c4a4a3f2b?w=700&auto=format&fit=crop",url:"https://jmia.io/YOOSxKN",merchant:"jumia"},
-{id:10,n:"أدوات وأجهزة المطبخ",c:"home",tag:"للمنزل",img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=700&auto=format&fit=crop",url:"https://jmia.io/dLWHs16",merchant:"jumia"},
-{id:11,n:"ماكينة صنع القهوة",c:"home",tag:"قهوة",img:"https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=700&auto=format&fit=crop",url:"https://jmia.io/1kAVRa5",merchant:"jumia"},
-{id:12,n:"أدوات شواء ومستلزمات مطبخ",c:"home",tag:"مطبخ",img:"https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&auto=format&fit=crop",url:"https://jmia.io/bT1lctC",merchant:"jumia"},
-{id:13,n:"قلاية هوائية وأجهزة منزلية",c:"home",tag:"أجهزة",price:"السعر لدى المتجر",img:"https://images.unsplash.com/photo-1585515320310-259814833e62?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/home-appliances/",merchant:"category"},
-{id:14,n:"ملابس رجالي وكاجوال",c:"fashion",tag:"أناقة",img:"https://images.unsplash.com/photo-1483985988355-763728e1935b?w=700&auto=format&fit=crop",url:"https://jmia.io/yE7BwtA",merchant:"jumia"},
-{id:15,n:"ملابس نسائية وأزياء",c:"fashion",tag:"موضة",img:"https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=700&auto=format&fit=crop",url:"https://jmia.io/Wjn1LxP",merchant:"jumia"},
-{id:16,n:"أحذية وملابس رياضية",c:"fashion",tag:"رياضي",img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/fashion/",merchant:"category"},
-{id:17,n:"ألعاب وشخصيات أطفال",c:"kids",tag:"مرح",img:"https://images.unsplash.com/photo-1558060370-d644479cb6f7?w=700&auto=format&fit=crop",url:"https://jmia.io/ZTHNmYF",merchant:"jumia"},
-{id:18,n:"ألعاب أطفال متنوعة",c:"kids",tag:"ألعاب",img:"https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=700&auto=format&fit=crop",url:"https://jmia.io/27iGfNH",merchant:"jumia"},
-{id:19,n:"مستلزمات العناية بالأطفال",c:"kids",tag:"للأطفال",img:"https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/baby-products/",merchant:"category"},
-{id:20,n:"منتجات العناية الشخصية",c:"beauty",tag:"عناية",img:"https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/health-beauty/",merchant:"category"},
-{id:21,n:"أدوات الحمام والعناية",c:"beauty",tag:"منزل",img:"https://images.unsplash.com/photo-1620626011761-996317b8d101?w=700&auto=format&fit=crop",url:"https://jmia.io/Eczov4U",merchant:"jumia"},
-{id:22,n:"منظمات وعلب الإكسسوارات",c:"accessories",tag:"تنظيم",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=700&auto=format&fit=crop",url:"https://jmia.io/BU5ZEpR",merchant:"jumia"},
-{id:23,n:"ساعات ومجوهرات وإكسسوارات",c:"accessories",tag:"أناقة",img:"https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=700&auto=format&fit=crop",url:"https://jmia.io/cljC7rf",merchant:"jumia"},
-{id:24,n:"إكسسوارات موبايل وحماية",c:"mobiles",tag:"إضافات",img:"https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/mobile-accessories/",merchant:"category"},
-{id:25,n:"إضاءة تصوير ورينج لايت",c:"mobiles",tag:"صناع محتوى",img:"https://images.unsplash.com/photo-1520390138845-fd2d229dd553?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/electronic-accessories-supplies/",merchant:"category"},
-{id:26,n:"حقائب ومحافظ",c:"fashion",tag:"إكسسوارات",img:"https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/fashion/",merchant:"category"},
-{id:27,n:"أدوات تنظيم المنزل",c:"home",tag:"تنظيم",img:"https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=700&auto=format&fit=crop",url:"https://www.jumia.com.eg/ar/home-living/",merchant:"category"},
-{id:28,n:"منتجات متنوعة وعروض جوميا",c:"all",tag:"اكتشف",img:"https://images.unsplash.com/photo-1607082349566-187342175e2f?w=700&auto=format&fit=crop",url:"https://jmia.io/rVhHsRf",merchant:"jumia"}
-];
-let category="all";
-let saved=loadSaved();
-function loadSaved(){try{return JSON.parse(localStorage.getItem("dgn_saved_v2")||"[]")}catch(e){return []}}
-function persist(){localStorage.setItem("dgn_saved_v2",JSON.stringify(saved));document.getElementById("savedCount").textContent=saved.length}
-function safe(s){return String(s).replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]))}
-function render(list){const grid=document.getElementById("productGrid");document.getElementById("count").textContent=list.length+" اختيار متاح للتصفح";if(!list.length){grid.innerHTML='<div class="empty">مفيش نتائج مطابقة. جرّب كلمة بحث مختلفة.</div>';return}
-grid.innerHTML=list.map(p=>`<article class="card"><div class="photo"><img src="${p.img}" alt="${safe(p.n)}" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1607082349566-187342175e2f?w=700&auto=format&fit=crop'"><span class="tag">${safe(p.tag)}</span><button class="heart" onclick="toggleSaved(${p.id})" aria-label="حفظ في المفضلة">${saved.includes(p.id)?"♥":"♡"}</button></div><div class="card-body"><h3>${safe(p.n)}</h3><div class="price">${p.price?safe(p.price):"السعر عند المتجر"}</div><div class="meta">${p.merchant==="jumia"?"رابط جوميا":"استكشف القسم على جوميا"} • السعر والتوافر يتغيران</div><a class="buy" href="${p.url}" target="_blank" rel="noopener">شاهد المنتج / القسم ←</a></div></article>`).join("")}
-function filterProducts(){const q=document.getElementById("search").value.trim().toLowerCase();const m=document.getElementById("merchant").value;let list=products.filter(p=>(category==="all"||p.c===category)&&(m==="all"||p.merchant===m)&&(p.n.toLowerCase().includes(q)||p.tag.toLowerCase().includes(q)));if(document.getElementById("sort").value==="name")list.sort((a,b)=>a.n.localeCompare(b.n,"ar"));render(list)}
-function chooseCategory(c,btn){category=c;document.querySelectorAll(".category").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active");document.getElementById("merchant").value="all";document.getElementById("productsHeading").textContent=c==="all"?"منتجات مختارة لك":"منتجات القسم المختار";filterProducts();document.getElementById("productsSection").scrollIntoView({behavior:"smooth"});if(document.getElementById("drawer").classList.contains("open"))toggleDrawer()}
-function toggleSaved(id){saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];persist();filterProducts()}
-function openSaved(){const box=document.getElementById("savedItems");const items=saved.map(id=>products.find(p=>p.id===id)).filter(Boolean);box.innerHTML=items.length?items.map(p=>`<div class="saved-row"><span>${safe(p.n)}</span><a href="${p.url}" target="_blank" rel="noopener">افتح</a><button onclick="toggleSaved(${p.id});openSaved()" style="border:0;background:none;color:#c44">إزالة</button></div>`).join(""):"<p>لم تحفظ منتجات بعد. اضغط علامة القلب على أي منتج.</p>";document.getElementById("savedModal").classList.add("show")}
-function openAccount(){document.getElementById("accountModal").classList.add("show")}
-function closeModal(id){document.getElementById(id).classList.remove("show")}
-function outside(e,id){if(e.target.id===id)closeModal(id)}
-function toggleDrawer(){document.getElementById("drawer").classList.toggle("open");document.getElementById("drawerBg").classList.toggle("open")}
-function home(){window.scrollTo({top:0,behavior:"smooth"})}
-const slides=[
-{img:"https://images.unsplash.com/photo-1607082349566-187342175e2f?w=1500&auto=format&fit=crop",title:"كل اختياراتك في مكان واحد",text:"اكتشف المنتجات، قارن الخيارات، وانتقل للمتجر الأصلي لإتمام الشراء.",url:JUMIA},
-{img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1500&auto=format&fit=crop",title:"جهّز عربيتك بذكاء",text:"اكتشف إكسسوارات وتجهيزات السيارات.",url:"https://jmia.io/zf8TPL4"},
-{img:"https://images.unsplash.com/photo-1511709893782-9c9c4a4a3f2b?w=1500&auto=format&fit=crop",title:"عالم الموبايلات والإكسسوارات",text:"شواحن وحوامل وسماعات واختيارات متنوعة.",url:"https://www.jumia.com.eg/ar/mobile-accessories/"},
-{img:"https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=1500&auto=format&fit=crop",title:"كل اللي يحتاجه بيتك",text:"أدوات منزلية وأجهزة ومستلزمات مطبخ.",url:"https://jmia.io/dLWHs16"}
-];let slide=0;function nextSlide(){slide=(slide+1)%slides.length;const s=slides[slide];document.getElementById("heroImg").src=s.img;document.getElementById("heroTitle").textContent=s.title;document.getElementById("heroText").textContent=s.text;document.getElementById("heroButton").href=s.url}
-persist();render(products);setInterval(nextSlide,5000);
+    let coins = 100;
+    let auctionPrice = 1200;
+
+    // بيانات المنتجات (استبدل الروابط بروابط الأفلييت الخاصة بك من جوميا)
+    const products = [
+        { id: 1, name: "سماعة بلوتوث عازلة للضوضاء", category: "electronics", price: "450 ج.م", icon: "🎧", link: "https://www.jumia.com.eg/" },
+        { id: 2, name: "خلاط محمول للشحن USB", category: "home", price: "320 ج.م", icon: "🥤", link: "https://www.jumia.com.eg/" },
+        { id: 3, name: "ماكينة حلاقة وتحديد احترافية", category: "care", price: "380 ج.م", icon: "💈", link: "https://www.jumia.com.eg/" },
+        { id: 4, name: "باور بانك 20000 مللي أمبير", category: "electronics", price: "600 ج.م", icon: "🔋", link: "https://www.jumia.com.eg/" },
+        { id: 5, name: "مصباح ليلي ذكي مستشعر للحركة", category: "home", price: "150 ج.م", icon: "💡", link: "https://www.jumia.com.eg/" },
+        { id: 6, name: "فرشاة تنظيف الوجه الكهربائية", category: "care", price: "210 ج.م", icon: "✨", link: "https://www.jumia.com.eg/" }
+    ];
+
+    function updateCoinsDisplay() {
+        document.getElementById('coins').innerText = coins;
+    }
+
+    // صندوق الحظ
+    function openLuckBox() {
+        const rewards = [30, 50, 80, 100];
+        const won = rewards[Math.floor(Math.random() * rewards.length)];
+        coins += won;
+        updateCoinsDisplay();
+        document.getElementById('luck-result').innerText = `مبروك! كسبت ${won} عملة إضافية 🎉`;
+        document.getElementById('spin-btn').disabled = true;
+        document.getElementById('spin-btn').innerText = "تم الفتح اليوم";
+    }
+
+    // المزاد الاجتماعي
+    function dropPrice() {
+        if (coins >= 20 && auctionPrice > 500) {
+            coins -= 20;
+            auctionPrice -= 10;
+            updateCoinsDisplay();
+            document.getElementById('current-price').innerText = auctionPrice;
+        } else if (coins < 20) {
+            alert("رصيدك غير كافٍ! ابحث عن الكنوز المخفية في الصفحة لجمع العملات.");
+        }
+    }
+
+    // عرض المنتجات
+    function renderProducts(filter) {
+        const container = document.getElementById('products-container');
+        container.innerHTML = '';
+        const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+        
+        filtered.forEach(p => {
+            container.innerHTML += `
+                <div class="product-card">
+                    <div>
+                        <div class="product-img">${p.icon}</div>
+                        <h3>${p.name}</h3>
+                        <p style="color: var(--primary); font-weight: bold; font-size: 1.2rem;">${p.price}</p>
+                    </div>
+                    <a href="${p.link}" target="_blank" class="buy-link" onclick="addVisitBonus()">شراء من العرض المباشر 🛒</a>
+                </div>
+            `;
+        });
+    }
+
+    function filterProducts(category, element) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+        renderProducts(category);
+    }
+
+    function addVisitBonus() {
+        coins += 15;
+        updateCoinsDisplay();
+    }
+
+    // نظام صيد الكنوز المخفية (يظهر كل 15 ثانية في مكان عشوائي)
+    function spawnTreasure() {
+        const treasure = document.getElementById('hidden-treasure');
+        const randomBottom = Math.floor(Math.random() * 60) + 10;
+        const randomLeft = Math.floor(Math.random() * 70) + 10;
+        treasure.style.bottom = randomBottom + '%';
+        treasure.style.left = randomLeft + '%';
+        treasure.style.display = 'block';
+    }
+
+    function claimTreasure() {
+        coins += 50;
+        updateCoinsDisplay();
+        document.getElementById('hidden-treasure').style.display = 'none';
+        alert("رائع! وجدت كنزاً مخفياً وحصلت على 50 عملة 💎");
+        setTimeout(spawnTreasure, 15000);
+    }
+
+    // تشغيل أولي
+    renderProducts('all');
+    setTimeout(spawnTreasure, 5000);
 </script>
+
 </body>
 </html>
