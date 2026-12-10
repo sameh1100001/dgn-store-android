@@ -40,16 +40,33 @@
         .logo { font-size: 20px; font-weight: 900; cursor: pointer; }
         .logo span { color: var(--secondary); }
 
-        .header-left { display: flex; align-items: center; gap: 8px; }
-        .level-pill {
-            background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 10px;
+        .header-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .level-pill, .streak-pill {
+            background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 9px;
             font-size: 11px; font-weight: 800; color: #ffe58f;
         }
         .coins-badge {
             background: rgba(255,255,255,0.18); border: 1px solid var(--secondary);
-            padding: 4px 12px; border-radius: 20px; font-weight: 900; font-size: 13px; color: #fff;
+            padding: 4px 11px; border-radius: 20px; font-weight: 900; font-size: 13px; color: #fff;
         }
         .coins-badge span { color: #ffd700; }
+
+        /* إشعارات Toast */
+        #toastContainer {
+            position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+            z-index: 1200; display: flex; flex-direction: column; gap: 8px;
+            width: calc(100% - 32px); max-width: 380px; pointer-events: none;
+        }
+        .toast-msg {
+            background: #1f1633; color: #fff; border-right: 4px solid var(--secondary);
+            padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.22); animation: toastIn 0.22s ease;
+            text-align: right;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
         /* القائمة الجانبية */
         .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 800; }
@@ -206,12 +223,6 @@
         .btn-sec {
             display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px;
             font-size: 12px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px;
-            border: none; cursor: pointer;
-        }
-        .btn-share {
-            width: 100%; border: 1px solid #d8b4fe; border-radius: 10px; padding: 6px;
-            font-size: 11px; font-weight: 800; color: var(--primary); background: #faf5ff;
-            margin-top: 5px; cursor: pointer;
         }
 
         /* معرض الصور الإضافية */
@@ -263,15 +274,6 @@
             padding: 8px 14px; border-radius: 12px;
         }
 
-        /* لعبة تخمين السعر */
-        .guess-box {
-            display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px;
-        }
-        .guess-input {
-            flex: 1; min-width: 140px; padding: 9px 12px; border-radius: 10px;
-            border: 1.5px solid #d1d5db; font-size: 13px; font-weight: 700; outline: none;
-        }
-
         /* لعبة الأسئلة */
         .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
         .quiz-opt-btn {
@@ -279,9 +281,11 @@
             border: 1.5px solid #e2e4f0; background: #fafafe; font-size: 13px;
             font-weight: 700; cursor: pointer; transition: 0.15s;
         }
-        .quiz-opt-btn:hover { border-color: var(--primary); background: #f3e8ff; }
+        .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f3e8ff; }
         .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-opt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .quiz-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
         /* بطاقات المفاجآت */
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
@@ -291,15 +295,6 @@
             font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
         }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
-
-        /* إشعار Toast */
-        .toast-banner {
-            position: fixed; bottom: 74px; left: 50%; transform: translateX(-50%);
-            background: #1f1635; color: #fff; border: 1.5px solid var(--secondary);
-            padding: 9px 16px; border-radius: 16px; font-size: 12px; font-weight: 800;
-            z-index: 1200; display: none; box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-            max-width: 92%; text-align: center;
-        }
 
         /* عناصر عائمة */
         .float-btn {
@@ -379,6 +374,9 @@
 </head>
 <body>
 
+    <!-- إشعارات Toast -->
+    <div id="toastContainer"></div>
+
     <!-- الهيدر -->
     <header>
         <div class="header-right">
@@ -386,6 +384,7 @@
             <div class="logo" onclick="goPage('home')">DGN <span>STORE</span></div>
         </div>
         <div class="header-left">
+            <div class="streak-pill" id="streakBadge">🔥 1 يوم</div>
             <div class="level-pill" id="levelBadge">⭐ برونزي</div>
             <div class="coins-badge"><span id="coinsVal">100</span> 🪙</div>
         </div>
@@ -401,7 +400,7 @@
 
         <div class="drawer-group">التنقل والألعاب</div>
         <div class="drawer-item active" onclick="goPage('home', true)">🏠 الرئيسية والعروض</div>
-        <div class="drawer-item" onclick="goPage('games', true)">🎮 مركز الألعاب (سلم وتعبان + تخمين + أسئلة)</div>
+        <div class="drawer-item" onclick="goPage('games', true)">🎮 مركز الألعاب (سلم وتعبان + أسئلة)</div>
         <div class="drawer-item" onclick="goPage('wishlist', true)">❤️ المفضلة (<span id="drawerFavCount">0</span>)</div>
 
         <div class="drawer-group">التخصصات والأقسام</div>
@@ -430,7 +429,7 @@
         <div class="play-spot">
             <div class="play-spot-text">
                 <h3>🎮 العب الآن واكسب عملات!</h3>
-                <p>سلم وتعبان، تخمين السعر، تحدي الأسئلة، وبطاقات المفاجآت</p>
+                <p>سلم وتعبان، تحدي الأسئلة، وبطاقات المفاجآت داخل المتجر</p>
             </div>
             <button class="play-now-btn" onclick="goPage('games')">العب الآن ▶</button>
         </div>
@@ -441,7 +440,7 @@
         </div>
 
         <div class="hero-banner">
-            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10)">
+            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة عرض مميز: +5 🪙 و +10 XP')">
                 <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=400&fit=crop" alt="عروض المتجر">
                 <div class="hero-overlay">
                     <span class="hero-tag">تشكيلة جديدة ومميزة</span>
@@ -468,7 +467,7 @@
         <!-- بطاقات المفاجآت في الرئيسية -->
         <div class="game-panel">
             <h3>🃏 بطاقات المفاجآت اليومية</h3>
-            <p>اختر بطاقة واحدة لكسب عملات إضافية ونقاط خبرة (XP) — تتجدد يومياً:</p>
+            <p>اختر بطاقة واحدة يومياً لكسب عملات إضافية ونقاط خبرة (XP):</p>
             <div class="mystery-row" id="mysteryRow">
                 <div class="mystery-card" onclick="pickMysteryCard(0, this)">بطاقة 1<br>🎁</div>
                 <div class="mystery-card" onclick="pickMysteryCard(1, this)">بطاقة 2<br>🎁</div>
@@ -481,12 +480,12 @@
         <div class="gallery-grid" id="homeGallery"></div>
     </main>
 
-    <!-- 2. صفحة مركز الألعاب -->
+    <!-- 2. صفحة مركز الألعاب (سلم وتعبان + لعبة الأسئلة) -->
     <section id="page-games" class="page">
         <div class="sub-header">
             <h2>🎮 مركز ألعاب DGN STORE</h2>
             <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
-            <p>العب سلم وتعبان، خمن السعر، وجاوب الأسئلة لجمع عملات ونقاط XP.</p>
+            <p>العب سلم وتعبان وجاوب الأسئلة لجمع عملات ونقاط XP بدون الخروج من المتجر.</p>
         </div>
 
         <!-- لعبة سلم وتعبان -->
@@ -500,25 +499,16 @@
             </div>
         </div>
 
-        <!-- لعبة تخمين السعر -->
-        <div class="game-panel">
-            <h3>🎯 لعبة تخمين السعر</h3>
-            <p id="guessPrompt" style="font-size:13px; font-weight:800; color:var(--text);"></p>
-            <div class="guess-box">
-                <input type="number" id="guessInput" class="guess-input" placeholder="اكتب تخمينك بالجنيه...">
-                <button class="btn-main" style="width:auto; padding:9px 16px;" onclick="checkPriceGuess()">تأكيد التخمين</button>
-                <button class="btn-sec" style="width:auto; margin-top:0; padding:9px 14px;" onclick="nextPriceGuess()">منتج آخر</button>
-            </div>
-            <p id="guessFeedback" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:10px; min-height:20px;"></p>
-        </div>
-
         <!-- لعبة الأسئلة -->
         <div class="game-panel">
             <h3>❓ لعبة الأسئلة الذكية</h3>
             <p id="quizQuestionText" style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:8px;"></p>
             <div class="quiz-options" id="quizOptions"></div>
             <p id="quizFeedback" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:10px; min-height:20px;"></p>
-            <button class="btn-sec" style="margin-top:10px;" onclick="nextQuizQuestion()">سؤال جديد ▶</button>
+            <div class="quiz-actions">
+                <button class="btn-main" id="hintBtn" style="width:auto; padding:8px 14px; background:#0f766e;" onclick="useQuizHint()">💡 تلميح (15 🪙)</button>
+                <button class="btn-sec" style="flex:1; margin-top:0; border:none; cursor:pointer;" onclick="nextQuizQuestion()">سؤال جديد ▶</button>
+            </div>
         </div>
     </section>
 
@@ -592,9 +582,6 @@
         <div class="grid-products" id="wishlistGrid"></div>
     </section>
 
-    <!-- إشعار Toast -->
-    <div id="toastBanner" class="toast-banner"></div>
-
     <!-- الأزرار العائمة -->
     <a id="wa-float" href="#" target="_blank" rel="noopener noreferrer" class="float-btn" title="تواصل واتساب">
         <div class="wa-circle">
@@ -617,4 +604,655 @@
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
         <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>العب الآن</span></div>
-        <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="
+        <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
+        <div class="bar-item" onclick="openModal('accountModal')"><span>👤</span><span>حسابي</span></div>
+    </nav>
+
+    <!-- نافذة السلة -->
+    <div id="cartModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('cartModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:14px;">🛒 سلة المشتريات</h2>
+            <div id="cartList"></div>
+            <p style="margin-top:14px; font-weight:900; font-size:16px; color:var(--primary);">
+                الإجمالي: <span id="cartTotalVal">0</span> ج.م
+            </p>
+            <button class="btn-main" style="margin-top:12px;" onclick="checkoutCart()">تأكيد الطلب وكسب نقاط XP</button>
+        </div>
+    </div>
+
+    <!-- نافذة الحساب -->
+    <div id="accountModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('accountModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:12px;">👤 ملف التطوير والحساب</h2>
+            <div style="background:#f6f7fb; padding:14px; border-radius:14px; text-align:right; font-size:13px; line-height:1.9;">
+                <p><b>المستوى الحالي:</b> <span id="accLevel">برونزي</span></p>
+                <p><b>سلسلة الدخول اليومي:</b> <span id="accStreak">1</span> يوم 🔥</p>
+                <p><b>نقاط الخبرة (XP):</b> <span id="accXp">0</span> XP</p>
+                <p><b>رصيد العملات:</b> <span id="accCoins">100</span> 🪙</p>
+                <p><b>عدد المفضلة:</b> <span id="accFavs">0</span> منتج</p>
+            </div>
+            <a href="https://jforce.jumia.com.eg" target="_blank" rel="noopener noreferrer" class="btn-sec" style="margin-top:14px; padding:10px;">لوحة متابعة JForce</a>
+        </div>
+    </div>
+
+    <!-- نافذة عجلة الحظ -->
+    <div id="wheelModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('wheelModal')">×</button>
+            <h2 style="color:var(--primary);">🎡 عجلة الحظ اليومية</h2>
+            <div class="wheel-stage">
+                <div class="wheel-arrow"></div>
+                <div id="wheel-disc"></div>
+            </div>
+            <p id="wheelStatus" style="font-weight:800; color:var(--secondary); min-height:24px; margin-bottom:8px;"></p>
+            <button class="btn-main" style="background:var(--secondary);" id="spinWheelBtn" onclick="spinWheel()">لف العجلة</button>
+        </div>
+    </div>
+
+    <!-- نافذة المزاد الحي -->
+    <div id="auctionModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('auctionModal')">×</button>
+            <h2 style="color:var(--secondary);">⚡ المزاد الاجتماعي الحي</h2>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="ساعة ذكية" style="width:105px; height:105px; border-radius:14px; object-fit:cover; margin:10px 0;">
+            <p style="font-weight:800;">ساعة ذكية إصدار خاص</p>
+            <p style="font-size:24px; font-weight:900; color:var(--success); margin:6px 0;"><span id="auctionPriceVal">1200</span> ج.م</p>
+            <button class="btn-main" onclick="bidAuction()">خفض السعر 10 ج.م (20 🪙)</button>
+            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" class="btn-sec" style="padding:10px;">اطلب من جوميا الآن</a>
+        </div>
+    </div>
+
+    <script>
+        // ضع رقم الواتساب الخاص بك هنا مسبوقاً بكود الدولة (مثال: 201012345678)
+        const WHATSAPP_NUMBER = "201000000000";
+        const WHATSAPP_TEXT = encodeURIComponent("أهلاً بك في DGN STORE، أود الاستفسار عن العروض والمنتجات.");
+        document.getElementById("wa-float").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
+
+        const STORAGE_KEY = "DGN_STORE_STATE_V3";
+
+        function getTodayKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getYesterdayKey() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return d.toISOString().slice(0, 10);
+        }
+
+        const defaultState = {
+            coins: 100,
+            xp: 0,
+            streak: 1,
+            lastVisitDate: getTodayKey(),
+            auctionPrice: 1200,
+            snlPos: 1,
+            cart: [],
+            wishlist: [],
+            mysteryPickedDate: "",
+            wheelSpunDate: ""
+        };
+
+        let state = loadState();
+        let wheelDeg = 0;
+        let currentQuizIdx = 0;
+        let quizAnswered = false;
+        let hintUsedForCurrent = false;
+
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            el.className = "toast-msg";
+            el.innerText = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.25s ease";
+                setTimeout(() => el.remove(), 250);
+            }, 2400);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const merged = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+                const today = getTodayKey();
+                if (merged.lastVisitDate !== today) {
+                    if (merged.lastVisitDate === getYesterdayKey()) {
+                        merged.streak += 1;
+                    } else {
+                        merged.streak = 1;
+                    }
+                    const bonus = Math.min(30, merged.streak * 5);
+                    merged.coins += bonus;
+                    merged.xp += 10;
+                    merged.lastVisitDate = today;
+                }
+                return merged;
+            } catch {
+                return { ...defaultState };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function getLevelName(xp) {
+            if (xp >= 300) return "👑 VIP";
+            if (xp >= 150) return "🥇 ذهبي";
+            if (xp >= 60) return "🥈 فضي";
+            return "⭐ برونزي";
+        }
+
+        function syncHud() {
+            const lvl = getLevelName(state.xp);
+            document.getElementById("coinsVal").innerText = state.coins;
+            document.getElementById("accCoins").innerText = state.coins;
+            document.getElementById("accXp").innerText = state.xp;
+            document.getElementById("levelBadge").innerText = lvl;
+            document.getElementById("accLevel").innerText = lvl;
+            document.getElementById("streakBadge").innerText = `🔥 ${state.streak} يوم`;
+            document.getElementById("accStreak").innerText = state.streak;
+            document.getElementById("auctionPriceVal").innerText = state.auctionPrice;
+
+            const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+            document.getElementById("cartBadge").innerText = `(${totalQty})`;
+            document.getElementById("drawerFavCount").innerText = state.wishlist.length;
+            document.getElementById("accFavs").innerText = state.wishlist.length;
+        }
+
+        function rewardUser(coinsDelta, xpDelta, toastText = "") {
+            state.coins = Math.max(0, state.coins + coinsDelta);
+            state.xp += xpDelta;
+            saveState();
+            syncHud();
+            if (toastText) showToast(toastText);
+        }
+
+        /* سلم وتعبان (مربعات 1 إلى 25) */
+        const ladders = { 3: 11, 8: 17, 14: 22 };
+        const snakes = { 12: 5, 19: 9, 24: 13 };
+
+        function renderSnlBoard() {
+            const board = document.getElementById("snlBoard");
+            let html = "";
+            for (let i = 1; i <= 25; i++) {
+                let cls = "snl-cell";
+                let sub = "";
+                if (ladders[i]) { cls += " ladder"; sub = `🪜→${ladders[i]}`; }
+                if (snakes[i]) { cls += " snake"; sub = `🐍→${snakes[i]}`; }
+                if (i === 25) sub = "🏆 فوز";
+                if (state.snlPos === i) cls += " player-here";
+                html += `<div class="${cls}"><span>${i}</span><small>${sub}</small>${state.snlPos === i ? "🧍" : ""}</div>`;
+            }
+            board.innerHTML = html;
+            document.getElementById("snlStatus").innerText = `المربع: ${state.snlPos} / 25`;
+        }
+
+        function rollSnlDice() {
+            const dice = Math.floor(Math.random() * 6) + 1;
+            let nextPos = state.snlPos + dice;
+            let msg = `🎲 رميت ${dice} • `;
+
+            if (nextPos >= 25) {
+                state.snlPos = 1;
+                rewardUser(60, 35, "🏆 وصلت للنهاية! +60 عملة و +35 XP");
+                renderSnlBoard();
+                document.getElementById("snlStatus").innerText = `🎉 وصلت للنهاية! +60 🪙 • عدت لـ 1`;
+                return;
+            }
+
+            if (ladders[nextPos]) {
+                msg += `🪜 سلم من ${nextPos} إلى ${ladders[nextPos]}!`;
+                nextPos = ladders[nextPos];
+                rewardUser(15, 10, "🪜 صعدت على السلم! +15 🪙");
+            } else if (snakes[nextPos]) {
+                msg += `🐍 تعبان من ${nextPos} إلى ${snakes[nextPos]}!`;
+                nextPos = snakes[nextPos];
+                showToast("🐍 تعبان رجّعك للوراء، حاول تاني!");
+            } else {
+                msg += `تقدمت إلى ${nextPos}`;
+                rewardUser(5, 5);
+            }
+
+            state.snlPos = nextPos;
+            saveState();
+            renderSnlBoard();
+            document.getElementById("snlStatus").innerText = msg;
+        }
+
+        /* لعبة الأسئلة */
+        const quizBank = [
+            {
+                q: "ما الميزة الأساسية التي تساعدك على حفظ عملاتك وسلتك داخل التطبيق؟",
+                opts: ["الحفظ المحلي (localStorage)", "مسح سجل المتصفح كل ثانية", "إغلاق الصفحة فوراً"],
+                ans: 0
+            },
+            {
+                q: "أي قسم في DGN STORE مخصص للأطقم والأساور والحلي النسائية؟",
+                opts: ["قسم السيارات", "قسم الإكسسوارات النسائية", "المزاد الحي فقط"],
+                ans: 1
+            },
+            {
+                q: "كيف ترفع مستواك وتصل إلى رتبة VIP داخل التطبيق؟",
+                opts: ["بجمع نقاط الخبرة (XP) من الألعاب والتفاعل", "بتقليل رصيد العملات", "بتجاهل المهام والألعاب"],
+                ans: 0
+            },
+            {
+                q: "أين يظهر زر (العب الآن) للوصول السريع إلى سلم وتعبان والأسئلة؟",
+                opts: ["في أعلى الصفحة الرئيسية وفي الشريط السفلي", "مخفي خارج الصفحة", "غير موجود"],
+                ans: 0
+            }
+        ];
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            hintUsedForCurrent = false;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            document.getElementById("quizQuestionText").innerText = `سؤال ${(currentQuizIdx % quizBank.length) + 1}: ${item.q}`;
+            document.getElementById("quizFeedback").innerText = "";
+            document.getElementById("hintBtn").disabled = false;
+            document.getElementById("quizOptions").innerHTML = item.opts.map((opt, idx) => `
+                <button class="quiz-opt-btn" data-opt-idx="${idx}" onclick="answerQuiz(${idx}, this)">${opt}</button>
+            `).join("");
+        }
+
+        function useQuizHint() {
+            if (quizAnswered || hintUsedForCurrent) return;
+            if (state.coins < 15) {
+                showToast("تحتاج 15 عملة لاستخدام التلميح");
+                return;
+            }
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            const wrongBtn = Array.from(document.querySelectorAll(".quiz-opt-btn")).find(btn => {
+                const idx = Number(btn.dataset.optIdx);
+                return idx !== item.ans && !btn.disabled;
+            });
+            if (!wrongBtn) return;
+
+            state.coins -= 15;
+            hintUsedForCurrent = true;
+            wrongBtn.disabled = true;
+            document.getElementById("hintBtn").disabled = true;
+            saveState();
+            syncHud();
+            showToast("💡 تم استبعاد إجابة خاطئة (-15 🪙)");
+        }
+
+        function answerQuiz(idx, btn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            document.getElementById("hintBtn").disabled = true;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            const buttons = document.querySelectorAll(".quiz-opt-btn");
+            if (idx === item.ans) {
+                btn.classList.add("correct");
+                rewardUser(20, 15, "✅ إجابة صحيحة! +20 🪙 و +15 XP");
+                document.getElementById("quizFeedback").innerText = "✅ إجابة صحيحة! ربحت +20 🪙 و +15 XP";
+            } else {
+                btn.classList.add("wrong");
+                buttons[item.ans].classList.add("correct");
+                showToast("❌ إجابة غير صحيحة");
+                document.getElementById("quizFeedback").innerText = "❌ إجابة غير صحيحة، جرّب السؤال التالي!";
+            }
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx += 1;
+            renderQuizQuestion();
+        }
+
+        /* بيانات المتجر */
+        const quickOffers = [
+            { title: "العب الآن", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop", page: "games" },
+            { title: "إكسسوارات نسائية", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=200&fit=crop", page: "accessories" },
+            { title: "أزياء ليلية نسائية", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=200&fit=crop", page: "loungewear" },
+            { title: "عروض السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=300&h=200&fit=crop", page: "cars" },
+            { title: "ساعات ذكية", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=200&fit=crop", page: "watches" }
+        ];
+
+        const products = [
+            {
+                id: 101, name: "طقم إكسسوار نسائي لامع",
+                desc: "تصميم أنيق مناسب للسهرات والهدايا",
+                category: "accessories", price: 420, badge: "الأكثر طلباً",
+                img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 102, name: "أساور وعقود نسائية متنوعة",
+                desc: "خامات مقاومة للبهتان وإطلالة عصرية",
+                category: "accessories", price: 290, badge: "جديد",
+                img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 103, name: "طقم ملابس منزلية وليلية ناعم",
+                desc: "قماش خفيف ومريح بتصميم أنثوي هادئ",
+                category: "loungewear", price: 550, badge: "عرض مميز",
+                img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 104, name: "بيجامة ليلية نسائية عصرية",
+                desc: "راحة فائقة وألوان متناسقة للمنزل",
+                category: "loungewear", price: 480, badge: "مريح",
+                img: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 105, name: "ساعة أبل واتش سيريس 9",
+                desc: "شاشة واضحة • متابعة النشاط اليومي",
+                category: "watches", price: 18000, badge: "مميز",
+                img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 106, name: "موبايل سامسونج جالاكسي A56",
+                desc: "أداء سريع وشاشة عالية الدقة",
+                category: "mobiles", price: 6999, badge: "موبايل",
+                img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 107, name: "شاحن سيارة سريع وحامل ذكي",
+                desc: "شحن عملي وتثبيت ثابت أثناء القيادة",
+                category: "cars", price: 350, badge: "للسيارات",
+                img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 108, name: "باقة عروض السيارات الشاملة",
+                desc: "تصفح أقوى العروض والخصومات المتاحة",
+                category: "cars", price: 0, badge: "عروض",
+                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            }
+        ];
+
+        const galleryItems = [
+            { title: "إكسسوار نسائي", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "حلي وأساور", img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "أزياء ليلية", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "ملابس منزلية", img: "https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "سيارة رياضية", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "ساعة ذكية", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "هاتف حديث", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { title: "سماعات صوت", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" }
+        ];
+
+        function toggleDrawer() {
+            const drawer = document.getElementById("sideDrawer");
+            const overlay = document.getElementById("drawerOverlay");
+            const open = drawer.classList.contains("open");
+            drawer.classList.toggle("open", !open);
+            overlay.style.display = open ? "none" : "block";
+        }
+
+        function goPage(pageId, fromDrawer = false) {
+            if (fromDrawer) toggleDrawer();
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            const el = document.getElementById("page-" + pageId);
+            if (el) el.classList.add("active");
+
+            document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
+            if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
+            if (pageId === "games") document.getElementById("nav-games")?.classList.add("active");
+
+            if (pageId === "wishlist") renderWishlist();
+            if (pageId === "games") {
+                renderSnlBoard();
+                renderQuizQuestion();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleWishlist(id) {
+            const idx = state.wishlist.indexOf(id);
+            if (idx === -1) {
+                state.wishlist.push(id);
+                rewardUser(3, 5, "❤️ تمت الإضافة للمفضلة (+3 🪙 و +5 XP)");
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast("تمت الإزالة من المفضلة");
+            }
+            saveState();
+            syncHud();
+            renderAllGrids();
+            if (document.getElementById("page-wishlist").classList.contains("active")) {
+                renderWishlist();
+            }
+        }
+
+        function renderProductCards(list) {
+            if (!list.length) {
+                return '<p style="grid-column:1/-1; text-align:center; color:#777; padding:20px;">لا توجد منتجات حالياً.</p>';
+            }
+            return list.map(p => {
+                const isFav = state.wishlist.includes(p.id);
+                return `
+                    <article class="prod-card">
+                        <div class="prod-img-box">
+                            <span class="badge-hot">${p.badge}</span>
+                            <button class="fav-btn" onclick="toggleWishlist(${p.id})" title="المفضلة">${isFav ? "❤️" : "🤍"}</button>
+                            <img src="${p.img}" alt="${p.name}" loading="lazy">
+                        </div>
+                        <div class="prod-body">
+                            <div>
+                                <h3 class="prod-title">${p.name}</h3>
+                                <p class="prod-desc">${p.desc}</p>
+                            </div>
+                            <div>
+                                <div class="prod-price">${p.price > 0 ? p.price + " ج.م" : "عرض خاص"}</div>
+                                <button class="btn-main" onclick="addToCart(${p.id})">أضف للسلة</button>
+                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '✨ فتح العرض: +5 🪙 و +10 XP')">شاهد العرض</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderGalleryCards(list) {
+            return list.map(g => `
+                <a href="${g.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" onclick="rewardUser(4, 8, '🖼️ تصفح معرض الصور: +4 🪙 و +8 XP')">
+                    <img src="${g.img}" alt="${g.title}" loading="lazy">
+                    <div class="gallery-caption">${g.title}</div>
+                </a>
+            `).join("");
+        }
+
+        function renderAllGrids() {
+            document.getElementById("quickStrip").innerHTML = quickOffers.map(q => `
+                <div class="quick-card" onclick="goPage('${q.page}')">
+                    <img src="${q.img}" alt="${q.title}" loading="lazy">
+                    <span>${q.title}</span>
+                </div>
+            `).join("");
+
+            document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+            document.getElementById("accessoriesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "accessories"));
+            document.getElementById("loungewearGrid").innerHTML = renderProductCards(products.filter(p => p.category === "loungewear"));
+            document.getElementById("carsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "cars"));
+            document.getElementById("watchesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "watches"));
+            document.getElementById("mobilesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "mobiles"));
+
+            document.getElementById("homeGallery").innerHTML = renderGalleryCards(galleryItems.slice(0, 6));
+            document.getElementById("fullGallery").innerHTML = renderGalleryCards(galleryItems);
+        }
+
+        function renderWishlist() {
+            const favProds = products.filter(p => state.wishlist.includes(p.id));
+            document.getElementById("wishlistGrid").innerHTML = renderProductCards(favProds);
+        }
+
+        function applySearch() {
+            const q = document.getElementById("searchBox").value.trim().toLowerCase();
+            goPage("home");
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+            );
+            document.getElementById("homeGrid").innerHTML = renderProductCards(filtered);
+        }
+
+        function resetSearch() {
+            document.getElementById("searchBox").value = "";
+            renderAllGrids();
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+
+            rewardUser(5, 10, `🛒 تمت إضافة "${prod.name}" (+5 🪙 و +10 XP)`);
+            renderCartModal();
+        }
+
+        function changeQty(id, delta) {
+            const idx = state.cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            saveState();
+            syncHud();
+            renderCartModal();
+        }
+
+        function renderCartModal() {
+            const listEl = document.getElementById("cartList");
+            const totalEl = document.getElementById("cartTotalVal");
+            if (!state.cart.length) {
+                listEl.innerHTML = '<p style="color:#777; padding:12px;">السلة فارغة حالياً.</p>';
+                totalEl.innerText = "0";
+                return;
+            }
+            listEl.innerHTML = state.cart.map(item => `
+                <div class="cart-row">
+                    <div>
+                        <b>${item.name}</b><br>
+                        <small style="color:#666;">${item.price} ج.م</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                    </div>
+                </div>
+            `).join("");
+
+            const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            totalEl.innerText = total;
+        }
+
+        function checkoutCart() {
+            if (!state.cart.length) {
+                showToast("السلة فارغة أولاً!");
+                return;
+            }
+            state.cart = [];
+            rewardUser(25, 40, "🎉 تم تأكيد الطلب! ربحت +25 🪙 و +40 XP");
+            renderCartModal();
+        }
+
+        function syncDailyGamesState() {
+            const today = getTodayKey();
+            const cards = document.querySelectorAll("#mysteryRow .mystery-card");
+            if (state.mysteryPickedDate === today) {
+                cards.forEach((c, i) => {
+                    c.classList.add("opened");
+                    c.innerHTML = `مفتوحة اليوم<br>بطاقة ${i + 1}`;
+                });
+            } else {
+                cards.forEach((c, i) => {
+                    c.classList.remove("opened");
+                    c.innerHTML = `بطاقة ${i + 1}<br>🎁`;
+                });
+            }
+
+            const spinBtn = document.getElementById("spinWheelBtn");
+            if (state.wheelSpunDate === today) {
+                spinBtn.disabled = true;
+                spinBtn.innerText = "تم الاستخدام اليوم";
+                document.getElementById("wheelStatus").innerText = "عد غداً للفة مجانية جديدة!";
+            } else {
+                spinBtn.disabled = false;
+                spinBtn.innerText = "لف العجلة";
+                document.getElementById("wheelStatus").innerText = "";
+            }
+        }
+
+        function pickMysteryCard(index, el) {
+            const today = getTodayKey();
+            if (state.mysteryPickedDate === today) {
+                showToast("لقد فتحت بطاقة المفاجآت اليوم بالفعل");
+                return;
+            }
+            state.mysteryPickedDate = today;
+            const rewards = [30, 50, 75];
+            const won = rewards[Math.floor(Math.random() * rewards.length)];
+            el.classList.add("opened");
+            el.innerHTML = `مبروك!<br>+${won} 🪙`;
+            rewardUser(won, 20, `🎁 مفاجأة اليوم: +${won} عملة و +20 XP!`);
+        }
+
+        function openModal(id) {
+            if (id === "cartModal") renderCartModal();
+            if (id === "wheelModal") syncDailyGamesState();
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        function spinWheel() {
+            const today = getTodayKey();
+            if (state.wheelSpunDate === today) {
+                showToast("تم استخدام لفة اليوم بالفعل");
+                return;
+            }
+            const btn = document.getElementById("spinWheelBtn");
+            btn.disabled = true;
+            state.wheelSpunDate = today;
+            saveState();
+
+            wheelDeg += Math.floor(1440 + Math.random() * 1440);
+            document.getElementById("wheel-disc").style.transform = `rotate(${wheelDeg}deg)`;
+            setTimeout(() => {
+                const prizes = [40, 60, 100, 120];
+                const won = prizes[Math.floor(Math.random() * prizes.length)];
+                rewardUser(won, 25, `🎡 عجلة الحظ: +${won} عملة و +25 XP!`);
+                document.getElementById("wheelStatus").innerText = `🎉 ربحت ${won} عملة ذهبية و +25 XP!`;
+                btn.innerText = "تم الاستخدام اليوم";
+            }, 3050);
+        }
+
+        function bidAuction() {
+            if (state.coins >= 20 && state.auctionPrice > 500) {
+                state.coins -= 20;
+                state.auctionPrice -= 10;
+                state.xp += 10;
+                saveState();
+                syncHud();
+                showToast("⚡ تم خفض السعر 10 ج.م وربحت +10 XP");
+            } else {
+                showToast("رصيدك لا يكفي أو وصل المزاد للحد الأدنى");
+            }
+        }
+
+        renderAllGrids();
+        renderSnlBoard();
+        renderQuizQuestion();
+        syncDailyGamesState();
+        syncHud();
+    </script>
+</body>
+</html>
