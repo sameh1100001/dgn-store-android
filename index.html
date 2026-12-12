@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DGN STORE - المتجر التفاعلي الشامل (أمازون • نون • جوميا)</title>
+    
+    <!-- تحسينات المشاركة و SEO -->
+    <meta name="description" content="DGN STORE — عروض أمازون مصر، كوبونات نون، وجوميا في مكان واحد، مع ألعاب ومكافآت.">
+    <meta property="og:title" content="DGN STORE — عروض أمازون ونون وجوميا">
+    <meta property="og:description" content="كوبونات خصم فعالة + أفضل عروض التسوق في مصر">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&h=420&fit=crop">
+    <meta property="og:type" content="website">
+
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
@@ -252,6 +260,9 @@
             background: var(--noon); color: #111; font-size: 11.5px; font-weight: 900; margin-top: 5px;
             border: 1px solid #d6c800;
         }
+        .noon-warn {
+            font-size: 10px; color: #92400e; margin-top: 6px; line-height: 1.4; font-weight: 700;
+        }
 
         /* شبكة المنتجات */
         .grid-products {
@@ -428,7 +439,7 @@
         <div class="drawer-item" data-page="account" onclick="goPage('account', true)">👤 الحساب (أمازون • نون • جوميا)</div>
 
         <div class="drawer-group">المتاجر والمنصات</div>
-        <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية (الكل - 40 عرض)</div>
+        <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية (الكل - 37 عرض)</div>
         <div class="drawer-item" data-page="amazon" onclick="goPage('amazon', true)">📦 عروض أمازون مصر (Amazon.eg)</div>
         <div class="drawer-item" data-page="noon" onclick="goPage('noon', true)">🟡 كوبونات وعروض نون (Noon)</div>
         <div class="drawer-item" data-page="jumia" onclick="goPage('jumia', true)">🟠 عروض جوميا (Jumia - 30 عرض)</div>
@@ -472,38 +483,44 @@
         </div>
 
         <div class="accounts-grid">
+            <!-- أمازون -->
             <div class="account-card amazon-acc">
                 <div>
                     <span class="badge-hot" style="position:static; display:inline-block; background:var(--amazon); color:var(--amazon-accent); margin-bottom:6px;">Amazon.eg</span>
                     <h3>حساب وبوابة شركاء أمازون مصر</h3>
-                    <p>افتح برنامج شركاء أمازون مصر لإدارة حسابك وروابطك وتقارير العمولات.</p>
+                    <p>افتح حسابك الشخصي على أمازون، أو تسوق من أمازون مصر، أو ادخل بوابة الشركاء.</p>
                 </div>
                 <div class="account-links">
-                    <a href="https://affiliate-program.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec amazon-btn" onclick="rewardUser(5, 10, '📦 فتح بوابة شركاء أمازون مصر: +5 🪙')">دخول بوابة شركاء أمازون مصر ↗</a>
-                    <a href="https://www.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🛒 فتح موقع أمازون مصر: +3 🪙')">فتح موقع Amazon.eg ↗</a>
+                    <a href="https://www.amazon.eg/gp/css/homepage.html" target="_blank" rel="noopener noreferrer" class="btn-sec amazon-btn" onclick="rewardUser(5, 10, '📦 فتح حسابي على أمازون: +5 🪙')">حسابي على أمازون ↗</a>
+                    <a href="https://www.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🛒 تسوق من أمازون مصر: +3 🪙')">تسوق من أمازون مصر ↗</a>
+                    <a href="https://affiliate-program.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '📊 فتح بوابة شركاء أمازون مصر: +5 🪙')">بوابة شركاء أمازون مصر ↗</a>
                 </div>
             </div>
 
+            <!-- جوميا -->
+            <div class="account-card jumia-acc">
+                <div>
+                    <span class="badge-hot" style="position:static; display:inline-block; background:var(--jumia); color:#fff; margin-bottom:6px;">Jumia • JForce</span>
+                    <h3>حساب جوميا و JForce جوميا مصر</h3>
+                    <p>سجّل الدخول إلى حسابك على جوميا، أو تسوق من جوميا، أو افتح منصة JForce.</p>
+                </div>
+                <div class="account-links">
+                    <a href="https://www.jumia.com.eg/customer/account/login/" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '🟠 فتح حسابي على جوميا: +5 🪙')">حسابي على جوميا ↗</a>
+                    <a href="https://www.jumia.com.eg/" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🟠 تسوق من جوميا: +3 🪙')">تسوق من جوميا ↗</a>
+                    <a href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '🟠 فتح بوابة JForce جوميا: +5 🪙')">دخول حساب JForce جوميا مصر ↗</a>
+                </div>
+            </div>
+
+            <!-- نون -->
             <div class="account-card noon-acc">
                 <div>
                     <span class="badge-hot" style="position:static; display:inline-block; background:var(--noon); color:var(--noon-text); margin-bottom:6px;">Noon Egypt</span>
                     <h3>حساب نون مصر (Noon Account)</h3>
-                    <p>سجّل الدخول إلى حسابك في نون مصر أو انتقل مباشرة إلى صفحة الحساب والرصيد.</p>
+                    <p>سجّل الدخول إلى حسابك على نون أو انتقل مباشرة إلى متجر نون مصر.</p>
                 </div>
                 <div class="account-links">
-                    <a href="https://login.noon.com/egypt-ar/?redirect=account" target="_blank" rel="noopener noreferrer" class="btn-sec noon-btn" onclick="rewardUser(5, 10, '🟡 فتح تسجيل دخول حساب نون: +5 🪙')">تسجيل الدخول إلى حساب نون ↗</a>
-                    <a href="https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🟡 فتح نون مصر: +3 🪙')">الذهاب إلى نون مصر ↗</a>
-                </div>
-            </div>
-
-            <div class="account-card jumia-acc">
-                <div>
-                    <span class="badge-hot" style="position:static; display:inline-block; background:var(--jumia); color:#fff; margin-bottom:6px;">JForce • Jumia</span>
-                    <h3>حساب JForce جوميا مصر</h3>
-                    <p>ادخل بحسابك على منصة JForce لمتابعة نشاطك وروابط التسويق بالعمولة في جوميا مصر.</p>
-                </div>
-                <div class="account-links">
-                    <a href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '🟠 فتح بوابة JForce جوميا: +5 🪙')">دخول حساب JForce جوميا مصر ↗</a>
+                    <a href="https://login.noon.com/egypt-ar/" target="_blank" rel="noopener noreferrer" class="btn-sec noon-btn" onclick="rewardUser(5, 10, '🟡 فتح حسابي على نون: +5 🪙')">حسابي على نون ↗</a>
+                    <a href="https://www.noon.com/egypt-ar/" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🟡 تسوق من نون: +3 🪙')">تسوق من نون ↗</a>
                 </div>
             </div>
         </div>
@@ -740,27 +757,23 @@
             if (toastText) showToast(toastText);
         }
 
-        /* أكواد حملة نون المعتمدة */
         const noonCoupons = [
             {
                 code: "FTFTU",
                 title: "كود خصم وكاش باك نون #1",
                 benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
-                validUntil: "31 ديسمبر 2026",
                 link: NOON_AFFILIATE_LINK
             },
             {
                 code: "WOZXS",
                 title: "كود خصم وكاش باك نون #2",
                 benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
-                validUntil: "31 ديسمبر 2026",
                 link: NOON_AFFILIATE_LINK
             },
             {
                 code: "OMKJP",
                 title: "كود خصم وكاش باك نون #3",
                 benefit: "خصم إضافي وكاش باك فعال عند الدفع",
-                validUntil: "31 ديسمبر 2026",
                 link: NOON_AFFILIATE_LINK
             }
         ];
@@ -791,6 +804,9 @@
                         <div class="noon-code-box">${c.code}</div>
                         <button class="btn-noon-copy" onclick="copyNoonCode('${c.code}')">📋 انسخ الكود (+10 🪙)</button>
                         <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="btn-noon-go" onclick="rewardUser(5, 10, '🟡 فتح نون مصر: +5 🪙')">اذهب إلى نون واستخدمه ↗</a>
+                        <div class="noon-warn">
+                            ⚠️ يعمل فقط عبر رابط الإحالة، قد ينتهي دون إشعار.
+                        </div>
                     </div>
                 </div>
             `).join("");
@@ -805,67 +821,15 @@
             { title: "الأزياء والمجوهرات", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=320&h=220&fit=crop", page: "fashion" }
         ];
 
-        /* جميع روابط أمازون مصر (7 روابط) + جميع روابط جوميا JForce (30 رابط) */
         const products = [
-            /* --- 1. روابط أمازون مصر الرسمية (dgnstore06-21) --- */
-            {
-                id: 101, store: "amazon", storeLabel: "Amazon.eg",
-                name: "قسم الموبايلات والهواتف - أمازون مصر",
-                desc: "أحدث إصدارات الهواتف الذكية وعروض التقسيط والخصومات على أمازون مصر",
-                category: "tech", price: 0, badge: "أمازون مصر",
-                img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop",
-                link: "https://amzn.to/4AKBR5V"
-            },
-            {
-                id: 102, store: "amazon", storeLabel: "Amazon.eg",
-                name: "عروض اليوم وتخفيضات أمازون مصر",
-                desc: "صفقات اليوم المتجددة على الإلكترونيات والأجهزة والمستلزمات المنزلية",
-                category: "offers", price: 0, badge: "عروض اليوم",
-                img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop",
-                link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&linkId=5b0ff3fe565361671b41314d462aa174&ref_=as_li_ss_tl"
-            },
-            {
-                id: 103, store: "amazon", storeLabel: "Amazon.eg",
-                name: "قسم الكوبونات الإضافية - أمازون مصر",
-                desc: "فعّل كوبونات الخصم الفورية بضغطة زر قبل إتمام الطلب على أمازون",
-                category: "offers", price: 0, badge: "كوبونات",
-                img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop",
-                link: "https://www.amazon.eg/deals?bubble-id=deals-collection-coupons&linkCode=ll2&tag=dgnstore06-21&linkId=1235abe49a7f5e8224d359d0fa5b7d6f&ref_=as_li_ss_tl"
-            },
-            {
-                id: 104, store: "amazon", storeLabel: "Amazon.eg",
-                name: "منتج أمازون المختار #1",
-                desc: "عرض مميز متاح حالياً بشحن سريع من أمازون مصر",
-                category: "offers", price: 0, badge: "مختار #1",
-                img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=450&h=450&fit=crop",
-                link: "https://amzn.to/4AEoDXz"
-            },
-            {
-                id: 105, store: "amazon", storeLabel: "Amazon.eg",
-                name: "منتج أمازون المختار #2",
-                desc: "منتج عالي التقييم متوفر على أمازون مصر",
-                category: "offers", price: 0, badge: "مختار #2",
-                img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop",
-                link: "https://amzn.to/4D2QPpm"
-            },
-            {
-                id: 106, store: "amazon", storeLabel: "Amazon.eg",
-                name: "منتج أمازون المختار #3",
-                desc: "عرض حصري ضمن ترشيحات DGN STORE على أمازون",
-                category: "offers", price: 0, badge: "مختار #3",
-                img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=450&h=450&fit=crop",
-                link: "https://amzn.to/49XC6hS"
-            },
-            {
-                id: 107, store: "amazon", storeLabel: "Amazon.eg",
-                name: "منتج أمازون المختار #4",
-                desc: "أفضل سعر متاح حالياً على أمازون مصر",
-                category: "offers", price: 0, badge: "مختار #4",
-                img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=450&h=450&fit=crop",
-                link: "https://amzn.to/4CY48r4"
-            },
+            { id: 101, store: "amazon", storeLabel: "Amazon.eg", name: "قسم الموبايلات والهواتف - أمازون مصر", desc: "أحدث إصدارات الهواتف الذكية وعروض التقسيط والخصومات على أمازون مصر", category: "tech", price: 0, badge: "أمازون مصر", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop", link: "https://amzn.to/4AKBR5V" },
+            { id: 102, store: "amazon", storeLabel: "Amazon.eg", name: "عروض اليوم وتخفيضات أمازون مصر", desc: "صفقات اليوم المتجددة على الإلكترونيات والأجهزة والمستلزمات المنزلية", category: "offers", price: 0, badge: "عروض اليوم", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&linkId=5b0ff3fe565361671b41314d462aa174&ref_=as_li_ss_tl" },
+            { id: 103, store: "amazon", storeLabel: "Amazon.eg", name: "قسم الكوبونات الإضافية - أمازون مصر", desc: "فعّل كوبونات الخصم الفورية بضغطة زر قبل إتمام الطلب على أمازون", category: "offers", price: 0, badge: "كوبونات", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?bubble-id=deals-collection-coupons&linkCode=ll2&tag=dgnstore06-21&linkId=1235abe49a7f5e8224d359d0fa5b7d6f&ref_=as_li_ss_tl" },
+            { id: 104, store: "amazon", storeLabel: "Amazon.eg", name: "منتج أمازون المختار #1", desc: "عرض مميز متاح حالياً بشحن سريع من أمازون مصر", category: "offers", price: 0, badge: "مختار #1", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=450&h=450&fit=crop", link: "https://amzn.to/4AEoDXz" },
+            { id: 105, store: "amazon", storeLabel: "Amazon.eg", name: "منتج أمازون المختار #2", desc: "منتج عالي التقييم متوفر على أمازون مصر", category: "offers", price: 0, badge: "مختار #2", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop", link: "https://amzn.to/4D2QPpm" },
+            { id: 106, store: "amazon", storeLabel: "Amazon.eg", name: "منتج أمازون المختار #3", desc: "عرض حصري ضمن ترشيحات DGN STORE على أمازون", category: "offers", price: 0, badge: "مختار #3", img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=450&h=450&fit=crop", link: "https://amzn.to/49XC6hS" },
+            { id: 107, store: "amazon", storeLabel: "Amazon.eg", name: "منتج أمازون المختار #4", desc: "أفضل سعر متاح حالياً على أمازون مصر", category: "offers", price: 0, badge: "مختار #4", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=450&h=450&fit=crop", link: "https://amzn.to/4CY48r4" },
 
-            /* --- 2. روابط جوميا الأساسية + الجديدة من JForce (30 رابط) --- */
             { id: 1, store: "jumia", storeLabel: "Jumia", name: "اشتري أرك بـ 250 ج.م واحصل على 50 ج.م", desc: "عرض كاش باك وتوفير مميز", category: "offers", price: 250, badge: "وفر 50 ج.م", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: "https://jmia.io/hAxTPVM" },
             { id: 2, store: "jumia", storeLabel: "Jumia", name: "اشتري قطعة واحصل على الثانية مجاناً", desc: "عرض 1+1 من علامات تجارية متعددة", category: "offers", price: 0, badge: "1+1 مجاناً", img: "https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=450&h=450&fit=crop", link: "https://jmia.io/vbjBnIK" },
             { id: 3, store: "jumia", storeLabel: "Jumia", name: "عروض بـ 12 جنيه فقط", desc: "عروض اقتصادية سريعة من المتجر الرسمي", category: "offers", price: 12, badge: "12 ج.م", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=450&h=450&fit=crop", link: "https://jmia.io/YQOY1IW" },
@@ -881,7 +845,7 @@
             { id: 10, store: "jumia", storeLabel: "Jumia", name: "براند هب للأزياء (من 125 جنيه)", desc: "أزياء تبدأ من 125 جنيه", category: "fashion", price: 125, badge: "من 125 ج.م", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&h=450&fit=crop", link: "https://jmia.io/kbNFs8Y" },
             { id: 11, store: "jumia", storeLabel: "Jumia", name: "ملابس أنيقة - المتجر الرسمي", desc: "تصاميم عصرية ومريحة", category: "fashion", price: 450, badge: "أزياء", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/Wjn1LxP" },
             { id: 12, store: "jumia", storeLabel: "Jumia", name: "ملابس الكبار - المتجر الرسمي", desc: "تشكيلة متنوعة للكبار", category: "fashion", price: 390, badge: "للكبار", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=450&h=450&fit=crop", link: "https://jmia.io/yE7BwtA" },
-            { id: 13, store: "jumia", storeLabel: "Jumia", name: "خاتم \"أحبك\" بـ 100 لغة", desc: "هدية مميزة من المتجر الرسمي", category: "fashion", price: 100, badge: "بـ 100 لغة", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/sJCDYI4" },
+            { id: 13, store: "jumia", storeLabel: "Jumia", name: "خاتم "أحبك" بـ 100 لغة", desc: "هدية مميزة من المتجر الرسمي", category: "fashion", price: 100, badge: "بـ 100 لغة", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/sJCDYI4" },
             { id: 14, store: "jumia", storeLabel: "Jumia", name: "منظمات الإكسسوارات", desc: "ترتيب أنيق للإكسسوارات والحلي", category: "fashion", price: 320, badge: "منظمات", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=450&h=450&fit=crop", link: "https://jmia.io/BU5ZEpR" },
             { id: 26, store: "jumia", storeLabel: "Jumia", name: "ملابس رياضية رجالية وقمصان", desc: "طبقات أساسية وقمصان رياضية مريحة", category: "fashion", price: 270, badge: "ملابس رياضية", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=450&h=450&fit=crop", link: "https://jmia.io/aBlkJk5" },
             { id: 27, store: "jumia", storeLabel: "Jumia", name: "ساعات رجالية كاجوال", desc: "ساعات كاجوال أنيقة للإطلالات اليومية", category: "fashion", price: 340, badge: "كاجوال", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=450&h=450&fit=crop", link: "https://jmia.io/nfAiufj" },
@@ -1100,7 +1064,6 @@
             renderCartModal();
         }
 
-        /* سلم وتعبان */
         const ladders = { 3: 11, 8: 17, 14: 22 };
         const snakes = { 12: 5, 19: 9, 24: 13 };
 
@@ -1144,11 +1107,10 @@
             document.getElementById("snlStatus").innerText = `نرد: ${dice} • المربع: ${state.snlPos}`;
         }
 
-        /* الأسئلة */
         const quizBank = [
             { q: "ما أحد أكواد خصم نون الفعالة في المتجر؟", opts: ["FTFTU", "ABCD1", "FREE99"], ans: 0 },
             { q: "ما سعة الباور بانك المتوفر في قسم التقنية؟", opts: ["10000 مللي أمبير", "2000 مللي أمبير", "500 مللي أمبير"], ans: 0 },
-            { q: "بكم لغة يكتب خاتم \"أحبك\" في قسم الأزياء؟", opts: ["500 لغة", "100 لغة", "50 لغة"], ans: 1 }
+            { q: "بكم لغة يكتب خاتم "أحبك" في قسم الأزياء؟", opts: ["500 لغة", "100 لغة", "50 لغة"], ans: 1 }
         ];
 
         function renderQuizQuestion() {
