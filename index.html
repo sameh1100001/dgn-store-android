@@ -126,9 +126,9 @@
 
         /* إفصاح الشركاء */
         .disclosure-box {
-            margin: 10px 16px 4px; padding: 9px 13px; border-radius: 12px;
+            margin: 14px 16px 4px; padding: 10px 14px; border-radius: 12px;
             background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
-            font-size: 11.5px; font-weight: 700; line-height: 1.5;
+            font-size: 11.5px; font-weight: 700; line-height: 1.55;
         }
 
         /* لقطة "العب الآن" */
@@ -192,14 +192,15 @@
             margin: 10px 16px 14px; border-radius: 18px; overflow: hidden; position: relative;
             box-shadow: var(--shadow-md);
         }
-        .hero-banner img { width: 100%; height: 185px; object-fit: cover; display: block; }
+        .hero-banner img { width: 100%; height: 192px; object-fit: cover; display: block; }
         .hero-overlay {
             position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(19,25,33,0.35), rgba(19,25,33,0.9));
-            display: flex; flex-direction: column; justify-content: center; padding: 0 20px; color: #fff;
+            background: linear-gradient(90deg, rgba(19,25,33,0.42), rgba(19,25,33,0.92));
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 12px 20px 12px 72px; color: #fff;
         }
-        .hero-overlay h2 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
-        .hero-overlay p { font-size: 12.5px; color: #ffe58f; margin-bottom: 8px; }
+        .hero-overlay h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; line-height: 1.3; }
+        .hero-overlay p { font-size: 12px; color: #ffe58f; margin-bottom: 6px; line-height: 1.4; }
         .hero-tag {
             align-self: flex-start; background: var(--amazon-accent); color: #111;
             padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 6px;
@@ -605,6 +606,7 @@
     <script>
         const WHATSAPP_NUMBER = "201158004119";
         const STORAGE_KEY = "DGN_STORE_UNIFIED_V3";
+        const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
 
         function getTodayKey() { return new Date().toISOString().slice(0, 10); }
 
@@ -679,21 +681,21 @@
                 title: "كود خصم وكاش باك نون #1",
                 benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
                 validUntil: "31 ديسمبر 2026",
-                link: "https://www.noon.com/egypt-ar/"
+                link: NOON_AFFILIATE_LINK
             },
             {
                 code: "WOZXS",
                 title: "كود خصم وكاش باك نون #2",
                 benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
                 validUntil: "31 ديسمبر 2026",
-                link: "https://www.noon.com/egypt-ar/"
+                link: NOON_AFFILIATE_LINK
             },
             {
                 code: "OMKJP",
                 title: "كود خصم وكاش باك نون #3",
                 benefit: "خصم إضافي وكاش باك فعال عند الدفع",
                 validUntil: "31 ديسمبر 2026",
-                link: "https://www.noon.com/egypt-ar/"
+                link: NOON_AFFILIATE_LINK
             }
         ];
 
