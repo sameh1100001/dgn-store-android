@@ -3,492 +3,1343 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>متجر سامح للعروض الحصرية - جوميا مصر</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>DGN STORE - المتجر التفاعلي والألعاب</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
         :root {
-            --jumia-orange: #f68b1e;
-            --jumia-dark: #e07b16;
-            --whatsapp-green: #25d366;
-            --header-green: #1e6b38;
-            --bg-light: #f5f5f5;
-            --text-dark: #282828;
+            --primary: #4b0082;
+            --primary-dark: #2c004f;
+            --secondary: #f68b1e;
+            --bg: #f4f5fa;
+            --card: #ffffff;
+            --text: #222222;
+            --muted: #666666;
+            --success: #10b981;
+            --danger: #ef4444;
+            --wa: #25d366;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Cairo', sans-serif;
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 95px; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        button { font-family: 'Cairo', sans-serif; }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, var(--primary), #6d1bb0);
+            color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 300;
+            display: flex; justify-content: space-between; align-items: center;
+            box-shadow: 0 3px 12px rgba(75, 0, 130, 0.25);
+        }
+        .header-right { display: flex; align-items: center; gap: 10px; }
+        .dots-btn {
+            width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(255,255,255,0.16); color: #fff; font-size: 22px; font-weight: 900;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .logo { font-size: 20px; font-weight: 900; cursor: pointer; }
+        .logo span { color: var(--secondary); }
+
+        .header-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .level-pill, .streak-pill {
+            background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 9px;
+            font-size: 11px; font-weight: 800; color: #ffe58f;
+        }
+        .coins-badge {
+            background: rgba(255,255,255,0.18); border: 1px solid var(--secondary);
+            padding: 4px 11px; border-radius: 20px; font-weight: 900; font-size: 13px; color: #fff;
+        }
+        .coins-badge span { color: #ffd700; }
+
+        /* إشعارات Toast */
+        #toastContainer {
+            position: fixed; top: 72px; left: 50%; transform: translateX(-50%);
+            z-index: 1200; display: flex; flex-direction: column; gap: 8px;
+            width: calc(100% - 32px); max-width: 380px; pointer-events: none;
+        }
+        .toast-msg {
+            background: #1f1633; color: #fff; border-right: 4px solid var(--secondary);
+            padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 800;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.22); animation: toastIn 0.22s ease;
+            text-align: right;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            padding-bottom: 80px;
+        /* القائمة الجانبية */
+        .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55); z-index: 800; }
+        .side-drawer {
+            position: fixed; top: 0; right: -290px; width: 280px; height: 100%;
+            background: var(--card); z-index: 850; transition: right 0.28s ease;
+            overflow-y: auto; box-shadow: -6px 0 24px rgba(0,0,0,0.2);
         }
-
-        /* الهيدر العلوي */
-        .top-header {
-            background-color: var(--header-green);
-            color: white;
-            padding: 12px 15px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 700;
-            font-size: 1.1rem;
+        .side-drawer.open { right: 0; }
+        .drawer-header {
+            background: linear-gradient(135deg, var(--primary), #6d1bb0);
+            color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center;
         }
-
-        .search-bar-container {
-            background-color: var(--jumia-orange);
-            padding: 10px 15px;
-            display: flex;
-            gap: 10px;
-            align-items: center;
+        .drawer-close { background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; }
+        .drawer-group { padding: 10px 16px 4px; font-size: 11px; font-weight: 900; color: #888; background: #f8f9fc; }
+        .drawer-item {
+            padding: 12px 18px; display: flex; align-items: center; gap: 10px;
+            font-size: 14px; font-weight: 700; border-bottom: 1px solid #f2f2f2; cursor: pointer;
         }
+        .drawer-item:hover, .drawer-item.active { background: #f3e8ff; color: var(--primary); }
 
+        /* البحث */
         .search-bar {
-            flex: 1;
-            background: white;
-            border-radius: 25px;
-            padding: 8px 15px;
-            display: flex;
-            align-items: center;
+            background: var(--primary); padding: 10px 16px 14px;
+            display: flex; gap: 8px; align-items: center;
         }
-
         .search-bar input {
-            border: none;
-            outline: none;
-            width: 100%;
-            font-size: 0.95rem;
+            flex: 1; padding: 10px 16px; border-radius: 25px; border: none; outline: none; font-size: 14px;
+        }
+        .clear-search-btn {
+            background: rgba(255,255,255,0.2); color: #fff; border: none;
+            padding: 9px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; cursor: pointer;
         }
 
-        .whatsapp-banner {
-            background-color: #14532d;
-            color: white;
-            text-align: center;
-            padding: 8px;
-            font-size: 0.9rem;
-            display: block;
-            text-decoration: none;
+        /* لقطة "العب الآن" البارزة */
+        .play-spot {
+            margin: 14px 16px 6px;
+            background: linear-gradient(135deg, #2c004f, var(--primary), #7e22ce);
+            border: 2px solid var(--secondary);
+            border-radius: 20px;
+            padding: 16px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(75, 0, 130, 0.25);
+        }
+        .play-spot-text h3 { font-size: 17px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
+        .play-spot-text p { font-size: 12px; color: #f3e8ff; line-height: 1.4; }
+        .play-now-btn {
+            background: linear-gradient(135deg, var(--secondary), #ffae42);
+            color: #fff; border: none; border-radius: 16px;
+            padding: 11px 16px; font-size: 13px; font-weight: 900;
+            cursor: pointer; white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(246, 139, 30, 0.45);
+            animation: pulsePlay 1.8s infinite;
+        }
+        @keyframes pulsePlay {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
 
-        .whatsapp-banner i {
-            color: var(--whatsapp-green);
-            margin-left: 5px;
+        /* الصفحات */
+        .page { display: none; animation: fadeUp 0.22s ease; }
+        .page.active { display: block; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+        .sub-header {
+            background: var(--card); margin: 14px 16px; padding: 14px 16px; border-radius: 16px;
+            border-right: 5px solid var(--secondary); box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+        }
+        .sub-header h2 { font-size: 18px; font-weight: 900; color: var(--primary); }
+        .sub-header p { font-size: 12px; color: var(--muted); width: 100%; }
+        .btn-back {
+            background: var(--primary); color: #fff; border: none; padding: 5px 12px;
+            border-radius: 16px; font-size: 12px; font-weight: 700; cursor: pointer;
         }
 
-        .container {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 15px;
-        }
-
-        /* بانر قسم النساء */
-        .women-hero {
-            background: linear-gradient(135deg, #fdf2e9 0%, #fae5d3 100%);
-            border-radius: 15px;
-            padding: 20px;
+        /* بانر قسم النساء المطور */
+        .women-showcase {
+            margin: 12px 16px 14px;
+            background: linear-gradient(135deg, #fff5f8, #f3e8ff);
+            border: 1.5px solid #e9d5ff;
+            border-radius: 18px;
+            padding: 14px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 15px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
-            margin-bottom: 25px;
-            overflow: hidden;
+            gap: 12px;
+            box-shadow: 0 4px 14px rgba(75, 0, 130, 0.07);
+        }
+        .women-showcase-info h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+        .women-showcase-info p { font-size: 12px; color: #555; margin-bottom: 8px; line-height: 1.45; }
+        .women-showcase-img {
+            width: 105px; height: 120px; border-radius: 14px; object-fit: cover; flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+        }
+        .mini-action-btn {
+            display: inline-block; background: var(--primary); color: #fff;
+            padding: 6px 12px; border-radius: 12px; font-size: 11px; font-weight: 800; cursor: pointer; border: none;
         }
 
-        .women-hero-text {
-            flex: 1;
+        /* شريط العروض السريعة */
+        .quick-strip-wrap { padding: 12px 16px 4px; }
+        .section-head {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 16px 10px; font-size: 18px; font-weight: 900; color: var(--primary);
+        }
+        .quick-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; }
+        .quick-card {
+            min-width: 132px; background: var(--card); border-radius: 14px; overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06); flex-shrink: 0; border: 2px solid transparent; cursor: pointer;
+        }
+        .quick-card:hover { border-color: var(--secondary); }
+        .quick-card img { width: 100%; height: 86px; object-fit: cover; display: block; }
+        .quick-card span {
+            display: block; padding: 6px; font-size: 12px; font-weight: 700;
+            text-align: center; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        .women-hero-text h2 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: #1a1a1a;
-            margin-bottom: 8px;
+        /* بنر رئيسي */
+        .hero-banner {
+            margin: 12px 16px 14px; border-radius: 18px; overflow: hidden; position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+        .hero-banner img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .hero-overlay {
+            position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.2), rgba(35,0,65,0.78));
+            display: flex; flex-direction: column; justify-content: center; padding: 0 20px; color: #fff;
+        }
+        .hero-overlay h2 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+        .hero-overlay p { font-size: 12px; color: #ffe58f; margin-bottom: 8px; }
+        .hero-tag {
+            align-self: flex-start; background: var(--secondary); color: #fff;
+            padding: 3px 11px; border-radius: 20px; font-size: 11px; font-weight: 800;
         }
 
-        .women-hero-text p {
-            font-size: 0.9rem;
-            color: #555;
-            margin-bottom: 15px;
-            line-height: 1.5;
+        /* أزرار الأقسام */
+        .cat-row { display: flex; gap: 8px; padding: 0 16px 14px; overflow-x: auto; }
+        .cat-pill {
+            padding: 8px 14px; border-radius: 25px; background: var(--card);
+            border: 1.5px solid #e0e0ea; font-size: 12px; font-weight: 800;
+            color: var(--text); white-space: nowrap; cursor: pointer;
         }
-
-        .hero-btn {
-            background-color: var(--jumia-orange);
-            color: white;
-            padding: 10px 20px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-block;
-            font-size: 0.9rem;
-        }
-
-        .women-hero-img {
-            width: 140px;
-            height: 170px;
-            border-radius: 12px;
-            object-fit: cover;
-        }
-
-        /* عناوين الأقسام */
-        .section-title {
-            font-size: 1.2rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+        .cat-pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
         /* شبكة المنتجات */
-        .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 15px;
-            margin-bottom: 25px;
+        .grid-products {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 12px; padding: 0 16px;
+        }
+        .prod-card {
+            background: var(--card); border-radius: 15px; overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05); display: flex; flex-direction: column;
+        }
+        .prod-img-box { position: relative; aspect-ratio: 1 / 1; background: #eee; }
+        .prod-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .badge-hot {
+            position: absolute; top: 8px; right: 8px; background: var(--secondary);
+            color: #fff; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 10px;
+        }
+        .fav-btn {
+            position: absolute; top: 8px; left: 8px; width: 30px; height: 30px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.92);
+            font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
+        .prod-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: var(--text); }
+        .prod-desc { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
+        .prod-price { font-size: 15px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+        .btn-main {
+            width: 100%; border: none; border-radius: 10px; padding: 8px;
+            font-size: 12px; font-weight: 800; color: #fff; background: var(--primary); cursor: pointer;
+        }
+        .btn-sec {
+            display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px;
+            font-size: 12px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px;
+        }
+        .btn-wa-ask {
+            display: block; text-align: center; width: 100%; border-radius: 10px; padding: 6px;
+            font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px;
         }
 
-        .product-card {
-            background: white;
-            border-radius: 12px;
-            padding: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            transition: transform 0.2s;
+        /* معرض الصور الإضافية */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 10px; padding: 0 16px;
+        }
+        .gallery-item {
+            position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1 / 1;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .gallery-caption {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: #fff; font-size: 11px; font-weight: 700; padding: 12px 6px 5px;
+            text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        .product-card:hover {
-            transform: translateY(-4px);
+        /* صناديق الألعاب */
+        .game-panel {
+            background: var(--card); margin: 14px 16px; padding: 16px; border-radius: 18px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+        }
+        .game-panel h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 4px; }
+        .game-panel p { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+        /* سلم وتعبان */
+        .snl-board {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+            background: #f8f5ff; padding: 10px; border-radius: 14px; border: 2px solid #e2d4ff;
+            margin-bottom: 12px;
+        }
+        .snl-cell {
+            aspect-ratio: 1 / 1; border-radius: 10px; background: #fff;
+            border: 1px solid #ddd6fe; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+            position: relative; text-align: center; padding: 2px;
+        }
+        .snl-cell.ladder { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+        .snl-cell.snake { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+        .snl-cell.player-here {
+            background: var(--secondary); color: #fff; border-color: var(--primary);
+            transform: scale(1.04); box-shadow: 0 3px 8px rgba(246,139,30,0.4);
+        }
+        .snl-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .dice-box {
+            background: var(--primary); color: #ffd700; font-weight: 900; font-size: 14px;
+            padding: 8px 14px; border-radius: 12px;
         }
 
-        .product-img {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            background-color: #fafafa;
+        /* لعبة الأسئلة */
+        .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+        .quiz-opt-btn {
+            text-align: right; padding: 10px 14px; border-radius: 12px;
+            border: 1.5px solid #e2e4f0; background: #fafafe; font-size: 13px;
+            font-weight: 700; cursor: pointer; transition: 0.15s;
+        }
+        .quiz-opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #f3e8ff; }
+        .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+        .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-opt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .quiz-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+        /* بطاقات المفاجآت */
+        .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+        .mystery-card {
+            background: linear-gradient(135deg, var(--primary), #7e22ce);
+            color: #fff; border-radius: 14px; padding: 18px 8px; text-align: center;
+            font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
+        }
+        .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
+
+        /* عناصر عائمة */
+        .float-btn {
+            position: fixed; z-index: 260; cursor: pointer; display: flex;
+            flex-direction: column; align-items: center;
+        }
+        .float-tag {
+            background: var(--primary); color: #fff; font-size: 10px; font-weight: 900;
+            padding: 2px 7px; border-radius: 10px; margin-top: -5px; border: 1px solid var(--secondary);
+        }
+        #wa-float { left: 12px; bottom: 145px; }
+        .wa-circle {
+            width: 48px; height: 48px; border-radius: 50%; background: #25d366;
+            border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.45);
+        }
+        #auction-float { left: 12px; bottom: 82px; }
+        .auc-circle {
+            width: 48px; height: 48px; border-radius: 50%; background: var(--secondary);
+            border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center;
+            font-size: 20px; box-shadow: 0 4px 12px rgba(246, 139, 30, 0.45);
+        }
+        #wheel-float { right: 12px; bottom: 82px; }
+        .wheel-circle {
+            width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid #fff;
+            background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg);
+            box-shadow: 0 4px 12px rgba(75, 0, 130, 0.4);
         }
 
-        .product-title {
-            font-size: 0.95rem;
-            font-weight: 700;
-            margin-bottom: 5px;
-            color: #222;
+        /* شريط التنقل السفلي */
+        .bottom-bar {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+            display: flex; justify-content: space-around; padding: 9px 0;
+            box-shadow: 0 -2px 12px rgba(0,0,0,0.08); z-index: 300;
         }
-
-        .stars {
-            color: #f59e0b;
-            font-size: 0.85rem;
-            margin-bottom: 6px;
+        .bar-item {
+            display: flex; flex-direction: column; align-items: center;
+            font-size: 11px; font-weight: 800; color: #777; cursor: pointer;
         }
+        .bar-item.active { color: var(--primary); }
+        .bar-item span:first-child { font-size: 19px; margin-bottom: 2px; }
 
-        .price {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #111;
-            margin-bottom: 10px;
+        /* النوافذ المنبثقة */
+        .modal {
+            display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.65);
+            z-index: 1000; justify-content: center; align-items: center; padding: 16px;
         }
-
-        .card-actions {
-            display: flex;
-            gap: 6px;
+        .modal-box {
+            background: var(--card); width: 100%; max-width: 390px; border-radius: 20px;
+            padding: 22px; position: relative; text-align: center; max-height: 88vh; overflow-y: auto;
         }
-
-        .btn-jumia {
-            flex: 1;
-            background-color: var(--jumia-orange);
-            color: white;
-            text-align: center;
-            padding: 8px 5px;
-            border-radius: 6px;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 0.85rem;
+        .modal-x {
+            position: absolute; top: 10px; left: 14px; background: none; border: none;
+            font-size: 26px; color: #888; cursor: pointer;
         }
-
-        .btn-jumia:hover {
-            background-color: var(--jumia-dark);
+        .wheel-stage { position: relative; width: 200px; height: 200px; margin: 14px auto; }
+        .wheel-arrow {
+            position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+            border-left: 11px solid transparent; border-right: 11px solid transparent;
+            border-top: 20px solid var(--primary); z-index: 10;
         }
-
-        .btn-wa-small {
-            background-color: var(--whatsapp-green);
-            color: white;
-            width: 38px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 6px;
-            text-decoration: none;
-            font-size: 1.1rem;
+        #wheel-disc {
+            width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--primary);
+            background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg);
+            transition: transform 3s cubic-bezier(0.17, 0.67, 0.12, 0.99);
         }
-
-        /* أزرار الأقسام السريعة (جميع روابط جوميا) */
-        .categories-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 30px;
+        .cart-row {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 8px 0; border-bottom: 1px solid #eee; font-size: 13px; text-align: right;
         }
-
-        .cat-pill {
-            background: white;
-            border: 1px solid #e0e0e0;
-            padding: 8px 14px;
-            border-radius: 25px;
-            text-decoration: none;
-            color: #333;
-            font-size: 0.85rem;
-            font-weight: 600;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.03);
-        }
-
-        .cat-pill:hover {
-            border-color: var(--jumia-orange);
-            color: var(--jumia-orange);
-        }
-
-        /* زر الواتساب العائم */
-        .floating-wa {
-            position: fixed;
-            bottom: 20px;
-            left: 20px;
-            background-color: var(--whatsapp-green);
-            color: white;
-            width: 58px;
-            height: 58px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.8rem;
-            box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45);
-            text-decoration: none;
-            z-index: 999;
-        }
-
-        .footer-wa-box {
-            background: white;
-            border-radius: 12px;
-            padding: 15px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-            margin-top: 20px;
-        }
-
-        .footer-wa-btn {
-            background-color: var(--whatsapp-green);
-            color: white;
-            padding: 10px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 10px;
+        .qty-controls { display: flex; align-items: center; gap: 6px; }
+        .qty-btn {
+            width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ddd;
+            background: #f9f9fb; font-weight: 900; cursor: pointer;
         }
     </style>
 </head>
 <body>
 
-    <!-- الشريط العلوي -->
-    <header class="top-header">
-        <div><i class="fas fa-star" style="color:#f68b1e;"></i> متجر سامح للعروض الحصرية - جوميا مصر</div>
-        <i class="fas fa-bars"></i>
+    <!-- إشعارات Toast -->
+    <div id="toastContainer"></div>
+
+    <!-- الهيدر -->
+    <header>
+        <div class="header-right">
+            <button class="dots-btn" onclick="toggleDrawer()" title="القائمة">⋮</button>
+            <div class="logo" onclick="goPage('home')">DGN <span>STORE</span></div>
+        </div>
+        <div class="header-left">
+            <div class="streak-pill" id="streakBadge">🔥 1 يوم</div>
+            <div class="level-pill" id="levelBadge">⭐ برونزي</div>
+            <div class="coins-badge"><span id="coinsVal">100</span> 🪙</div>
+        </div>
     </header>
 
-    <!-- شريط البحث -->
-    <div class="search-bar-container">
-        <div class="search-bar">
-            <input type="text" placeholder="ابحث عن أفضل العروض والخصومات...">
-            <i class="fas fa-search" style="color:#888;"></i>
+    <!-- القائمة الجانبية -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
+    <aside class="side-drawer" id="sideDrawer">
+        <div class="drawer-header">
+            <h3>أقسام وألعاب المتجر</h3>
+            <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
-        <a href="https://jmia.io/rVhHsRf" target="_blank" style="color:white; font-size:1.3rem;">
-            <i class="fas fa-shopping-bag"></i>
-        </a>
+
+        <div class="drawer-group">التنقل والألعاب</div>
+        <div class="drawer-item active" onclick="goPage('home', true)">🏠 الرئيسية والعروض</div>
+        <div class="drawer-item" onclick="goPage('games', true)">🎮 مركز الألعاب (سلم وتعبان + أسئلة)</div>
+        <div class="drawer-item" onclick="goPage('newdrops', true)">✨ عمل جديد ومختارات</div>
+        <div class="drawer-item" onclick="goPage('wishlist', true)">❤️ المفضلة (<span id="drawerFavCount">0</span>)</div>
+
+        <div class="drawer-group">التخصصات والأقسام</div>
+        <div class="drawer-item" onclick="goPage('accessories', true)">💍 إكسسوارات نسائية</div>
+        <div class="drawer-item" onclick="goPage('loungewear', true)">🌙 أزياء وملابس ليلية نسائية</div>
+        <div class="drawer-item" onclick="goPage('cars', true)">🚗 السيارات والإكسسوارات</div>
+        <div class="drawer-item" onclick="goPage('watches', true)">⌚ الساعات الذكية</div>
+        <div class="drawer-item" onclick="goPage('mobiles', true)">📱 الموبايلات والتقنية</div>
+        <div class="drawer-item" onclick="goPage('gallery', true)">🖼️ معرض الصور الإضافية</div>
+
+        <div class="drawer-group">المكافآت والحساب</div>
+        <div class="drawer-item" onclick="toggleDrawer(); openModal('wheelModal')">🎡 عجلة الحظ اليومية</div>
+        <div class="drawer-item" onclick="toggleDrawer(); openModal('auctionModal')">⚡ المزاد الحي</div>
+        <div class="drawer-item" onclick="toggleDrawer(); openModal('accountModal')">👤 حسابي ومستواي</div>
+    </aside>
+
+    <!-- شريط البحث -->
+    <div class="search-bar">
+        <input type="text" id="searchBox" placeholder="ابحث عن إكسسوار، أزياء، ساعة، موبايل..." oninput="applySearch()">
+        <button class="clear-search-btn" onclick="resetSearch()">مسح</button>
     </div>
 
-    <!-- شريط الواتساب المباشر -->
-    <a href="https://wa.me/201158004119?text=أهلاً%20سامح،%20أريد%20الاستفسار%20عن%20عروض%20جوميا" target="_blank" class="whatsapp-banner">
-        <i class="fab fa-whatsapp"></i> تواصل معنا مباشرة للطلب والاستفسار عبر واتساب: <strong>01158004119</strong>
-    </a>
-
-    <div class="container">
-
-        <!-- بانر قسم النساء والأناقة -->
-        <section class="women-hero">
-            <div class="women-hero-text">
-                <h2>قسم النساء والأناقة ✨</h2>
-                <p>أحدث صيحات الموضة، الفساتين، الحقائب، ومنظمات الإكسسوارات - خصومات تصل إلى 50%</p>
-                <a href="https://jmia.io/Wjn1LxP" target="_blank" class="hero-btn">تسوقي الآن من جوميا</a>
+    <!-- 1. الرئيسية -->
+    <main id="page-home" class="page active">
+        <!-- لقطة "العب الآن" البارزة -->
+        <div class="play-spot">
+            <div class="play-spot-text">
+                <h3>🎮 العب الآن واكسب عملات!</h3>
+                <p>سلم وتعبان، تحدي الأسئلة، وبطاقات المفاجآت داخل المتجر</p>
             </div>
-            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=500&q=80" alt="قسم النساء" class="women-hero-img">
-        </section>
-
-        <!-- قسم النساء - جديد ومميز -->
-        <h3 class="section-title">🔥 قسم النساء - جديد ومميز</h3>
-        <div class="products-grid">
-            <!-- منتج 1 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=500&q=80" alt="حقيبة يد" class="product-img">
-                <div>
-                    <div class="product-title">حقيبة يد جلدية أنيقة</div>
-                    <div class="stars">★★★★★ (4.9)</div>
-                    <div class="price">خصومات مميزة</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/Wjn1LxP" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20حقيبة%20اليد" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- منتج 2 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=500&q=80" alt="فستان نسائي" class="product-img">
-                <div>
-                    <div class="product-title">ملابس وأزياء نسائية أنيقة</div>
-                    <div class="stars">★★★★★ (4.8)</div>
-                    <div class="price">أحدث تشكيلة</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/yE7BwtA" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20الملابس%20النسائية" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- منتج 3 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80" alt="منظمات إكسسوارات" class="product-img">
-                <div>
-                    <div class="product-title">منظمات الإكسسوارات والمجوهرات</div>
-                    <div class="stars">★★★★★ (4.9)</div>
-                    <div class="price">عرض خاص</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/BU5ZEpR" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20منظمات%20الإكسسوارات" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- منتج 4 -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=500&q=80" alt="عناية وجمال" class="product-img">
-                <div>
-                    <div class="product-title">تخفيضات اليوم على العناية والأناقة</div>
-                    <div class="stars">★★★★★ (4.7)</div>
-                    <div class="price">خصم حتى 50%</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/rVhHsRf" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20تخفيضات%20اليوم" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
+            <button class="play-now-btn" onclick="goPage('games')">العب الآن ▶</button>
         </div>
 
-        <!-- جميع أقسام وروابط جوميا الخاصة بك -->
-        <h3 class="section-title">📂 تصفح جميع الأقسام والعروض</h3>
-        <div class="categories-wrap">
-            <a href="https://jmia.io/Wjn1LxP" target="_blank" class="cat-pill">👗 ملابس أنيقة</a>
-            <a href="https://jmia.io/yE7BwtA" target="_blank" class="cat-pill">🧥 ملابس الكبار</a>
-            <a href="https://jmia.io/BU5ZEpR" target="_blank" class="cat-pill">💍 منظمات الإكسسوارات</a>
-            <a href="https://jmia.io/rVhHsRf" target="_blank" class="cat-pill">🔥 تخفيضات اليوم</a>
-            <a href="https://jmia.io/YOOSxKN" target="_blank" class="cat-pill">📱 هواتف سامسونج</a>
-            <a href="https://jmia.io/dLWHs16" target="_blank" class="cat-pill">🏠 الأجهزة المنزلية</a>
-            <a href="https://jmia.io/zf8TPL4" target="_blank" class="cat-pill">🚗 عروض السيارات</a>
-            <a href="https://jmia.io/5RpMKps" target="_blank" class="cat-pill">🚘 إكسسوارات السيارات</a>
-            <a href="https://jmia.io/oXxXPoD" target="_blank" class="cat-pill">💡 مثبتات مصابيح السيارات</a>
-            <a href="https://jmia.io/i514mdp" target="_blank" class="cat-pill">🌀 مراوح السيارات</a>
-            <a href="https://jmia.io/27iGfNH" target="_blank" class="cat-pill">🧸 ألعاب الأطفال</a>
-            <a href="https://jmia.io/ZTHNmYF" target="_blank" class="cat-pill">🦸 ألعاب وشخصيات</a>
-            <a href="https://jmia.io/uTpT0NW" target="_blank" class="cat-pill">👕 علاقات ملابس الأطفال</a>
+        <div class="quick-strip-wrap">
+            <div class="section-head" style="padding: 0 0 10px 0;">✨ عروض سريعة مختارة</div>
+            <div class="quick-strip" id="quickStrip"></div>
         </div>
 
-        <!-- العروض الأكثر طلباً -->
-        <h3 class="section-title">⭐ العروض الأكثر طلباً</h3>
-        <div class="products-grid">
-            <!-- هواتف سامسونج -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1610945415295-d9bbf067e59c?auto=format&fit=crop&w=500&q=80" alt="هواتف سامسونج" class="product-img">
-                <div>
-                    <div class="product-title">هواتف سامسونج الذكية</div>
-                    <div class="stars">★★★★★ (4.9)</div>
-                    <div class="price">أفضل الأسعار على جوميا</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/YOOSxKN" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20هواتف%20سامسونج" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
+        <div class="hero-banner">
+            <a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة تخفيضات اليوم: +5 🪙 و +10 XP')">
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800&h=400&fit=crop" alt="عروض المتجر">
+                <div class="hero-overlay">
+                    <span class="hero-tag">تخفيضات اليوم • جديد</span>
+                    <h2>إكسسوارات، أزياء وعروض حصرية</h2>
+                    <p>اجمع عملات وارفع مستواك داخل التطبيق</p>
                 </div>
-            </div>
-
-            <!-- إكسسوارات السيارات -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=500&q=80" alt="إكسسوارات السيارات" class="product-img">
-                <div>
-                    <div class="product-title">عروض وإكسسوارات السيارات</div>
-                    <div class="stars">★★★★★ (4.8)</div>
-                    <div class="price">تشكيلة متكاملة</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/zf8TPL4" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20عروض%20السيارات" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- الأجهزة المنزلية -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=500&q=80" alt="الأجهزة المنزلية" class="product-img">
-                <div>
-                    <div class="product-title">الأجهزة المنزلية الحديثة</div>
-                    <div class="stars">★★★★★ (4.8)</div>
-                    <div class="price">عروض حصرية</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/dLWHs16" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20الأجهزة%20المنزلية" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ألعاب الأطفال -->
-            <div class="product-card">
-                <img src="https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?auto=format&fit=crop&w=500&q=80" alt="ألعاب الأطفال" class="product-img">
-                <div>
-                    <div class="product-title">ألعاب الأطفال والشخصيات</div>
-                    <div class="stars">★★★★★ (4.9)</div>
-                    <div class="price">هدايا مميزة</div>
-                    <div class="card-actions">
-                        <a href="https://jmia.io/27iGfNH" target="_blank" class="btn-jumia">شراء من جوميا</a>
-                        <a href="https://wa.me/201158004119?text=استفسار%20عن%20ألعاب%20الأطفال" target="_blank" class="btn-wa-small"><i class="fab fa-whatsapp"></i></a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- صندوق التواصل السريع أسفل الصفحة -->
-        <div class="footer-wa-box">
-            <p>للاستفسار السريع أو الطلب عبر واتساب: <strong>01158004119</strong></p>
-            <a href="https://wa.me/201158004119?text=أهلاً%20سامح،%20أحتاج%20مساعدة%20في%20اختيار%20منتج%20من%20المتجر" target="_blank" class="footer-wa-btn">
-                <i class="fab fa-whatsapp"></i> اضغط للتواصل واتساب
             </a>
         </div>
 
-    </div>
+        <!-- بطاقة قسم النساء المطور -->
+        <div class="women-showcase">
+            <div class="women-showcase-info">
+                <h3>👑 قسم النساء - جديد ومميز</h3>
+                <p>أحدث صيحات الموضة، الملابس الأنيقة، منظمات الإكسسوارات، وعروض اليوم المختارة.</p>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button class="mini-action-btn" onclick="goPage('accessories')">إكسسوارات نسائية</button>
+                    <button class="mini-action-btn" style="background:var(--secondary);" onclick="goPage('loungewear')">أزياء نسائية</button>
+                </div>
+            </div>
+            <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&h=360&fit=crop" alt="قسم النساء" class="women-showcase-img">
+        </div>
 
-    <!-- زر واتساب عائم -->
-    <a href="https://wa.me/201158004119?text=أهلاً%20سامح،%20تواصل%20من%20المتجر" target="_blank" class="floating-wa" title="تواصل معنا عبر واتساب">
-        <i class="fab fa-whatsapp"></i>
+        <div class="cat-row">
+            <button class="cat-pill active" onclick="goPage('home')">الكل</button>
+            <button class="cat-pill" onclick="goPage('newdrops')">✨ عمل جديد</button>
+            <button class="cat-pill" onclick="goPage('games')">🎮 الألعاب</button>
+            <button class="cat-pill" onclick="goPage('accessories')">💍 إكسسوارات نسائية</button>
+            <button class="cat-pill" onclick="goPage('loungewear')">🌙 أزياء ليلية نسائية</button>
+            <button class="cat-pill" onclick="goPage('cars')">🚗 السيارات</button>
+            <button class="cat-pill" onclick="goPage('watches')">⌚ ساعات</button>
+            <button class="cat-pill" onclick="goPage('mobiles')">📱 موبايلات</button>
+            <button class="cat-pill" onclick="goPage('gallery')">🖼️ صور إضافية</button>
+        </div>
+
+        <div class="section-head">🔥 أحدث المنتجات</div>
+        <div class="grid-products" id="homeGrid"></div>
+
+        <!-- بطاقات المفاجآت في الرئيسية -->
+        <div class="game-panel">
+            <h3>🃏 بطاقات المفاجآت اليومية</h3>
+            <p>اختر بطاقة واحدة يومياً لكسب عملات إضافية ونقاط خبرة (XP):</p>
+            <div class="mystery-row" id="mysteryRow">
+                <div class="mystery-card" onclick="pickMysteryCard(0, this)">بطاقة 1<br>🎁</div>
+                <div class="mystery-card" onclick="pickMysteryCard(1, this)">بطاقة 2<br>🎁</div>
+                <div class="mystery-card" onclick="pickMysteryCard(2, this)">بطاقة 3<br>🎁</div>
+            </div>
+        </div>
+
+        <!-- صور إضافية في الرئيسية -->
+        <div class="section-head">🖼️ صور إضافية متنوعة</div>
+        <div class="gallery-grid" id="homeGallery"></div>
+    </main>
+
+    <!-- 2. صفحة مركز الألعاب (سلم وتعبان + لعبة الأسئلة) -->
+    <section id="page-games" class="page">
+        <div class="sub-header">
+            <h2>🎮 مركز ألعاب DGN STORE</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>العب سلم وتعبان وجاوب الأسئلة لجمع عملات ونقاط XP بدون الخروج من المتجر.</p>
+        </div>
+
+        <!-- لعبة سلم وتعبان -->
+        <div class="game-panel">
+            <h3>🪜 لعبة سلم وتعبان (من 1 إلى 25)</h3>
+            <p>🪜 السلم يطلعك خطوات للأمام • 🐍 التعبان يرجعك للوراء • الوصول للمربع 25 يكسبك +60 🪙</p>
+            <div class="snl-board" id="snlBoard"></div>
+            <div class="snl-controls">
+                <button class="btn-main" style="width:auto; padding:9px 18px;" onclick="rollSnlDice()">🎲 ارمِ النرد</button>
+                <div class="dice-box" id="snlStatus">المربع: 1 / 25</div>
+            </div>
+        </div>
+
+        <!-- لعبة الأسئلة -->
+        <div class="game-panel">
+            <h3>❓ لعبة الأسئلة الذكية</h3>
+            <p id="quizQuestionText" style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:8px;"></p>
+            <div class="quiz-options" id="quizOptions"></div>
+            <p id="quizFeedback" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:10px; min-height:20px;"></p>
+            <div class="quiz-actions">
+                <button class="btn-main" id="hintBtn" style="width:auto; padding:8px 14px; background:#0f766e;" onclick="useQuizHint()">💡 تلميح (15 🪙)</button>
+                <button class="btn-sec" style="flex:1; margin-top:0; border:none; cursor:pointer;" onclick="nextQuizQuestion()">سؤال جديد ▶</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. عمل جديد ومختارات -->
+    <section id="page-newdrops" class="page">
+        <div class="sub-header">
+            <h2>✨ عمل جديد ومختارات مميزة</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>أحدث الإضافات والمنتجات المختارة بعناية مع روابط مباشرة وتواصل فوري.</p>
+        </div>
+        <div class="grid-products" id="newdropsGrid"></div>
+    </section>
+
+    <!-- 4. الإكسسوارات النسائية -->
+    <section id="page-accessories" class="page">
+        <div class="sub-header">
+            <h2>💍 قسم الإكسسوارات النسائية</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>أطقم أنيقة، أساور، خواتم، ومنظمات إكسسوارات يومية ومناسبات.</p>
+        </div>
+        <div class="women-showcase">
+            <div class="women-showcase-info">
+                <h3>إطلالة متكاملة وتنظيم أنيق</h3>
+                <p>اختاري من منظمات الإكسسوارات والأطقم النسائية بأفضل العروض.</p>
+                <a href="https://jmia.io/BU5ZEpR" target="_blank" rel="noopener noreferrer" class="mini-action-btn">منظمات الإكسسوارات</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=300&fit=crop" alt="إكسسوارات نسائية" class="women-showcase-img">
+        </div>
+        <div class="grid-products" id="accessoriesGrid"></div>
+    </section>
+
+    <!-- 5. الأزياء والملابس الليلية النسائية -->
+    <section id="page-loungewear" class="page">
+        <div class="sub-header">
+            <h2>🌙 قسم الأزياء والملابس الليلية النسائية</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>تصاميم مريحة وعصرية، ملابس أنيقة، وملابس الكبار بخامات متنوعة.</p>
+        </div>
+        <div class="women-showcase">
+            <div class="women-showcase-info">
+                <h3>جديد الأزياء والملابس الأنيقة</h3>
+                <p>تشكيلة واسعة تناسب ذوقك اليومي والمنزلي.</p>
+                <a href="https://jmia.io/Wjn1LxP" target="_blank" rel="noopener noreferrer" class="mini-action-btn">ملابس أنيقة</a>
+            </div>
+            <img src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=300&fit=crop" alt="أزياء نسائية" class="women-showcase-img">
+        </div>
+        <div class="grid-products" id="loungewearGrid"></div>
+    </section>
+
+    <!-- 6. السيارات -->
+    <section id="page-cars" class="page">
+        <div class="sub-header">
+            <h2>🚗 قسم السيارات والإكسسوارات</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>عروض السيارات، إكسسوارات السيارات، مثبتات المصابيح، ومراوح السيارات.</p>
+        </div>
+        <div class="grid-products" id="carsGrid"></div>
+    </section>
+
+    <!-- 7. الساعات -->
+    <section id="page-watches" class="page">
+        <div class="sub-header">
+            <h2>⌚ قسم الساعات الذكية</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>ساعات ذكية وعصرية بخصائص متنوعة.</p>
+        </div>
+        <div class="grid-products" id="watchesGrid"></div>
+    </section>
+
+    <!-- 8. الموبايلات -->
+    <section id="page-mobiles" class="page">
+        <div class="sub-header">
+            <h2>📱 قسم الموبايلات والتقنية</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>هواتف سامسونج، الأجهزة المنزلية، وإكسسوارات تقنية.</p>
+        </div>
+        <div class="grid-products" id="mobilesGrid"></div>
+    </section>
+
+    <!-- 9. معرض الصور الإضافية -->
+    <section id="page-gallery" class="page">
+        <div class="sub-header">
+            <h2>🖼️ معرض الصور الإضافية الكامل</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>تصفح جميع الصور الإضافية؛ اضغط على أي صورة للانتقال للعرض وكسب عملات.</p>
+        </div>
+        <div class="gallery-grid" id="fullGallery"></div>
+    </section>
+
+    <!-- 10. صفحة المفضلة -->
+    <section id="page-wishlist" class="page">
+        <div class="sub-header">
+            <h2>❤️ المنتجات المفضلة</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+            <p>المنتجات التي حفظتها للرجوع إليها بسهولة.</p>
+        </div>
+        <div class="grid-products" id="wishlistGrid"></div>
+    </section>
+
+    <!-- الأزرار العائمة -->
+    <a id="wa-float" href="#" target="_blank" rel="noopener noreferrer" class="float-btn" title="تواصل واتساب">
+        <div class="wa-circle">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="white"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+        </div>
+        <div class="float-tag" style="background:#25d366; border-color:#fff;">واتساب</div>
     </a>
 
+    <div id="auction-float" class="float-btn" onclick="openModal('auctionModal')">
+        <div class="auc-circle">⚡</div>
+        <div class="float-tag">مزاد</div>
+    </div>
+
+    <div id="wheel-float" class="float-btn" onclick="openModal('wheelModal')">
+        <div class="wheel-circle"></div>
+        <div class="float-tag">الحظ</div>
+    </div>
+
+    <!-- الشريط السفلي -->
+    <nav class="bottom-bar">
+        <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
+        <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>العب الآن</span></div>
+        <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
+        <div class="bar-item" onclick="openModal('accountModal')"><span>👤</span><span>حسابي</span></div>
+    </nav>
+
+    <!-- نافذة السلة -->
+    <div id="cartModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('cartModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:14px;">🛒 سلة المشتريات</h2>
+            <div id="cartList"></div>
+            <p style="margin-top:14px; font-weight:900; font-size:16px; color:var(--primary);">
+                الإجمالي: <span id="cartTotalVal">0</span> ج.م
+            </p>
+            <button class="btn-main" style="margin-top:12px;" onclick="checkoutCart()">تأكيد الطلب وكسب نقاط XP</button>
+        </div>
+    </div>
+
+    <!-- نافذة الحساب -->
+    <div id="accountModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('accountModal')">×</button>
+            <h2 style="color:var(--primary); margin-bottom:12px;">👤 ملف التطوير والحساب</h2>
+            <div style="background:#f6f7fb; padding:14px; border-radius:14px; text-align:right; font-size:13px; line-height:1.9;">
+                <p><b>المستوى الحالي:</b> <span id="accLevel">برونزي</span></p>
+                <p><b>سلسلة الدخول اليومي:</b> <span id="accStreak">1</span> يوم 🔥</p>
+                <p><b>نقاط الخبرة (XP):</b> <span id="accXp">0</span> XP</p>
+                <p><b>رصيد العملات:</b> <span id="accCoins">100</span> 🪙</p>
+                <p><b>عدد المفضلة:</b> <span id="accFavs">0</span> منتج</p>
+                <p><b>رقم الواتساب المباشر:</b> 01158004119</p>
+            </div>
+            <a href="https://jforce.jumia.com.eg" target="_blank" rel="noopener noreferrer" class="btn-sec" style="margin-top:14px; padding:10px;">لوحة متابعة JForce</a>
+        </div>
+    </div>
+
+    <!-- نافذة عجلة الحظ -->
+    <div id="wheelModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('wheelModal')">×</button>
+            <h2 style="color:var(--primary);">🎡 عجلة الحظ اليومية</h2>
+            <div class="wheel-stage">
+                <div class="wheel-arrow"></div>
+                <div id="wheel-disc"></div>
+            </div>
+            <p id="wheelStatus" style="font-weight:800; color:var(--secondary); min-height:24px; margin-bottom:8px;"></p>
+            <button class="btn-main" style="background:var(--secondary);" id="spinWheelBtn" onclick="spinWheel()">لف العجلة</button>
+        </div>
+    </div>
+
+    <!-- نافذة المزاد الحي -->
+    <div id="auctionModal" class="modal">
+        <div class="modal-box">
+            <button class="modal-x" onclick="closeModal('auctionModal')">×</button>
+            <h2 style="color:var(--secondary);">⚡ المزاد الاجتماعي الحي</h2>
+            <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&h=300&fit=crop" alt="ساعة ذكية" style="width:105px; height:105px; border-radius:14px; object-fit:cover; margin:10px 0;">
+            <p style="font-weight:800;">ساعة ذكية إصدار خاص</p>
+            <p style="font-size:24px; font-weight:900; color:var(--success); margin:6px 0;"><span id="auctionPriceVal">1200</span> ج.م</p>
+            <button class="btn-main" onclick="bidAuction()">خفض السعر 10 ج.م (20 🪙)</button>
+            <a href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" class="btn-sec" style="padding:10px;">اطلب من جوميا الآن</a>
+        </div>
+    </div>
+
+    <script>
+        // رقم الواتساب الخاص بك (01158004119) مسبوق بكود مصر 20
+        const WHATSAPP_NUMBER = "201158004119";
+        const WHATSAPP_TEXT = encodeURIComponent("أهلاً بك في DGN STORE، أود الاستفسار عن العروض والمنتجات.");
+        document.getElementById("wa-float").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
+
+        function getWaProductLink(productName) {
+            const msg = encodeURIComponent(`أهلاً بك في DGN STORE، أستفسر عن: ${productName}`);
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+        }
+
+        const STORAGE_KEY = "DGN_STORE_STATE_V4";
+
+        function getTodayKey() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        function getYesterdayKey() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return d.toISOString().slice(0, 10);
+        }
+
+        const defaultState = {
+            coins: 100,
+            xp: 0,
+            streak: 1,
+            lastVisitDate: getTodayKey(),
+            auctionPrice: 1200,
+            snlPos: 1,
+            cart: [],
+            wishlist: [],
+            mysteryPickedDate: "",
+            wheelSpunDate: ""
+        };
+
+        let state = loadState();
+        let wheelDeg = 0;
+        let currentQuizIdx = 0;
+        let quizAnswered = false;
+        let hintUsedForCurrent = false;
+
+        function showToast(message) {
+            const container = document.getElementById("toastContainer");
+            const el = document.createElement("div");
+            el.className = "toast-msg";
+            el.innerText = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = "0";
+                el.style.transition = "opacity 0.25s ease";
+                setTimeout(() => el.remove(), 250);
+            }, 2400);
+        }
+
+        function loadState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                const merged = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+                const today = getTodayKey();
+                if (merged.lastVisitDate !== today) {
+                    if (merged.lastVisitDate === getYesterdayKey()) {
+                        merged.streak += 1;
+                    } else {
+                        merged.streak = 1;
+                    }
+                    const bonus = Math.min(30, merged.streak * 5);
+                    merged.coins += bonus;
+                    merged.xp += 10;
+                    merged.lastVisitDate = today;
+                }
+                return merged;
+            } catch {
+                return { ...defaultState };
+            }
+        }
+
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch {}
+        }
+
+        function getLevelName(xp) {
+            if (xp >= 300) return "👑 VIP";
+            if (xp >= 150) return "🥇 ذهبي";
+            if (xp >= 60) return "🥈 فضي";
+            return "⭐ برونزي";
+        }
+
+        function syncHud() {
+            const lvl = getLevelName(state.xp);
+            document.getElementById("coinsVal").innerText = state.coins;
+            document.getElementById("accCoins").innerText = state.coins;
+            document.getElementById("accXp").innerText = state.xp;
+            document.getElementById("levelBadge").innerText = lvl;
+            document.getElementById("accLevel").innerText = lvl;
+            document.getElementById("streakBadge").innerText = `🔥 ${state.streak} يوم`;
+            document.getElementById("accStreak").innerText = state.streak;
+            document.getElementById("auctionPriceVal").innerText = state.auctionPrice;
+
+            const totalQty = state.cart.reduce((s, item) => s + item.qty, 0);
+            document.getElementById("cartBadge").innerText = `(${totalQty})`;
+            document.getElementById("drawerFavCount").innerText = state.wishlist.length;
+            document.getElementById("accFavs").innerText = state.wishlist.length;
+        }
+
+        function rewardUser(coinsDelta, xpDelta, toastText = "") {
+            state.coins = Math.max(0, state.coins + coinsDelta);
+            state.xp += xpDelta;
+            saveState();
+            syncHud();
+            if (toastText) showToast(toastText);
+        }
+
+        /* سلم وتعبان (مربعات 1 إلى 25) */
+        const ladders = { 3: 11, 8: 17, 14: 22 };
+        const snakes = { 12: 5, 19: 9, 24: 13 };
+
+        function renderSnlBoard() {
+            const board = document.getElementById("snlBoard");
+            let html = "";
+            for (let i = 1; i <= 25; i++) {
+                let cls = "snl-cell";
+                let sub = "";
+                if (ladders[i]) { cls += " ladder"; sub = `🪜→${ladders[i]}`; }
+                if (snakes[i]) { cls += " snake"; sub = `🐍→${snakes[i]}`; }
+                if (i === 25) sub = "🏆 فوز";
+                if (state.snlPos === i) cls += " player-here";
+                html += `<div class="${cls}"><span>${i}</span><small>${sub}</small>${state.snlPos === i ? "🧍" : ""}</div>`;
+            }
+            board.innerHTML = html;
+            document.getElementById("snlStatus").innerText = `المربع: ${state.snlPos} / 25`;
+        }
+
+        function rollSnlDice() {
+            const dice = Math.floor(Math.random() * 6) + 1;
+            let nextPos = state.snlPos + dice;
+            let msg = `🎲 رميت ${dice} • `;
+
+            if (nextPos >= 25) {
+                state.snlPos = 1;
+                rewardUser(60, 35, "🏆 وصلت للنهاية! +60 عملة و +35 XP");
+                renderSnlBoard();
+                document.getElementById("snlStatus").innerText = `🎉 وصلت للنهاية! +60 🪙 • عدت لـ 1`;
+                return;
+            }
+
+            if (ladders[nextPos]) {
+                msg += `🪜 سلم من ${nextPos} إلى ${ladders[nextPos]}!`;
+                nextPos = ladders[nextPos];
+                rewardUser(15, 10, "🪜 صعدت على السلم! +15 🪙");
+            } else if (snakes[nextPos]) {
+                msg += `🐍 تعبان من ${nextPos} إلى ${snakes[nextPos]}!`;
+                nextPos = snakes[nextPos];
+                showToast("🐍 تعبان رجّعك للوراء، حاول تاني!");
+            } else {
+                msg += `تقدمت إلى ${nextPos}`;
+                rewardUser(5, 5);
+            }
+
+            state.snlPos = nextPos;
+            saveState();
+            renderSnlBoard();
+            document.getElementById("snlStatus").innerText = msg;
+        }
+
+        /* لعبة الأسئلة */
+        const quizBank = [
+            {
+                q: "ما الميزة الأساسية التي تساعدك على حفظ عملاتك وسلتك داخل التطبيق؟",
+                opts: ["الحفظ المحلي (localStorage)", "مسح سجل المتصفح كل ثانية", "إغلاق الصفحة فوراً"],
+                ans: 0
+            },
+            {
+                q: "أي قسم في DGN STORE مخصص للأطقم والأساور ومنظمات الإكسسوارات النسائية؟",
+                opts: ["قسم السيارات", "قسم الإكسسوارات النسائية", "المزاد الحي فقط"],
+                ans: 1
+            },
+            {
+                q: "كيف ترفع مستواك وتصل إلى رتبة VIP داخل التطبيق؟",
+                opts: ["بجمع نقاط الخبرة (XP) من الألعاب والتفاعل", "بتقليل رصيد العملات", "بتجاهل المهام والألعاب"],
+                ans: 0
+            },
+            {
+                q: "أين يظهر زر (العب الآن) للوصول السريع إلى سلم وتعبان والأسئلة؟",
+                opts: ["في أعلى الصفحة الرئيسية وفي الشريط السفلي", "مخفي خارج الصفحة", "غير موجود"],
+                ans: 0
+            }
+        ];
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            hintUsedForCurrent = false;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            document.getElementById("quizQuestionText").innerText = `سؤال ${(currentQuizIdx % quizBank.length) + 1}: ${item.q}`;
+            document.getElementById("quizFeedback").innerText = "";
+            document.getElementById("hintBtn").disabled = false;
+            document.getElementById("quizOptions").innerHTML = item.opts.map((opt, idx) => `
+                <button class="quiz-opt-btn" data-opt-idx="${idx}" onclick="answerQuiz(${idx}, this)">${opt}</button>
+            `).join("");
+        }
+
+        function useQuizHint() {
+            if (quizAnswered || hintUsedForCurrent) return;
+            if (state.coins < 15) {
+                showToast("تحتاج 15 عملة لاستخدام التلميح");
+                return;
+            }
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            const wrongBtn = Array.from(document.querySelectorAll(".quiz-opt-btn")).find(btn => {
+                const idx = Number(btn.dataset.optIdx);
+                return idx !== item.ans && !btn.disabled;
+            });
+            if (!wrongBtn) return;
+
+            state.coins -= 15;
+            hintUsedForCurrent = true;
+            wrongBtn.disabled = true;
+            document.getElementById("hintBtn").disabled = true;
+            saveState();
+            syncHud();
+            showToast("💡 تم استبعاد إجابة خاطئة (-15 🪙)");
+        }
+
+        function answerQuiz(idx, btn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+            document.getElementById("hintBtn").disabled = true;
+            const item = quizBank[currentQuizIdx % quizBank.length];
+            const buttons = document.querySelectorAll(".quiz-opt-btn");
+            if (idx === item.ans) {
+                btn.classList.add("correct");
+                rewardUser(20, 15, "✅ إجابة صحيحة! +20 🪙 و +15 XP");
+                document.getElementById("quizFeedback").innerText = "✅ إجابة صحيحة! ربحت +20 🪙 و +15 XP";
+            } else {
+                btn.classList.add("wrong");
+                buttons[item.ans].classList.add("correct");
+                showToast("❌ إجابة غير صحيحة");
+                document.getElementById("quizFeedback").innerText = "❌ إجابة غير صحيحة، جرّب السؤال التالي!";
+            }
+        }
+
+        function nextQuizQuestion() {
+            currentQuizIdx += 1;
+            renderQuizQuestion();
+        }
+
+        /* بيانات المتجر (مربوطة بروابط جوميا من صورك) */
+        const quickOffers = [
+            { title: "عمل جديد", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&h=200&fit=crop", page: "newdrops" },
+            { title: "العب الآن", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop", page: "games" },
+            { title: "إكسسوارات نسائية", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=200&fit=crop", page: "accessories" },
+            { title: "أزياء ليلية نسائية", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&h=200&fit=crop", page: "loungewear" },
+            { title: "عروض السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=300&h=200&fit=crop", page: "cars" },
+            { title: "ساعات ذكية", img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=300&h=200&fit=crop", page: "watches" }
+        ];
+
+        const products = [
+            {
+                id: 101, name: "منظمات الإكسسوارات النسائية",
+                desc: "تنظيم أنيق وسهل للحلي والإكسسوارات",
+                category: "accessories", price: 380, badge: "الأكثر طلباً", isNew: true,
+                img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=400&h=400&fit=crop",
+                link: "https://jmia.io/BU5ZEpR"
+            },
+            {
+                id: 102, name: "طقم إكسسوار نسائي لامع",
+                desc: "خامات أنيقة مناسبة للمناسبات والهدايا",
+                category: "accessories", price: 420, badge: "جديد", isNew: true,
+                img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop",
+                link: "https://jmia.io/BU5ZEpR"
+            },
+            {
+                id: 103, name: "ملابس وأزياء نسائية أنيقة",
+                desc: "تصاميم عصرية جذابة بإطلالة مميزة",
+                category: "loungewear", price: 550, badge: "عمل جديد", isNew: true,
+                img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400&h=400&fit=crop",
+                link: "https://jmia.io/Wjn1LxP"
+            },
+            {
+                id: 104, name: "تشكيلة ملابس الكبار والأزياء",
+                desc: "خيارات مريحة وعملية بأسلوب حديث",
+                category: "loungewear", price: 480, badge: "مريح", isNew: false,
+                img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=400&h=400&fit=crop",
+                link: "https://jmia.io/yE7BwtA"
+            },
+            {
+                id: 105, name: "ساعة أبل واتش سيريس 9",
+                desc: "شاشة واضحة • متابعة النشاط اليومي",
+                category: "watches", price: 18000, badge: "مميز", isNew: false,
+                img: "https://images.unsplash.com/photo-1434493789847-2f02dc6ca35d?w=400&h=400&fit=crop",
+                link: "https://jmia.io/rVhHsRf"
+            },
+            {
+                id: 106, name: "هواتف سامسونج الذكية",
+                desc: "أداء سريع وشاشة عالية الدقة من جوميا",
+                category: "mobiles", price: 6999, badge: "سامسونج", isNew: true,
+                img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&h=400&fit=crop",
+                link: "https://jmia.io/YOOSxKN"
+            },
+            {
+                id: 107, name: "إكسسوارات ومراوح ومثبتات السيارات",
+                desc: "مستلزمات عملية ومثبتات مصابيح للسيارة",
+                category: "cars", price: 350, badge: "للسيارات", isNew: false,
+                img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=400&h=400&fit=crop",
+                link: "https://jmia.io/5RpMKps"
+            },
+            {
+                id: 108, name: "عروض السيارات وتخفيضات اليوم",
+                desc: "تصفح أقوى العروض والخصومات المتاحة",
+                category: "cars", price: 0, badge: "عروض", isNew: true,
+                img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=400&h=400&fit=crop",
+                link: "https://jmia.io/zf8TPL4"
+            },
+            {
+                id: 109, name: "الأجهزة المنزلية وألعاب الأطفال",
+                desc: "تشكيلة متنوعة للمنزل والأطفال بأسعار مميزة",
+                category: "mobiles", price: 0, badge: "جديد", isNew: true,
+                img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&h=400&fit=crop",
+                link: "https://jmia.io/dLWHs16"
+            }
+        ];
+
+        const galleryItems = [
+            { title: "ملابس أنيقة", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=300&h=300&fit=crop", link: "https://jmia.io/Wjn1LxP" },
+            { title: "منظمات إكسسوارات", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=300&h=300&fit=crop", link: "https://jmia.io/BU5ZEpR" },
+            { title: "ملابس الكبار", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=300&fit=crop", link: "https://jmia.io/yE7BwtA" },
+            { title: "تخفيضات اليوم", img: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=300&h=300&fit=crop", link: "https://jmia.io/rVhHsRf" },
+            { title: "هواتف سامسونج", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=300&h=300&fit=crop", link: "https://jmia.io/YOOSxKN" },
+            { title: "ألعاب الأطفال", img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=300&h=300&fit=crop", link: "https://jmia.io/27iGfNH" },
+            { title: "مراوح السيارات", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=300&h=300&fit=crop", link: "https://jmia.io/i514mdp" },
+            { title: "مثبتات المصابيح", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", link: "https://jmia.io/oXxXPoD" }
+        ];
+
+        function toggleDrawer() {
+            const drawer = document.getElementById("sideDrawer");
+            const overlay = document.getElementById("drawerOverlay");
+            const open = drawer.classList.contains("open");
+            drawer.classList.toggle("open", !open);
+            overlay.style.display = open ? "none" : "block";
+        }
+
+        function goPage(pageId, fromDrawer = false) {
+            if (fromDrawer) toggleDrawer();
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            const el = document.getElementById("page-" + pageId);
+            if (el) el.classList.add("active");
+
+            document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
+            if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
+            if (pageId === "games") document.getElementById("nav-games")?.classList.add("active");
+
+            if (pageId === "wishlist") renderWishlist();
+            if (pageId === "games") {
+                renderSnlBoard();
+                renderQuizQuestion();
+            }
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function toggleWishlist(id) {
+            const idx = state.wishlist.indexOf(id);
+            if (idx === -1) {
+                state.wishlist.push(id);
+                rewardUser(3, 5, "❤️ تمت الإضافة للمفضلة (+3 🪙 و +5 XP)");
+            } else {
+                state.wishlist.splice(idx, 1);
+                showToast("تمت الإزالة من المفضلة");
+            }
+            saveState();
+            syncHud();
+            renderAllGrids();
+            if (document.getElementById("page-wishlist").classList.contains("active")) {
+                renderWishlist();
+            }
+        }
+
+        function renderProductCards(list) {
+            if (!list.length) {
+                return '<p style="grid-column:1/-1; text-align:center; color:#777; padding:20px;">لا توجد منتجات حالياً.</p>';
+            }
+            return list.map(p => {
+                const isFav = state.wishlist.includes(p.id);
+                const safeName = p.name.replace(/'/g, "");
+                return `
+                    <article class="prod-card">
+                        <div class="prod-img-box">
+                            <span class="badge-hot">${p.badge}</span>
+                            <button class="fav-btn" onclick="toggleWishlist(${p.id})" title="المفضلة">${isFav ? "❤️" : "🤍"}</button>
+                            <img src="${p.img}" alt="${p.name}" loading="lazy">
+                        </div>
+                        <div class="prod-body">
+                            <div>
+                                <h3 class="prod-title">${p.name}</h3>
+                                <p class="prod-desc">${p.desc}</p>
+                            </div>
+                            <div>
+                                <div class="prod-price">${p.price > 0 ? p.price + " ج.م" : "عرض خاص"}</div>
+                                <button class="btn-main" onclick="addToCart(${p.id})">أضف للسلة</button>
+                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '✨ فتح العرض: +5 🪙 و +10 XP')">شاهد العرض</a>
+                                <a href="${getWaProductLink(safeName)}" target="_blank" rel="noopener noreferrer" class="btn-wa-ask">💬 استفسار واتساب</a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderGalleryCards(list) {
+            return list.map(g => `
+                <a href="${g.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" onclick="rewardUser(4, 8, '🖼️ تصفح معرض الصور: +4 🪙 و +8 XP')">
+                    <img src="${g.img}" alt="${g.title}" loading="lazy">
+                    <div class="gallery-caption">${g.title}</div>
+                </a>
+            `).join("");
+        }
+
+        function renderAllGrids() {
+            document.getElementById("quickStrip").innerHTML = quickOffers.map(q => `
+                <div class="quick-card" onclick="goPage('${q.page}')">
+                    <img src="${q.img}" alt="${q.title}" loading="lazy">
+                    <span>${q.title}</span>
+                </div>
+            `).join("");
+
+            document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+            document.getElementById("newdropsGrid").innerHTML = renderProductCards(products.filter(p => p.isNew));
+            document.getElementById("accessoriesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "accessories"));
+            document.getElementById("loungewearGrid").innerHTML = renderProductCards(products.filter(p => p.category === "loungewear"));
+            document.getElementById("carsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "cars"));
+            document.getElementById("watchesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "watches"));
+            document.getElementById("mobilesGrid").innerHTML = renderProductCards(products.filter(p => p.category === "mobiles"));
+
+            document.getElementById("homeGallery").innerHTML = renderGalleryCards(galleryItems.slice(0, 6));
+            document.getElementById("fullGallery").innerHTML = renderGalleryCards(galleryItems);
+        }
+
+        function renderWishlist() {
+            const favProds = products.filter(p => state.wishlist.includes(p.id));
+            document.getElementById("wishlistGrid").innerHTML = renderProductCards(favProds);
+        }
+
+        function applySearch() {
+            const q = document.getElementById("searchBox").value.trim().toLowerCase();
+            goPage("home");
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)
+            );
+            document.getElementById("homeGrid").innerHTML = renderProductCards(filtered);
+        }
+
+        function resetSearch() {
+            document.getElementById("searchBox").value = "";
+            renderAllGrids();
+        }
+
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            if (!prod) return;
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) existing.qty += 1;
+            else state.cart.push({ id: prod.id, name: prod.name, price: prod.price, qty: 1 });
+
+            rewardUser(5, 10, `🛒 تمت إضافة "${prod.name}" (+5 🪙 و +10 XP)`);
+            renderCartModal();
+        }
+
+        function changeQty(id, delta) {
+            const idx = state.cart.findIndex(item => item.id === id);
+            if (idx === -1) return;
+            state.cart[idx].qty += delta;
+            if (state.cart[idx].qty <= 0) state.cart.splice(idx, 1);
+            saveState();
+            syncHud();
+            renderCartModal();
+        }
+
+        function renderCartModal() {
+            const listEl = document.getElementById("cartList");
+            const totalEl = document.getElementById("cartTotalVal");
+            if (!state.cart.length) {
+                listEl.innerHTML = '<p style="color:#777; padding:12px;">السلة فارغة حالياً.</p>';
+                totalEl.innerText = "0";
+                return;
+            }
+            listEl.innerHTML = state.cart.map(item => `
+                <div class="cart-row">
+                    <div>
+                        <b>${item.name}</b><br>
+                        <small style="color:#666;">${item.price} ج.م</small>
+                    </div>
+                    <div class="qty-controls">
+                        <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        <span>${item.qty}</span>
+                        <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                    </div>
+                </div>
+            `).join("");
+
+            const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            totalEl.innerText = total;
+        }
+
+        function checkoutCart() {
+            if (!state.cart.length) {
+                showToast("السلة فارغة أولاً!");
+                return;
+            }
+            state.cart = [];
+            rewardUser(25, 40, "🎉 تم تأكيد الطلب! ربحت +25 🪙 و +40 XP");
+            renderCartModal();
+        }
+
+        function syncDailyGamesState() {
+            const today = getTodayKey();
+            const cards = document.querySelectorAll("#mysteryRow .mystery-card");
+            if (state.mysteryPickedDate === today) {
+                cards.forEach((c, i) => {
+                    c.classList.add("opened");
+                    c.innerHTML = `مفتوحة اليوم<br>بطاقة ${i + 1}`;
+                });
+            } else {
+                cards.forEach((c, i) => {
+                    c.classList.remove("opened");
+                    c.innerHTML = `بطاقة ${i + 1}<br>🎁`;
+                });
+            }
+
+            const spinBtn = document.getElementById("spinWheelBtn");
+            if (state.wheelSpunDate === today) {
+                spinBtn.disabled = true;
+                spinBtn.innerText = "تم الاستخدام اليوم";
+                document.getElementById("wheelStatus").innerText = "عد غداً للفة مجانية جديدة!";
+            } else {
+                spinBtn.disabled = false;
+                spinBtn.innerText = "لف العجلة";
+                document.getElementById("wheelStatus").innerText = "";
+            }
+        }
+
+        function pickMysteryCard(index, el) {
+            const today = getTodayKey();
+            if (state.mysteryPickedDate === today) {
+                showToast("لقد فتحت بطاقة المفاجآت اليوم بالفعل");
+                return;
+            }
+            state.mysteryPickedDate = today;
+            const rewards = [30, 50, 75];
+            const won = rewards[Math.floor(Math.random() * rewards.length)];
+            el.classList.add("opened");
+            el.innerHTML = `مبروك!<br>+${won} 🪙`;
+            rewardUser(won, 20, `🎁 مفاجأة اليوم: +${won} عملة و +20 XP!`);
+        }
+
+        function openModal(id) {
+            if (id === "cartModal") renderCartModal();
+            if (id === "wheelModal") syncDailyGamesState();
+            document.getElementById(id).style.display = "flex";
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = "none";
+        }
+
+        function spinWheel() {
+            const today = getTodayKey();
+            if (state.wheelSpunDate === today) {
+                showToast("تم استخدام لفة اليوم بالفعل");
+                return;
+            }
+            const btn = document.getElementById("spinWheelBtn");
+            btn.disabled = true;
+            state.wheelSpunDate = today;
+            saveState();
+
+            wheelDeg += Math.floor(1440 + Math.random() * 1440);
+            document.getElementById("wheel-disc").style.transform = `rotate(${wheelDeg}deg)`;
+            setTimeout(() => {
+                const prizes = [40, 60, 100, 120];
+                const won = prizes[Math.floor(Math.random() * prizes.length)];
+                rewardUser(won, 25, `🎡 عجلة الحظ: +${won} عملة و +25 XP!`);
+                document.getElementById("wheelStatus").innerText = `🎉 ربحت ${won} عملة ذهبية و +25 XP!`;
+                btn.innerText = "تم الاستخدام اليوم";
+            }, 3050);
+        }
+
+        function bidAuction() {
+            if (state.coins >= 20 && state.auctionPrice > 500) {
+                state.coins -= 20;
+                state.auctionPrice -= 10;
+                state.xp += 10;
+                saveState();
+                syncHud();
+                showToast("⚡ تم خفض السعر 10 ج.م وربحت +10 XP");
+            } else {
+                showToast("رصيدك لا يكفي أو وصل المزاد للحد الأدنى");
+            }
+        }
+
+        renderAllGrids();
+        renderSnlBoard();
+        renderQuizQuestion();
+        syncDailyGamesState();
+        syncHud();
+    </script>
 </body>
 </html>
