@@ -168,6 +168,23 @@
             border-radius: 16px; font-size: 12px; font-weight: 800; cursor: pointer;
         }
 
+        /* بطاقات الحسابات الثلاثة */
+        .accounts-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px; padding: 0 16px 12px;
+        }
+        .account-card {
+            background: var(--card); border-radius: 18px; padding: 16px;
+            box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+        }
+        .account-card.amazon-acc { border-top-color: var(--amazon-accent); }
+        .account-card.noon-acc { border-top-color: #eab308; }
+        .account-card.jumia-acc { border-top-color: var(--jumia); }
+        .account-card h3 { font-size: 15px; font-weight: 900; color: var(--text); margin-bottom: 4px; }
+        .account-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+        .account-links { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
+
         /* شريط العروض السريعة */
         .quick-strip-wrap { padding: 10px 16px 4px; }
         .section-head {
@@ -277,6 +294,7 @@
             font-size: 12px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px; border: none; cursor: pointer;
         }
         .btn-sec.amazon-btn { background: var(--amazon); color: var(--amazon-accent); }
+        .btn-sec.noon-btn { background: var(--noon); color: var(--noon-text); border: 1px solid #d6c800; }
         .btn-wa-ask {
             display: block; text-align: center; width: 100%; border-radius: 10px; padding: 6px;
             font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px;
@@ -406,6 +424,9 @@
             <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
 
+        <div class="drawer-group">الحساب والمنصات</div>
+        <div class="drawer-item" data-page="account" onclick="goPage('account', true)">👤 الحساب (أمازون • نون • جوميا)</div>
+
         <div class="drawer-group">المتاجر والمنصات</div>
         <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية (الكل - 40 عرض)</div>
         <div class="drawer-item" data-page="amazon" onclick="goPage('amazon', true)">📦 عروض أمازون مصر (Amazon.eg)</div>
@@ -442,6 +463,51 @@
     <div class="disclosure-box">
         ℹ️ <b>إفصاح الشركاء:</b> بصفتي شريكاً لأمازون ومسوقاً بالعمولة لمنصات التسوق، قد أحصل على عمولة من المشتريات المؤهلة أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
     </div>
+
+    <!-- صفحة الحسابات في المنصات الثلاث -->
+    <section id="page-account" class="page">
+        <div class="sub-header" style="border-right-color:var(--primary);">
+            <h2>👤 الحساب — الدخول إلى حساباتك (3 مواقع)</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+        </div>
+
+        <div class="accounts-grid">
+            <div class="account-card amazon-acc">
+                <div>
+                    <span class="badge-hot" style="position:static; display:inline-block; background:var(--amazon); color:var(--amazon-accent); margin-bottom:6px;">Amazon.eg</span>
+                    <h3>حساب وبوابة شركاء أمازون مصر</h3>
+                    <p>افتح برنامج شركاء أمازون مصر لإدارة حسابك وروابطك وتقارير العمولات.</p>
+                </div>
+                <div class="account-links">
+                    <a href="https://affiliate-program.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec amazon-btn" onclick="rewardUser(5, 10, '📦 فتح بوابة شركاء أمازون مصر: +5 🪙')">دخول بوابة شركاء أمازون مصر ↗</a>
+                    <a href="https://www.amazon.eg/" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🛒 فتح موقع أمازون مصر: +3 🪙')">فتح موقع Amazon.eg ↗</a>
+                </div>
+            </div>
+
+            <div class="account-card noon-acc">
+                <div>
+                    <span class="badge-hot" style="position:static; display:inline-block; background:var(--noon); color:var(--noon-text); margin-bottom:6px;">Noon Egypt</span>
+                    <h3>حساب نون مصر (Noon Account)</h3>
+                    <p>سجّل الدخول إلى حسابك في نون مصر أو انتقل مباشرة إلى صفحة الحساب والرصيد.</p>
+                </div>
+                <div class="account-links">
+                    <a href="https://login.noon.com/egypt-ar/?redirect=account" target="_blank" rel="noopener noreferrer" class="btn-sec noon-btn" onclick="rewardUser(5, 10, '🟡 فتح تسجيل دخول حساب نون: +5 🪙')">تسجيل الدخول إلى حساب نون ↗</a>
+                    <a href="https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate" target="_blank" rel="noopener noreferrer" class="btn-main" onclick="rewardUser(3, 5, '🟡 فتح نون مصر: +3 🪙')">الذهاب إلى نون مصر ↗</a>
+                </div>
+            </div>
+
+            <div class="account-card jumia-acc">
+                <div>
+                    <span class="badge-hot" style="position:static; display:inline-block; background:var(--jumia); color:#fff; margin-bottom:6px;">JForce • Jumia</span>
+                    <h3>حساب JForce جوميا مصر</h3>
+                    <p>ادخل بحسابك على منصة JForce لمتابعة نشاطك وروابط التسويق بالعمولة في جوميا مصر.</p>
+                </div>
+                <div class="account-links">
+                    <a href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '🟠 فتح بوابة JForce جوميا: +5 🪙')">دخول حساب JForce جوميا مصر ↗</a>
+                </div>
+            </div>
+        </div>
+    </section>
 
     <main id="page-home" class="page active">
         <div class="play-spot">
@@ -560,9 +626,9 @@
     <!-- الشريط السفلي -->
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
+        <div class="bar-item" id="nav-account" onclick="goPage('account')"><span>👤</span><span>الحساب</span></div>
         <div class="bar-item" id="nav-amazon" onclick="goPage('amazon')"><span>📦</span><span>أمازون</span></div>
         <div class="bar-item" id="nav-noon" onclick="goPage('noon')"><span>🟡</span><span>نون</span></div>
-        <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>الألعاب</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
     </nav>
 
@@ -731,12 +797,12 @@
         }
 
         const quickOffers = [
+            { title: "حساباتي الثلاثة", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=320&h=220&fit=crop", page: "account" },
             { title: "عروض أمازون مصر", img: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=320&h=220&fit=crop", page: "amazon" },
             { title: "كوبونات نون", img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=320&h=220&fit=crop", page: "noon" },
             { title: "عروض جوميا", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=320&h=220&fit=crop", page: "jumia" },
             { title: "التقنية والساعات", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=320&h=220&fit=crop", page: "tech" },
-            { title: "الأزياء والمجوهرات", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=320&h=220&fit=crop", page: "fashion" },
-            { title: "المنزل والمطبخ", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=320&h=220&fit=crop", page: "home_kitchen" }
+            { title: "الأزياء والمجوهرات", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=320&h=220&fit=crop", page: "fashion" }
         ];
 
         /* جميع روابط أمازون مصر (7 روابط) + جميع روابط جوميا JForce (30 رابط) */
@@ -855,10 +921,10 @@
 
             document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
             if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
+            if (pageId === "account") document.getElementById("nav-account")?.classList.add("active");
             if (pageId === "amazon") document.getElementById("nav-amazon")?.classList.add("active");
             if (pageId === "noon") document.getElementById("nav-noon")?.classList.add("active");
             if (pageId === "games") {
-                document.getElementById("nav-games")?.classList.add("active");
                 renderSnlBoard();
                 renderQuizQuestion();
             }
