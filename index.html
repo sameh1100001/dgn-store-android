@@ -46,6 +46,7 @@
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
         body { background: var(--bg); color: var(--text); padding-bottom: 95px; overflow-x: hidden; }
+        main { padding-bottom: 80px; }
         a { text-decoration: none; color: inherit; }
         button { font-family: 'Cairo', sans-serif; }
 
@@ -151,16 +152,16 @@
             margin: 12px 16px 8px;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), #8b2fc9);
             border: 2px solid var(--secondary);
-            border-radius: 20px; padding: 15px 16px; color: #fff;
+            border-radius: 20px; padding: 12px 16px; color: #fff;
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             box-shadow: var(--shadow-md);
         }
-        .play-spot-text h3 { font-size: 16.5px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
-        .play-spot-text p { font-size: 12px; color: #f3e8ff; line-height: 1.4; }
+        .play-spot-text h3 { font-size: 15px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
+        .play-spot-text p { font-size: 11px; color: #f3e8ff; line-height: 1.4; max-width: 90%; }
         .play-now-btn {
             background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
             color: #fff; border: none; border-radius: 15px;
-            padding: 11px 16px; font-size: 13px; font-weight: 900;
+            padding: 8px 12px; font-size: 12px; font-weight: 900;
             cursor: pointer; white-space: nowrap;
             box-shadow: 0 4px 14px rgba(246, 139, 30, 0.45);
             animation: pulsePlay 1.9s infinite;
@@ -250,7 +251,7 @@
             box-shadow: var(--shadow-sm); flex-shrink: 0; border: 2px solid transparent; cursor: pointer;
         }
         .quick-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
-        .quick-card img { width: 100%; height: 88px; object-fit: cover; display: block; }
+        .quick-card img { width: 100%; height: 88px; object-fit: cover; object-position: center; border-radius: 12px 12px 0 0; display: block; }
         .quick-card span {
             display: block; padding: 7px 6px; font-size: 12px; font-weight: 800;
             text-align: center; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
@@ -417,6 +418,13 @@
             font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
         }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .mystery-card.shake { animation: shake 0.3s ease; }
 
         /* تذييل الإفصاح */
         .footer-disclosure {
@@ -720,6 +728,7 @@
                 <div class="mystery-card">بطاقة 2<br>🎁</div>
                 <div class="mystery-card">بطاقة 3<br>🎁</div>
             </div>
+            <p id="mysteryTimer" style="font-size:11px; color:var(--muted); font-weight:700; text-align:center; margin-top:8px; margin-bottom:0;"></p>
         </div>
     </main>
 
@@ -855,6 +864,16 @@
 
         function getTodayKey() { return new Date().toISOString().slice(0, 10); }
 
+        function getTimeUntilMidnight() {
+            const now = new Date();
+            const midnight = new Date();
+            midnight.setHours(24, 0, 0, 0);
+            const diffMs = Math.max(0, midnight - now);
+            const hoursLeft = Math.floor(diffMs / (1000 * 60 * 60));
+            const minsLeft = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+            return { hoursLeft, minsLeft };
+        }
+
         const defaultState = {
             coins: 100,
             xp: 0,
@@ -873,8 +892,23 @@
 
         let state = loadState();
         let wheelDeg = 0;
+        let isSpinning = false;
+        let isSyncingFromStorage = false;
         let quizAnswered = false;
         let currentStoreFilter = "all";
+        let mysteryTimerInterval = null;
+
+        function startMysteryTimerInterval() {
+            if (mysteryTimerInterval !== null) clearInterval(mysteryTimerInterval);
+            mysteryTimerInterval = setInterval(updateMysteryTimerText, 60000);
+        }
+
+        function stopMysteryTimerInterval() {
+            if (mysteryTimerInterval !== null) {
+                clearInterval(mysteryTimerInterval);
+                mysteryTimerInterval = null;
+            }
+        }
 
         function loadState() {
             try {
@@ -1121,7 +1155,10 @@
             });
 
             document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
-            if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
+            if (pageId === "home") {
+                document.getElementById("nav-home")?.classList.add("active");
+                syncMysteryCards();
+            }
             if (pageId === "account") document.getElementById("nav-account")?.classList.add("active");
             if (pageId === "amazon") document.getElementById("nav-amazon")?.classList.add("active");
             if (pageId === "noon") document.getElementById("nav-noon")?.classList.add("active");
@@ -1232,7 +1269,10 @@
                 lastVisitDate: getTodayKey()
             };
             wheelDeg = 0;
+            isSpinning = false;
             quizAnswered = false;
+            const spinBtn = document.getElementById("spinWheelBtn");
+            if (spinBtn) spinBtn.disabled = false;
             const disc = document.getElementById("wheel-disc");
             if (disc) disc.style.transform = "rotate(0deg)";
             const status = document.getElementById("wheelStatus");
@@ -1241,7 +1281,9 @@
             renderAllGrids();
             renderWishlistPage();
             renderCartModal();
-            syncMysteryCards();
+            if (document.getElementById("page-home")?.classList.contains("active")) {
+                syncMysteryCards();
+            }
             syncHud();
             showToast("🔄 تم إعادة ضبط جميع بياناتك وعملاتك");
         }
@@ -1466,11 +1508,29 @@
             renderQuizQuestion();
         }
 
+        function updateMysteryTimerText() {
+            const timerEl = document.getElementById("mysteryTimer");
+            if (!timerEl) return;
+            const today = getTodayKey();
+            const { hoursLeft, minsLeft } = getTimeUntilMidnight();
+            if (state.mysteryPickedDate === today) {
+                timerEl.innerText = `⏰ فتحت بطاقة اليوم بالفعل — التجديد التلقائي بعد ${hoursLeft} ساعة و ${minsLeft} دقيقة`;
+            } else {
+                timerEl.innerText = `🎁 اختر بطاقة مفاجآت واحدة اليوم — التجديد بعد ${hoursLeft} ساعة و ${minsLeft} دقيقة`;
+            }
+        }
+
         /* [1] بطاقات المفاجآت اليومية */
         function pickMysteryCard(idx, el) {
             const today = getTodayKey();
             if (state.mysteryPickedDate === today || el?.classList.contains("opened")) {
-                return showToast("فتحت بطاقة اليوم بالفعل");
+                if (el) {
+                    el.classList.add("shake");
+                    setTimeout(() => el.classList.remove("shake"), 350);
+                }
+                const { hoursLeft, minsLeft } = getTimeUntilMidnight();
+                updateMysteryTimerText();
+                return showToast(`⏰ فتحت بطاقة اليوم بالفعل — التجديد بعد ${hoursLeft} ساعة و ${minsLeft} دقيقة`);
             }
             const won = [30, 50, 75][Math.floor(Math.random() * 3)];
             state.mysteryPickedDate = today;
@@ -1494,13 +1554,6 @@
                     card.classList.remove("opened");
                     card.setAttribute("aria-disabled", "false");
                     card.innerHTML = `بطاقة ${i + 1}<br>🎁`;
-                    card.onclick = () => pickMysteryCard(i, card);
-                    card.onkeydown = (e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                            e.preventDefault();
-                            pickMysteryCard(i, card);
-                        }
-                    };
                 } else {
                     const isPicked = i === state.mysteryPickedIdx;
                     card.classList.add("opened");
@@ -1508,10 +1561,17 @@
                     card.innerHTML = isPicked
                         ? `بطاقة ${i + 1}<br>+${state.mysteryWonAmount} 🪙`
                         : `بطاقة ${i + 1}<br>🎁`;
-                    card.onclick = null;
-                    card.onkeydown = null;
                 }
+
+                card.onclick = () => pickMysteryCard(i, card);
+                card.onkeydown = (e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                        e.preventDefault();
+                        pickMysteryCard(i, card);
+                    }
+                };
             });
+            updateMysteryTimerText();
         }
 
         function openModal(id) {
@@ -1544,16 +1604,23 @@
             state.mysteryPickedIdx = -1;
             state.mysteryWonAmount = 0;
             wheelDeg = 0;
+            isSpinning = false;
+            const spinBtn = document.getElementById("spinWheelBtn");
+            if (spinBtn) spinBtn.disabled = false;
             document.getElementById("wheel-disc").style.transform = "rotate(0deg)";
             document.getElementById("wheelStatus").innerText = "";
-            syncMysteryCards();
+            if (document.getElementById("page-home")?.classList.contains("active")) {
+                syncMysteryCards();
+            }
             saveState();
             showToast("🔄 تم تجديد لفة العجلة وبطاقات اليوم!");
         }
 
         function spinWheel() {
+            if (isSpinning) return;
             const today = getTodayKey();
             if (state.wheelSpunDate === today) return showToast("تم استخدام لفة اليوم");
+            isSpinning = true;
             const btn = document.getElementById("spinWheelBtn");
             const disc = document.getElementById("wheel-disc");
             btn.disabled = true;
@@ -1573,21 +1640,21 @@
                 state.wheelSpunDate = today;
                 rewardUser(won, 25, `🎡 ربحت ${won} 🪙 و +25 XP!`);
                 document.getElementById("wheelStatus").innerText = `🎉 ربحت ${won} 🪙!`;
+                isSpinning = false;
                 btn.disabled = false;
             }, 3050);
         }
 
         function bidAuction() {
-            if (state.coins >= 20 && state.auctionPrice > 500) {
-                state.coins -= 20;
-                state.auctionPrice -= 10;
-                state.xp += 10;
-                saveState();
-                syncHud();
-                showToast("⚡ تم خفض السعر 10 ج.م (+10 XP)");
-            } else {
-                showToast("رصيدك غير كافٍ أو وصل المزاد للحد الأدنى");
+            if (state.auctionPrice <= 500) {
+                return showToast("🎉 وصل المزاد للحد الأدنى! السعر الحالي " + state.auctionPrice + " ج.م");
             }
+            if (state.coins < 20) {
+                return showToast("💸 محتاج 20 عملة على الأقل للمزايدة");
+            }
+            state.auctionPrice -= 10;
+            state.coins -= 20;
+            rewardUser(0, 10, "⚡ تم خفض السعر 10 ج.م (+10 XP)");
         }
 
         function setupImageFallbacks() {
@@ -1629,14 +1696,56 @@
             } catch {}
         }
 
+        window.addEventListener("online", () => showToast("✅ أنت متصل بالإنترنت"));
+        window.addEventListener("offline", () => showToast("⚠️ أنت غير متصل — بعض الميزات قد لا تعمل"));
+
+        window.addEventListener("storage", (e) => {
+            if (e.key === STORAGE_KEY && !isSyncingFromStorage) {
+                isSyncingFromStorage = true;
+                state = loadState();
+                syncHud();
+                renderAllGrids();
+                if (document.getElementById("page-home")?.classList.contains("active")) {
+                    syncMysteryCards();
+                }
+                showToast("🔄 تم تحديث البيانات من تاب آخر");
+                isSyncingFromStorage = false;
+            }
+        });
+
+        document.addEventListener("visibilitychange", () => {
+            if (!document.hidden) {
+                const latestState = loadState();
+                if (JSON.stringify(latestState) !== JSON.stringify(state)) {
+                    state = latestState;
+                    saveState();
+                    syncHud();
+                    renderAllGrids();
+                    if (document.getElementById("page-home")?.classList.contains("active")) {
+                        syncMysteryCards();
+                    }
+                    showToast("🔄 تم تحديث البيانات");
+                }
+                startMysteryTimerInterval();
+                updateMysteryTimerText();
+            } else {
+                stopMysteryTimerInterval();
+            }
+        });
+
         saveState();
         renderAllGrids();
         renderSnlBoard();
         renderQuizQuestion();
-        syncMysteryCards();
+        if (document.getElementById("page-home")?.classList.contains("active")) {
+            syncMysteryCards();
+        }
         setupImageFallbacks();
         registerDynamicManifest();
         syncHud();
+        if (!document.hidden) {
+            startMysteryTimerInterval();
+        }
     </script>
 </body>
 </html>
