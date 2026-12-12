@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DGN STORE - المتجر التفاعلي والألعاب</title>
+    <title>DGN STORE - المتجر التفاعلي الشامل (أمازون • نون • جوميا)</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 
@@ -13,6 +13,11 @@
             --primary-dark: #260044;
             --secondary: #f68b1e;
             --secondary-light: #ffaa4c;
+            --amazon: #131921;
+            --amazon-accent: #ff9900;
+            --noon: #feee00;
+            --noon-text: #404553;
+            --jumia: #f68b1e;
             --bg: #f3f4f9;
             --card: #ffffff;
             --text: #1e1e2d;
@@ -92,7 +97,7 @@
 
         /* البحث */
         .search-bar {
-            background: var(--primary); padding: 10px 16px 14px;
+            background: var(--primary); padding: 10px 16px 12px;
             display: flex; gap: 8px; align-items: center;
         }
         .search-bar input {
@@ -103,9 +108,32 @@
             padding: 9px 14px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer;
         }
 
+        /* شريط اختيار المتاجر */
+        .store-tabs {
+            display: flex; gap: 8px; padding: 10px 16px; background: #fff;
+            overflow-x: auto; border-bottom: 1px solid #ececf3; scrollbar-width: none;
+        }
+        .store-tabs::-webkit-scrollbar { display: none; }
+        .store-tab {
+            padding: 7px 14px; border-radius: 20px; border: 1.5px solid #e2e4f0;
+            background: #f8f9fc; font-size: 12.5px; font-weight: 800; cursor: pointer;
+            white-space: nowrap; transition: all 0.2s ease;
+        }
+        .store-tab.active-all { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .store-tab.active-amazon { background: var(--amazon); color: var(--amazon-accent); border-color: var(--amazon); }
+        .store-tab.active-noon { background: var(--noon); color: var(--noon-text); border-color: #d6c800; }
+        .store-tab.active-jumia { background: var(--jumia); color: #fff; border-color: var(--jumia); }
+
+        /* إفصاح الشركاء */
+        .disclosure-box {
+            margin: 10px 16px 4px; padding: 9px 13px; border-radius: 12px;
+            background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
+            font-size: 11.5px; font-weight: 700; line-height: 1.5;
+        }
+
         /* لقطة "العب الآن" */
         .play-spot {
-            margin: 14px 16px 8px;
+            margin: 12px 16px 8px;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), #8b2fc9);
             border: 2px solid var(--secondary);
             border-radius: 20px; padding: 15px 16px; color: #fff;
@@ -144,7 +172,7 @@
         .quick-strip-wrap { padding: 10px 16px 4px; }
         .section-head {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 16px 10px; font-size: 17.5px; font-weight: 900; color: var(--primary);
+            padding: 12px 16px 10px; font-size: 17px; font-weight: 900; color: var(--primary);
         }
         .quick-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
         .quick-strip::-webkit-scrollbar { display: none; }
@@ -167,14 +195,44 @@
         .hero-banner img { width: 100%; height: 185px; object-fit: cover; display: block; }
         .hero-overlay {
             position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(20,0,40,0.25), rgba(38,0,68,0.85));
+            background: linear-gradient(90deg, rgba(19,25,33,0.35), rgba(19,25,33,0.9));
             display: flex; flex-direction: column; justify-content: center; padding: 0 20px; color: #fff;
         }
-        .hero-overlay h2 { font-size: 19.5px; font-weight: 900; margin-bottom: 4px; }
-        .hero-overlay p { font-size: 12.5px; color: #ffe58f; margin-bottom: 10px; }
+        .hero-overlay h2 { font-size: 19px; font-weight: 900; margin-bottom: 4px; }
+        .hero-overlay p { font-size: 12.5px; color: #ffe58f; margin-bottom: 8px; }
         .hero-tag {
-            align-self: flex-start; background: var(--secondary); color: #fff;
+            align-self: flex-start; background: var(--amazon-accent); color: #111;
             padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 6px;
+        }
+
+        /* شبكة كوبونات نون */
+        .noon-coupons-wrap { padding: 0 16px 6px; }
+        .noon-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
+        }
+        .noon-card {
+            background: linear-gradient(135deg, #fffdf0, #fff9c4);
+            border: 2px dashed #eab308; border-radius: 16px; padding: 12px;
+            box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .noon-badge {
+            display: inline-block; background: var(--noon); color: var(--noon-text);
+            font-size: 10.5px; font-weight: 900; padding: 2px 8px; border-radius: 8px;
+            border: 1px solid #d6c800; align-self: flex-start; margin-bottom: 6px;
+        }
+        .noon-code-box {
+            background: #fff; border: 1.5px solid #404553; border-radius: 10px;
+            padding: 7px 10px; text-align: center; font-size: 17px; font-weight: 900;
+            letter-spacing: 1.5px; color: #111; margin: 6px 0;
+        }
+        .btn-noon-copy {
+            width: 100%; border: none; border-radius: 10px; padding: 8px;
+            background: #404553; color: var(--noon); font-size: 12px; font-weight: 900; cursor: pointer;
+        }
+        .btn-noon-go {
+            display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px;
+            background: var(--noon); color: #111; font-size: 11.5px; font-weight: 900; margin-top: 5px;
+            border: 1px solid #d6c800;
         }
 
         /* شبكة المنتجات */
@@ -192,6 +250,14 @@
             position: absolute; top: 8px; right: 8px; background: var(--secondary);
             color: #fff; font-size: 10px; font-weight: 900; padding: 3px 8px; border-radius: 10px;
         }
+        .store-pill {
+            position: absolute; bottom: 8px; right: 8px;
+            font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 8px;
+        }
+        .store-pill.amazon { background: var(--amazon); color: var(--amazon-accent); }
+        .store-pill.jumia { background: var(--jumia); color: #fff; }
+        .store-pill.noon { background: var(--noon); color: var(--noon-text); }
+
         .fav-btn {
             position: absolute; top: 8px; left: 8px; width: 31px; height: 31px;
             border-radius: 50%; border: none; background: rgba(255,255,255,0.94);
@@ -200,7 +266,7 @@
         .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
         .prod-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: var(--text); line-height: 1.35; }
         .prod-desc { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
-        .prod-price { font-size: 14.5px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+        .prod-price { font-size: 14px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
         .btn-main {
             width: 100%; border: none; border-radius: 10px; padding: 8px;
             font-size: 12px; font-weight: 800; color: #fff; background: var(--primary); cursor: pointer;
@@ -209,6 +275,7 @@
             display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px;
             font-size: 12px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px; border: none; cursor: pointer;
         }
+        .btn-sec.amazon-btn { background: var(--amazon); color: var(--amazon-accent); }
         .btn-wa-ask {
             display: block; text-align: center; width: 100%; border-radius: 10px; padding: 6px;
             font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px;
@@ -267,7 +334,6 @@
         }
         .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
-        .quiz-opt-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
         /* بطاقات المفاجآت */
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
@@ -277,6 +343,12 @@
             font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
         }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
+
+        /* تذييل الإفصاح */
+        .footer-disclosure {
+            margin: 16px; padding: 14px; border-radius: 14px; background: #fff;
+            border: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6;
+        }
 
         /* الشريط السفلي */
         .bottom-bar {
@@ -329,26 +401,45 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
-            <h3>أقسام وألعاب المتجر</h3>
+            <h3>أقسام ومتاجر DGN</h3>
             <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
-        <div class="drawer-group">التنقل والألعاب</div>
-        <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية والعروض</div>
-        <div class="drawer-item" data-page="games" onclick="goPage('games', true)">🎮 مركز الألعاب</div>
-        <div class="drawer-item" data-page="newdrops" onclick="goPage('newdrops', true)">🔥 عروض حصرية وتخفيضات</div>
 
-        <div class="drawer-group">أقسام المتجر</div>
-        <div class="drawer-item" data-page="tech" onclick="goPage('tech', true)">📱 التقنية والإكسسوارات</div>
-        <div class="drawer-item" data-page="fashion" onclick="goPage('fashion', true)">👗 الأزياء والموضة (نساء ورجال)</div>
-        <div class="drawer-item" data-page="home_kitchen" onclick="goPage('home_kitchen', true)">🏠 المنزل والمطبخ</div>
+        <div class="drawer-group">المتاجر والمنصات</div>
+        <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية (الكل - 40 عرض)</div>
+        <div class="drawer-item" data-page="amazon" onclick="goPage('amazon', true)">📦 عروض أمازون مصر (Amazon.eg)</div>
+        <div class="drawer-item" data-page="noon" onclick="goPage('noon', true)">🟡 كوبونات وعروض نون (Noon)</div>
+        <div class="drawer-item" data-page="jumia" onclick="goPage('jumia', true)">🟠 عروض جوميا (Jumia - 30 عرض)</div>
+
+        <div class="drawer-group">الألعاب والتحديات</div>
+        <div class="drawer-item" data-page="games" onclick="goPage('games', true)">🎮 مركز الألعاب</div>
+
+        <div class="drawer-group">تصفح حسب الفئة</div>
+        <div class="drawer-item" data-page="newdrops" onclick="goPage('newdrops', true)">🔥 عروض حصرية وتخفيضات</div>
+        <div class="drawer-item" data-page="tech" onclick="goPage('tech', true)">📱 التقنية والموبايلات والساعات</div>
+        <div class="drawer-item" data-page="fashion" onclick="goPage('fashion', true)">👗 الأزياء والمجوهرات</div>
+        <div class="drawer-item" data-page="home_kitchen" onclick="goPage('home_kitchen', true)">🏠 المنزل والمطبخ والحمام</div>
         <div class="drawer-item" data-page="cars" onclick="goPage('cars', true)">🚗 السيارات</div>
         <div class="drawer-item" data-page="kids" onclick="goPage('kids', true)">🧸 الأطفال</div>
         <div class="drawer-item" data-page="gallery" onclick="goPage('gallery', true)">🖼️ معرض كل الروابط</div>
     </aside>
 
     <div class="search-bar">
-        <input type="text" id="searchBox" placeholder="ابحث عن منتج أو عرض..." oninput="applySearch()">
+        <input type="text" id="searchBox" placeholder="ابحث في أمازون أو نون أو جوميا..." oninput="applySearch()">
         <button class="clear-search-btn" onclick="resetSearch()">مسح</button>
+    </div>
+
+    <!-- شريط التبديل السريع بين المنصات -->
+    <div class="store-tabs">
+        <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ كل المتاجر</button>
+        <button class="store-tab" id="tab-amazon" onclick="filterByStore('amazon')">📦 أمازون مصر (7)</button>
+        <button class="store-tab" id="tab-noon" onclick="filterByStore('noon')">🟡 كوبونات نون (3)</button>
+        <button class="store-tab" id="tab-jumia" onclick="filterByStore('jumia')">🟠 جوميا (30)</button>
+    </div>
+
+    <!-- إفصاح الشركاء الإلزامي -->
+    <div class="disclosure-box">
+        ℹ️ <b>إفصاح الشركاء:</b> بصفتي شريكاً لأمازون ومسوقاً بالعمولة لمنصات التسوق، قد أحصل على عمولة من المشتريات المؤهلة أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
     </div>
 
     <main id="page-home" class="page active">
@@ -365,18 +456,30 @@
             <div class="quick-strip" id="quickStrip"></div>
         </div>
 
+        <!-- بنر أمازون مصر الرئيسي -->
         <div class="hero-banner">
-            <a href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة تخفيضات اليوم: +5 🪙')">
-                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&h=420&fit=crop" alt="عروض">
+            <a href="https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&linkId=5b0ff3fe565361671b41314d462aa174&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, '📦 فتح عروض أمازون مصر: +5 🪙')">
+                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&h=420&fit=crop" alt="عروض أمازون مصر">
                 <div class="hero-overlay">
-                    <span class="hero-tag">تخفيضات اليوم</span>
-                    <h2>أفضل العروض والخصومات</h2>
-                    <p>تصفح أحدث المنتجات واجمع عملات</p>
+                    <span class="hero-tag">Amazon.eg • عروض اليوم</span>
+                    <h2>أقوى خصومات وكوبونات أمازون مصر</h2>
+                    <p>تصفح صفقات اليوم واجمع عملات مكافآت فوراً</p>
                 </div>
             </a>
         </div>
 
-        <div class="section-head">🔥 كل المنتجات</div>
+        <!-- قسم كوبونات نون المباشرة -->
+        <div id="noonHomeSection">
+            <div class="section-head">
+                <span>🟡 أكواد خصم وكاش باك نون (Noon)</span>
+                <button class="btn-back" style="background:#404553; color:#feee00;" onclick="goPage('noon')">عرض الكل</button>
+            </div>
+            <div class="noon-coupons-wrap">
+                <div class="noon-grid" id="homeNoonGrid"></div>
+            </div>
+        </div>
+
+        <div class="section-head" id="homeProductsTitle">🔥 جميع عروض أمازون وجوميا (37 رابط)</div>
         <div class="grid-products" id="homeGrid"></div>
 
         <div class="game-panel">
@@ -389,7 +492,36 @@
         </div>
     </main>
 
-    <!-- صفحات الأقسام -->
+    <!-- صفحة أمازون مصر المستقلة -->
+    <section id="page-amazon" class="page">
+        <div class="sub-header" style="border-right-color:#ff9900;">
+            <h2>📦 عروض وأقسام أمازون مصر (Amazon.eg)</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+        </div>
+        <div class="grid-products" id="amazonOnlyGrid"></div>
+    </section>
+
+    <!-- صفحة كوبونات نون المستقلة -->
+    <section id="page-noon" class="page">
+        <div class="sub-header" style="border-right-color:#eab308;">
+            <h2>🟡 أكواد خصم نون مصر الفعالة</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+        </div>
+        <div class="noon-coupons-wrap">
+            <div class="noon-grid" id="noonOnlyGrid"></div>
+        </div>
+    </section>
+
+    <!-- صفحة جوميا المستقلة -->
+    <section id="page-jumia" class="page">
+        <div class="sub-header" style="border-right-color:#f68b1e;">
+            <h2>🟠 عروض ومنتجات جوميا (Jumia)</h2>
+            <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
+        </div>
+        <div class="grid-products" id="jumiaOnlyGrid"></div>
+    </section>
+
+    <!-- صفحة الألعاب -->
     <section id="page-games" class="page">
         <div class="sub-header"><h2>🎮 مركز الألعاب</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="game-panel">
@@ -405,13 +537,19 @@
         </div>
     </section>
 
+    <!-- صفحات الفئات -->
     <section id="page-newdrops" class="page"><div class="sub-header"><h2>🔥 عروض حصرية وتخفيضات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="newdropsGrid"></div></section>
-    <section id="page-tech" class="page"><div class="sub-header"><h2>📱 التقنية والإكسسوارات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="techGrid"></div></section>
-    <section id="page-fashion" class="page"><div class="sub-header"><h2>👗 الأزياء والموضة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="fashionGrid"></div></section>
-    <section id="page-home_kitchen" class="page"><div class="sub-header"><h2>🏠 المنزل والمطبخ</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="homeKitchenGrid"></div></section>
+    <section id="page-tech" class="page"><div class="sub-header"><h2>📱 التقنية والموبايلات والساعات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="techGrid"></div></section>
+    <section id="page-fashion" class="page"><div class="sub-header"><h2>👗 الأزياء والمجوهرات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="fashionGrid"></div></section>
+    <section id="page-home_kitchen" class="page"><div class="sub-header"><h2>🏠 المنزل والمطبخ والحمام</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="homeKitchenGrid"></div></section>
     <section id="page-cars" class="page"><div class="sub-header"><h2>🚗 السيارات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="carsGrid"></div></section>
     <section id="page-kids" class="page"><div class="sub-header"><h2>🧸 الأطفال</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="kidsGrid"></div></section>
     <section id="page-gallery" class="page"><div class="sub-header"><h2>🖼️ معرض كل الروابط</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="gallery-grid" id="fullGallery"></div></section>
+
+    <div class="footer-disclosure">
+        <b>DGN STORE</b> • جميع الحقوق محفوظة.<br>
+        بصفتي شريكاً لأمازون، أحصل على عمولة من المشتريات المؤهلة. أكواد نون وروابط جوميا تعمل كروابط تسويق بالعمولة معتمدة.
+    </div>
 
     <!-- الأزرار العائمة -->
     <a id="wa-float" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer" class="float-btn"><div class="wa-circle">💬</div><div class="float-tag">واتساب</div></a>
@@ -421,9 +559,10 @@
     <!-- الشريط السفلي -->
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
+        <div class="bar-item" id="nav-amazon" onclick="goPage('amazon')"><span>📦</span><span>أمازون</span></div>
+        <div class="bar-item" id="nav-noon" onclick="goPage('noon')"><span>🟡</span><span>نون</span></div>
         <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>الألعاب</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
-        <div class="bar-item" onclick="openModal('wheelModal')"><span>🎡</span><span>الحظ</span></div>
     </nav>
 
     <!-- نافذة السلة -->
@@ -465,7 +604,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_COMPLETE_V1";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V3";
 
         function getTodayKey() { return new Date().toISOString().slice(0, 10); }
 
@@ -485,6 +624,7 @@
         let state = loadState();
         let wheelDeg = 0;
         let quizAnswered = false;
+        let currentStoreFilter = "all";
 
         function loadState() {
             try {
@@ -505,7 +645,7 @@
             el.className = "toast-msg";
             el.innerText = msg;
             container.appendChild(el);
-            setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2300);
+            setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2500);
         }
 
         function getLevelName(xp) {
@@ -532,38 +672,166 @@
             if (toastText) showToast(toastText);
         }
 
-        const quickOffers = [
-            { title: "عروض 12 جنيه", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=320&h=220&fit=crop", page: "newdrops" },
-            { title: "التقنية وأنكر", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=320&h=220&fit=crop", page: "tech" },
-            { title: "الأزياء والموضة", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=320&h=220&fit=crop", page: "fashion" },
-            { title: "المنزل والمطبخ", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=320&h=220&fit=crop", page: "home_kitchen" },
-            { title: "السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=320&h=220&fit=crop", page: "cars" },
-            { title: "الأطفال", img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=320&h=220&fit=crop", page: "kids" }
+        /* أكواد حملة نون المعتمدة */
+        const noonCoupons = [
+            {
+                code: "FTFTU",
+                title: "كود خصم وكاش باك نون #1",
+                benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
+                validUntil: "31 ديسمبر 2026",
+                link: "https://www.noon.com/egypt-ar/"
+            },
+            {
+                code: "WOZXS",
+                title: "كود خصم وكاش باك نون #2",
+                benefit: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)",
+                validUntil: "31 ديسمبر 2026",
+                link: "https://www.noon.com/egypt-ar/"
+            },
+            {
+                code: "OMKJP",
+                title: "كود خصم وكاش باك نون #3",
+                benefit: "خصم إضافي وكاش باك فعال عند الدفع",
+                validUntil: "31 ديسمبر 2026",
+                link: "https://www.noon.com/egypt-ar/"
+            }
         ];
 
+        function copyNoonCode(code) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            } else {
+                const tmp = document.createElement("input");
+                tmp.value = code;
+                document.body.appendChild(tmp);
+                tmp.select();
+                document.execCommand("copy");
+                tmp.remove();
+            }
+            rewardUser(10, 15, `🟡 تم نسخ كود نون (${code})! ربحت +10 🪙`);
+        }
+
+        function renderNoonCards() {
+            return noonCoupons.map(c => `
+                <div class="noon-card">
+                    <div>
+                        <span class="noon-badge">🟡 نون مصر • فعال</span>
+                        <div style="font-size:13px; font-weight:900; color:#111;">${c.title}</div>
+                        <div style="font-size:11px; color:#555; margin-top:2px;">${c.benefit}</div>
+                    </div>
+                    <div>
+                        <div class="noon-code-box">${c.code}</div>
+                        <button class="btn-noon-copy" onclick="copyNoonCode('${c.code}')">📋 انسخ الكود (+10 🪙)</button>
+                        <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="btn-noon-go" onclick="rewardUser(5, 10, '🟡 فتح نون مصر: +5 🪙')">اذهب إلى نون واستخدمه ↗</a>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        const quickOffers = [
+            { title: "عروض أمازون مصر", img: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=320&h=220&fit=crop", page: "amazon" },
+            { title: "كوبونات نون", img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=320&h=220&fit=crop", page: "noon" },
+            { title: "عروض جوميا", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=320&h=220&fit=crop", page: "jumia" },
+            { title: "التقنية والساعات", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=320&h=220&fit=crop", page: "tech" },
+            { title: "الأزياء والمجوهرات", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=320&h=220&fit=crop", page: "fashion" },
+            { title: "المنزل والمطبخ", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=320&h=220&fit=crop", page: "home_kitchen" }
+        ];
+
+        /* جميع روابط أمازون مصر (7 روابط) + جميع روابط جوميا JForce (30 رابط) */
         const products = [
-            { id: 1, name: "اشتري أرك بـ 250 ج.م واحصل على 50 ج.م", desc: "عرض كاش باك وتوفير مميز", category: "offers", price: 250, badge: "وفر 50 ج.م", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: "https://jmia.io/hAxTPVM" },
-            { id: 2, name: "اشتري قطعة واحصل على الثانية مجاناً", desc: "عرض 1+1 على منتجات مختارة", category: "offers", price: 0, badge: "1+1 مجاناً", img: "https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=450&h=450&fit=crop", link: "https://jmia.io/vbjBnIK" },
-            { id: 3, name: "عروض بـ 12 جنيه فقط", desc: "عروض اقتصادية سريعة", category: "offers", price: 12, badge: "12 ج.م", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=450&h=450&fit=crop", link: "https://jmia.io/YQOY1IW" },
-            { id: 4, name: "تخفيضات اليوم", desc: "أقوى خصومات اليوم المتجددة", category: "offers", price: 0, badge: "تخفيضات", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://jmia.io/rVhHsRf" },
-            { id: 5, name: "باور بانك 10000 مللي أمبير", desc: "شحن عملي وسريع للهواتف", category: "tech", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
-            { id: 6, name: "خصم يصل إلى 150 جنيه على أنكر", desc: "عروض شواحن وكابلات أنكر", category: "tech", price: 0, badge: "خصم 150 ج.م", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=450&h=450&fit=crop", link: "https://jmia.io/NK7C3eG" },
-            { id: 7, name: "سماعات أنكر اللاسلكية", desc: "صوت واضح وراحة في الاستخدام", category: "tech", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
-            { id: 8, name: "أفضل عروض إكسسوارات أنكر", desc: "تشكيلة إكسسوارات تقنية مختارة", category: "tech", price: 0, badge: "مختارات", img: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=450&h=450&fit=crop", link: "https://jmia.io/1sSMhTj" },
-            { id: 9, name: "هواتف سامسونج", desc: "موبايلات سامسونج بعروض مميزة", category: "tech", price: 6999, badge: "سامسونج", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=450&h=450&fit=crop", link: "https://jmia.io/YOOSxKN" },
-            { id: 10, name: "براند هب للأزياء (من 125 جنيه)", desc: "أزياء تبدأ من 125 جنيه", category: "fashion", price: 125, badge: "من 125 ج.م", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&h=450&fit=crop", link: "https://jmia.io/kbNFs8Y" },
-            { id: 11, name: "ملابس أنيقة", desc: "تصاميم عصرية ومريحة", category: "fashion", price: 450, badge: "أزياء", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/Wjn1LxP" },
-            { id: 12, name: "ملابس الكبار", desc: "تشكيلة متنوعة للكبار", category: "fashion", price: 390, badge: "للكبار", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=450&h=450&fit=crop", link: "https://jmia.io/yE7BwtA" },
-            { id: 13, name: "خاتم \"أحبك\" بـ 100 جنيه", desc: "هدية مميزة بسعر 100 جنيه", category: "fashion", price: 100, badge: "بـ 100 ج.م", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/sJCDYI4" },
-            { id: 14, name: "منظمات الإكسسوارات", desc: "ترتيب أنيق للإكسسوارات والحلي", category: "fashion", price: 320, badge: "منظمات", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=450&h=450&fit=crop", link: "https://jmia.io/BU5ZEpR" },
-            { id: 15, name: "الأجهزة المنزلية", desc: "أجهزة للمنزل والمطبخ", category: "home_kitchen", price: 0, badge: "منزلية", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=450&h=450&fit=crop", link: "https://jmia.io/dLWHs16" },
-            { id: 16, name: "عروض السيارات", desc: "عروض متنوعة للسيارات", category: "cars", price: 0, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { id: 17, name: "إكسسوارات السيارات", desc: "مستلزمات عملية للسيارة", category: "cars", price: 290, badge: "إكسسوار", img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=450&h=450&fit=crop", link: "https://jmia.io/5RpMKps" },
-            { id: 18, name: "مثبتات مصابيح السيارات", desc: "تثبيت آمن لمصابيح السيارة", category: "cars", price: 160, badge: "مصابيح", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=450&h=450&fit=crop", link: "https://jmia.io/oXxXPoD" },
-            { id: 19, name: "مراوح السيارات", desc: "تهوية إضافية داخل السيارة", category: "cars", price: 240, badge: "مراوح", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=450&h=450&fit=crop", link: "https://jmia.io/i514mdp" },
-            { id: 20, name: "ألعاب وشخصيات", desc: "شخصيات وألعاب ممتعة", category: "kids", price: 220, badge: "شخصيات", img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=450&h=450&fit=crop", link: "https://jmia.io/ZTHNmYF" },
-            { id: 21, name: "ألعاب الأطفال", desc: "ألعاب متنوعة للأطفال", category: "kids", price: 280, badge: "ألعاب", img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=450&h=450&fit=crop", link: "https://jmia.io/27iGfNH" },
-            { id: 22, name: "علاقات ملابس الأطفال", desc: "تنظيم ملابس الأطفال بسهولة", category: "kids", price: 110, badge: "علاقات", img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=450&h=450&fit=crop", link: "https://jmia.io/uTpTONW" }
+            /* --- 1. روابط أمازون مصر الرسمية (dgnstore06-21) --- */
+            {
+                id: 101, store: "amazon", storeLabel: "Amazon.eg",
+                name: "قسم الموبايلات والهواتف - أمازون مصر",
+                desc: "أحدث إصدارات الهواتف الذكية وعروض التقسيط والخصومات على أمازون مصر",
+                category: "tech", price: 0, badge: "أمازون مصر",
+                img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop",
+                link: "https://amzn.to/4AKBR5V"
+            },
+            {
+                id: 102, store: "amazon", storeLabel: "Amazon.eg",
+                name: "عروض اليوم وتخفيضات أمازون مصر",
+                desc: "صفقات اليوم المتجددة على الإلكترونيات والأجهزة والمستلزمات المنزلية",
+                category: "offers", price: 0, badge: "عروض اليوم",
+                img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop",
+                link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&linkId=5b0ff3fe565361671b41314d462aa174&ref_=as_li_ss_tl"
+            },
+            {
+                id: 103, store: "amazon", storeLabel: "Amazon.eg",
+                name: "قسم الكوبونات الإضافية - أمازون مصر",
+                desc: "فعّل كوبونات الخصم الفورية بضغطة زر قبل إتمام الطلب على أمازون",
+                category: "offers", price: 0, badge: "كوبونات",
+                img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop",
+                link: "https://www.amazon.eg/deals?bubble-id=deals-collection-coupons&linkCode=ll2&tag=dgnstore06-21&linkId=1235abe49a7f5e8224d359d0fa5b7d6f&ref_=as_li_ss_tl"
+            },
+            {
+                id: 104, store: "amazon", storeLabel: "Amazon.eg",
+                name: "منتج أمازون المختار #1",
+                desc: "عرض مميز متاح حالياً بشحن سريع من أمازون مصر",
+                category: "offers", price: 0, badge: "مختار #1",
+                img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=450&h=450&fit=crop",
+                link: "https://amzn.to/4AEoDXz"
+            },
+            {
+                id: 105, store: "amazon", storeLabel: "Amazon.eg",
+                name: "منتج أمازون المختار #2",
+                desc: "منتج عالي التقييم متوفر على أمازون مصر",
+                category: "offers", price: 0, badge: "مختار #2",
+                img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop",
+                link: "https://amzn.to/4D2QPpm"
+            },
+            {
+                id: 106, store: "amazon", storeLabel: "Amazon.eg",
+                name: "منتج أمازون المختار #3",
+                desc: "عرض حصري ضمن ترشيحات DGN STORE على أمازون",
+                category: "offers", price: 0, badge: "مختار #3",
+                img: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=450&h=450&fit=crop",
+                link: "https://amzn.to/49XC6hS"
+            },
+            {
+                id: 107, store: "amazon", storeLabel: "Amazon.eg",
+                name: "منتج أمازون المختار #4",
+                desc: "أفضل سعر متاح حالياً على أمازون مصر",
+                category: "offers", price: 0, badge: "مختار #4",
+                img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=450&h=450&fit=crop",
+                link: "https://amzn.to/4CY48r4"
+            },
+
+            /* --- 2. روابط جوميا الأساسية + الجديدة من JForce (30 رابط) --- */
+            { id: 1, store: "jumia", storeLabel: "Jumia", name: "اشتري أرك بـ 250 ج.م واحصل على 50 ج.م", desc: "عرض كاش باك وتوفير مميز", category: "offers", price: 250, badge: "وفر 50 ج.م", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: "https://jmia.io/hAxTPVM" },
+            { id: 2, store: "jumia", storeLabel: "Jumia", name: "اشتري قطعة واحصل على الثانية مجاناً", desc: "عرض 1+1 من علامات تجارية متعددة", category: "offers", price: 0, badge: "1+1 مجاناً", img: "https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=450&h=450&fit=crop", link: "https://jmia.io/vbjBnIK" },
+            { id: 3, store: "jumia", storeLabel: "Jumia", name: "عروض بـ 12 جنيه فقط", desc: "عروض اقتصادية سريعة من المتجر الرسمي", category: "offers", price: 12, badge: "12 ج.م", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=450&h=450&fit=crop", link: "https://jmia.io/YQOY1IW" },
+            { id: 4, store: "jumia", storeLabel: "Jumia", name: "تخفيضات اليوم السريعة - جوميا", desc: "أقوى خصومات اليوم المتجددة", category: "offers", price: 0, badge: "تخفيضات", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://jmia.io/rVhHsRf" },
+            { id: 5, store: "jumia", storeLabel: "Jumia", name: "باور بانك 10000 مللي أمبير", desc: "شحن عملي وسريع للهواتف من المتجر الرسمي", category: "tech", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
+            { id: 6, store: "jumia", storeLabel: "Jumia", name: "خصم يصل إلى 150 جنيه على أنكر", desc: "عروض شواحن وكابلات أنكر الرسمية", category: "tech", price: 0, badge: "خصم 150 ج.م", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=450&h=450&fit=crop", link: "https://jmia.io/NK7C3eG" },
+            { id: 7, store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية", desc: "صوت واضح بتقنية البلوتوث من المتجر الرسمي", category: "tech", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
+            { id: 8, store: "jumia", storeLabel: "Jumia", name: "أفضل عروض إكسسوارات أنكر", desc: "تشكيلة إكسسوارات أنكر التقنية", category: "tech", price: 0, badge: "مختارات", img: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=450&h=450&fit=crop", link: "https://jmia.io/1sSMhTj" },
+            { id: 9, store: "jumia", storeLabel: "Jumia", name: "هواتف سامسونج - المتجر الرسمي", desc: "موبايلات سامسونج بعروض مميزة", category: "tech", price: 6999, badge: "سامسونج", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=450&h=450&fit=crop", link: "https://jmia.io/YOOSxKN" },
+            { id: 23, store: "jumia", storeLabel: "Jumia", name: "مهرجان العلامات التجارية لملحقات الموبايل", desc: "أقوى عروض إكسسوارات الهواتف المحمولة", category: "tech", price: 0, badge: "ملحقات", img: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=450&h=450&fit=crop", link: "https://jmia.io/jCQkTzN" },
+            { id: 24, store: "jumia", storeLabel: "Jumia", name: "سماعات رأس وميكروفونات للتخييم والمشي", desc: "سماعات عملية للرحلات والمشي لمسافات طويلة", category: "tech", price: 350, badge: "سماعات", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop", link: "https://jmia.io/Aa0ba2g" },
+            { id: 25, store: "jumia", storeLabel: "Jumia", name: "ساعات رقمية رجالية", desc: "تشكيلة ساعات رقمية عصرية للرجال", category: "tech", price: 290, badge: "ساعات رقمية", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=450&h=450&fit=crop", link: "https://jmia.io/LSlUOYr" },
+            { id: 10, store: "jumia", storeLabel: "Jumia", name: "براند هب للأزياء (من 125 جنيه)", desc: "أزياء تبدأ من 125 جنيه", category: "fashion", price: 125, badge: "من 125 ج.م", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&h=450&fit=crop", link: "https://jmia.io/kbNFs8Y" },
+            { id: 11, store: "jumia", storeLabel: "Jumia", name: "ملابس أنيقة - المتجر الرسمي", desc: "تصاميم عصرية ومريحة", category: "fashion", price: 450, badge: "أزياء", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/Wjn1LxP" },
+            { id: 12, store: "jumia", storeLabel: "Jumia", name: "ملابس الكبار - المتجر الرسمي", desc: "تشكيلة متنوعة للكبار", category: "fashion", price: 390, badge: "للكبار", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=450&h=450&fit=crop", link: "https://jmia.io/yE7BwtA" },
+            { id: 13, store: "jumia", storeLabel: "Jumia", name: "خاتم \"أحبك\" بـ 100 لغة", desc: "هدية مميزة من المتجر الرسمي", category: "fashion", price: 100, badge: "بـ 100 لغة", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/sJCDYI4" },
+            { id: 14, store: "jumia", storeLabel: "Jumia", name: "منظمات الإكسسوارات", desc: "ترتيب أنيق للإكسسوارات والحلي", category: "fashion", price: 320, badge: "منظمات", img: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=450&h=450&fit=crop", link: "https://jmia.io/BU5ZEpR" },
+            { id: 26, store: "jumia", storeLabel: "Jumia", name: "ملابس رياضية رجالية وقمصان", desc: "طبقات أساسية وقمصان رياضية مريحة", category: "fashion", price: 270, badge: "ملابس رياضية", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=450&h=450&fit=crop", link: "https://jmia.io/aBlkJk5" },
+            { id: 27, store: "jumia", storeLabel: "Jumia", name: "ساعات رجالية كاجوال", desc: "ساعات كاجوال أنيقة للإطلالات اليومية", category: "fashion", price: 340, badge: "كاجوال", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=450&h=450&fit=crop", link: "https://jmia.io/nfAiufj" },
+            { id: 28, store: "jumia", storeLabel: "Jumia", name: "تشكيلة المجوهرات والحلي", desc: "قطع مجوهرات متنوعة وعصرية", category: "fashion", price: 190, badge: "مجوهرات", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" },
+            { id: 15, store: "jumia", storeLabel: "Jumia", name: "الأجهزة المنزلية الصغيرة والكبيرة", desc: "المتجر الرسمي للأجهزة المنزلية", category: "home_kitchen", price: 0, badge: "منزلية", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=450&h=450&fit=crop", link: "https://jmia.io/dLWHs16" },
+            { id: 29, store: "jumia", storeLabel: "Jumia", name: "خصومات حتى 40% على الأجهزة المنزلية", desc: "عروض المتجر الرسمي على الأجهزة المنزلية", category: "home_kitchen", price: 0, badge: "خصم 40%", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=450&h=450&fit=crop", link: "https://jmia.io/chdaAT4" },
+            { id: 30, store: "jumia", storeLabel: "Jumia", name: "ماكينة صنع القهوة", desc: "تحضير القهوة بسهولة في المنزل", category: "home_kitchen", price: 890, badge: "قهوة", img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=450&h=450&fit=crop", link: "https://jmia.io/1kAVRa5" },
+            { id: 31, store: "jumia", storeLabel: "Jumia", name: "أدوات الشواء والشوك", desc: "مستلزمات الشواء المتكاملة", category: "home_kitchen", price: 180, badge: "شواء", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=450&h=450&fit=crop", link: "https://jmia.io/bT1lctC" },
+            { id: 32, store: "jumia", storeLabel: "Jumia", name: "إكسسوارات الحمام وخطافات الستائر", desc: "تنظيم وتزيين الحمام وستائر الدش", category: "home_kitchen", price: 140, badge: "حمام", img: "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=450&h=450&fit=crop", link: "https://jmia.io/Eczov4U" },
+            { id: 33, store: "jumia", storeLabel: "Jumia", name: "مستلزمات الاستحمام", desc: "أدوات ومستلزمات عناية واستحمام", category: "home_kitchen", price: 120, badge: "استحمام", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=450&h=450&fit=crop", link: "https://jmia.io/k6tWX5B" },
+            { id: 16, store: "jumia", storeLabel: "Jumia", name: "عروض السيارات", desc: "عروض متنوعة للسيارات", category: "cars", price: 0, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { id: 17, store: "jumia", storeLabel: "Jumia", name: "إكسسوارات السيارات", desc: "مستلزمات عملية للسيارة", category: "cars", price: 290, badge: "إكسسوار", img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=450&h=450&fit=crop", link: "https://jmia.io/5RpMKps" },
+            { id: 18, store: "jumia", storeLabel: "Jumia", name: "مثبتات مصابيح السيارات الأمامية", desc: "تثبيت آمن لمصابيح السيارة", category: "cars", price: 160, badge: "مصابيح", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=450&h=450&fit=crop", link: "https://jmia.io/oXxXPoD" },
+            { id: 19, store: "jumia", storeLabel: "Jumia", name: "مجموعات مراوح التبريد للسيارات", desc: "تهوية إضافية وتكييف هواء السيارة", category: "cars", price: 240, badge: "مراوح", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=450&h=450&fit=crop", link: "https://jmia.io/i514mdp" },
+            { id: 20, store: "jumia", storeLabel: "Jumia", name: "ألعاب سفن وغواصات بالتحكم عن بعد", desc: "ألعاب تحكم عن بعد ممتعة للأطفال", category: "kids", price: 320, badge: "تحكم عن بعد", img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=450&h=450&fit=crop", link: "https://jmia.io/ZTHNmYF" },
+            { id: 21, store: "jumia", storeLabel: "Jumia", name: "ألعاب الأطفال", desc: "ألعاب متنوعة للأطفال", category: "kids", price: 280, badge: "ألعاب", img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=450&h=450&fit=crop", link: "https://jmia.io/27iGfNH" },
+            { id: 22, store: "jumia", storeLabel: "Jumia", name: "علاقات ملابس الأطفال", desc: "تنظيم ملابس الأطفال بسهولة", category: "kids", price: 110, badge: "علاقات", img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=450&h=450&fit=crop", link: "https://jmia.io/uTpTONW" },
+            { id: 34, store: "jumia", storeLabel: "Jumia", name: "ملابس داخلية للأطفال الرضع", desc: "خامات قطنية ناعمة للأطفال الرضع", category: "kids", price: 150, badge: "رضّع", img: "https://images.unsplash.com/photo-1522771930-78848d9293e8?w=450&h=450&fit=crop", link: "https://jmia.io/j4AT6eL" }
         ];
 
         function toggleDrawer() {
@@ -585,12 +853,44 @@
 
             document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
             if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
+            if (pageId === "amazon") document.getElementById("nav-amazon")?.classList.add("active");
+            if (pageId === "noon") document.getElementById("nav-noon")?.classList.add("active");
             if (pageId === "games") {
                 document.getElementById("nav-games")?.classList.add("active");
                 renderSnlBoard();
                 renderQuizQuestion();
             }
             window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+
+        function filterByStore(store) {
+            currentStoreFilter = store;
+            document.querySelectorAll(".store-tab").forEach(t => {
+                t.className = "store-tab";
+            });
+            document.getElementById(`tab-${store}`)?.classList.add(`active-${store}`);
+
+            goPage("home");
+            const noonSec = document.getElementById("noonHomeSection");
+            const titleEl = document.getElementById("homeProductsTitle");
+
+            if (store === "noon") {
+                noonSec.style.display = "block";
+                titleEl.innerText = "📦 ترشيحات إضافية";
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
+            } else if (store === "amazon") {
+                noonSec.style.display = "none";
+                titleEl.innerText = "📦 عروض وأقسام أمازون مصر (Amazon.eg)";
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
+            } else if (store === "jumia") {
+                noonSec.style.display = "none";
+                titleEl.innerText = "🟠 عروض ومنتجات جوميا (Jumia)";
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"));
+            } else {
+                noonSec.style.display = "block";
+                titleEl.innerText = `🔥 جميع عروض أمازون وجوميا (${products.length} رابط)`;
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+            }
         }
 
         function toggleWishlist(id) {
@@ -611,10 +911,13 @@
             return list.map(p => {
                 const isFav = state.wishlist.includes(p.id);
                 const safeName = encodeURIComponent(`أستفسر عن: ${p.name}`);
+                const btnClass = p.store === "amazon" ? "btn-sec amazon-btn" : "btn-sec";
+                const btnLabel = p.store === "amazon" ? "تسوق من أمازون ↗" : "شاهد العرض ↗";
                 return `
                     <article class="prod-card">
                         <div class="prod-img-box">
                             <span class="badge-hot">${p.badge}</span>
+                            <span class="store-pill ${p.store}">${p.storeLabel}</span>
                             <button class="fav-btn" onclick="toggleWishlist(${p.id})">${isFav ? "❤️" : "🤍"}</button>
                             <img src="${p.img}" alt="${p.name}" loading="lazy">
                         </div>
@@ -626,7 +929,7 @@
                             <div>
                                 <div class="prod-price">${p.price > 0 ? p.price + " ج.م" : "عرض مميز"}</div>
                                 <button class="btn-main" onclick="addToCart(${p.id})">أضف للسلة</button>
-                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="rewardUser(5, 10, '✨ فتح العرض: +5 🪙')">شاهد العرض</a>
+                                <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="${btnClass}" onclick="rewardUser(5, 10, '✨ فتح العرض: +5 🪙')">${btnLabel}</a>
                                 <a href="https://wa.me/${WHATSAPP_NUMBER}?text=${safeName}" target="_blank" rel="noopener noreferrer" class="btn-wa-ask">💬 واتساب</a>
                             </div>
                         </div>
@@ -643,7 +946,14 @@
                 </div>
             `).join("");
 
+            const noonHtml = renderNoonCards();
+            document.getElementById("homeNoonGrid").innerHTML = noonHtml;
+            document.getElementById("noonOnlyGrid").innerHTML = noonHtml;
+
             document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+            document.getElementById("amazonOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
+            document.getElementById("jumiaOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"));
+
             document.getElementById("newdropsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "offers"));
             document.getElementById("techGrid").innerHTML = renderProductCards(products.filter(p => p.category === "tech"));
             document.getElementById("fashionGrid").innerHTML = renderProductCards(products.filter(p => p.category === "fashion"));
@@ -654,7 +964,7 @@
             document.getElementById("fullGallery").innerHTML = products.map(p => `
                 <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="gallery-item" onclick="rewardUser(4, 8, '🖼️ تصفح الرابط: +4 🪙')">
                     <img src="${p.img}" alt="${p.name}" loading="lazy">
-                    <div class="gallery-caption">${p.name}</div>
+                    <div class="gallery-caption">[${p.storeLabel}] ${p.name}</div>
                 </a>
             `).join("");
         }
@@ -662,13 +972,17 @@
         function applySearch() {
             const q = document.getElementById("searchBox").value.trim().toLowerCase();
             goPage("home");
-            const filtered = products.filter(p => p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q));
+            const filtered = products.filter(p =>
+                p.name.toLowerCase().includes(q) ||
+                p.desc.toLowerCase().includes(q) ||
+                p.storeLabel.toLowerCase().includes(q)
+            );
             document.getElementById("homeGrid").innerHTML = renderProductCards(filtered);
         }
 
         function resetSearch() {
             document.getElementById("searchBox").value = "";
-            renderAllGrids();
+            filterByStore("all");
         }
 
         function addToCart(id) {
@@ -700,7 +1014,7 @@
             }
             listEl.innerHTML = state.cart.map(item => `
                 <div class="cart-row">
-                    <div><b>${item.name}</b><br><small style="color:#666;">${item.price} ج.م</small></div>
+                    <div><b>${item.name}</b><br><small style="color:#666;">${item.price > 0 ? item.price + " ج.م" : "عرض خاص"}</small></div>
                     <div class="qty-controls">
                         <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
                         <span>${item.qty}</span>
@@ -764,9 +1078,9 @@
 
         /* الأسئلة */
         const quizBank = [
+            { q: "ما أحد أكواد خصم نون الفعالة في المتجر؟", opts: ["FTFTU", "ABCD1", "FREE99"], ans: 0 },
             { q: "ما سعة الباور بانك المتوفر في قسم التقنية؟", opts: ["10000 مللي أمبير", "2000 مللي أمبير", "500 مللي أمبير"], ans: 0 },
-            { q: "ما سعر خاتم \"أحبك\" في قسم الأزياء؟", opts: ["500 جنيه", "100 جنيه", "50 جنيه"], ans: 1 },
-            { q: "بكم تبدأ عروض براند هب للأزياء؟", opts: ["من 125 جنيه", "من 900 جنيه", "من 50 جنيه"], ans: 0 }
+            { q: "بكم لغة يكتب خاتم \"أحبك\" في قسم الأزياء؟", opts: ["500 لغة", "100 لغة", "50 لغة"], ans: 1 }
         ];
 
         function renderQuizQuestion() {
@@ -821,14 +1135,16 @@
         function spinWheel() {
             const today = getTodayKey();
             if (state.wheelSpunDate === today) return showToast("تم استخدام لفة اليوم");
-            state.wheelSpunDate = today;
-            saveState();
+            const btn = document.getElementById("spinWheelBtn");
+            btn.disabled = true;
             wheelDeg += Math.floor(1440 + Math.random() * 1440);
             document.getElementById("wheel-disc").style.transform = `rotate(${wheelDeg}deg)`;
             setTimeout(() => {
+                state.wheelSpunDate = today;
                 const won = [40, 60, 100, 120][Math.floor(Math.random() * 4)];
                 rewardUser(won, 25, `🎡 ربحت ${won} 🪙 و +25 XP!`);
                 document.getElementById("wheelStatus").innerText = `🎉 ربحت ${won} 🪙!`;
+                btn.disabled = false;
             }, 3050);
         }
 
