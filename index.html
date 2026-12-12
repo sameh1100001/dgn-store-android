@@ -45,7 +45,7 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); padding-bottom: 95px; overflow-x: hidden; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 135px; overflow-x: hidden; }
         main { padding-bottom: 80px; }
         a { text-decoration: none; color: inherit; }
         button { font-family: 'Cairo', sans-serif; }
@@ -426,6 +426,209 @@
         }
         .mystery-card.shake { animation: shake 0.3s ease; }
 
+        /* ===== إعلانات وهمية (Preview Mode) ===== */
+        .mock-ad {
+            position: relative;
+            background: linear-gradient(135deg, #f8f9fc, #eef2ff);
+            border: 2px dashed #c7d2fe;
+            border-radius: 14px;
+            padding: 14px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .mock-ad::before {
+            content: 'إعلان';
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            background: rgba(75, 0, 130, 0.85);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+
+        /* بانر أفقي */
+        .mock-ad-banner {
+            margin: 10px 16px;
+            min-height: 90px;
+        }
+
+        .mock-ad-banner .ad-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .mock-ad-banner .ad-content { flex: 1; }
+        .mock-ad-banner .ad-content h4 {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+        .mock-ad-banner .ad-content p {
+            font-size: 11px;
+            color: var(--muted);
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+        .mock-ad-banner .ad-cta {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* إعلان داخل شبكة المنتجات */
+        .mock-ad-infeed {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #fff7ed, #fed7aa);
+            border: 2px dashed #f68b1e;
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .mock-ad-infeed::before {
+            content: 'إعلان';
+            position: absolute;
+            top: 6px;
+            left: 8px;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        .mock-ad-infeed .ad-content { flex: 1; }
+        .mock-ad-infeed .ad-content h4 {
+            font-size: 15px;
+            font-weight: 900;
+            color: #7c2d12;
+            margin-bottom: 4px;
+        }
+        .mock-ad-infeed .ad-content p {
+            font-size: 12px;
+            color: #92400e;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+        .mock-ad-infeed .ad-icon {
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+        .mock-ad-infeed .ad-cta {
+            display: inline-block;
+            background: var(--secondary);
+            color: #fff;
+            padding: 5px 14px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* إعلان سفلي ثابت */
+        #mockStickyAd {
+            position: fixed;
+            bottom: 75px;
+            left: 8px;
+            right: 8px;
+            max-height: 70px;
+            overflow: hidden;
+            z-index: 290;
+            background: linear-gradient(135deg, #1a122b, #4b0082);
+            color: #fff;
+            border-radius: 16px;
+            padding: 10px 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 8px 24px rgba(75, 0, 130, 0.4);
+            border: 2px solid var(--secondary);
+        }
+        #mockStickyAd::before {
+            content: 'إعلان';
+            position: absolute;
+            top: -8px;
+            right: 12px;
+            background: var(--secondary);
+            color: #fff;
+            font-size: 9px;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 6px;
+            letter-spacing: 1px;
+        }
+        #mockStickyAd .sticky-ad-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+        #mockStickyAd .sticky-ad-content { flex: 1; min-width: 0; }
+        #mockStickyAd .sticky-ad-content h4 {
+            font-size: 12px;
+            font-weight: 900;
+            color: #ffd700;
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #mockStickyAd .sticky-ad-content p {
+            font-size: 10px;
+            color: #e9d5ff;
+            line-height: 1.3;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        #mockStickyAd .sticky-ad-btn {
+            background: var(--secondary);
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 900;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        #mockStickyAd .sticky-ad-close {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
         /* تذييل الإفصاح */
         .footer-disclosure {
             margin: 16px; padding: 14px; border-radius: 14px; background: #fff;
@@ -445,11 +648,11 @@
         /* الأزرار العائمة */
         .float-btn { position: fixed; z-index: 260; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
         .float-tag { background: var(--primary); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 10px; margin-top: -5px; border: 1px solid var(--secondary); }
-        #wa-float { left: 12px; bottom: 145px; }
+        #wa-float { left: 12px; bottom: 200px; }
         .wa-circle { width: 48px; height: 48px; border-radius: 50%; background: #25d366; border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; color: #fff; box-shadow: 0 4px 12px rgba(37,211,102,0.4); }
-        #auction-float { left: 12px; bottom: 82px; }
+        #auction-float { left: 12px; bottom: 138px; }
         .auc-circle { width: 48px; height: 48px; border-radius: 50%; background: var(--secondary); border: 2.5px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; box-shadow: 0 4px 12px rgba(246,139,30,0.4); }
-        #wheel-float { right: 12px; bottom: 82px; }
+        #wheel-float { right: 12px; bottom: 138px; }
         .wheel-circle { width: 50px; height: 50px; border-radius: 50%; border: 2.5px solid #fff; background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg); box-shadow: 0 4px 12px rgba(75,0,130,0.4); }
 
         /* النوافذ المنبثقة */
@@ -605,6 +808,16 @@
     <!-- إفصاح الشركاء الإلزامي -->
     <div class="disclosure-box">
         ℹ️ <b>إفصاح الشركاء:</b> بصفتي شريكاً لأمازون ومسوقاً بالعمولة لمنصات التسوق، قد أحصل على عمولة من المشتريات المؤهلة أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
+    </div>
+
+    <!-- بانر إعلاني أفقي تجريبي (Preview Mode) -->
+    <div class="mock-ad mock-ad-banner" id="mockTopBannerAd">
+        <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&h=200&fit=crop" alt="عرض إعلاني تجريبي" class="ad-img">
+        <div class="ad-content">
+            <h4>معاينة إعلان: خصومات موسمية فورية</h4>
+            <p>إعلان تجريبي (Preview Mode) — جرّب النقر لفتح الكوبونات وكسب +5 عملات (مرة واحدة يومياً)</p>
+            <button type="button" class="ad-cta" onclick="handleMockAdClick('noon', 'معاينة البانر الإعلاني')">استكشف العرض (+5 🪙)</button>
+        </div>
     </div>
 
     <!-- صفحة الحسابات في المنصات الثلاث -->
@@ -805,6 +1018,17 @@
         بصفتي شريكاً لأمازون، أحصل على عمولة من المشتريات المؤهلة. أكواد نون وروابط جوميا تعمل كروابط تسويق بالعمولة معتمدة.
     </div>
 
+    <!-- إعلان سفلي ثابت تجريبي (Preview Mode) -->
+    <div id="mockStickyAd" role="region" aria-label="إعلان تجريبي سفلي">
+        <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=120&h=120&fit=crop" alt="إعلان سفلي" class="sticky-ad-img">
+        <div class="sticky-ad-content">
+            <h4>معاينة إعلان سفلي: صفقات التقنية</h4>
+            <p>إعلان تجريبي (Preview Mode) — افتح قسم التقنية الآن</p>
+        </div>
+        <button type="button" class="sticky-ad-btn" onclick="handleMockAdClick('tech', 'الإعلان السفلي')">عرض (+5 🪙)</button>
+        <button type="button" class="sticky-ad-close" onclick="dismissStickyAd()" title="إغلاق الإعلان" aria-label="إغلاق الإعلان">×</button>
+    </div>
+
     <!-- الأزرار العائمة -->
     <a id="wa-float" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer" class="float-btn"><div class="wa-circle">💬</div><div class="float-tag">واتساب</div></a>
     <div id="auction-float" class="float-btn" onclick="openModal('auctionModal')"><div class="auc-circle">⚡</div><div class="float-tag">مزاد</div></div>
@@ -887,7 +1111,8 @@
             mysteryPickedDate: "",
             mysteryPickedIdx: -1,
             mysteryWonAmount: 0,
-            wheelSpunDate: ""
+            wheelSpunDate: "",
+            stickyAdDismissedDate: ""
         };
 
         let state = loadState();
@@ -897,6 +1122,7 @@
         let quizAnswered = false;
         let currentStoreFilter = "all";
         let mysteryTimerInterval = null;
+        let mockAdClicksToday = {};
 
         function startMysteryTimerInterval() {
             if (mysteryTimerInterval !== null) clearInterval(mysteryTimerInterval);
@@ -980,6 +1206,56 @@
             saveState();
             syncHud();
             if (toastText) showToast(toastText);
+        }
+
+        /* إعلانات وهمية (Preview Mode) */
+        function handleMockAdClick(targetPage, label) {
+            const today = getTodayKey();
+            const key = `${label}_${today}`;
+            const alreadyClicked = mockAdClicksToday[key] || false;
+
+            goPage(targetPage);
+
+            if (!alreadyClicked) {
+                mockAdClicksToday[key] = true;
+                rewardUser(5, 8, `📢 معاينة (${label}): +5 🪙 و +8 XP`);
+            } else {
+                showToast(`📢 ${label} — تم فتحه بالفعل`);
+            }
+        }
+
+        function syncStickyAdVisibility() {
+            const sticky = document.getElementById("mockStickyAd");
+            if (!sticky) return;
+            const activePage = document.querySelector(".page.active")?.id;
+            if (activePage === "page-games") {
+                sticky.style.display = "none";
+                document.body.style.paddingBottom = "95px";
+                return;
+            }
+            const dismissedToday = state.stickyAdDismissedDate === getTodayKey();
+            sticky.style.display = dismissedToday ? "none" : "flex";
+            document.body.style.paddingBottom = dismissedToday ? "95px" : "135px";
+        }
+
+        function dismissStickyAd() {
+            state.stickyAdDismissedDate = getTodayKey();
+            saveState();
+            syncStickyAdVisibility();
+            showToast("تم إخفاء الإعلان السفلي لليوم");
+        }
+
+        function renderInFeedMockAd() {
+            return `
+                <div class="mock-ad mock-ad-infeed" role="region" aria-label="إعلان تجريبي داخل القائمة">
+                    <div class="ad-icon">⚡</div>
+                    <div class="ad-content">
+                        <h4>معاينة إعلان داخل الشبكة: عروض فلاش مختارة</h4>
+                        <p>إعلان تجريبي (Preview Mode) — انتقل إلى عروض جوميا واكسب +5 عملات</p>
+                        <button type="button" class="ad-cta" onclick="handleMockAdClick('jumia', 'إعلان داخل القائمة')">تصفح العروض (+5 🪙)</button>
+                    </div>
+                </div>
+            `;
         }
 
         function shareStoreLink() {
@@ -1169,6 +1445,8 @@
             if (pageId === "wishlist") {
                 renderWishlistPage();
             }
+
+            syncStickyAdVisibility();
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
@@ -1190,15 +1468,15 @@
             } else if (store === "amazon") {
                 noonSec.style.display = "none";
                 titleEl.innerText = "📦 عروض وأقسام أمازون مصر (Amazon.eg)";
-                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"), false);
             } else if (store === "jumia") {
                 noonSec.style.display = "none";
                 titleEl.innerText = "🟠 عروض ومنتجات جوميا (Jumia)";
-                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"));
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"), true);
             } else {
                 noonSec.style.display = "block";
                 titleEl.innerText = `🔥 جميع عروض أمازون وجوميا (${products.length} رابط)`;
-                document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+                document.getElementById("homeGrid").innerHTML = renderProductCards(products, true);
             }
         }
 
@@ -1244,7 +1522,7 @@
                 gridEl.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777; padding:24px;">لا توجد منتجات في المفضلة بعد. اضغط على 🤍 في أي عرض لحفظه هنا.</p>';
                 return;
             }
-            gridEl.innerHTML = renderProductCards(favProducts);
+            gridEl.innerHTML = renderProductCards(favProducts, false);
         }
 
         function clearWishlist() {
@@ -1268,6 +1546,7 @@
                 wishlist: [],
                 lastVisitDate: getTodayKey()
             };
+            mockAdClicksToday = {};
             wheelDeg = 0;
             isSpinning = false;
             quizAnswered = false;
@@ -1284,13 +1563,14 @@
             if (document.getElementById("page-home")?.classList.contains("active")) {
                 syncMysteryCards();
             }
+            syncStickyAdVisibility();
             syncHud();
             showToast("🔄 تم إعادة ضبط جميع بياناتك وعملاتك");
         }
 
-        function renderProductCards(list) {
+        function renderProductCards(list, includeInFeedAd = false) {
             if (!list.length) return '<p style="grid-column:1/-1; text-align:center; color:#777; padding:20px;">لا توجد منتجات مطابقة.</p>';
-            return list.map(p => {
+            const cardsHtml = list.map(p => {
                 const isFav = state.wishlist.includes(p.id);
                 const safeName = encodeURIComponent(`أستفسر عن: ${p.name}`);
                 const btnClass = p.store === "amazon" ? "btn-sec amazon-btn" : "btn-sec";
@@ -1318,7 +1598,11 @@
                         </div>
                     </article>
                 `;
-            }).join("");
+            });
+            if (includeInFeedAd && cardsHtml.length >= 6) {
+                cardsHtml.splice(6, 0, renderInFeedMockAd());
+            }
+            return cardsHtml.join("");
         }
 
         function renderAllGrids() {
@@ -1335,16 +1619,16 @@
             document.getElementById("homeNoonGrid").innerHTML = noonHtml;
             document.getElementById("noonOnlyGrid").innerHTML = noonHtml;
 
-            document.getElementById("homeGrid").innerHTML = renderProductCards(products);
-            document.getElementById("amazonOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
-            document.getElementById("jumiaOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"));
+            document.getElementById("homeGrid").innerHTML = renderProductCards(products, true);
+            document.getElementById("amazonOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"), false);
+            document.getElementById("jumiaOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"), true);
 
-            document.getElementById("newdropsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "offers"));
-            document.getElementById("techGrid").innerHTML = renderProductCards(products.filter(p => p.category === "tech"));
-            document.getElementById("fashionGrid").innerHTML = renderProductCards(products.filter(p => p.category === "fashion"));
-            document.getElementById("homeKitchenGrid").innerHTML = renderProductCards(products.filter(p => p.category === "home_kitchen"));
-            document.getElementById("carsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "cars"));
-            document.getElementById("kidsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "kids"));
+            document.getElementById("newdropsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "offers"), false);
+            document.getElementById("techGrid").innerHTML = renderProductCards(products.filter(p => p.category === "tech"), false);
+            document.getElementById("fashionGrid").innerHTML = renderProductCards(products.filter(p => p.category === "fashion"), false);
+            document.getElementById("homeKitchenGrid").innerHTML = renderProductCards(products.filter(p => p.category === "home_kitchen"), false);
+            document.getElementById("carsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "cars"), false);
+            document.getElementById("kidsGrid").innerHTML = renderProductCards(products.filter(p => p.category === "kids"), false);
 
             renderWishlistPage();
             document.getElementById("fullGallery").innerHTML = products.map(p => `
@@ -1373,7 +1657,7 @@
                 p.storeLabel.toLowerCase().includes(q)
             );
             document.getElementById("homeProductsTitle").innerText = `🔎 نتائج البحث عن "${rawQ}" (${filtered.length})`;
-            document.getElementById("homeGrid").innerHTML = renderProductCards(filtered);
+            document.getElementById("homeGrid").innerHTML = renderProductCards(filtered, false);
         }
 
         function resetSearch() {
@@ -1603,6 +1887,8 @@
             state.mysteryPickedDate = "";
             state.mysteryPickedIdx = -1;
             state.mysteryWonAmount = 0;
+            state.stickyAdDismissedDate = "";
+            mockAdClicksToday = {};
             wheelDeg = 0;
             isSpinning = false;
             const spinBtn = document.getElementById("spinWheelBtn");
@@ -1612,8 +1898,9 @@
             if (document.getElementById("page-home")?.classList.contains("active")) {
                 syncMysteryCards();
             }
+            syncStickyAdVisibility();
             saveState();
-            showToast("🔄 تم تجديد لفة العجلة وبطاقات اليوم!");
+            showToast("🔄 تم تجديد لفة العجلة وبطاقات اليوم والإعلانات!");
         }
 
         function spinWheel() {
@@ -1705,6 +1992,7 @@
                 state = loadState();
                 syncHud();
                 renderAllGrids();
+                syncStickyAdVisibility();
                 if (document.getElementById("page-home")?.classList.contains("active")) {
                     syncMysteryCards();
                 }
@@ -1721,6 +2009,7 @@
                     saveState();
                     syncHud();
                     renderAllGrids();
+                    syncStickyAdVisibility();
                     if (document.getElementById("page-home")?.classList.contains("active")) {
                         syncMysteryCards();
                     }
@@ -1742,6 +2031,7 @@
         }
         setupImageFallbacks();
         registerDynamicManifest();
+        syncStickyAdVisibility();
         syncHud();
         if (!document.hidden) {
             startMysteryTimerInterval();
