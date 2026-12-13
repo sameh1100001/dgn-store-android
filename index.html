@@ -62,7 +62,6 @@
         a { text-decoration: none; color: inherit; }
         button, input, select { font-family: 'Cairo', sans-serif; }
 
-        /* شريط الإعلانات المتحرك العلوي */
         .top-ticker {
             background: linear-gradient(90deg, #1b0033, #3c096c, #1b0033);
             color: #ffe58f;
@@ -82,7 +81,6 @@
             100% { transform: translateX(65%); }
         }
 
-        /* الهيدر */
         header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
             color: #fff; padding: 11px 14px; position: sticky; top: 0; z-index: 300;
@@ -109,7 +107,6 @@
         }
         .coins-badge span { color: #ffd700; }
 
-        /* إشعارات Toast */
         #toastContainer {
             position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
             z-index: 1200; display: flex; flex-direction: column; gap: 8px;
@@ -123,7 +120,6 @@
         }
         @keyframes toastIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* القائمة الجانبية */
         .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 10, 30, 0.65); z-index: 800; }
         .side-drawer {
             position: fixed; top: 0; right: -295px; width: 285px; height: 100%;
@@ -143,7 +139,6 @@
         }
         .drawer-item:hover, .drawer-item.active { background: rgba(124, 42, 232, 0.14); color: var(--secondary); font-weight: 900; }
 
-        /* منطقة البحث الذكي بالذكاء الاصطناعي */
         .ai-search-shell {
             background: linear-gradient(180deg, var(--primary), #320059);
             padding: 10px 14px 14px;
@@ -179,7 +174,6 @@
             padding: 8px 11px; border-radius: 18px; font-size: 11.5px; font-weight: 800; cursor: pointer;
         }
 
-        /* شرائح اقتراحات الذكاء الاصطناعي */
         .ai-chips {
             display: flex; gap: 6px; overflow-x: auto; padding-top: 9px; scrollbar-width: none;
         }
@@ -197,7 +191,6 @@
         }
         .ai-chip:hover { background: rgba(0, 210, 255, 0.25); }
 
-        /* صندوق رد المساعد الذكي */
         .ai-response-box {
             display: none;
             margin: 12px 16px 4px;
@@ -214,7 +207,6 @@
         }
         .ai-response-text { font-size: 12.5px; line-height: 1.6; color: #f1f5f9; }
 
-        /* شريط القصص/الحالات المصورة (Stories) */
         .stories-wrap {
             padding: 12px 16px 6px;
             background: var(--card);
@@ -242,7 +234,6 @@
             text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%;
         }
 
-        /* شريط اختيار المتاجر */
         .store-tabs {
             display: flex; gap: 8px; padding: 10px 16px; background: var(--card);
             overflow-x: auto; border-bottom: 1px solid var(--border); scrollbar-width: none;
@@ -258,7 +249,6 @@
         .store-tab.active-noon { background: var(--noon); color: var(--noon-text); border-color: #d6c800; }
         .store-tab.active-jumia { background: var(--jumia); color: #fff; border-color: var(--jumia); }
 
-        /* إفصاح الشركاء */
         .disclosure-box {
             margin: 12px 16px 4px; padding: 10px 14px; border-radius: 12px;
             background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
@@ -268,7 +258,6 @@
             background: #2b2210; border-color: #785513; color: #fcd34d;
         }
 
-        /* لقطة "العب الآن" */
         .play-spot {
             margin: 12px 16px 8px;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), #8b2fc9);
@@ -289,7 +278,6 @@
         }
         @keyframes pulsePlay { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
-        /* زر مشاركة المتجر */
         .share-banner-box {
             margin: 10px 16px 6px;
             background: var(--card);
@@ -327,7 +315,6 @@
             white-space: nowrap;
         }
 
-        /* الصفحات */
         .page { display: none; animation: fadeUp 0.22s ease; }
         .page.active { display: block; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -344,7 +331,6 @@
             border-radius: 16px; font-size: 12px; font-weight: 800; cursor: pointer;
         }
 
-        /* ملخص ملف التطوير والحساب + بطاقات الحسابات الثلاثة */
         .profile-stats-card {
             margin: 0 16px 14px;
             background: linear-gradient(135deg, #260044, #4b0082);
@@ -385,7 +371,6 @@
         .account-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
         .account-links { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
 
-        /* نموذج إضافة منتج/عرض مخصص */
         .add-offer-box {
             margin: 12px 16px;
             background: var(--card);
@@ -405,11 +390,11 @@
             font-size: 12.5px; outline: none;
         }
 
-        /* شريط العروض السريعة */
         .quick-strip-wrap { padding: 10px 16px 4px; }
         .section-head {
             display: flex; justify-content: space-between; align-items: center;
             padding: 12px 16px 10px; font-size: 16.5px; font-weight: 900; color: var(--primary);
+            scroll-margin-top: 68px;
         }
         body.dark-mode .section-head { color: #e9d5ff; }
         .quick-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
@@ -426,7 +411,6 @@
             text-align: center; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* سلايدر البنرات المصورة */
         .hero-slider {
             margin: 10px 16px 14px;
             display: flex;
@@ -456,7 +440,6 @@
             padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 6px;
         }
 
-        /* شبكة كوبونات نون */
         .noon-coupons-wrap { padding: 0 16px 6px; }
         .noon-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px;
@@ -488,7 +471,6 @@
         }
         .noon-warn { font-size: 10px; color: #92400e; margin-top: 6px; line-height: 1.4; font-weight: 700; }
 
-        /* شبكة المنتجات */
         .grid-products {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr));
             gap: 12px; padding: 0 16px;
@@ -540,7 +522,6 @@
             font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px;
         }
 
-        /* معرض الصور الموسع */
         .gallery-grid {
             display: grid; grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
             gap: 10px; padding: 0 16px;
@@ -557,7 +538,6 @@
             text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* صناديق الألعاب */
         .game-panel {
             background: var(--card); margin: 14px 16px; padding: 16px; border-radius: 18px;
             box-shadow: var(--shadow-sm); border: 1px solid var(--border);
@@ -566,7 +546,6 @@
         body.dark-mode .game-panel h3 { color: #d8b4fe; }
         .game-panel p { font-size: 13px; color: var(--text); margin-bottom: 10px; font-weight: 700; }
 
-        /* سلم وتعبان */
         .snl-board {
             display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
             background: rgba(124, 42, 232, 0.08); padding: 10px; border-radius: 14px; border: 2px solid rgba(124, 42, 232, 0.25);
@@ -585,7 +564,6 @@
         .snl-controls .btn-main { width: auto; padding: 9px 18px; }
         .dice-box { background: var(--primary); color: #ffd700; font-weight: 900; padding: 8px 14px; border-radius: 12px; font-size: 13px; }
 
-        /* لعبة الأسئلة */
         .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
         .quiz-opt-btn {
             text-align: right; padding: 10px 14px; border-radius: 12px;
@@ -595,7 +573,6 @@
         .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
 
-        /* بطاقات المفاجآت */
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
         .mystery-card {
             background: linear-gradient(135deg, var(--primary), #7e22ce);
@@ -604,7 +581,6 @@
         }
         .mystery-card.opened { background: var(--bg); color: var(--muted); border-color: var(--border); cursor: default; }
 
-        /* إعلانات المعاينة */
         .mock-ad {
             position: relative;
             background: linear-gradient(135deg, var(--card), rgba(124, 42, 232, 0.1));
@@ -658,7 +634,6 @@
             padding: 5px 14px; border-radius: 10px; font-size: 11px; font-weight: 900; border: none; cursor: pointer;
         }
 
-        /* إعلان سفلي ثابت */
         #mockStickyAd {
             position: fixed; bottom: 72px; left: 8px; right: 8px; max-height: 68px; overflow: hidden;
             z-index: 290; background: linear-gradient(135deg, #1a122b, #4b0082); color: #fff;
@@ -672,13 +647,11 @@
         #mockStickyAd .sticky-ad-btn { background: var(--secondary); color: #fff; border: none; padding: 6px 11px; border-radius: 10px; font-size: 11px; font-weight: 900; cursor: pointer; white-space: nowrap; }
         #mockStickyAd .sticky-ad-close { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 22px; height: 22px; border-radius: 50%; font-size: 14px; cursor: pointer; flex-shrink: 0; }
 
-        /* تذييل الإفصاح */
         .footer-disclosure {
             margin: 16px; padding: 14px; border-radius: 14px; background: var(--card);
             border: 1px solid var(--border); text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6;
         }
 
-        /* الشريط السفلي */
         .bottom-bar {
             position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
             display: flex; justify-content: space-around; padding: 8px 0;
@@ -688,7 +661,6 @@
         .bar-item.active { color: var(--secondary); }
         .bar-item span:first-child { font-size: 19px; margin-bottom: 2px; }
 
-        /* الأزرار العائمة */
         .float-btn { position: fixed; z-index: 260; cursor: pointer; display: flex; flex-direction: column; align-items: center; }
         .float-tag { background: var(--primary); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 10px; margin-top: -5px; border: 1px solid var(--secondary); }
         #wa-float { left: 12px; bottom: 205px; }
@@ -698,7 +670,6 @@
         #wheel-float { right: 12px; bottom: 145px; }
         .wheel-circle { width: 48px; height: 48px; border-radius: 50%; border: 2.5px solid #fff; background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg); box-shadow: 0 4px 12px rgba(75,0,130,0.4); }
 
-        /* النوافذ المنبثقة */
         .modal { display: none; position: fixed; inset: 0; background: rgba(15, 10, 30, 0.72); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
         .modal-box { background: var(--card); color: var(--text); width: 100%; max-width: 400px; border-radius: 22px; padding: 22px; position: relative; text-align: center; max-height: 88vh; overflow-y: auto; border: 1px solid var(--border); }
         .modal-x { position: absolute; top: 10px; left: 14px; background: none; border: none; font-size: 26px; color: var(--muted); cursor: pointer; }
@@ -741,7 +712,6 @@
 
     <div id="toastContainer"></div>
 
-    <!-- شريط الأخبار والعروض المتحرك -->
     <div class="top-ticker">
         <div class="ticker-track">
             ✨ أهلاً بك في DGN STORE — عروض أمازون مصر • كوبونات نون الفعالة (FTFTU • WOZXS • OMKJP) • تخفيضات جوميا الحصرية • العب واجمع عملات 🪙 ✨
@@ -791,11 +761,10 @@
         <div class="drawer-item" data-page="gallery" onclick="goPage('gallery', true)">🖼️ معرض كل الصور والروابط</div>
     </aside>
 
-    <!-- شريط البحث الذكي بالذكاء الاصطناعي -->
     <div class="ai-search-shell">
         <div class="search-bar">
             <button type="button" class="ai-badge-btn" onclick="askAiAssistant()" title="بحث ذكي">🤖 بحث AI</button>
-            <input type="text" id="searchBox" placeholder="اسأل الذكاء الاصطناعي أو ابحث (مثلاً: سماعة، هدية تحت 200، نون)..." oninput="applySearch()">
+            <input type="text" id="searchBox" placeholder="اسأل الذكاء الاصطناعي أو ابحث (مثلاً: أرخص عروض تحت 200 جنيه، نون)..." oninput="applySearch()">
             <button type="button" class="voice-btn" id="voiceSearchBtn" onclick="startVoiceSearch()" title="بحث بالصوت">🎤</button>
             <button type="button" class="clear-search-btn" onclick="resetSearch()">مسح</button>
         </div>
@@ -808,7 +777,6 @@
         </div>
     </div>
 
-    <!-- صندوق استجابة المساعد الذكي -->
     <div class="ai-response-box" id="aiResponseBox">
         <div class="ai-response-header">
             <span>🤖 مساعد التسوق الذكي (DGN AI)</span>
@@ -817,12 +785,10 @@
         <div class="ai-response-text" id="aiResponseText"></div>
     </div>
 
-    <!-- شريط القصص/الحالات المصورة (Stories) -->
     <div class="stories-wrap">
         <div class="stories-row" id="storiesRow"></div>
     </div>
 
-    <!-- شريط التبديل السريع بين المنصات -->
     <div class="store-tabs">
         <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ كل المتاجر</button>
         <button class="store-tab" id="tab-amazon" onclick="filterByStore('amazon')">📦 أمازون مصر</button>
@@ -830,7 +796,6 @@
         <button class="store-tab" id="tab-jumia" onclick="filterByStore('jumia')">🟠 جوميا</button>
     </div>
 
-    <!-- شريط تقدم المستوى والخبرة XP -->
     <div class="xp-progress-wrap">
         <div class="xp-progress-meta">
             <span id="xpLevelLabel">المستوى الحالي: ⭐ برونزي</span>
@@ -841,12 +806,10 @@
         </div>
     </div>
 
-    <!-- إفصاح الشركاء -->
     <div class="disclosure-box">
         ℹ️ <b>إفصاح الشركاء:</b> بصفتي شريكاً لأمازون ومسوقاً بالعمولة لمنصات التسوق، قد أحصل على عمولة من المشتريات المؤهلة أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
     </div>
 
-    <!-- بانر إعلاني -->
     <div class="mock-ad mock-ad-banner" id="mockTopBannerAd">
         <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=200&h=200&fit=crop" alt="عرض إعلاني" class="ad-img">
         <div class="ad-content">
@@ -856,7 +819,6 @@
         </div>
     </div>
 
-    <!-- صفحة الحساب وملف التطوير (تشمل أمازون + نون + جوميا + إضافة منتج) -->
     <section id="page-account" class="page">
         <div class="sub-header" style="border-right-color:var(--primary);">
             <h2>👤 ملف التطوير وحساباتي (أمازون • نون • جوميا)</h2>
@@ -866,7 +828,6 @@
             </div>
         </div>
 
-        <!-- بطاقة ملخص الإحصائيات -->
         <div class="profile-stats-card">
             <div style="display:flex; justify-content:space-between; align-items:center;">
                 <h3 style="font-size:16px; font-weight:900; color:#ffd700;">📊 إحصائيات حسابك في DGN STORE</h3>
@@ -878,13 +839,11 @@
                 <div class="stat-pill-box"><b id="accStreakText">1 يوم</b><span>الدخول المتتالي 🔥</span></div>
                 <div class="stat-pill-box"><b id="accWishText">0</b><span>المفضلة ❤️</span></div>
                 <div class="stat-pill-box"><b id="accCustomText">0</b><span>منتجاتك المضافة</span></div>
-                <div class="stat-pill-box"><b id="accTotalText">41</b><span>إجمالي العروض</span></div>
+                <div class="stat-pill-box"><b id="accTotalText">51</b><span>إجمالي العروض</span></div>
             </div>
         </div>
 
-        <!-- بطاقات المنصات الثلاث -->
         <div class="accounts-grid">
-            <!-- أمازون -->
             <div class="account-card amazon-acc">
                 <div>
                     <span class="badge-hot" style="position:static; display:inline-block; background:var(--amazon); color:var(--amazon-accent); margin-bottom:6px;">Amazon.eg</span>
@@ -898,7 +857,6 @@
                 </div>
             </div>
 
-            <!-- جوميا -->
             <div class="account-card jumia-acc">
                 <div>
                     <span class="badge-hot" style="position:static; display:inline-block; background:var(--jumia); color:#fff; margin-bottom:6px;">Jumia • JForce</span>
@@ -912,7 +870,6 @@
                 </div>
             </div>
 
-            <!-- نون -->
             <div class="account-card noon-acc">
                 <div>
                     <span class="badge-hot" style="position:static; display:inline-block; background:var(--noon); color:var(--noon-text); margin-bottom:6px;">Noon Egypt</span>
@@ -926,7 +883,6 @@
             </div>
         </div>
 
-        <!-- إضافة منتج/عرض جديد للمتجر -->
         <div class="add-offer-box">
             <h3>➕ أضف منتجاً أو رابط إحالة جديد للمتجر</h3>
             <div class="form-grid">
@@ -974,7 +930,6 @@
             <div class="quick-strip" id="quickStrip"></div>
         </div>
 
-        <!-- سلايدر البنرات المصورة الترويجية -->
         <div class="hero-slider">
             <div class="hero-banner">
                 <a href="https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&linkId=5b0ff3fe565361671b41314d462aa174&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, '📦 فتح عروض أمازون مصر: +5 🪙')">
@@ -1008,7 +963,6 @@
             </div>
         </div>
 
-        <!-- قسم كوبونات نون المباشرة -->
         <div id="noonHomeSection">
             <div class="section-head">
                 <span>🟡 أكواد خصم وكاش باك نون (Noon)</span>
@@ -1022,7 +976,6 @@
         <div class="section-head" id="homeProductsTitle">🔥 جميع عروض أمازون وجوميا</div>
         <div class="grid-products" id="homeGrid"></div>
 
-        <!-- بطاقات المفاجآت اليومية -->
         <div class="game-panel">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <h3 style="margin-bottom:0;">🃏 بطاقات المفاجآت اليومية</h3>
@@ -1037,7 +990,6 @@
         </div>
     </main>
 
-    <!-- صفحة أمازون مصر المستقلة -->
     <section id="page-amazon" class="page">
         <div class="sub-header" style="border-right-color:#ff9900;">
             <h2>📦 عروض وأقسام أمازون مصر (Amazon.eg)</h2>
@@ -1046,7 +998,6 @@
         <div class="grid-products" id="amazonOnlyGrid"></div>
     </section>
 
-    <!-- صفحة كوبونات نون المستقلة -->
     <section id="page-noon" class="page">
         <div class="sub-header" style="border-right-color:#eab308;">
             <h2>🟡 أكواد خصم نون مصر الفعالة</h2>
@@ -1057,7 +1008,6 @@
         </div>
     </section>
 
-    <!-- صفحة جوميا المستقلة -->
     <section id="page-jumia" class="page">
         <div class="sub-header" style="border-right-color:#f68b1e;">
             <h2>🟠 عروض ومنتجات جوميا (Jumia)</h2>
@@ -1066,7 +1016,6 @@
         <div class="grid-products" id="jumiaOnlyGrid"></div>
     </section>
 
-    <!-- صفحة الألعاب -->
     <section id="page-games" class="page">
         <div class="sub-header"><h2>🎮 مركز الألعاب</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="game-panel">
@@ -1082,7 +1031,6 @@
         </div>
     </section>
 
-    <!-- صفحات الفئات -->
     <section id="page-newdrops" class="page"><div class="sub-header"><h2>🔥 عروض حصرية وتخفيضات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="newdropsGrid"></div></section>
     <section id="page-tech" class="page"><div class="sub-header"><h2>📱 التقنية والموبايلات والساعات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="techGrid"></div></section>
     <section id="page-fashion" class="page"><div class="sub-header"><h2>👗 الأزياء والمجوهرات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="fashionGrid"></div></section>
@@ -1090,7 +1038,6 @@
     <section id="page-cars" class="page"><div class="sub-header"><h2>🚗 السيارات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="carsGrid"></div></section>
     <section id="page-kids" class="page"><div class="sub-header"><h2>🧸 الأطفال</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="kidsGrid"></div></section>
 
-    <!-- صفحة المفضلة -->
     <section id="page-wishlist" class="page">
         <div class="sub-header" style="border-right-color:#ef4444;">
             <h2>❤️ المفضلة المحفوظة (<span id="wishlistCountTitle">0</span>)</h2>
@@ -1102,7 +1049,6 @@
         <div class="grid-products" id="wishlistGrid"></div>
     </section>
 
-    <!-- صفحة معرض كل الصور والروابط -->
     <section id="page-gallery" class="page">
         <div class="sub-header">
             <h2>🖼️ معرض كل الصور والروابط</h2>
@@ -1116,7 +1062,6 @@
         بصفتي شريكاً لأمازون، أحصل على عمولة من المشتريات المؤهلة. أكواد نون وروابط جوميا تعمل كروابط تسويق بالعمولة معتمدة.
     </div>
 
-    <!-- إعلان سفلي ثابت -->
     <div id="mockStickyAd" role="region" aria-label="إعلان سفلي">
         <img src="https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=120&h=120&fit=crop" alt="إعلان سفلي" class="sticky-ad-img">
         <div class="sticky-ad-content">
@@ -1127,12 +1072,10 @@
         <button type="button" class="sticky-ad-close" onclick="dismissStickyAd()" title="إغلاق">×</button>
     </div>
 
-    <!-- الأزرار العائمة -->
     <a id="wa-float" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer" class="float-btn"><div class="wa-circle">💬</div><div class="float-tag">واتساب</div></a>
     <div id="auction-float" class="float-btn" onclick="openModal('auctionModal')"><div class="auc-circle">⚡</div><div class="float-tag">مزاد</div></div>
     <div id="wheel-float" class="float-btn" onclick="openModal('wheelModal')"><div class="wheel-circle"></div><div class="float-tag">الحظ</div></div>
 
-    <!-- الشريط السفلي -->
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
         <div class="bar-item" id="nav-account" onclick="goPage('account')"><span>👤</span><span>حسابي</span></div>
@@ -1141,7 +1084,6 @@
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
     </nav>
 
-    <!-- نافذة السلة -->
     <div id="cartModal" class="modal" onclick="handleBackdropClick(event, 'cartModal')">
         <div class="modal-box">
             <button class="modal-x" onclick="closeModal('cartModal')">×</button>
@@ -1152,7 +1094,6 @@
         </div>
     </div>
 
-    <!-- نافذة عجلة الحظ -->
     <div id="wheelModal" class="modal" onclick="handleBackdropClick(event, 'wheelModal')">
         <div class="modal-box">
             <button class="modal-x" onclick="closeModal('wheelModal')">×</button>
@@ -1167,7 +1108,6 @@
         </div>
     </div>
 
-    <!-- نافذة المزاد الحي -->
     <div id="auctionModal" class="modal" onclick="handleBackdropClick(event, 'auctionModal')">
         <div class="modal-box">
             <button class="modal-x" onclick="closeModal('auctionModal')">×</button>
@@ -1181,7 +1121,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_UNIFIED_V4";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V5";
         const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
 
         function getTodayKey() { return new Date().toISOString().slice(0, 10); }
@@ -1297,7 +1237,6 @@
             document.getElementById("xpNumbersLabel").innerText = xpInfo.text;
             document.getElementById("xpFillBar").style.width = `${xpInfo.pct}%`;
 
-            // مزامنة بطاقة الإحصائيات في صفحة الحساب
             if (document.getElementById("accCoinsText")) {
                 document.getElementById("accLevelText").innerText = lvl;
                 document.getElementById("accCoinsText").innerText = state.coins;
@@ -1317,22 +1256,37 @@
             if (toastText) showToast(toastText);
         }
 
-        /* البحث الذكي بالذكاء الاصطناعي والبحث الصوتي */
+        /* البحث الذكي بالذكاء الاصطناعي والانتقال المباشر لأرخص المنتجات */
         function quickAiPrompt(queryText) {
             const input = document.getElementById("searchBox");
             input.value = queryText;
             askAiAssistant();
         }
 
+        function scrollToAiResults() {
+            const target = document.getElementById("homeProductsTitle");
+            if (target) {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+        }
+
         function askAiAssistant() {
             const raw = document.getElementById("searchBox").value.trim();
             const box = document.getElementById("aiResponseBox");
             const textEl = document.getElementById("aiResponseText");
+            const noonSec = document.getElementById("noonHomeSection");
             const all = getAllProducts();
 
             if (!raw) {
                 box.style.display = "block";
-                textEl.innerHTML = "اكتب سؤالك أو ميزانيتك (مثلاً: <b>هدية تحت 200 جنيه</b> أو <b>سماعات أنكر</b> أو <b>كوبون نون</b>) وسأرشح لك أنسب العروض فوراً!";
+                textEl.innerHTML = `
+                    اكتب سؤالك أو ميزانيتك (مثلاً: <b>أرخص عروض تحت 200 جنيه</b>) أو اضغط هنا لعرض الأرخص فوراً:
+                    <div style="margin-top:8px;">
+                        <button type="button" onclick="quickAiPrompt('أرخص عروض تحت 200 جنيه')" style="background:#00d2ff;color:#111;border:none;padding:6px 12px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;">
+                            💸 اعرض أرخص المنتجات الآن
+                        </button>
+                    </div>
+                `;
                 return;
             }
 
@@ -1340,9 +1294,11 @@
             let results = [];
             let summary = "";
 
-            if (q.includes("200") || q.includes("رخيص") || q.includes("اقتصادي") || q.includes("توفير")) {
-                results = all.filter(p => p.price > 0 && p.price <= 250);
-                summary = `🤖 وجدت لك <b>${results.length} عروض اقتصادية</b> بأسعار تبدأ من 12 ج.م وحتى 250 ج.م على جوميا وأمازون.`;
+            if (q.includes("200") || q.includes("رخيص") || q.includes("ارخص") || q.includes("أرخص") || q.includes("اقتصادي") || q.includes("توفير")) {
+                results = all
+                    .filter(p => p.price > 0 && p.price <= 250)
+                    .sort((a, b) => a.price - b.price);
+                summary = `🤖 وجدت لك <b>${results.length} عروض اقتصادية</b> مرتبة من الأرخص (تبدأ من ${results[0]?.price || 12} ج.م):`;
             } else if (q.includes("نون") || q.includes("noon") || q.includes("كود") || q.includes("كوبون")) {
                 goPage("noon");
                 box.style.display = "block";
@@ -1359,16 +1315,30 @@
                     p.storeLabel.toLowerCase().includes(kw)
                 ));
                 summary = results.length
-                    ? `🤖 بناءً على طلبك "<b>${raw}</b>"، رشّحت لك <b>${results.length} منتجات وعروض مطابقة</b> بالأسفل:`
-                    : `🤖 لم أجد تطابقاً حرفياً لـ "<b>${raw}</b>"، لكن إليك أقوى العروض المتاحة حالياً:`;
-                if (!results.length) results = all.slice(0, 8);
+                    ? `🤖 بناءً على طلبك "<b>${raw}</b>"، رشّحت لك <b>${results.length} منتجات وعروض مطابقة</b>:`
+                    : `🤖 لم أجد تطابقاً حرفياً لـ "<b>${raw}</b>"، لكن إليك أرخص العروض المتاحة حالياً:`;
+                if (!results.length) {
+                    results = all.filter(p => p.price > 0).sort((a, b) => a.price - b.price).slice(0, 8);
+                }
             }
 
             goPage("home");
+            if (noonSec) noonSec.style.display = "none";
+
             box.style.display = "block";
-            textEl.innerHTML = summary;
+            textEl.innerHTML = `
+                ${summary}
+                <div style="margin-top:8px;">
+                    <button type="button" onclick="scrollToAiResults()" style="background:#00d2ff;color:#111;border:none;padding:6px 12px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;">
+                        ⬇️ انتقل للمنتجات مباشرة (${results.length})
+                    </button>
+                </div>
+            `;
+
             document.getElementById("homeProductsTitle").innerText = `🤖 ترشيحات الذكاء الاصطناعي (${results.length})`;
             document.getElementById("homeGrid").innerHTML = renderProductCards(results, false);
+
+            setTimeout(scrollToAiResults, 180);
         }
 
         function startVoiceSearch() {
@@ -1391,7 +1361,6 @@
             recognition.start();
         }
 
-        /* القصص المصورة (Stories) */
         const storyItems = [
             { title: "حساباتي 3", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=200&h=200&fit=crop", page: "account" },
             { title: "أمازون مصر", img: "https://images.unsplash.com/photo-1523474253046-8cd2748b5fd2?w=200&h=200&fit=crop", page: "amazon" },
@@ -1425,16 +1394,27 @@
             { id: 1, store: "jumia", storeLabel: "Jumia", name: "اشتري أرك بـ 250 ج.م واحصل على 50 ج.م", desc: "عرض كاش باك وتوفير مميز", category: "offers", price: 250, badge: "وفر 50 ج.م", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: "https://jmia.io/hAxTPVM" },
             { id: 2, store: "jumia", storeLabel: "Jumia", name: "اشتري قطعة واحصل على الثانية مجاناً", desc: "عرض 1+1 من علامات تجارية متعددة", category: "offers", price: 0, badge: "1+1 مجاناً", img: "https://images.unsplash.com/photo-1607082350899-7e105aa886ae?w=450&h=450&fit=crop", link: "https://jmia.io/vbjBnIK" },
             { id: 3, store: "jumia", storeLabel: "Jumia", name: "عروض بـ 12 جنيه فقط", desc: "عروض اقتصادية سريعة من المتجر الرسمي", category: "offers", price: 12, badge: "12 ج.م", img: "https://images.unsplash.com/photo-1607083206869-4c7672e72a8a?w=450&h=450&fit=crop", link: "https://jmia.io/YQOY1IW" },
+            { id: 35, store: "jumia", storeLabel: "Jumia", name: "عروض 12 - المتجر الرسمي", desc: "عروض مختارة تبدأ من 12 جنيه من المتجر الرسمي", category: "offers", price: 12, badge: "عروض 12", img: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=450&h=450&fit=crop", link: "https://jmia.io/oHECuln" },
             { id: 4, store: "jumia", storeLabel: "Jumia", name: "تخفيضات اليوم السريعة - جوميا", desc: "أقوى خصومات اليوم المتجددة", category: "offers", price: 0, badge: "تخفيضات", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://jmia.io/rVhHsRf" },
             { id: 5, store: "jumia", storeLabel: "Jumia", name: "باور بانك 10000 مللي أمبير", desc: "شحن عملي وسريع للهواتف من المتجر الرسمي", category: "tech", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
             { id: 6, store: "jumia", storeLabel: "Jumia", name: "خصم يصل إلى 150 جنيه على أنكر", desc: "عروض شواحن وكابلات أنكر الرسمية", category: "tech", price: 0, badge: "خصم 150 ج.م", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=450&h=450&fit=crop", link: "https://jmia.io/NK7C3eG" },
             { id: 7, store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية", desc: "صوت واضح بتقنية البلوتوث من المتجر الرسمي", category: "tech", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
             { id: 8, store: "jumia", storeLabel: "Jumia", name: "أفضل عروض إكسسوارات أنكر", desc: "تشكيلة إكسسوارات أنكر التقنية", category: "tech", price: 0, badge: "مختارات", img: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=450&h=450&fit=crop", link: "https://jmia.io/1sSMhTj" },
             { id: 9, store: "jumia", storeLabel: "Jumia", name: "هواتف سامسونج - المتجر الرسمي", desc: "موبايلات سامسونج بعروض مميزة", category: "tech", price: 6999, badge: "سامسونج", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=450&h=450&fit=crop", link: "https://jmia.io/YOOSxKN" },
+            { id: 36, store: "jumia", storeLabel: "Jumia", name: "أحدث هواتف سامسونج - المتجر الرسمي", desc: "إصدارات سامسونج الحديثة من المتجر الرسمي", category: "tech", price: 0, badge: "سامسونج جدید", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop", link: "https://jmia.io/usBKhpf" },
+            { id: 37, store: "jumia", storeLabel: "Jumia", name: "أحدث تقنيات سامسونج المتطورة - المتجر الرسمي", desc: "تقنيات وأجهزة سامسونج المبتكرة", category: "tech", price: 0, badge: "تقنيات سامسونج", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=450&h=450&fit=crop", link: "https://jmia.io/4zrmzU5" },
+            { id: 38, store: "jumia", storeLabel: "Jumia", name: "شاشة سامسونج منحنية مقاس 32 بوصة - المتجر الرسمي", desc: "شاشة منحنية عالية الوضوح مقاس 32 بوصة", category: "tech", price: 0, badge: "32 بوصة", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=450&h=450&fit=crop", link: "https://jmia.io/XqxWmz1" },
             { id: 23, store: "jumia", storeLabel: "Jumia", name: "مهرجان العلامات التجارية لملحقات الموبايل", desc: "أقوى عروض إكسسوارات الهواتف المحمولة", category: "tech", price: 0, badge: "ملحقات", img: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=450&h=450&fit=crop", link: "https://jmia.io/jCQkTzN" },
             { id: 24, store: "jumia", storeLabel: "Jumia", name: "سماعات رأس وميكروفونات للتخييم والمشي", desc: "سماعات عملية للرحلات والمشي لمسافات طويلة", category: "tech", price: 350, badge: "سماعات", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop", link: "https://jmia.io/Aa0ba2g" },
             { id: 25, store: "jumia", storeLabel: "Jumia", name: "ساعات رقمية رجالية", desc: "تشكيلة ساعات رقمية عصرية للرجال", category: "tech", price: 290, badge: "ساعات رقمية", img: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=450&h=450&fit=crop", link: "https://jmia.io/LSlUOYr" },
+            { id: 39, store: "jumia", storeLabel: "Jumia", name: "أحدث ساعات الرجال - المتجر الرسمي", desc: "تشكيلة ساعات رجالية حديثة من المتجر الرسمي", category: "tech", price: 0, badge: "ساعات رجالية", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=450&h=450&fit=crop", link: "https://jmia.io/IPKsXXL" },
+
             { id: 10, store: "jumia", storeLabel: "Jumia", name: "براند هب للأزياء (من 125 جنيه)", desc: "أزياء تبدأ من 125 جنيه", category: "fashion", price: 125, badge: "من 125 ج.م", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&h=450&fit=crop", link: "https://jmia.io/kbNFs8Y" },
+            { id: 40, store: "jumia", storeLabel: "Jumia", name: "منتجات أزياء بسعر 299 جنيهاً مصرياً - المتجر الرسمي", desc: "تشكيلة أزياء مختارة بسعر 299 ج.م", category: "fashion", price: 299, badge: "299 ج.م", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/0OgeH3b" },
+            { id: 41, store: "jumia", storeLabel: "Jumia", name: "عروض أيو للرجال والنساء - المتجر الرسمي", desc: "عروض أزياء متنوعة للرجال والنساء", category: "fashion", price: 0, badge: "رجال ونساء", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=450&h=450&fit=crop", link: "https://jmia.io/Slv9IVa" },
+            { id: 42, store: "jumia", storeLabel: "Jumia", name: "أحدث فساتين الموضة - المتجر الرسمي", desc: "فساتين عصرية بأحدث صيحات الموضة", category: "fashion", price: 0, badge: "فساتين", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/Zad2mqE" },
+            { id: 43, store: "jumia", storeLabel: "Jumia", name: "أحدث صيحات الموضة للنساء - المتجر الرسمي", desc: "إطلالات نسائية عصرية من المتجر الرسمي", category: "fashion", price: 0, badge: "موضة نسائية", img: "https://images.unsplash.com/photo-1483985988355-763728e1935b?w=450&h=450&fit=crop", link: "https://jmia.io/DRAb6fh" },
+            { id: 44, store: "jumia", storeLabel: "Jumia", name: "أحدث تصاميم خواتم الفضة الرجالية - المتجر الرسمي", desc: "خواتم فضة رجالية بتصاميم أنيقة", category: "fashion", price: 0, badge: "خواتم فضة", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/pz8RSDS" },
             { id: 11, store: "jumia", storeLabel: "Jumia", name: "ملابس أنيقة - المتجر الرسمي", desc: "تصاميم عصرية ومريحة", category: "fashion", price: 450, badge: "أزياء", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=450&h=450&fit=crop", link: "https://jmia.io/Wjn1LxP" },
             { id: 12, store: "jumia", storeLabel: "Jumia", name: "ملابس الكبار - المتجر الرسمي", desc: "تشكيلة متنوعة للكبار", category: "fashion", price: 390, badge: "للكبار", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=450&h=450&fit=crop", link: "https://jmia.io/yE7BwtA" },
             { id: 13, store: "jumia", storeLabel: "Jumia", name: 'خاتم "أحبك" بـ 100 لغة', desc: "هدية مميزة من المتجر الرسمي", category: "fashion", price: 100, badge: "بـ 100 لغة", img: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=450&h=450&fit=crop", link: "https://jmia.io/sJCDYI4" },
@@ -1442,16 +1422,19 @@
             { id: 26, store: "jumia", storeLabel: "Jumia", name: "ملابس رياضية رجالية وقمصان", desc: "طبقات أساسية وقمصان رياضية مريحة", category: "fashion", price: 270, badge: "ملابس رياضية", img: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=450&h=450&fit=crop", link: "https://jmia.io/aBlkJk5" },
             { id: 27, store: "jumia", storeLabel: "Jumia", name: "ساعات رجالية كاجوال", desc: "ساعات كاجوال أنيقة للإطلالات اليومية", category: "fashion", price: 340, badge: "كاجوال", img: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=450&h=450&fit=crop", link: "https://jmia.io/nfAiufj" },
             { id: 28, store: "jumia", storeLabel: "Jumia", name: "تشكيلة المجوهرات والحلي", desc: "قطع مجوهرات متنوعة وعصرية", category: "fashion", price: 190, badge: "مجوهرات", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" },
+
             { id: 15, store: "jumia", storeLabel: "Jumia", name: "الأجهزة المنزلية الصغيرة والكبيرة", desc: "المتجر الرسمي للأجهزة المنزلية", category: "home_kitchen", price: 0, badge: "منزلية", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=450&h=450&fit=crop", link: "https://jmia.io/dLWHs16" },
             { id: 29, store: "jumia", storeLabel: "Jumia", name: "خصومات حتى 40% على الأجهزة المنزلية", desc: "عروض المتجر الرسمي على الأجهزة المنزلية", category: "home_kitchen", price: 0, badge: "خصم 40%", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=450&h=450&fit=crop", link: "https://jmia.io/chdaAT4" },
             { id: 30, store: "jumia", storeLabel: "Jumia", name: "ماكينة صنع القهوة", desc: "تحضير القهوة بسهولة في المنزل", category: "home_kitchen", price: 890, badge: "قهوة", img: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=450&h=450&fit=crop", link: "https://jmia.io/1kAVRa5" },
             { id: 31, store: "jumia", storeLabel: "Jumia", name: "أدوات الشواء والشوك", desc: "مستلزمات الشواء المتكاملة", category: "home_kitchen", price: 180, badge: "شواء", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=450&h=450&fit=crop", link: "https://jmia.io/bT1lctC" },
             { id: 32, store: "jumia", storeLabel: "Jumia", name: "إكسسوارات الحمام وخطافات الستائر", desc: "تنظيم وتزيين الحمام وستائر الدش", category: "home_kitchen", price: 140, badge: "حمام", img: "https://images.unsplash.com/photo-1584622781564-1d987f7333c1?w=450&h=450&fit=crop", link: "https://jmia.io/Eczov4U" },
             { id: 33, store: "jumia", storeLabel: "Jumia", name: "مستلزمات الاستحمام", desc: "أدوات ومستلزمات عناية واستحمام", category: "home_kitchen", price: 120, badge: "استحمام", img: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?w=450&h=450&fit=crop", link: "https://jmia.io/k6tWX5B" },
+
             { id: 16, store: "jumia", storeLabel: "Jumia", name: "عروض السيارات", desc: "عروض متنوعة للسيارات", category: "cars", price: 0, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { id: 17, store: "jumia", storeLabel: "Jumia", name: "إكسسوارات السيارات", desc: "مستلزمات عملية للسيارة", category: "cars", price: 290, badge: "إكسسوار", img: "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=450&h=450&fit=crop", link: "https://jmia.io/5RpMKps" },
             { id: 18, store: "jumia", storeLabel: "Jumia", name: "مثبتات مصابيح السيارات الأمامية", desc: "تثبيت آمن لمصابيح السيارة", category: "cars", price: 160, badge: "مصابيح", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=450&h=450&fit=crop", link: "https://jmia.io/oXxXPoD" },
             { id: 19, store: "jumia", storeLabel: "Jumia", name: "مجموعات مراوح التبريد للسيارات", desc: "تهوية إضافية وتكييف هواء السيارة", category: "cars", price: 240, badge: "مراوح", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=450&h=450&fit=crop", link: "https://jmia.io/i514mdp" },
+
             { id: 20, store: "jumia", storeLabel: "Jumia", name: "ألعاب سفن وغواصات بالتحكم عن بعد", desc: "ألعاب تحكم عن بعد ممتعة للأطفال", category: "kids", price: 320, badge: "تحكم عن بعد", img: "https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=450&h=450&fit=crop", link: "https://jmia.io/ZTHNmYF" },
             { id: 21, store: "jumia", storeLabel: "Jumia", name: "ألعاب الأطفال", desc: "ألعاب متنوعة للأطفال", category: "kids", price: 280, badge: "ألعاب", img: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=450&h=450&fit=crop", link: "https://jmia.io/27iGfNH" },
             { id: 22, store: "jumia", storeLabel: "Jumia", name: "علاقات ملابس الأطفال", desc: "تنظيم ملابس الأطفال بسهولة", category: "kids", price: 110, badge: "علاقات", img: "https://images.unsplash.com/photo-1519689680058-324335c77eba?w=450&h=450&fit=crop", link: "https://jmia.io/uTpTONW" },
@@ -1837,7 +1820,6 @@
             renderCartModal();
         }
 
-        /* سلم وتعبان */
         const ladders = { 3: 11, 8: 17, 14: 22 };
         const snakes = { 12: 5, 19: 9, 24: 13 };
 
@@ -1882,7 +1864,6 @@
             document.getElementById("snlStatus").innerText = `نرد: ${dice} • المربع: ${state.snlPos}`;
         }
 
-        /* لعبة الأسئلة */
         const quizBank = [
             { q: "ما أحد أكواد خصم نون الفعالة في المتجر؟", opts: ["FTFTU", "ABCD1", "FREE99"], ans: 0 },
             { q: "ما سعة الباور بانك المتوفر في قسم التقنية؟", opts: ["10000 مللي أمبير", "2000 مللي أمبير", "500 مللي أمبير"], ans: 0 },
@@ -1919,7 +1900,6 @@
             renderQuizQuestion();
         }
 
-        /* بطاقات المفاجآت */
         function updateMysteryTimerText() {
             const timerEl = document.getElementById("mysteryTimer");
             if (!timerEl) return;
