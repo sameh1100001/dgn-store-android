@@ -1120,8 +1120,19 @@
     </div>
 
     <script>
+        window.addEventListener("error", function (ev) {
+            const c = document.getElementById("toastContainer");
+            if (c) {
+                const d = document.createElement("div");
+                d.className = "toast-msg";
+                d.innerText = "⚠️ تنبيه: " + (ev.message || "حدث خطأ بسيط");
+                c.appendChild(d);
+                setTimeout(() => d.remove(), 3500);
+            }
+        });
+
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_UNIFIED_V5";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V6";
         const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
 
         function getTodayKey() { return new Date().toISOString().slice(0, 10); }
@@ -1256,7 +1267,6 @@
             if (toastText) showToast(toastText);
         }
 
-        /* البحث الذكي بالذكاء الاصطناعي والانتقال المباشر لأرخص المنتجات */
         function quickAiPrompt(queryText) {
             const input = document.getElementById("searchBox");
             input.value = queryText;
@@ -1401,7 +1411,7 @@
             { id: 7, store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية", desc: "صوت واضح بتقنية البلوتوث من المتجر الرسمي", category: "tech", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
             { id: 8, store: "jumia", storeLabel: "Jumia", name: "أفضل عروض إكسسوارات أنكر", desc: "تشكيلة إكسسوارات أنكر التقنية", category: "tech", price: 0, badge: "مختارات", img: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?w=450&h=450&fit=crop", link: "https://jmia.io/1sSMhTj" },
             { id: 9, store: "jumia", storeLabel: "Jumia", name: "هواتف سامسونج - المتجر الرسمي", desc: "موبايلات سامسونج بعروض مميزة", category: "tech", price: 6999, badge: "سامسونج", img: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=450&h=450&fit=crop", link: "https://jmia.io/YOOSxKN" },
-            { id: 36, store: "jumia", storeLabel: "Jumia", name: "أحدث هواتف سامسونج - المتجر الرسمي", desc: "إصدارات سامسونج الحديثة من المتجر الرسمي", category: "tech", price: 0, badge: "سامسونج جدید", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop", link: "https://jmia.io/usBKhpf" },
+            { id: 36, store: "jumia", storeLabel: "Jumia", name: "أحدث هواتف سامسونج - المتجر الرسمي", desc: "إصدارات سامسونج الحديثة من المتجر الرسمي", category: "tech", price: 0, badge: "سامسونج جديد", img: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=450&h=450&fit=crop", link: "https://jmia.io/usBKhpf" },
             { id: 37, store: "jumia", storeLabel: "Jumia", name: "أحدث تقنيات سامسونج المتطورة - المتجر الرسمي", desc: "تقنيات وأجهزة سامسونج المبتكرة", category: "tech", price: 0, badge: "تقنيات سامسونج", img: "https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=450&h=450&fit=crop", link: "https://jmia.io/4zrmzU5" },
             { id: 38, store: "jumia", storeLabel: "Jumia", name: "شاشة سامسونج منحنية مقاس 32 بوصة - المتجر الرسمي", desc: "شاشة منحنية عالية الوضوح مقاس 32 بوصة", category: "tech", price: 0, badge: "32 بوصة", img: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=450&h=450&fit=crop", link: "https://jmia.io/XqxWmz1" },
             { id: 23, store: "jumia", storeLabel: "Jumia", name: "مهرجان العلامات التجارية لملحقات الموبايل", desc: "أقوى عروض إكسسوارات الهواتف المحمولة", category: "tech", price: 0, badge: "ملحقات", img: "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=450&h=450&fit=crop", link: "https://jmia.io/jCQkTzN" },
