@@ -12,8 +12,7 @@
 
     <title>DGN STORE - المتجر التفاعلي الشامل (أمازون • نون • جوميا)</title>
 
-    <!-- تحسينات المشاركة و SEO -->
-    <meta name="description" content="DGN STORE — عروض أمازون مصر، كوبونات نون، وجوميا في مكان واحد، مع مكافآت وتحديات المتجر.">
+    <meta name="description" content="DGN STORE — عروض أمازون مصر، كوبونات نون، وجوميا في مكان واحد، مع أجواء الكريسماس وألعاب تفاعلية ومكافآت.">
     <meta property="og:title" content="DGN STORE — عروض أمازون ونون وجوميا">
     <meta property="og:description" content="كوبونات خصم فعالة + أفضل عروض التسوق في مصر">
     <meta property="og:image" content="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=630&fit=crop">
@@ -28,6 +27,8 @@
             --primary-dark: #260044;
             --secondary: #f68b1e;
             --secondary-light: #ffaa4c;
+            --xmas-red: #dc2626;
+            --xmas-green: #15803d;
             --amazon: #131921;
             --amazon-accent: #ff9900;
             --noon: #feee00;
@@ -50,12 +51,24 @@
         a { text-decoration: none; color: inherit; }
         button, input, select, textarea { font-family: 'Cairo', sans-serif; }
 
+        /* لمسة الكريسماس الاحتفالية على الهيدر */
+        .xmas-garland {
+            background: linear-gradient(90deg, var(--xmas-red), var(--xmas-green), #d97706, var(--xmas-red));
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 4px 12px;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+
         /* الهيدر */
         header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
-            color: #fff; padding: 12px 14px; position: sticky; top: 0; z-index: 300;
+            color: #fff; padding: 11px 14px; position: sticky; top: 0; z-index: 300;
             display: flex; justify-content: space-between; align-items: center; gap: 8px;
             box-shadow: 0 4px 15px rgba(44, 0, 79, 0.28);
+            border-bottom: 2px solid rgba(255, 215, 0, 0.45);
         }
         .header-right { display: flex; align-items: center; gap: 8px; }
         .dots-btn, .music-btn {
@@ -65,7 +78,7 @@
         }
         .dots-btn { width: 36px; font-size: 20px; }
         .music-btn { padding: 0 10px; border-radius: 18px; font-size: 11px; gap: 4px; white-space: nowrap; }
-        .music-btn.playing { background: rgba(16, 185, 129, 0.28); border-color: #6ee7b7; }
+        .music-btn.playing { background: rgba(16, 185, 129, 0.32); border-color: #6ee7b7; }
         .logo { font-size: 18px; font-weight: 900; cursor: pointer; letter-spacing: 0.5px; white-space: nowrap; }
         .logo span { color: var(--secondary); }
 
@@ -82,7 +95,7 @@
 
         /* إشعارات Toast */
         #toastContainer {
-            position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
+            position: fixed; top: 82px; left: 50%; transform: translateX(-50%);
             z-index: 1200; display: flex; flex-direction: column; gap: 8px;
             width: calc(100% - 32px); max-width: 380px; pointer-events: none;
         }
@@ -155,21 +168,21 @@
             font-size: 11.5px; font-weight: 700; line-height: 1.55;
         }
 
-        /* لقطة تحدي العروض */
+        /* لقطة الألعاب */
         .play-spot {
             margin: 12px 16px 8px;
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary), #8b2fc9);
-            border: 2px solid var(--secondary);
-            border-radius: 20px; padding: 12px 16px; color: #fff;
+            background: linear-gradient(135deg, #7f1d1d, var(--primary), var(--xmas-green));
+            border: 2px solid #ffd700;
+            border-radius: 20px; padding: 13px 16px; color: #fff;
             display: flex; justify-content: space-between; align-items: center; gap: 12px;
             box-shadow: var(--shadow-md);
         }
         .play-spot-text h3 { font-size: 15px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
-        .play-spot-text p { font-size: 11px; color: #f3e8ff; line-height: 1.4; max-width: 90%; }
+        .play-spot-text p { font-size: 11px; color: #fff; line-height: 1.4; }
         .play-now-btn {
             background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
             color: #fff; border: none; border-radius: 15px;
-            padding: 8px 12px; font-size: 12px; font-weight: 900;
+            padding: 9px 13px; font-size: 12px; font-weight: 900;
             cursor: pointer; white-space: nowrap;
             box-shadow: 0 4px 14px rgba(246, 139, 30, 0.45);
             animation: pulsePlay 1.9s infinite;
@@ -189,28 +202,12 @@
             gap: 10px;
             box-shadow: var(--shadow-sm);
         }
-        .share-banner-text {
-            font-size: 12.5px;
-            font-weight: 800;
-            color: var(--primary);
-            line-height: 1.4;
-        }
-        .share-banner-text small {
-            display: block;
-            font-size: 11px;
-            color: var(--muted);
-            font-weight: 700;
-        }
+        .share-banner-text { font-size: 12.5px; font-weight: 800; color: var(--primary); line-height: 1.4; }
+        .share-banner-text small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
         .btn-share-store {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #fff;
-            border: none;
-            border-radius: 12px;
-            padding: 9px 14px;
-            font-size: 12px;
-            font-weight: 900;
-            cursor: pointer;
-            white-space: nowrap;
+            color: #fff; border: none; border-radius: 12px; padding: 9px 14px;
+            font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
         }
 
         /* الصفحات */
@@ -220,7 +217,7 @@
 
         .sub-header {
             background: var(--card); margin: 14px 16px; padding: 14px 16px; border-radius: 16px;
-            border-right: 5px solid var(--secondary); box-shadow: var(--shadow-sm);
+            border-right: 5px solid var(--xmas-red); box-shadow: var(--shadow-sm);
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
         }
         .sub-header h2 { font-size: 17.5px; font-weight: 900; color: var(--primary); }
@@ -260,36 +257,34 @@
             box-shadow: var(--shadow-sm); flex-shrink: 0; border: 2px solid transparent; cursor: pointer;
         }
         .quick-card:hover { border-color: var(--secondary); transform: translateY(-2px); }
-        .quick-card img { width: 100%; height: 88px; object-fit: cover; object-position: center; border-radius: 12px 12px 0 0; display: block; }
+        .quick-card img { width: 100%; height: 88px; object-fit: cover; border-radius: 12px 12px 0 0; display: block; }
         .quick-card span {
             display: block; padding: 7px 6px; font-size: 12px; font-weight: 800;
             text-align: center; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* بنر رئيسي */
+        /* بنر رئيسي بلمسة كريسماس */
         .hero-banner {
             margin: 10px 16px 14px; border-radius: 18px; overflow: hidden; position: relative;
-            box-shadow: var(--shadow-md);
+            box-shadow: var(--shadow-md); border: 2px solid rgba(220, 38, 38, 0.35);
         }
         .hero-banner img { width: 100%; height: 192px; object-fit: cover; display: block; }
         .hero-overlay {
             position: absolute; inset: 0;
-            background: linear-gradient(90deg, rgba(19,25,33,0.42), rgba(19,25,33,0.92));
+            background: linear-gradient(90deg, rgba(19,25,33,0.42), rgba(38,0,68,0.92));
             display: flex; flex-direction: column; justify-content: center;
-            padding: 12px 20px 12px 72px; color: #fff;
+            padding: 12px 20px; color: #fff;
         }
         .hero-overlay h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; line-height: 1.3; }
         .hero-overlay p { font-size: 12px; color: #ffe58f; margin-bottom: 6px; line-height: 1.4; }
         .hero-tag {
-            align-self: flex-start; background: var(--amazon-accent); color: #111;
+            align-self: flex-start; background: var(--xmas-red); color: #fff;
             padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 6px;
         }
 
         /* شبكة كوبونات نون */
         .noon-coupons-wrap { padding: 0 16px 6px; }
-        .noon-grid {
-            display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px;
-        }
+        .noon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
         .noon-card {
             background: linear-gradient(135deg, #fffdf0, #fff9c4);
             border: 2px dashed #eab308; border-radius: 16px; padding: 12px;
@@ -314,9 +309,7 @@
             background: var(--noon); color: #111; font-size: 11.5px; font-weight: 900; margin-top: 5px;
             border: 1px solid #d6c800;
         }
-        .noon-warn {
-            font-size: 10px; color: #92400e; margin-top: 6px; line-height: 1.4; font-weight: 700;
-        }
+        .noon-warn { font-size: 10px; color: #92400e; margin-top: 6px; line-height: 1.4; font-weight: 700; }
 
         /* شبكة المنتجات */
         .grid-products {
@@ -387,7 +380,7 @@
             text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        /* صناديق المهام والعروض والموسيقى */
+        /* صناديق الألعاب والموسيقى */
         .game-panel {
             background: var(--card); margin: 14px 16px; padding: 16px; border-radius: 18px;
             box-shadow: var(--shadow-sm);
@@ -395,17 +388,31 @@
         .game-panel h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 6px; }
         .game-panel p { font-size: 12px; color: var(--muted); margin-bottom: 10px; font-weight: 700; }
 
-        .quest-item {
-            display: flex; justify-content: space-between; align-items: center; gap: 10px;
-            padding: 9px 12px; border-radius: 12px; background: #f8f7fc;
-            border: 1px solid #ece8f8; margin-bottom: 8px; font-size: 12px; font-weight: 700;
+        /* سلم وتعبان */
+        .snl-board {
+            display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+            background: #f8f5ff; padding: 10px; border-radius: 14px; border: 2px solid #e2d4ff;
+            margin-bottom: 12px;
         }
-        .quest-badge {
-            padding: 4px 10px; border-radius: 10px; font-size: 11px; font-weight: 900;
-            background: #e9d5ff; color: var(--primary); white-space: nowrap;
+        .snl-cell {
+            aspect-ratio: 1 / 1; border-radius: 10px; background: #fff;
+            border: 1px solid #ddd6fe; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; font-size: 11px; font-weight: 800;
+            text-align: center; padding: 2px;
         }
-        .quest-badge.done { background: #dcfce7; color: #166534; }
+        .snl-cell.ladder { background: #ecfdf5; border-color: #34d399; color: #065f46; }
+        .snl-cell.snake { background: #fef2f2; border-color: #f87171; color: #991b1b; }
+        .snl-cell.player-here {
+            background: var(--secondary); color: #fff; border-color: var(--primary);
+            transform: scale(1.04); box-shadow: 0 3px 8px rgba(246,139,30,0.4);
+        }
+        .snl-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+        .dice-box {
+            background: var(--primary); color: #ffd700; font-weight: 900; font-size: 13px;
+            padding: 8px 14px; border-radius: 12px;
+        }
 
+        /* لعبة الأسئلة */
         .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
         .quiz-opt-btn {
             text-align: right; padding: 10px 14px; border-radius: 12px;
@@ -418,11 +425,55 @@
         .quiz-opt-btn:disabled { opacity: 0.45; cursor: not-allowed; }
         .quiz-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
+        /* لعبة المكعبات */
+        .blocks-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 10px 0 12px;
+        }
+        .block-tile {
+            aspect-ratio: 1 / 1; border-radius: 14px; border: 2px solid var(--secondary);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+            color: #fff; font-size: 13px; font-weight: 900; cursor: pointer;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+            transition: transform 0.18s ease, background 0.2s ease;
+        }
+        .block-tile:hover:not(.opened) { transform: scale(1.03); }
+        .block-tile.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
+
+        /* اللعبة الرابعة: صيد نجوم وهدايا الكريسماس السريعة */
+        .star-arena {
+            position: relative;
+            width: 100%;
+            height: 210px;
+            border-radius: 16px;
+            background: linear-gradient(180deg, #1b0b36, #381068);
+            border: 2px solid #ffd700;
+            overflow: hidden;
+            margin: 10px 0 12px;
+        }
+        .star-target {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            background: radial-gradient(circle, #fde047, #f59e0b);
+            color: #1e1e2d;
+            font-size: 20px;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 14px rgba(253, 224, 71, 0.55);
+            transition: transform 0.12s ease;
+        }
+        .star-target:active { transform: scale(0.9); }
+
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
         .mystery-card {
-            background: linear-gradient(135deg, var(--primary), #7e22ce);
+            background: linear-gradient(135deg, var(--xmas-red), var(--primary));
             color: #fff; border-radius: 14px; padding: 18px 8px; text-align: center;
-            font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary);
+            font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid #ffd700;
         }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
 
@@ -523,6 +574,9 @@
 </head>
 <body>
 
+    <!-- شريط زينة الكريسماس -->
+    <div class="xmas-garland">🎄❄️ عروض وأجواء الكريسماس في DGN STORE — العب، اجمع عملات، واستمتع بالموسيقى الهادئة ❄️🎄</div>
+
     <!-- إشعارات Toast -->
     <div id="toastContainer"></div>
 
@@ -547,13 +601,13 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
-            <h3>أقسام المتجر</h3>
+            <h3>أقسام وألعاب المتجر</h3>
             <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
 
-        <div class="drawer-group">التنقل والعروض</div>
+        <div class="drawer-group">التنقل والألعاب</div>
         <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية والعروض</div>
-        <div class="drawer-item" data-page="offers-challenge" onclick="goPage('offers-challenge', true)">🏷️ تحدي المنتجات والخصومات</div>
+        <div class="drawer-item" data-page="games" onclick="goPage('games', true)">🎮 مركز الألعاب (4 ألعاب ممتعة)</div>
         <div class="drawer-item" data-page="wishlist" onclick="goPage('wishlist', true)">❤️ المفضلة (<span id="drawerFavCount">0</span>)</div>
 
         <div class="drawer-group">المتاجر والشركاء</div>
@@ -603,18 +657,18 @@
         <div class="share-banner-box">
             <div class="share-banner-text">
                 📤 شارك DGN STORE مع أصدقائك
-                <small>انشر العروض والكوبونات واكسب نقاط خبرة داخل المتجر</small>
+                <small>انشر أجواء الكريسماس والعروض واكسب نقاط خبرة داخل المتجر</small>
             </div>
             <button class="btn-share-store" onclick="shareStore()">مشاركة 🔗</button>
         </div>
 
-        <!-- لقطة تحدي العروض المرتبطة بالمتجر -->
+        <!-- لقطة الألعاب -->
         <div class="play-spot">
             <div class="play-spot-text">
-                <h3>🏷️ تحدي العروض والمنتجات!</h3>
-                <p>جاوب أسئلة المتجر واجمع عملات لتخفيض سعر المزاد</p>
+                <h3>🎮 العب 4 ألعاب واكسب عملات! 🎄</h3>
+                <p>سلم وتعبان، الأسئلة، المكعبات، وصيد نجوم الكريسماس داخل المتجر</p>
             </div>
-            <button class="play-now-btn" onclick="goPage('offers-challenge')">ابدأ التحدي ▶</button>
+            <button class="play-now-btn" onclick="goPage('games')">العب الآن ▶</button>
         </div>
 
         <!-- العروض السريعة -->
@@ -623,14 +677,14 @@
             <div class="quick-strip" id="quickStrip"></div>
         </div>
 
-        <!-- بنر رئيسي -->
+        <!-- بنر رئيسي بلمسة كريسماس -->
         <div class="hero-banner">
-            <a href="https://www.amazon.eg/?tag=dgnstore06-21" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة أمازون مصر: +5 🪙 و +10 XP')">
-                <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=630&fit=crop" alt="عروض أمازون مصر ونون وجوميا">
+            <a href="https://www.amazon.eg/?tag=dgnstore06-21" target="_blank" rel="noopener noreferrer" onclick="rewardUser(5, 10, 'زيارة عروض الكريسماس في أمازون: +5 🪙 و +10 XP')">
+                <img src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=1200&h=500&fit=crop" alt="عروض الكريسماس في DGN STORE">
                 <div class="hero-overlay">
-                    <span class="hero-tag">عروض أمازون • نون • جوميا</span>
-                    <h2>خصومات وكوبونات في مكان واحد</h2>
-                    <p>تصفح العروض أو أضف منتجاتك بصورها واطلب مباشرة عبر واتساب</p>
+                    <span class="hero-tag">🎄 احتفالات وعروض الكريسماس</span>
+                    <h2>خصومات، كوبونات وألعاب مستمرة</h2>
+                    <p>استمتع بالموسيقى الهادئة واجمع العملات والهدايا داخل التطبيق</p>
                 </div>
             </a>
         </div>
@@ -685,31 +739,24 @@
 
         <!-- تحكم الموسيقى الهادئة جداً -->
         <div class="game-panel">
-            <h3>🎶 موسيقى خلفية هادئة جداً</h3>
-            <p>موسيقى ناعمة ومنخفضة الصوت جداً لمساعدتك على التصفح بهدوء، مع إمكانية كتمها أو ضبط صوتها:</p>
+            <h3>🎶 موسيقى خلفية هادئة ومريحة</h3>
+            <p>موسيقى ناعمة ومريحة للأذن أثناء التصفح أو اللعب، مع إمكانية كتمها أو ضبط صوتها:</p>
             <div class="audio-row">
                 <button class="btn-main" id="panelMusicBtn" style="width:auto; padding:8px 16px;" onclick="toggleAmbientMusic()">تشغيل الهادئة</button>
                 <span style="font-size:12px; font-weight:800;">الصوت:</span>
-                <input type="range" id="musicVolumeSlider" min="0" max="100" value="25" oninput="updateMusicVolume(this.value)">
-                <span id="musicVolLabel" style="font-size:12px; font-weight:900; color:var(--primary);">25%</span>
+                <input type="range" id="musicVolumeSlider" min="0" max="100" value="40" oninput="updateMusicVolume(this.value)">
+                <span id="musicVolLabel" style="font-size:12px; font-weight:900; color:var(--primary);">40%</span>
             </div>
-        </div>
-
-        <!-- مهام المتجر المرتبطة بالتسوق -->
-        <div class="game-panel">
-            <h3>🎯 مهام المتجر والمنتجات</h3>
-            <p>أكمل مهام المتجر لكسب عملات تستخدمها في تخفيض سعر المزاد:</p>
-            <div id="questsList"></div>
         </div>
 
         <!-- بطاقات عروض يومية للمتجر -->
         <div class="game-panel">
-            <h3>🎁 بطاقات مكافآت المتجر اليومية</h3>
-            <p>اختر بطاقة واحدة يومياً للحصول على رصيد عملات إضافي للمزاد والخصومات:</p>
+            <h3>🎁 بطاقات هدايا الكريسماس اليومية</h3>
+            <p>اختر بطاقة واحدة يومياً للحصول على عملات إضافية ونقاط خبرة (XP):</p>
             <div class="mystery-row" id="mysteryRow">
-                <div class="mystery-card" onclick="pickMysteryCard(0, this)">عرض 1<br>🎁</div>
-                <div class="mystery-card" onclick="pickMysteryCard(1, this)">عرض 2<br>🎁</div>
-                <div class="mystery-card" onclick="pickMysteryCard(2, this)">عرض 3<br>🎁</div>
+                <div class="mystery-card" onclick="pickMysteryCard(0, this)">هدية 1<br>🎄</div>
+                <div class="mystery-card" onclick="pickMysteryCard(1, this)">هدية 2<br>🎁</div>
+                <div class="mystery-card" onclick="pickMysteryCard(2, this)">هدية 3<br>❄️</div>
             </div>
         </div>
 
@@ -718,22 +765,61 @@
         <div class="gallery-grid" id="homeGallery"></div>
     </main>
 
-    <!-- 2. صفحة تحدي المنتجات والخصومات -->
-    <section id="page-offers-challenge" class="page">
+    <!-- 2. صفحة مركز الألعاب (4 ألعاب: سلم وتعبان + الأسئلة + المكعبات + صيد النجوم والهدايا) -->
+    <section id="page-games" class="page">
         <div class="sub-header">
-            <h2>🏷️ تحدي المنتجات والعروض</h2>
+            <h2>🎮 مركز ألعاب DGN STORE 🎄</h2>
             <button class="btn-back" onclick="goPage('home')">← الرئيسية</button>
-            <p>أسئلة سريعة عن أقسام وخدمات المتجر لكسب عملات للمزاد والخصومات.</p>
+            <p>العب واستمتع بـ 4 ألعاب متنوعة داخل التطبيق لجمع العملات ونقاط XP.</p>
         </div>
 
+        <!-- اللعبة 1: سلم وتعبان -->
         <div class="game-panel">
-            <h3>❓ سؤال المتجر والمنتجات</h3>
+            <h3>🪜 1. لعبة سلم وتعبان (من 1 إلى 25)</h3>
+            <p>🪜 السلم يطلعك خطوات للأمام • 🐍 التعبان يرجعك للوراء • الوصول للمربع 25 يكسبك +60 🪙</p>
+            <div class="snl-board" id="snlBoard"></div>
+            <div class="snl-controls">
+                <button class="btn-main" style="width:auto; padding:9px 18px;" onclick="rollSnlDice()">🎲 ارمِ النرد</button>
+                <div class="dice-box" id="snlStatus">المربع: 1 / 25</div>
+            </div>
+        </div>
+
+        <!-- اللعبة 2: تحدي الأسئلة -->
+        <div class="game-panel">
+            <h3>❓ 2. تحدي الأسئلة والخصومات</h3>
             <p id="quizQuestionText" style="font-size:14px; font-weight:800; color:var(--text); margin-bottom:8px;"></p>
             <div class="quiz-options" id="quizOptions"></div>
             <p id="quizFeedback" style="font-size:12px; font-weight:800; color:var(--primary); margin-top:10px; min-height:20px;"></p>
             <div class="quiz-actions">
                 <button class="btn-main" id="hintBtn" style="width:auto; padding:8px 14px; background:#0f766e;" onclick="useQuizHint()">💡 تلميح (15 🪙)</button>
                 <button class="btn-sec" style="flex:1; margin-top:0; border:none; cursor:pointer;" onclick="nextQuizQuestion()">سؤال جديد ▶</button>
+            </div>
+        </div>
+
+        <!-- اللعبة 3: لعبة المكعبات -->
+        <div class="game-panel">
+            <h3>🧱 3. لعبة مكعبات الهدايا</h3>
+            <p>اضغط على المكعبات لكشف مكافآت العملات ونقاط XP (حتى 3 مكعبات في الجولة):</p>
+            <div class="blocks-grid" id="blocksGrid"></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span id="blocksStatus" style="font-size:12px; font-weight:800; color:var(--primary);">المكعبات المفتوحة في الجولة: 0 / 3</span>
+                <button class="btn-main" style="width:auto; padding:8px 16px;" onclick="resetBlocksRound()">🔄 جولة مكعبات جديدة</button>
+            </div>
+        </div>
+
+        <!-- اللعبة 4: صيد نجوم وهدايا الكريسماس السريعة (للتسلية والبقاء داخل التطبيق) -->
+        <div class="game-panel">
+            <h3>⭐ 4. صيد نجوم وهدايا الكريسماس (جولة 20 ثانية)</h3>
+            <p>لعبة تسلية سريعة: اضغط على النجوم والهدايا التي تظهر قبل انتهاء الوقت واكسب عملات (+8 🪙 لكل صيدة)!</p>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <span class="dice-box" id="starTimerText">⏱️ الوقت: 20 ث</span>
+                <span class="dice-box" style="background:var(--xmas-green); color:#fff;" id="starScoreText">⭐ الصيد: 0</span>
+                <button class="btn-sec" style="width:auto; margin-top:0; padding:8px 16px;" id="startStarBtn" onclick="startStarCatchGame()">▶ ابدأ الجولة</button>
+            </div>
+            <div class="star-arena" id="starArena">
+                <div style="height:100%; display:flex; align-items:center; justify-content:center; color:#ffe58f; font-size:13px; font-weight:800; padding:16px; text-align:center;">
+                    اضغط "ابدأ الجولة" لظهور نجوم وهدايا الكريسماس داخل الساحة!
+                </div>
             </div>
         </div>
     </section>
@@ -829,7 +915,7 @@
     <!-- الشريط السفلي -->
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
-        <div class="bar-item" id="nav-offers-challenge" onclick="goPage('offers-challenge')"><span>🏷️</span><span>العروض</span></div>
+        <div class="bar-item" id="nav-games" onclick="goPage('games')"><span>🎮</span><span>الألعاب</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
         <div class="bar-item" onclick="openModal('accountModal')"><span>👤</span><span>حسابي</span></div>
     </nav>
@@ -923,7 +1009,7 @@
     <div id="wheelModal" class="modal">
         <div class="modal-box">
             <button class="modal-x" onclick="closeModal('wheelModal')">×</button>
-            <h2 style="color:var(--primary);">🎡 عجلة مكافآت المتجر</h2>
+            <h2 style="color:var(--primary);">🎡 عجلة مكافآت الكريسماس</h2>
             <div class="wheel-stage">
                 <div class="wheel-arrow"></div>
                 <div id="wheel-disc"></div>
@@ -948,16 +1034,13 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const WHATSAPP_TEXT = encodeURIComponent("أهلاً بك في DGN STORE، أود الاستفسار عن العروض والمنتجات.");
+        const WHATSAPP_TEXT = encodeURIComponent("أهلاً بك في DGN STORE، أود الاستفسار عن عروض الكريسماس والمنتجات.");
         document.getElementById("wa-float").href = `https://wa.me/${WHATSAPP_NUMBER}?text=${WHATSAPP_TEXT}`;
 
-        const STORAGE_KEY = "DGN_STORE_STATE_V6";
+        const STORAGE_KEY = "DGN_STORE_STATE_V7";
         const FALLBACK_IMG = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop";
 
-        function getTodayKey() {
-            return new Date().toISOString().slice(0, 10);
-        }
-
+        function getTodayKey() { return new Date().toISOString().slice(0, 10); }
         function getYesterdayKey() {
             const d = new Date();
             d.setDate(d.getDate() - 1);
@@ -970,15 +1053,15 @@
             streak: 1,
             lastVisitDate: getTodayKey(),
             auctionPrice: 1200,
+            snlPos: 1,
             selectedStore: "all",
             cart: [],
             wishlist: [],
             customProducts: [],
-            questsDone: { visitedOffersChallenge: false, addedFav: false, addedCustomProd: false },
             mysteryPickedDate: "",
             wheelSpunDate: "",
             musicEnabled: false,
-            musicVolume: 25
+            musicVolume: 40
         };
 
         let state = loadState();
@@ -988,24 +1071,28 @@
         let hintUsedForCurrent = false;
         let uploadedImageData = "";
 
-        /* موسيقى خلفية هادئة جداً عبر Web Audio API */
+        /* موسيقى خلفية هادئة ومريحة via Web Audio API */
         let audioCtx = null;
         let masterGain = null;
         let musicTimer = null;
         let chordStep = 0;
         const calmNotes = [261.63, 329.63, 392.00, 220.00, 174.61, 293.66, 246.94];
 
-        function initAudioContext() {
+        function getGainValueFromPercent(pct) {
+            return (Math.max(0, Math.min(100, Number(pct) || 0)) / 100) * 0.22;
+        }
+
+        async function initAudioContext() {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return false;
             if (!audioCtx) {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return false;
                 audioCtx = new AudioContextClass();
                 masterGain = audioCtx.createGain();
-                masterGain.gain.value = (state.musicVolume / 100) * 0.05;
+                masterGain.gain.value = getGainValueFromPercent(state.musicVolume);
                 masterGain.connect(audioCtx.destination);
             }
             if (audioCtx.state === "suspended") {
-                audioCtx.resume();
+                await audioCtx.resume();
             }
             return true;
         }
@@ -1018,29 +1105,28 @@
 
             const osc = audioCtx.createOscillator();
             const noteGain = audioCtx.createGain();
-
             osc.type = "sine";
             osc.frequency.setValueAtTime(freq, now);
 
-            noteGain.gain.setValueAtTime(0.0001, now);
-            noteGain.gain.exponentialRampToValueAtTime(0.65, now + 0.9);
-            noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+            noteGain.gain.setValueAtTime(0.001, now);
+            noteGain.gain.exponentialRampToValueAtTime(0.85, now + 0.45);
+            noteGain.gain.exponentialRampToValueAtTime(0.001, now + 2.8);
 
             osc.connect(noteGain);
             noteGain.connect(masterGain);
-
             osc.start(now);
-            osc.stop(now + 3.5);
+            osc.stop(now + 2.9);
         }
 
-        function startAmbientMusic() {
-            if (!initAudioContext()) {
-                showToast("المتصفح لا يدعم الصوت التلقائي");
+        async function startAmbientMusic() {
+            const ok = await initAudioContext();
+            if (!ok) {
+                showToast("المتصفح لا يدعم تشغيل الصوت");
                 return;
             }
             clearInterval(musicTimer);
             playSoftNote();
-            musicTimer = setInterval(playSoftNote, 3200);
+            musicTimer = setInterval(playSoftNote, 2600);
         }
 
         function stopAmbientMusic() {
@@ -1070,11 +1156,11 @@
             }
         }
 
-        function toggleAmbientMusic() {
+        async function toggleAmbientMusic() {
             state.musicEnabled = !state.musicEnabled;
             if (state.musicEnabled) {
-                startAmbientMusic();
-                showToast("🎵 تم تشغيل الموسيقى الهادئة بصوت منخفض");
+                await startAmbientMusic();
+                showToast("🎵 تم تشغيل الموسيقى الهادئة");
             } else {
                 stopAmbientMusic();
                 showToast("🔇 تم إيقاف الموسيقى الهادئة");
@@ -1086,7 +1172,7 @@
         function updateMusicVolume(val) {
             state.musicVolume = Math.max(0, Math.min(100, Number(val) || 0));
             if (masterGain && audioCtx) {
-                masterGain.gain.setTargetAtTime((state.musicVolume / 100) * 0.05, audioCtx.currentTime, 0.08);
+                masterGain.gain.setTargetAtTime(getGainValueFromPercent(state.musicVolume), audioCtx.currentTime, 0.06);
             }
             saveState();
             syncMusicUi();
@@ -1104,7 +1190,7 @@
             {
                 id: 101, name: "طقم إكسسوار نسائي لامع",
                 desc: "تصميم أنيق مناسب للسهرات والهدايا",
-                category: "accessories", store: "jumia", price: 420, badge: "الأكثر طلباً",
+                category: "accessories", store: "jumia", price: 420, badge: "🎄 كريسماس",
                 img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=400&h=400&fit=crop",
                 link: "https://jmia.io/zf8TPL4"
             },
@@ -1161,7 +1247,7 @@
 
         const quickOffers = [
             { title: "أضف منتج جديد", img: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=300&h=200&fit=crop", action: () => openModal("addProductModal") },
-            { title: "تحدي العروض", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=300&h=200&fit=crop", page: "offers-challenge" },
+            { title: "الألعاب والهدايا", img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=300&h=200&fit=crop", page: "games" },
             { title: "إكسسوارات نسائية", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=300&h=200&fit=crop", page: "accessories" },
             { title: "أزياء ليلية نسائية", img: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?w=300&h=200&fit=crop", page: "loungewear" },
             { title: "عروض السيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=300&h=200&fit=crop", page: "cars" }
@@ -1178,9 +1264,7 @@
             { title: "سماعات صوت", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=300&h=300&fit=crop", link: "https://jmia.io/zf8TPL4" }
         ];
 
-        function getAllProducts() {
-            return [...state.customProducts, ...baseProducts];
-        }
+        function getAllProducts() { return [...state.customProducts, ...baseProducts]; }
 
         function showToast(message) {
             const container = document.getElementById("toastContainer");
@@ -1197,13 +1281,7 @@
         function loadState() {
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
-                const parsed = raw ? JSON.parse(raw) : {};
-                const merged = {
-                    ...defaultState,
-                    ...parsed,
-                    questsDone: { ...defaultState.questsDone, ...(parsed.questsDone || {}) }
-                };
-
+                const merged = raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
                 const today = getTodayKey();
                 if (merged.lastVisitDate !== today) {
                     if (merged.lastVisitDate === getYesterdayKey()) {
@@ -1214,7 +1292,6 @@
                     const bonus = Math.min(30, merged.streak * 5);
                     merged.coins += bonus;
                     merged.xp += 10;
-                    merged.questsDone = { visitedOffersChallenge: false, addedFav: false, addedCustomProd: false };
                     merged.lastVisitDate = today;
                 }
                 return merged;
@@ -1238,29 +1315,6 @@
             return "⭐ برونزي";
         }
 
-        function completeQuest(key, coinsReward, xpReward, label) {
-            if (state.questsDone[key]) return;
-            state.questsDone[key] = true;
-            state.coins += coinsReward;
-            state.xp += xpReward;
-            saveState();
-            showToast(`🎯 مهمة مكتملة (${label}): +${coinsReward} 🪙 و +${xpReward} XP`);
-        }
-
-        function renderQuests() {
-            const list = [
-                { key: "visitedOffersChallenge", title: "استعراض تحدي المنتجات والخصومات", reward: "+15 🪙", done: state.questsDone.visitedOffersChallenge },
-                { key: "addedFav", title: "إضافة منتج إلى المفضلة", reward: "+10 🪙", done: state.questsDone.addedFav },
-                { key: "addedCustomProd", title: "إضافة منتج بصورة جديدة", reward: "+15 🪙", done: state.questsDone.addedCustomProd }
-            ];
-            document.getElementById("questsList").innerHTML = list.map(q => `
-                <div class="quest-item">
-                    <span>${q.done ? "✅" : "⬜"} ${q.title}</span>
-                    <span class="quest-badge ${q.done ? "done" : ""}">${q.done ? "مكتملة" : q.reward}</span>
-                </div>
-            `).join("");
-        }
-
         function syncHud() {
             const lvl = getLevelName(state.xp);
             document.getElementById("coinsVal").innerText = state.coins;
@@ -1277,7 +1331,6 @@
             document.getElementById("drawerFavCount").innerText = state.wishlist.length;
             document.getElementById("accFavs").innerText = state.wishlist.length;
             document.getElementById("accCustomCount").innerText = state.customProducts.length;
-            renderQuests();
             syncMusicUi();
         }
 
@@ -1292,7 +1345,7 @@
         /* مشاركة المتجر */
         async function shareStore() {
             const url = window.location.href;
-            const text = "تصفح DGN STORE — عروض أمازون مصر، كوبونات نون، وجوميا في مكان واحد!";
+            const text = "🎄 تصفح DGN STORE — عروض الكريسماس وأمازون مصر وكوبونات نون وجوميا!";
             if (navigator.share) {
                 try {
                     await navigator.share({ title: "DGN STORE", text, url });
@@ -1310,7 +1363,7 @@
             showToast(url);
         }
 
-        /* نسخ كوبونات نون */
+        /* كوبونات نون */
         function copyCoupon(code) {
             if (navigator.clipboard) {
                 navigator.clipboard.writeText(code).catch(() => {});
@@ -1340,9 +1393,7 @@
             saveState();
             document.querySelectorAll(".store-tab").forEach(btn => {
                 btn.className = "store-tab";
-                if (btn.dataset.store === storeKey) {
-                    btn.classList.add(`active-${storeKey}`);
-                }
+                if (btn.dataset.store === storeKey) btn.classList.add(`active-${storeKey}`);
             });
             const labels = {
                 all: "🔥 أحدث المنتجات والعروض",
@@ -1394,24 +1445,10 @@
             const urlInput = document.getElementById("newProdUrl").value.trim();
             const finalImg = uploadedImageData || urlInput || FALLBACK_IMG;
 
-            const newProd = {
-                id: Date.now(),
-                name,
-                price,
-                store,
-                category,
-                badge,
-                desc,
-                img: finalImg,
-                link: getStoreDefaultLink(store),
-                isCustom: true
-            };
-
-            state.customProducts.unshift(newProd);
-            if (!state.questsDone.addedCustomProd) {
-                state.questsDone.addedCustomProd = true;
-                state.xp += 15;
-            }
+            state.customProducts.unshift({
+                id: Date.now(), name, price, store, category, badge, desc,
+                img: finalImg, link: getStoreDefaultLink(store), isCustom: true
+            });
             uploadedImageData = "";
             document.getElementById("addProductForm").reset();
             document.getElementById("prodImgPreview").innerHTML = "معاينة صورة المنتج";
@@ -1430,7 +1467,60 @@
             showToast("تم حذف المنتج المضاف");
         }
 
-        /* أسئلة مرتبطة بالمتجر والمنتجات فقط */
+        /* اللعبة 1: سلم وتعبان */
+        const ladders = { 3: 11, 8: 17, 14: 22 };
+        const snakes = { 12: 5, 19: 9, 24: 13 };
+
+        function renderSnlBoard() {
+            const board = document.getElementById("snlBoard");
+            if (!board) return;
+            let html = "";
+            for (let i = 1; i <= 25; i++) {
+                let cls = "snl-cell";
+                let sub = "";
+                if (ladders[i]) { cls += " ladder"; sub = `🪜→${ladders[i]}`; }
+                if (snakes[i]) { cls += " snake"; sub = `🐍→${snakes[i]}`; }
+                if (i === 25) sub = "🏆 فوز";
+                if (state.snlPos === i) cls += " player-here";
+                html += `<div class="${cls}"><span>${i}</span><small>${sub}</small>${state.snlPos === i ? "🎄" : ""}</div>`;
+            }
+            board.innerHTML = html;
+            document.getElementById("snlStatus").innerText = `المربع: ${state.snlPos} / 25`;
+        }
+
+        function rollSnlDice() {
+            const dice = Math.floor(Math.random() * 6) + 1;
+            let nextPos = state.snlPos + dice;
+            let msg = `🎲 رميت ${dice} • `;
+
+            if (nextPos >= 25) {
+                state.snlPos = 1;
+                rewardUser(60, 35, "🏆 وصلت للنهاية! +60 عملة و +35 XP");
+                renderSnlBoard();
+                document.getElementById("snlStatus").innerText = `🎉 وصلت للنهاية! +60 🪙 • عدت لـ 1`;
+                return;
+            }
+
+            if (ladders[nextPos]) {
+                msg += `🪜 سلم من ${nextPos} إلى ${ladders[nextPos]}!`;
+                nextPos = ladders[nextPos];
+                rewardUser(15, 10, "🪜 صعدت على السلم! +15 🪙");
+            } else if (snakes[nextPos]) {
+                msg += `🐍 تعبان من ${nextPos} إلى ${snakes[nextPos]}!`;
+                nextPos = snakes[nextPos];
+                showToast("🐍 تعبان رجّعك للوراء، حاول تاني!");
+            } else {
+                msg += `تقدمت إلى ${nextPos}`;
+                rewardUser(5, 5);
+            }
+
+            state.snlPos = nextPos;
+            saveState();
+            renderSnlBoard();
+            document.getElementById("snlStatus").innerText = msg;
+        }
+
+        /* اللعبة 2: تحدي الأسئلة */
         const quizBank = [
             {
                 q: "كيف يمكنك إرسال طلب السلة مباشرة إلى واتساب المتجر؟",
@@ -1438,8 +1528,8 @@
                 ans: 0
             },
             {
-                q: "كيف تفلتر المنتجات حسب أمازون أو نون أو جوميا داخل الرئيسية؟",
-                opts: ["من شريط تبويبات المتاجر أعلى الصفحة", "بحذف المنتجات", "من المزاد فقط"],
+                q: "كم عدد الألعاب المتاحة داخل صفحة الألعاب الآن؟",
+                opts: ["4 ألعاب متنوعة", "لعبة واحدة فقط", "لا توجد ألعاب"],
                 ans: 0
             },
             {
@@ -1511,6 +1601,125 @@
             renderQuizQuestion();
         }
 
+        /* اللعبة 3: لعبة المكعبات */
+        const MAX_BLOCKS_PER_ROUND = 3;
+        let blocksPicksThisRound = 0;
+        let blockRewards = [];
+
+        function generateBlockRewards() {
+            const pool = [15, 20, 25, 30, 40, 15, 25, 20, 35];
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+            return pool.map((coins, idx) => ({ index: idx, coins, opened: false }));
+        }
+
+        function renderBlocksGame() {
+            const grid = document.getElementById("blocksGrid");
+            if (!grid) return;
+            if (!blockRewards.length) blockRewards = generateBlockRewards();
+
+            grid.innerHTML = blockRewards.map(b => `
+                <button type="button" class="block-tile ${b.opened ? "opened" : ""}" onclick="openBlockTile(${b.index})">
+                    ${b.opened ? `<span>+${b.coins} 🪙</span><small>مفتوح</small>` : `<span>🧱</span><small>مكعب ${b.index + 1}</small>`}
+                </button>
+            `).join("");
+
+            document.getElementById("blocksStatus").innerText =
+                `المكعبات المفتوحة في الجولة: ${blocksPicksThisRound} / ${MAX_BLOCKS_PER_ROUND}`;
+        }
+
+        function openBlockTile(index) {
+            const tile = blockRewards[index];
+            if (!tile || tile.opened) return;
+            if (blocksPicksThisRound >= MAX_BLOCKS_PER_ROUND) {
+                showToast("أنهيت محاولات هذه الجولة، ابدأ جولة جديدة!");
+                return;
+            }
+            tile.opened = true;
+            blocksPicksThisRound += 1;
+            renderBlocksGame();
+            rewardUser(tile.coins, 12, `🧱 فتحت المكعب وربحت +${tile.coins} 🪙 و +12 XP`);
+        }
+
+        function resetBlocksRound() {
+            blocksPicksThisRound = 0;
+            blockRewards = generateBlockRewards();
+            renderBlocksGame();
+            showToast("🔄 بدأت جولة مكعبات جديدة");
+        }
+
+        /* اللعبة 4: صيد نجوم وهدايا الكريسماس السريعة (للتسلية داخل التطبيق) */
+        let starInterval = null;
+        let countdownInterval = null;
+        let starTimeLeft = 20;
+        let starCaughtCount = 0;
+        let starGameActive = false;
+
+        function spawnStarTarget() {
+            const arena = document.getElementById("starArena");
+            if (!arena || !starGameActive) return;
+
+            arena.innerHTML = "";
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "star-target";
+            const icons = ["⭐", "🎁", "🎄"];
+            btn.innerText = icons[Math.floor(Math.random() * icons.length)];
+
+            const maxX = Math.max(10, arena.clientWidth - 54);
+            const maxY = Math.max(10, arena.clientHeight - 54);
+            btn.style.left = `${Math.floor(Math.random() * maxX)}px`;
+            btn.style.top = `${Math.floor(Math.random() * maxY)}px`;
+
+            btn.onclick = () => {
+                if (!starGameActive) return;
+                starCaughtCount += 1;
+                document.getElementById("starScoreText").innerText = `⭐ الصيد: ${starCaughtCount}`;
+                rewardUser(8, 5);
+                spawnStarTarget();
+            };
+
+            arena.appendChild(btn);
+        }
+
+        function startStarCatchGame() {
+            clearInterval(starInterval);
+            clearInterval(countdownInterval);
+
+            starTimeLeft = 20;
+            starCaughtCount = 0;
+            starGameActive = true;
+
+            document.getElementById("startStarBtn").disabled = true;
+            document.getElementById("starTimerText").innerText = `⏱️ الوقت: ${starTimeLeft} ث`;
+            document.getElementById("starScoreText").innerText = `⭐ الصيد: 0`;
+
+            spawnStarTarget();
+            starInterval = setInterval(() => {
+                if (starGameActive) spawnStarTarget();
+            }, 1050);
+
+            countdownInterval = setInterval(() => {
+                starTimeLeft -= 1;
+                document.getElementById("starTimerText").innerText = `⏱️ الوقت: ${Math.max(0, starTimeLeft)} ث`;
+                if (starTimeLeft <= 0) {
+                    clearInterval(starInterval);
+                    clearInterval(countdownInterval);
+                    starGameActive = false;
+                    document.getElementById("startStarBtn").disabled = false;
+                    const arena = document.getElementById("starArena");
+                    if (arena) {
+                        arena.innerHTML = `<div style="height:100%; display:flex; align-items:center; justify-content:center; color:#ffd700; font-size:14px; font-weight:900; padding:16px; text-align:center;">🎉 انتهت الجولة! اصطدت ${starCaughtCount} هدية/نجمة. اضغط "ابدأ الجولة" للعب مرة أخرى!</div>`;
+                    }
+                    if (starCaughtCount > 0) {
+                        showToast(`⭐ انتهت الجولة! جمعت ${starCaughtCount * 8} عملة إضافية`);
+                    }
+                }
+            }, 1000);
+        }
+
         function toggleDrawer() {
             const drawer = document.getElementById("sideDrawer");
             const overlay = document.getElementById("drawerOverlay");
@@ -1531,11 +1740,11 @@
 
             document.querySelectorAll(".bar-item").forEach(b => b.classList.remove("active"));
             if (pageId === "home") document.getElementById("nav-home")?.classList.add("active");
-            if (pageId === "offers-challenge") {
-                document.getElementById("nav-offers-challenge")?.classList.add("active");
-                completeQuest("visitedOffersChallenge", 15, 10, "تحدي المنتجات");
-                syncHud();
+            if (pageId === "games") {
+                document.getElementById("nav-games")?.classList.add("active");
+                renderSnlBoard();
                 renderQuizQuestion();
+                renderBlocksGame();
             }
             if (pageId === "wishlist") renderWishlist();
             window.scrollTo({ top: 0, behavior: "smooth" });
@@ -1545,14 +1754,7 @@
             const idx = state.wishlist.indexOf(id);
             if (idx === -1) {
                 state.wishlist.push(id);
-                if (!state.questsDone.addedFav) {
-                    state.questsDone.addedFav = true;
-                    state.coins += 10;
-                    state.xp += 10;
-                    showToast("❤️ تمت الإضافة للمفضلة + إنجاز المهمة (+13 🪙)");
-                } else {
-                    rewardUser(3, 5, "❤️ تمت الإضافة للمفضلة (+3 🪙 و +5 XP)");
-                }
+                rewardUser(3, 5, "❤️ تمت الإضافة للمفضلة (+3 🪙 و +5 XP)");
             } else {
                 state.wishlist.splice(idx, 1);
                 showToast("تمت الإزالة من المفضلة");
@@ -1560,9 +1762,7 @@
             saveState();
             syncHud();
             renderAllGrids();
-            if (document.getElementById("page-wishlist").classList.contains("active")) {
-                renderWishlist();
-            }
+            if (document.getElementById("page-wishlist").classList.contains("active")) renderWishlist();
         }
 
         function getStoreLabel(store) {
@@ -1739,12 +1939,12 @@
             if (state.mysteryPickedDate === today) {
                 cards.forEach((c, i) => {
                     c.classList.add("opened");
-                    c.innerHTML = `مفتوحة اليوم<br>عرض ${i + 1}`;
+                    c.innerHTML = `مفتوحة اليوم<br>هدية ${i + 1}`;
                 });
             } else {
                 cards.forEach((c, i) => {
                     c.classList.remove("opened");
-                    c.innerHTML = `عرض ${i + 1}<br>🎁`;
+                    c.innerHTML = `هدية ${i + 1}<br>🎁`;
                 });
             }
 
@@ -1763,7 +1963,7 @@
         function pickMysteryCard(index, el) {
             const today = getTodayKey();
             if (state.mysteryPickedDate === today) {
-                showToast("لقد فتحت بطاقة المكافآت اليوم بالفعل");
+                showToast("لقد فتحت هدية اليوم بالفعل");
                 return;
             }
             state.mysteryPickedDate = today;
@@ -1771,7 +1971,7 @@
             const won = rewards[Math.floor(Math.random() * rewards.length)];
             el.classList.add("opened");
             el.innerHTML = `مبروك!<br>+${won} 🪙`;
-            rewardUser(won, 20, `🎁 مكافأة اليوم: +${won} عملة و +20 XP!`);
+            rewardUser(won, 20, `🎁 هدية الكريسماس اليوم: +${won} عملة و +20 XP!`);
         }
 
         function openModal(id) {
@@ -1780,9 +1980,7 @@
             document.getElementById(id).style.display = "flex";
         }
 
-        function closeModal(id) {
-            document.getElementById(id).style.display = "none";
-        }
+        function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
         function spinWheel() {
             const today = getTodayKey();
@@ -1820,7 +2018,9 @@
         }
 
         renderAllGrids();
+        renderSnlBoard();
         renderQuizQuestion();
+        renderBlocksGame();
         syncDailyGamesState();
         syncHud();
     </script>
