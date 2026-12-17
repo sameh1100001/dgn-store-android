@@ -3,728 +3,448 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#261c12">
-<title>حصار الصحراء | قصر ضد قصر — DGN STORE</title>
+<meta name="theme-color" content="#1c140c">
+<title>حصار الصحراء — DGN STORE</title>
 <style>
 *{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#1a130c;color:#f5e3b8;font-family:Tahoma,Arial,sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
-#screen{display:block;width:100vw;height:100dvh;touch-action:none;background:#b8975d}
-
-.top{position:fixed;z-index:6;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;align-items:flex-start;gap:5px;pointer-events:none}
-.box{background:linear-gradient(180deg,#4c3823f5,#1c130bf8);border:2px solid #ad864e;border-radius:9px;padding:5px 8px;box-shadow:0 4px 14px #000b;text-shadow:1px 1px 0 #000;font-size:11px;pointer-events:auto}
-.brand{font-size:12.5px;color:#ffe299;font-weight:bold;margin-bottom:3px;display:flex;align-items:center;gap:5px}
-#resources{display:flex;gap:7px;flex-wrap:wrap}
-#resources span{white-space:nowrap}
-#resources b{color:#ffeab3}
-.hp-row{display:flex;gap:6px;margin-top:4px;font-size:9.5px;align-items:center}
-.hp-bar{width:64px;height:7px;background:#261a10;border:1px solid #8a673c;border-radius:4px;overflow:hidden}
-.hp-fill{height:100%;transition:width .25s ease}
-.hp-fill.me{background:linear-gradient(90deg,#10b981,#34d399)}
-.hp-fill.ai{background:linear-gradient(90deg,#dc2626,#f87171)}
-
-.right-hud{display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:auto}
-.hud-row{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
-.mini-btn{font-family:inherit;background:linear-gradient(180deg,#7c572c,#3b2613);border:1.5px solid #d7ad6d;color:#ffebb8;border-radius:6px;padding:4px 7px;font-size:10px;font-weight:bold;cursor:pointer;box-shadow:0 2px 6px #0009;text-decoration:none;display:inline-flex;align-items:center}
-.mini-btn:active{transform:translateY(1px)}
-.mini-btn.back{background:linear-gradient(180deg,#5b0ea8,#280347);border-color:#f68b1e;color:#fff}
-.mini-btn.wave{background:linear-gradient(180deg,#b91c1c,#7f1d1d);border-color:#fca5a5;color:#fff}
-.mini-btn.atk{background:linear-gradient(180deg,#047857,#064e3b);border-color:#6ee7b7;color:#fff}
-
-.commander-card{
-  position:fixed;z-index:5;top:148px;left:7px;width:88px;
-  background:linear-gradient(180deg,#3d2b19f2,#181009f8);
-  border:2px solid #c29859;border-radius:9px;padding:4px;
-  box-shadow:0 4px 14px #000b;text-align:center;pointer-events:auto;cursor:pointer
+html,body{
+  margin:0;min-height:100dvh;
+  background:radial-gradient(circle at top,#382615,#160f09 70%);
+  color:#f7e7c1;font-family:Tahoma,Arial,sans-serif;
+  -webkit-tap-highlight-color:transparent
 }
-.commander-card canvas{display:block;width:74px;height:74px;margin:0 auto 3px;border-radius:6px;border:1px solid #8a673c;background:#261c12}
-.commander-title{font-size:9px;font-weight:bold;color:#ffe39a;line-height:1.2}
-.commander-sub{font-size:8px;color:#d6be8e;margin-top:2px}
-.commander-card.collapsed canvas,.commander-card.collapsed .commander-sub{display:none}
+.app{max-width:640px;margin:0 auto;padding:10px 10px 84px}
+.header{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#4a341e,#22170d);
+  border:1.5px solid #c89b54;border-radius:12px;padding:10px 12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.45)
+}
+.title-wrap h1{margin:0;font-size:16px;color:#ffe49e}
+.title-wrap p{margin:2px 0 0;font-size:11px;color:#d8be8a}
+.top-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn{
+  font-family:inherit;font-weight:bold;cursor:pointer;border-radius:8px;
+  border:1px solid #d4a65e;padding:7px 10px;font-size:11.5px;
+  color:#fff2cf;background:linear-gradient(180deg,#7c572c,#3c2714);
+  text-decoration:none;display:inline-flex;align-items:center;gap:4px
+}
+.btn:active{transform:translateY(1px)}
+.btn.store{background:linear-gradient(180deg,#5b0ea8,#29044a);border-color:#f68b1e;color:#fff}
+.btn.danger{background:linear-gradient(180deg,#b91c1c,#731212);border-color:#fca5a5;color:#fff}
+.btn.gold{background:linear-gradient(180deg,#d97706,#854d0e);border-color:#fde68a;color:#fff}
+.btn.ally{background:linear-gradient(180deg,#0284c7,#0c4a6e);border-color:#7dd3fc;color:#fff}
 
-#mapbox{position:fixed;z-index:5;right:7px;bottom:102px;width:96px;height:68px;border:2px solid #ad864e;background:#473f28;opacity:.95;border-radius:6px;box-shadow:0 3px 12px #000b}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.card{
+  background:linear-gradient(180deg,rgba(56,39,23,.95),rgba(26,18,10,.98));
+  border:1.5px solid #9d763e;border-radius:12px;padding:10px;
+  box-shadow:0 4px 14px rgba(0,0,0,.35)
+}
+.card h2{margin:0 0 8px;font-size:13px;color:#ffdf93;display:flex;justify-content:space-between;align-items:center}
+.res-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:12px}
+.res-pill{
+  background:rgba(18,12,7,.75);border:1px solid #6f522b;border-radius:8px;
+  padding:6px 8px;display:flex;justify-content:space-between;align-items:center
+}
+.res-pill b{color:#ffe8ad}
 
-#message{position:fixed;z-index:6;bottom:98px;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#332517f5,#1c140cf5);border:1.5px solid #c29859;border-radius:7px;padding:5px 11px;font-size:10.5px;text-align:center;max-width:92%;pointer-events:none;box-shadow:0 3px 12px #000c;color:#fff0c8}
+.hp-wrap{margin-top:8px}
+.hp-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px}
+.hp-track{height:9px;background:#140d07;border-radius:99px;overflow:hidden;border:1px solid #6a4d28}
+.hp-fill{height:100%;transition:width .3s ease}
+.hp-me{background:linear-gradient(90deg,#10b981,#34d399)}
+.hp-ally{background:linear-gradient(90deg,#0ea5e9,#38bdf8)}
+.hp-ai{background:linear-gradient(90deg,#ef4444,#f87171)}
 
-.bottom{position:fixed;z-index:6;left:4px;right:4px;bottom:6px;display:flex;justify-content:center;align-items:center;gap:3px;flex-wrap:wrap;background:linear-gradient(180deg,rgba(47,33,20,.94),rgba(20,14,9,.98));border:2px solid #967141;border-radius:11px;padding:5px 4px;box-shadow:0 -4px 18px #000b}
-button.action-btn{font-family:inherit;font-weight:bold;color:#f9e7c2;background:linear-gradient(180deg,#8c683e,#472e1a);border:1.5px solid #b58d54;border-radius:6px;padding:6px 7px;font-size:10.5px;box-shadow:0 2px 0 #140d07;cursor:pointer;transition:transform .08s ease}
-button.action-btn.active{background:linear-gradient(180deg,#d19e4e,#7d5329);color:#fff7de;border-color:#ffe59e;box-shadow:0 0 8px rgba(255,213,115,.35)}
-button.action-btn.knight{background:linear-gradient(180deg,#b45309,#78350f);border-color:#fcd34d;color:#fff}
-button.action-btn:active{transform:translateY(2px)}
+.leader-box{display:flex;align-items:center;gap:10px}
+.leader-art{
+  width:64px;height:64px;border-radius:10px;border:1.5px solid #d4a65e;
+  background:linear-gradient(135deg,#591c22,#24140c);
+  display:flex;align-items:center;justify-content:center;font-size:28px;
+  flex-shrink:0;overflow:hidden
+}
+.leader-art img{width:100%;height:100%;object-fit:cover}
+.leader-info h3{margin:0;font-size:13px;color:#ffe6a3}
+.leader-info p{margin:3px 0 0;font-size:11px;color:#dec696;line-height:1.35}
 
-@media(max-width:520px){
-  .box{font-size:9.5px;padding:4px 6px}
-  .brand{font-size:11px}
-  #resources{gap:5px}
-  button.action-btn{font-size:9px;padding:5px 5.5px}
-  #mapbox{width:74px;height:52px;bottom:104px}
-  #message{bottom:100px;font-size:9.5px}
-  .commander-card{top:154px;width:70px;padding:3px}
-  .commander-card canvas{width:60px;height:60px}
+.section-title{margin:12px 0 6px;font-size:13px;color:#ffdf93;font-weight:bold}
+.build-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.build-item{
+  background:rgba(22,15,9,.85);border:1px solid #7d5c31;border-radius:10px;
+  padding:8px;display:flex;flex-direction:column;gap:5px
+}
+.build-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:bold;color:#fff0c7}
+.build-meta{font-size:10.5px;color:#cbb282;line-height:1.3}
+.build-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;gap:6px}
+.count-badge{font-size:11px;color:#ffe299;background:#3a2715;padding:2px 7px;border-radius:6px;border:1px solid #8a6537}
+
+.army-row{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.unit-card{
+  background:rgba(22,15,9,.85);border:1px solid #7d5c31;border-radius:10px;
+  padding:8px;text-align:center
+}
+.unit-card .ico{font-size:20px}
+.unit-card .name{font-size:11.5px;font-weight:bold;color:#fff0c7;margin-top:2px}
+.unit-card .num{font-size:13px;color:#ffd875;font-weight:bold;margin:2px 0 6px}
+
+.log-box{
+  margin-top:10px;background:rgba(16,11,7,.9);border:1px solid #8f6a39;
+  border-radius:10px;padding:8px 10px;font-size:11.5px;color:#ffe9b5;
+  line-height:1.45;min-height:42px
+}
+.bottom-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:10;
+  background:rgba(22,15,9,.96);border-top:1.5px solid #a87e43;
+  padding:8px 10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap
+}
+.bottom-bar .btn{flex:1;min-width:105px;justify-content:center;padding:9px 8px;font-size:12px}
+
+@media(max-width:480px){
+  .grid-2,.build-grid{grid-template-columns:1fr}
+  .army-row{grid-template-columns:repeat(3,1fr);gap:5px}
 }
 </style>
 </head>
 <body>
-<canvas id="screen"></canvas>
-
-<div class="top">
-  <div class="box">
-    <div class="brand">⚔️ حصار الصحراء — قصر ضد قصر</div>
-    <div id="resources">
-      <span>🪵 <b id="wood">180</b></span>
-      <span>🪨 <b id="stone">140</b></span>
-      <span>🍞 <b id="food">120</b></span>
-      <span>🪙 <b id="gold">300</b></span>
+<div class="app">
+  <div class="header">
+    <div class="title-wrap">
+      <h1>⚔️ حصار الصحراء — قلعة صلاح الدين</h1>
+      <p id="dayLabel">اليوم 1 • مواجهة التحالف وقصر العدو</p>
     </div>
-    <div class="hp-row">
-      <span>قلعتك</span>
-      <div class="hp-bar"><div class="hp-fill me" id="myHpBar" style="width:100%"></div></div>
-      <span>العدو</span>
-      <div class="hp-bar"><div class="hp-fill ai" id="aiHpBar" style="width:100%"></div></div>
+    <div class="top-actions">
+      <button type="button" class="btn" id="saveBtn">💾 حفظ</button>
+      <a href="index.html" class="btn store">← المتجر</a>
     </div>
   </div>
-  <div class="right-hud">
-    <div class="box" id="day">اليوم 1 | جيشك: 5</div>
-    <div class="hud-row">
-      <button type="button" class="mini-btn" id="viewModeBtn">منظر: مائل 3D</button>
-      <button type="button" class="mini-btn" id="centerBtn">🎯 قلعتي</button>
-      <button type="button" class="mini-btn atk" id="attackAllBtn">⚔️ هجوم الكل</button>
-      <button type="button" class="mini-btn wave" id="waveBtn">🔥 غارة</button>
-      <button type="button" class="mini-btn" id="saveBtn">💾 حفظ</button>
-      <a href="index.html" class="mini-btn back">← المتجر</a>
+
+  <div class="grid-2">
+    <div class="card">
+      <h2><span>📦 موارد القلعة</span><span id="scoreTag" style="font-size:11px;color:#ffd573">نقاط: 0</span></h2>
+      <div class="res-grid">
+        <div class="res-pill"><span>🪵 خشب</span><b id="wood">180</b></div>
+        <div class="res-pill"><span>🪨 حجر</span><b id="stone">150</b></div>
+        <div class="res-pill"><span>🍞 طعام</span><b id="food">120</b></div>
+        <div class="res-pill"><span>🪙 ذهب</span><b id="gold">320</b></div>
+      </div>
+
+      <div class="hp-wrap">
+        <div class="hp-label"><span>🏰 قلعة صلاح الدين</span><b id="myHpText">100%</b></div>
+        <div class="hp-track"><div class="hp-fill hp-me" id="myHpBar" style="width:100%"></div></div>
+
+        <div class="hp-label" style="margin-top:6px"><span>🛡️ قلعة الحليف</span><b id="allyHpText">100%</b></div>
+        <div class="hp-track"><div class="hp-fill hp-ally" id="allyHpBar" style="width:100%"></div></div>
+
+        <div class="hp-label" style="margin-top:6px"><span>🏯 قصر العدو (الكمبيوتر)</span><b id="aiHpText">100%</b></div>
+        <div class="hp-track"><div class="hp-fill hp-ai" id="aiHpBar" style="width:100%"></div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span>👑 القيادة والعدو</span></h2>
+      <div class="leader-box">
+        <div class="leader-art" id="leaderArt">👳🏽‍♂️</div>
+        <div class="leader-info">
+          <h3 id="leaderName">السلطان صلاح الدين</h3>
+          <p id="leaderDesc">العدو يبني أسواره ويجمع قواته. حصّن قصرَك، جنّد الفرسان، وادعُ حليفك للمعركة.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;margin-top:9px;flex-wrap:wrap">
+        <button type="button" class="btn ally" id="inviteBtn">🤝 دعوة صديق (+40🪙)</button>
+        <button type="button" class="btn" id="allySupportBtn">🛡️ نجدة الحليف</button>
+      </div>
     </div>
   </div>
+
+  <div class="section-title">🏰 بناء وتطوير القصر</div>
+  <div class="build-grid" id="buildGrid"></div>
+
+  <div class="section-title">⚔️ جيشك والفرسان</div>
+  <div class="army-row">
+    <div class="unit-card">
+      <div class="ico">🗡️</div>
+      <div class="name">مشاة</div>
+      <div class="num" id="soldiersCount">4</div>
+      <button type="button" class="btn" style="width:100%;justify-content:center" id="buySoldier">تجنيد (25🪙)</button>
+    </div>
+    <div class="unit-card">
+      <div class="ico">🏹</div>
+      <div class="name">رماة السهام</div>
+      <div class="num" id="archersCount">3</div>
+      <button type="button" class="btn" style="width:100%;justify-content:center" id="buyArcher">تجنيد (35🪙)</button>
+    </div>
+    <div class="unit-card">
+      <div class="ico">🐎</div>
+      <div class="name">فرسان مدرّعون</div>
+      <div class="num" id="knightsCount">2</div>
+      <button type="button" class="btn gold" style="width:100%;justify-content:center" id="buyKnight">فارس (60🪙)</button>
+    </div>
+  </div>
+
+  <div class="log-box" id="logBox">أهلاً بك يا سامح في «حصار الصحراء». ابنِ قصرَك واجمع فرسانك لمواجهة قصر العدو.</div>
 </div>
 
-<div class="commander-card" id="commanderCard" title="اضغط لتصغير أو تكبير بورتريه القائد">
-  <canvas id="portraitCanvas" width="74" height="74"></canvas>
-  <div class="commander-title" id="commanderTitle">السلطان صلاح الدين</div>
-  <div class="commander-sub" id="commanderSub">قائد الدفاع</div>
-</div>
-
-<canvas id="mapbox" width="96" height="68"></canvas>
-<div id="message">العدو يبني قصره أمامك! حصّن قلعتك، جنّد الفرسان، واضغط «هجوم الكل» لاقتحام قصره.</div>
-
-<div class="bottom">
-  <button type="button" class="action-btn active" data-mode="select">تحديد</button>
-  <button type="button" class="action-btn" data-mode="wall">سور</button>
-  <button type="button" class="action-btn" data-mode="tower">برج</button>
-  <button type="button" class="action-btn" data-mode="house">منزل</button>
-  <button type="button" class="action-btn" data-mode="farm">مزرعة</button>
-  <button type="button" class="action-btn" data-mode="market">سوق</button>
-  <button type="button" class="action-btn" data-mode="barracks">ثكنة</button>
-  <button type="button" class="action-btn" id="recruit">جندي (25🪙)</button>
-  <button type="button" class="action-btn knight" id="recruitKnight">🐎 فارس (55🪙)</button>
-  <button type="button" class="action-btn" id="endday">اليوم التالي</button>
+<div class="bottom-bar">
+  <button type="button" class="btn danger" id="attackBtn">⚔️ هجوم على قصر العدو</button>
+  <button type="button" class="btn" id="raidBtn">🔥 صد غارة العدو</button>
+  <button type="button" class="btn gold" id="nextDayBtn">🌅 اليوم التالي</button>
 </div>
 
 <script>
 (()=>{
-const SAVE_KEY='DGN_DESERT_SIEGE_V6';
-const canvas=document.getElementById('screen');
-const c=canvas.getContext('2d');
-const mini=document.getElementById('mapbox').getContext('2d');
-const pCanvas=document.getElementById('portraitCanvas');
-const pc=pCanvas.getContext('2d');
+const KEY='DGN_DESERT_SIEGE_PRO_V1';
 
-let sw=0,sh=0,dpr=1,camX=0,camY=0,zoom=1,mode='select',day=1;
-let wood=180,stone=140,food=120,gold=300,selected=null,drag=null,last=null,hoverTile=null;
-let myKeepHp=100,aiKeepHp=100,gameOver=false;
-let isoView=true;
-
-const W=48,H=38,T=42;
-const KEEP_X=12,KEEP_Y=18;
-const AI_KEEP_X=34,AI_KEEP_Y=15;
-
-const units=[],enemies=[],buildings=[],aiBuildings=[],trees=[],arrows=[],fx=[];
-const costs={wall:[2,4],tower:[0,35],house:[20,0],farm:[15,0],barracks:[35,20],market:[30,10]};
-const costLabels={
-  wall:'2 خشب + 4 حجر',tower:'35 حجر',house:'20 خشب',
-  farm:'15 خشب',barracks:'35 خشب + 20 حجر',market:'30 خشب + 10 حجر'
+const state={
+  day:1,
+  wood:180,
+  stone:150,
+  food:120,
+  gold:320,
+  score:0,
+  myHp:100,
+  allyHp:100,
+  aiHp:100,
+  aiLevel:1,
+  soldiers:4,
+  archers:3,
+  knights:2,
+  allyKnights:2,
+  buildings:{
+    wall:2,
+    tower:1,
+    farm:2,
+    market:1,
+    house:2,
+    barracks:1
+  }
 };
 
-// دعم تلقائي لصور خارجية اختيارية في مجلد assets/ إن وُجدت
-const sprites={};
-['keep','tower','wall','house','farm','market','barracks','palm','soldier','archer','knight','enemy'].forEach(name=>{
+const buildCatalog=[
+  {id:'wall',name:'سور حجري',desc:'يرفع دفاع قلعتك ضد الغارات',cost:{wood:15,stone:25}},
+  {id:'tower',name:'برج رماة',desc:'يزيد ضرر السهام على المهاجمين',cost:{wood:10,stone:35}},
+  {id:'farm',name:'مزرعة صحراوية',desc:'تنتج +18 طعام كل يوم',cost:{wood:25,stone:5}},
+  {id:'market',name:'سوق القافلة',desc:'ينتج +18 ذهب كل يوم',cost:{wood:30,stone:15}},
+  {id:'house',name:'مساكن الجنود',desc:'تزيد دخل الذهب +6 وتدعم التجنيد',cost:{wood:25,stone:10}},
+  {id:'barracks',name:'ثكنة الفرسان',desc:'تقوّي هجوم فرسانك ومشاتك',cost:{wood:40,stone:25}}
+];
+
+// تحميل تلقائي لأي صورة موجودة في مجلد assets/ إن وُجدت
+(function tryLoadLeaderImage(){
   const img=new Image();
-  img.onload=()=>{sprites[name]=img;draw()};
-  img.src=`assets/${name}.png`;
-});
+  img.onload=()=>{
+    const box=document.getElementById('leaderArt');
+    box.innerHTML='';
+    box.appendChild(img);
+  };
+  img.src='assets/saladin_portrait.png';
+})();
 
-const rnd=(a,b)=>a+Math.random()*(b-a);
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-
-function drawPortrait(){
-  const w=pCanvas.width,h=pCanvas.height;
-  pc.clearRect(0,0,w,h);
-  const underAttack=enemies.some(e=>Math.hypot(e.x-KEEP_X,e.y-KEEP_Y)<15);
-
-  const bg=pc.createLinearGradient(0,0,0,h);
-  if(underAttack){
-    bg.addColorStop(0,'#451414');bg.addColorStop(1,'#1b0909');
-  }else{
-    bg.addColorStop(0,'#2b3e50');bg.addColorStop(1,'#151b24');
-  }
-  pc.fillStyle=bg;pc.fillRect(0,0,w,h);
-
-  if(!underAttack){
-    pc.fillStyle='#8b1e24';
-    pc.beginPath();pc.moveTo(11,h);pc.lineTo(21,45);pc.lineTo(53,45);pc.lineTo(63,h);pc.closePath();pc.fill();
-    pc.fillStyle='#2b2d36';pc.fillRect(23,48,28,26);
-    pc.strokeStyle='#d4af37';pc.lineWidth=1.1;
-    for(let y=52;y<70;y+=5){pc.beginPath();pc.moveTo(25,y);pc.lineTo(49,y);pc.stroke()}
-    pc.fillStyle='#c99b6b';pc.beginPath();pc.ellipse(37,34,10.5,12.5,0,0,Math.PI*2);pc.fill();
-    pc.fillStyle='#231710';pc.beginPath();pc.arc(37,38,10,0,Math.PI);pc.fill();
-    pc.fillStyle='#1a110b';pc.fillRect(31,31,3.5,2);pc.fillRect(39.5,31,3.5,2);pc.fillRect(32,37,10,2.2);
-    pc.fillStyle='#e8dec8';pc.beginPath();pc.ellipse(37,22,15,8,-0.08,0,Math.PI*2);pc.fill();
-    pc.strokeStyle='#c99838';pc.lineWidth=2;pc.beginPath();pc.moveTo(23,23);pc.quadraticCurveTo(37,17,51,23);pc.stroke();
-    document.getElementById('commanderTitle').textContent='السلطان صلاح الدين';
-    document.getElementById('commanderSub').textContent='قائد الدفاع';
-  }else{
-    pc.fillStyle='#29272e';pc.beginPath();pc.moveTo(11,h);pc.lineTo(22,46);pc.lineTo(52,46);pc.lineTo(63,h);pc.closePath();pc.fill();
-    pc.fillStyle='#991b1b';pc.fillRect(25,50,24,24);
-    pc.fillStyle='#b88e68';pc.beginPath();pc.ellipse(37,35,10,12,0,0,Math.PI*2);pc.fill();
-    pc.fillStyle='#4b5563';pc.beginPath();pc.arc(37,29,13,Math.PI,0);pc.fill();
-    pc.fillStyle='#374151';pc.fillRect(35.5,23,3,13);
-    pc.fillStyle='#ef4444';pc.fillRect(31,33,4,2.4);pc.fillRect(39,33,4,2.4);
-    document.getElementById('commanderTitle').textContent='قائد الغارة المعادية';
-    document.getElementById('commanderSub').textContent='هجوم نشط!';
-  }
+function saveState(notify=false){
+  try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}
+  if(notify)setLog('💾 تم حفظ تقدم القلعة والجيش والنتائج.');
 }
 
-function centerOnKeep(){
-  if(!sw||!sh)return;
-  if(!isoView){
-    camX=KEEP_X*T*0.92*zoom - sw*0.26;
-    camY=KEEP_Y*T*0.92*zoom - sh*0.36;
-  }else{
-    camX=((KEEP_X+AI_KEEP_X)/2 - (KEEP_Y+AI_KEEP_Y)/2)*T*.82*zoom;
-    camY=((KEEP_X+AI_KEEP_X)/2 + (KEEP_Y+AI_KEEP_Y)/2)*T*.41*zoom - sh*0.14;
-  }
-}
-
-function saveGame(showMsg=false){
+function loadState(){
   try{
-    localStorage.setItem(SAVE_KEY,JSON.stringify({
-      day,wood,stone,food,gold,myKeepHp,aiKeepHp,isoView,camX,camY,units,buildings,aiBuildings
-    }));
-    if(showMsg)msg('💾 تم حفظ تقدم الحرب بنجاح.');
+    const raw=localStorage.getItem(KEY);
+    if(!raw)return;
+    const parsed=JSON.parse(raw);
+    Object.assign(state,parsed);
+    if(parsed.buildings)Object.assign(state.buildings,parsed.buildings);
   }catch{}
 }
 
-function loadGame(){
-  try{
-    const raw=localStorage.getItem(SAVE_KEY);
-    if(!raw)return false;
-    const d=JSON.parse(raw);
-    if(typeof d.day==='number')day=d.day;
-    if(typeof d.wood==='number')wood=d.wood;
-    if(typeof d.stone==='number')stone=d.stone;
-    if(typeof d.food==='number')food=d.food;
-    if(typeof d.gold==='number')gold=d.gold;
-    if(typeof d.myKeepHp==='number')myKeepHp=d.myKeepHp;
-    if(typeof d.aiKeepHp==='number')aiKeepHp=d.aiKeepHp;
-    if(typeof d.isoView==='boolean')isoView=d.isoView;
-    if(typeof d.camX==='number')camX=d.camX;
-    if(typeof d.camY==='number')camY=d.camY;
-    if(Array.isArray(d.units)&&d.units.length)units.push(...d.units);
-    if(Array.isArray(d.buildings))buildings.push(...d.buildings);
-    if(Array.isArray(d.aiBuildings))aiBuildings.push(...d.aiBuildings);
-    return true;
-  }catch{return false}
+function setLog(text){
+  document.getElementById('logBox').textContent=text;
 }
 
-function resize(){
-  dpr=Math.min(devicePixelRatio||1,2);
-  sw=innerWidth;sh=innerHeight;
-  canvas.width=sw*dpr;canvas.height=sh*dpr;
-  c.setTransform(dpr,0,0,dpr,0,0);
-  zoom=clamp(Math.min(sw/980,sh/620),.52,1.08);
-  centerOnKeep();
-  draw();
+function canAfford(cost){
+  return state.wood>=(cost.wood||0) && state.stone>=(cost.stone||0) && state.gold>=(cost.gold||0) && state.food>=(cost.food||0);
 }
 
-function iso(x,y){
-  if(!isoView){
-    return {x:x*T*0.92*zoom+sw*0.18-camX,y:y*T*0.92*zoom+sh*0.14-camY};
-  }
-  return {
-    x:(x-y)*T*.82*zoom+sw/2-camX,
-    y:(x+y)*T*.41*zoom+sh*.38-camY
-  };
+function pay(cost){
+  state.wood-=cost.wood||0;
+  state.stone-=cost.stone||0;
+  state.gold-=cost.gold||0;
+  state.food-=cost.food||0;
 }
 
-function uniso(px,py){
-  if(!isoView){
-    return {x:(px-sw*0.18+camX)/(T*0.92*zoom),y:(py-sh*0.14+camY)/(T*0.92*zoom)};
-  }
-  let a=(px-sw/2+camX)/(T*.82*zoom),b=(py-sh*.38+camY)/(T*.41*zoom);
-  return {x:(a+b)/2,y:(b-a)/2};
-}
+function renderBuilds(){
+  const wrap=document.getElementById('buildGrid');
+  wrap.innerHTML='';
+  buildCatalog.forEach(item=>{
+    const count=state.buildings[item.id]||0;
+    const costText=[
+      item.cost.wood?`🪵${item.cost.wood}`:'',
+      item.cost.stone?`🪨${item.cost.stone}`:''
+    ].filter(Boolean).join(' + ');
 
-function path(points,fill,stroke='#665039',lw=1){
-  c.beginPath();
-  points.forEach((p,i)=>{let q=iso(p[0],p[1]);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y)});
-  c.closePath();
-  if(fill){c.fillStyle=fill;c.fill()}
-  if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}
-}
-
-function ellipse(x,y,rx,ry,color){
-  let p=iso(x,y);
-  c.beginPath();
-  c.ellipse(p.x,p.y,rx*zoom,ry*zoom,0,0,Math.PI*2);
-  c.fillStyle=color;c.fill();
-}
-
-function label(x,y,s){
-  let p=iso(x,y);
-  c.font=`bold ${Math.max(8.5,10*zoom)}px Tahoma`;
-  c.textAlign='center';
-  c.fillStyle='#19110a';c.fillText(s,p.x+1.2,p.y+1.2);
-  c.fillStyle='#fff0c4';c.fillText(s,p.x,p.y);
-}
-
-function tile(x,y){
-  const dist=Math.hypot(x-KEEP_X,y-KEEP_Y);
-  const isBridge=Math.abs(y-KEEP_Y)<=0.85 && x>=KEEP_X+4 && x<=KEEP_X+8;
-  if(!isBridge && dist>4.7 && dist<6.1){
-    path([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],(x+y)%2?'#2c7c7b':'#256c6d','#1c5859',.4);
-    return;
-  }
-  const distAI=Math.hypot(x-AI_KEEP_X,y-AI_KEEP_Y);
-  let v=(Math.sin(x*12.989+y*78.233)*43758.5453)%1;
-  let col=['#b99b66','#bfa26f','#b39560','#c2a673'][Math.abs(Math.floor(v*4))];
-  if(dist<=4.7)col=['#c7b082','#bda577'][Math.abs(x+y)%2];
-  if(distAI<=4.5)col=['#a89275','#998368'][Math.abs(x+y)%2];
-  path([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],col,'#ab8e5b',.3);
-}
-
-function drawHoverIndicator(){
-  if(!hoverTile)return;
-  const gx=Math.round(hoverTile.x),gy=Math.round(hoverTile.y);
-  if(gx<1||gy<1||gx>=W-1||gy>=H-1)return;
-  const strokeCol=mode==='select'?'#ffe38a':'#34d399';
-  path([[gx-.45,gy-.45],[gx+.45,gy-.45],[gx+.45,gy+.45],[gx-.45,gy+.45]],'rgba(255,240,180,.14)',strokeCol,1.6);
-}
-
-function drawBridge(){
-  path([[16.4,17.05],[20.4,17.05],[20.4,18.95],[16.4,18.95]],'#7d5832','#3f2a16',1.5);
-  for(let bx=17;bx<=20;bx+=0.6){
-    let p1=iso(bx,17.12),p2=iso(bx,18.88);
-    c.strokeStyle='#57391e';c.lineWidth=1.5*zoom;
-    c.beginPath();c.moveTo(p1.x,p1.y);c.lineTo(p2.x,p2.y);c.stroke();
-  }
-}
-
-function drawSpriteOr(key,x,y,wPx,hPx,fallbackFn){
-  const img=sprites[key];
-  if(img){
-    const p=iso(x,y);
-    c.drawImage(img,p.x-(wPx*zoom)/2,p.y-(hPx*zoom)*0.82,wPx*zoom,hPx*zoom);
-    return;
-  }
-  fallbackFn();
-}
-
-function wallSegment(x,y,isAI=false){
-  drawSpriteOr('wall',x+.5,y+.5,44,34,()=>{
-    ellipse(x+.5,y+.65,.42,.22,'rgba(40,26,12,.32)');
-    path([[x,y],[x+1,y],[x+1,y+1],[x,y+1]],isAI?'#6e5d52':'#9b896a','#51432f',1);
-    if(!isoView)return;
-    let p=iso(x,y),q=iso(x+1,y),r=iso(x+1,y+1),s=iso(x,y+1);
-    c.fillStyle=isAI?'#8a7567':'#c7b38b';
-    c.beginPath();
-    c.moveTo(p.x,p.y-10*zoom);c.lineTo(q.x,q.y-10*zoom);c.lineTo(r.x,r.y-10*zoom);c.lineTo(s.x,s.y-10*zoom);
-    c.closePath();c.fill();c.strokeStyle='#423224';c.stroke();
+    const div=document.createElement('div');
+    div.className='build-item';
+    div.innerHTML=`
+      <div class="build-top"><span>${item.name}</span><span class="count-badge">العدد: ${count}</span></div>
+      <div class="build-meta">${item.desc}<br><span style="color:#ffd875">التكلفة: ${costText}</span></div>
+      <div class="build-foot">
+        <button type="button" class="btn" data-build="${item.id}" style="width:100%;justify-content:center">بناء</button>
+      </div>
+    `;
+    div.querySelector('[data-build]').onclick=()=>{
+      if(!canAfford(item.cost)){
+        setLog(`⚠️ موارد غير كافية لبناء «${item.name}» (${costText}).`);
+        return;
+      }
+      pay(item.cost);
+      state.buildings[item.id]=count+1;
+      state.score+=15;
+      saveState();
+      renderAll();
+      setLog(`🏰 تم بناء «${item.name}» بنجاح! العدد الآن: ${state.buildings[item.id]}.`);
+    };
+    wrap.appendChild(div);
   });
 }
 
-function tower(x,y,round=false,isAI=false){
-  drawSpriteOr('tower',x,y,46,56,()=>{
-    ellipse(x,y+.35,.55,.28,'rgba(35,22,10,.36)');
-    path([[x-.45,y-.35],[x+.45,y-.35],[x+.45,y+.35],[x-.45,y+.35]],isAI?'#54473d':'#77684f','#3a2e22',1.5);
-    let p=iso(x,y),hOff=isoView?1:0.25;
-    if(round && isoView){
-      c.fillStyle=isAI?'#7d685c':'#b8a57d';
-      c.fillRect(p.x-15*zoom,p.y-31*zoom,30*zoom,25*zoom);
-      c.beginPath();c.ellipse(p.x,p.y-31*zoom,15*zoom,7*zoom,0,0,Math.PI*2);
-      c.fillStyle=isAI?'#998173':'#d6c39b';c.fill();c.strokeStyle='#443528';c.stroke();
-      return;
-    }
-    c.fillStyle=isAI?'#705d52':'#a99670';c.fillRect(p.x-15*zoom,p.y-27*zoom*hOff,30*zoom,17*zoom*hOff);
-    c.fillStyle=isAI?'#8c7465':'#c9b58c';c.fillRect(p.x-18*zoom,p.y-32*zoom*hOff,36*zoom,7*zoom*hOff);
-  });
+function renderAll(){
+  document.getElementById('wood').textContent=state.wood;
+  document.getElementById('stone').textContent=state.stone;
+  document.getElementById('food').textContent=state.food;
+  document.getElementById('gold').textContent=state.gold;
+  document.getElementById('scoreTag').textContent=`نقاط: ${state.score}`;
+  document.getElementById('dayLabel').textContent=`اليوم ${state.day} • مستوى قصر العدو: ${state.aiLevel}`;
+
+  const myHp=Math.max(0,Math.min(100,state.myHp));
+  const allyHp=Math.max(0,Math.min(100,state.allyHp));
+  const aiHp=Math.max(0,Math.min(100,state.aiHp));
+
+  document.getElementById('myHpText').textContent=`${myHp}%`;
+  document.getElementById('allyHpText').textContent=`${allyHp}%`;
+  document.getElementById('aiHpText').textContent=`${aiHp}%`;
+  document.getElementById('myHpBar').style.width=`${myHp}%`;
+  document.getElementById('allyHpBar').style.width=`${allyHp}%`;
+  document.getElementById('aiHpBar').style.width=`${aiHp}%`;
+
+  document.getElementById('soldiersCount').textContent=state.soldiers;
+  document.getElementById('archersCount').textContent=state.archers;
+  document.getElementById('knightsCount').textContent=state.knights;
+
+  renderBuilds();
 }
 
-function keep(x,y,isAI=false){
-  const domeCol=isAI?'#991b1b':'#ddb03f';
-  const flagCol=isAI?'#dc2626':'#10b981';
-  const title=isAI?'قصر العدو (الكمبيوتر)':'قلعة صلاح الدين';
-  drawSpriteOr('keep',x,y,130,115,()=>{
-    ellipse(x,y+.85,1.8,.9,'rgba(35,22,10,.34)');
-    path([[x-1.8,y-1.4],[x+1.8,y-1.4],[x+1.8,y+1.4],[x-1.8,y+1.4]],isAI?'#635046':'#8d7b5d','#3b2c20',2);
-    path([[x-1.5,y-1.1],[x+1.5,y-1.1],[x+1.5,y+1.1],[x-1.5,y+1.1]],isAI?'#856d60':'#b5a07a','#4f3d2d',1);
-    for(const [dx,dy] of [[-1.7,-1.3],[1.3,-1.3],[-1.7,.95],[1.3,.95]])tower(x+dx,y+dy,true,isAI);
-    let p=iso(x,y);
-    if(isoView){
-      c.fillStyle=isAI?'#877063':'#c9b68f';c.fillRect(p.x-18*zoom,p.y-47*zoom,36*zoom,14*zoom);
-      c.beginPath();c.arc(p.x,p.y-47*zoom,12*zoom,Math.PI,0);
-      c.fillStyle=domeCol;c.fill();c.strokeStyle='#3d2410';c.stroke();
-      c.strokeStyle='#3d2b18';c.lineWidth=2*zoom;
-      c.beginPath();c.moveTo(p.x,p.y-59*zoom);c.lineTo(p.x,p.y-73*zoom);c.stroke();
-      c.fillStyle=flagCol;c.fillRect(p.x,p.y-73*zoom,14*zoom,8*zoom);
-    }
-  });
-  label(x,y-1.7,title);
+function getArmyPower(){
+  const barracksBonus=1+(state.buildings.barracks||0)*0.12;
+  return Math.round(((state.soldiers*5)+(state.archers*7)+(state.knights*16)+(state.allyKnights*12))*barracksBonus);
 }
 
-function tree(t){
-  drawSpriteOr('palm',t.x,t.y,30,36,()=>{
-    ellipse(t.x,t.y+.22,.26,.13,'rgba(45,32,16,.35)');
-    let p=iso(t.x,t.y),rOff=isoView?1:0.35;
-    c.strokeStyle='#6e4d2a';c.lineWidth=3*zoom;
-    c.beginPath();c.moveTo(p.x,p.y);c.lineTo(p.x,p.y-18*zoom*rOff);c.stroke();
-    c.fillStyle='#385c2b';c.beginPath();c.arc(p.x,p.y-19*zoom*rOff,11*zoom,0,Math.PI*2);c.fill();
-    c.fillStyle='#5c803b';c.beginPath();c.arc(p.x-6*zoom,p.y-23*zoom*rOff,7*zoom,0,Math.PI*2);c.fill();
-  });
+function getDefensePower(){
+  return (state.buildings.wall||0)*6 + (state.buildings.tower||0)*9 + (state.archers*3) + (state.knights*5);
 }
 
-function building(b,isAI=false){
-  let x=b.x,y=b.y;
-  if(b.type==='wall'){wallSegment(x,y,isAI);return}
-  if(b.type==='tower'){tower(x,y,true,isAI);if(!isAI)label(x,y-.9,'برج');return}
-  if(b.type==='house'){
-    drawSpriteOr('house',x,y,42,38,()=>{
-      ellipse(x,y+.35,.5,.25,'rgba(35,22,10,.3)');
-      path([[x-.55,y-.4],[x+.55,y-.4],[x+.55,y+.4],[x-.55,y+.4]],isAI?'#8f7766':'#c4ae82');
-      path([[x-.65,y-.4],[x,y-.9],[x+.65,y-.4]],isAI?'#5c2820':'#8c5838','#452b1b',1.2);
-    });
-    if(!isAI)label(x,y-.75,'منزل');return;
-  }
-  if(b.type==='farm'){
-    drawSpriteOr('farm',x,y,52,36,()=>{
-      path([[x-1,y-.6],[x+1,y-.6],[x+1,y+.6],[x-1,y+.6]],'#748739');
-    });
-    if(!isAI)label(x,y-.75,'مزرعة');return;
-  }
-  if(b.type==='barracks'){
-    drawSpriteOr('barracks',x,y,48,42,()=>{
-      path([[x-.75,y-.45],[x+.75,y-.45],[x+.75,y+.45],[x-.75,y+.45]],isAI?'#634a42':'#927958');
-      path([[x-.85,y-.45],[x,y-1.05],[x+.85,y-.45]],isAI?'#421d18':'#603923','#3b281b',1.5);
-    });
-    if(!isAI)label(x,y-.85,'الثكنة');return;
-  }
-  if(b.type==='market'){
-    drawSpriteOr('market',x,y,48,40,()=>{
-      path([[x-.7,y-.45],[x+.7,y-.45],[x+.7,y+.45],[x-.7,y+.45]],'#a58a5c');
-      let p=iso(x,y);
-      c.fillStyle='#9c3d25';c.fillRect(p.x-17*zoom,p.y-24*zoom,34*zoom,7*zoom);
-    });
-    if(!isAI)label(x,y-.7,'السوق');
-  }
-}
+document.getElementById('buySoldier').onclick=()=>{
+  if(state.gold<25){setLog('⚠️ تحتاج 25 ذهب لتجنيد جندي مشاة.');return}
+  state.gold-=25;state.soldiers++;state.score+=10;
+  saveState();renderAll();setLog('🗡️ انضم جندي مشاة جديد إلى صفوفك.');
+};
 
-function soldier(u,isEnemy=false){
-  let p=iso(u.x,u.y);
-  ellipse(u.x,u.y+.16,.24,.12,'rgba(40,26,12,.42)');
-  if(!isEnemy && u.selected){
-    c.strokeStyle='#ffe47a';c.lineWidth=2.2;
-    c.beginPath();c.ellipse(p.x,p.y+3*zoom,14*zoom,6.5*zoom,0,0,Math.PI*2);c.stroke();
+document.getElementById('buyArcher').onclick=()=>{
+  if(state.gold<35){setLog('⚠️ تحتاج 35 ذهب لتجنيد رامي سهام.');return}
+  state.gold-=35;state.archers++;state.score+=14;
+  saveState();renderAll();setLog('🏹 انضم رامي سهام جديد لحماية الأسوار.');
+};
+
+document.getElementById('buyKnight').onclick=()=>{
+  if(state.gold<60){setLog('⚠️ تحتاج 60 ذهب لتجنيد فارس مدرّع.');return}
+  state.gold-=60;state.knights++;state.score+=25;
+  saveState();renderAll();setLog('🐎 انضم فارس مدرّع قوي إلى جيشك!');
+};
+
+document.getElementById('inviteBtn').onclick=()=>{
+  state.gold+=40;state.wood+=25;state.allyKnights++;state.score+=30;
+  const link=`${location.origin}${location.pathname}?invite=saladin`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(link).catch(()=>{});
   }
-  if(u.kind==='knight' && !isEnemy){
-    // فارس على جواد
-    if(sprites['knight']){c.drawImage(sprites['knight'],p.x-16*zoom,p.y-26*zoom,32*zoom,32*zoom);return}
-    c.fillStyle='#5c3a21';c.fillRect(p.x-10*zoom,p.y-7*zoom,20*zoom,9*zoom); // الجواد
-    c.fillStyle='#d97706';c.fillRect(p.x-5*zoom,p.y-17*zoom,10*zoom,12*zoom); // الدرع الذهبي
-    c.fillStyle='#fef3c7';c.beginPath();c.arc(p.x,p.y-21*zoom,4.5*zoom,0,Math.PI*2);c.fill();
-    c.strokeStyle='#cbd5e1';c.lineWidth=2*zoom;
-    c.beginPath();c.moveTo(p.x+6*zoom,p.y-13*zoom);c.lineTo(p.x+16*zoom,p.y-22*zoom);c.stroke(); // الرمح
+  if(navigator.share){
+    navigator.share({title:'دعوة لحرب حصار الصحراء',text:'تعال انضم لتحالف صلاح الدين واقتحم قصر العدو!',url:link}).catch(()=>{});
+  }
+  saveState();renderAll();
+  setLog('🤝 تم تجهيز رابط الدعوة وإضافة +40 ذهب و+25 خشب وفارس حليف!');
+};
+
+document.getElementById('allySupportBtn').onclick=()=>{
+  if(state.gold<30){setLog('⚠️ تحتاج 30 ذهب لطلب نجدة إضافية من الحليف.');return}
+  state.gold-=30;
+  state.allyKnights+=2;
+  state.allyHp=Math.min(100,state.allyHp+15);
+  state.aiHp=Math.max(0,state.aiHp-10);
+  saveState();renderAll();
+  setLog('🛡️ الحليف أرسل فارسين إضافيين وهاجم أطراف قصر العدو (-10% صحة العدو).');
+};
+
+document.getElementById('attackBtn').onclick=()=>{
+  const power=getArmyPower();
+  if(power<=0){setLog('⚠️ جنّد جنوداً أو فرساناً أولاً قبل الهجوم.');return}
+  const aiDef=8 + state.aiLevel*5;
+  const dmg=Math.max(8,Math.round((power - aiDef*0.45)*0.9));
+  state.aiHp=Math.max(0,state.aiHp-dmg);
+  state.score+=dmg*2;
+  document.getElementById('leaderName').textContent='هجوم التحالف مستمر';
+  document.getElementById('leaderDesc').textContent=`قوة جيشك (${power}) تضرب قصر العدو وتخفض صحته بمقدار ${dmg}%.`;
+
+  if(state.aiHp<=0){
+    state.gold+=150;state.wood+=60;state.stone+=50;state.score+=200;
+    state.aiLevel++;state.aiHp=100;
+    saveState();renderAll();
+    setLog(`🏆 نصر عظيم! دمرت قصر العدو وربحت 150 ذهب، وظهر قصر أعداء أقوى (المستوى ${state.aiLevel})!`);
     return;
   }
-  const sprKey=isEnemy?'enemy':(u.kind==='archer'?'archer':'soldier');
-  if(sprites[sprKey]){
-    c.drawImage(sprites[sprKey],p.x-12*zoom,p.y-22*zoom,24*zoom,26*zoom);
-    return;
-  }
-  c.fillStyle=isEnemy?'#22222b':(u.kind==='archer'?'#4e6e44':'#843c2a');
-  c.fillRect(p.x-5*zoom,p.y-9*zoom,10*zoom,13*zoom);
-  c.fillStyle='#c6a66f';c.beginPath();c.arc(p.x,p.y-13*zoom,5*zoom,0,Math.PI*2);c.fill();
-  c.fillStyle=isEnemy?'#dc2626':'#e5e5d8';c.fillRect(p.x-6*zoom,p.y-18*zoom,12*zoom,4*zoom);
-  c.strokeStyle='#4c3320';c.lineWidth=2*zoom;
-  c.beginPath();c.moveTo(p.x+5*zoom,p.y-8*zoom);c.lineTo(p.x+10*zoom,p.y+4*zoom);c.stroke();
-}
-
-function drawArrowsAndFx(){
-  for(const a of arrows){
-    let p1=iso(a.x,a.y),p2=iso(a.tx,a.ty);
-    let x=p1.x+(p2.x-p1.x)*a.t;
-    let y=p1.y+(p2.y-p1.y)*a.t-Math.sin(a.t*Math.PI)*48*zoom;
-    c.strokeStyle=a.fromAI?'rgba(255,140,140,.9)':'rgba(255,245,210,.9)';
-    c.lineWidth=1.8*zoom;
-    c.beginPath();c.moveTo(x,y);c.lineTo(x-5*zoom,y+3*zoom);c.stroke();
-  }
-  for(const f of fx){
-    let p=iso(f.x,f.y);
-    c.fillStyle=f.fire?`rgba(255,120,20,${f.life})`:`rgba(180,180,170,${f.life*0.7})`;
-    c.beginPath();c.arc(p.x,p.y-f.rise*zoom,f.r*zoom,0,Math.PI*2);c.fill();
-  }
-}
-
-function aiExpand(){
-  const spots=[
-    {type:'wall',x:AI_KEEP_X-3,y:AI_KEEP_Y-1},
-    {type:'wall',x:AI_KEEP_X-3,y:AI_KEEP_Y},
-    {type:'wall',x:AI_KEEP_X-3,y:AI_KEEP_Y+1},
-    {type:'tower',x:AI_KEEP_X-3,y:AI_KEEP_Y-2},
-    {type:'tower',x:AI_KEEP_X-3,y:AI_KEEP_Y+2},
-    {type:'house',x:AI_KEEP_X+2,y:AI_KEEP_Y-2},
-    {type:'barracks',x:AI_KEEP_X+1,y:AI_KEEP_Y+2}
-  ];
-  const next=spots[aiBuildings.length];
-  if(next)aiBuildings.push(next);
-}
-
-function spawnWave(){
-  if(gameOver)return;
-  const count=3+Math.min(day,5);
-  for(let i=0;i<count;i++){
-    enemies.push({x:AI_KEEP_X-2+rnd(-1,1),y:AI_KEEP_Y+rnd(-2,2),hp:2});
-  }
-  drawPortrait();
-  msg(`⚠️ الكمبيوتر أرسل غارة (${count} مقاتل) من قصره نحوك!`);
-}
-
-function draw(){
-  if(!sw)return;
-  c.clearRect(0,0,sw,sh);
-  c.fillStyle='#b8975d';c.fillRect(0,0,sw,sh);
-
-  let corners=[uniso(0,0),uniso(sw,0),uniso(sw,sh),uniso(0,sh)];
-  let minX=clamp(Math.floor(Math.min(...corners.map(p=>p.x)))-3,0,W-1);
-  let maxX=clamp(Math.ceil(Math.max(...corners.map(p=>p.x)))+3,0,W);
-  let minY=clamp(Math.floor(Math.min(...corners.map(p=>p.y)))-3,0,H-1);
-  let maxY=clamp(Math.ceil(Math.max(...corners.map(p=>p.y)))+3,0,H);
-  for(let y=minY;y<maxY;y++)for(let x=minX;x<maxX;x++)tile(x,y);
-
-  drawBridge();
-  drawHoverIndicator();
-
-  const things=[
-    ...trees.map(o=>({z:o.x+o.y,fn:()=>tree(o)})),
-    ...buildings.map(o=>({z:o.x+o.y,fn:()=>building(o,false)})),
-    ...aiBuildings.map(o=>({z:o.x+o.y,fn:()=>building(o,true)})),
-    ...units.map(o=>({z:o.x+o.y,fn:()=>soldier(o,false)})),
-    ...enemies.map(o=>({z:o.x+o.y,fn:()=>soldier(o,true)}))
-  ].sort((a,b)=>a.z-b.z);
-
-  keep(KEEP_X,KEEP_Y,false);
-  keep(AI_KEEP_X,AI_KEEP_Y,true);
-  things.forEach(o=>o.fn());
-
-  drawArrowsAndFx();
-  drawMini();hud();
-}
-
-function drawMini(){
-  mini.clearRect(0,0,96,68);
-  mini.fillStyle='#b89a65';mini.fillRect(0,0,96,68);
-  mini.fillStyle='#266f70';mini.beginPath();mini.arc(KEEP_X/W*96,KEEP_Y/H*68,8,0,Math.PI*2);mini.fill();
-  mini.fillStyle='#10b981';mini.fillRect(KEEP_X/W*96-3,KEEP_Y/H*68-3,6,6);
-  mini.fillStyle='#dc2626';mini.fillRect(AI_KEEP_X/W*96-3,AI_KEEP_Y/H*68-3,6,6);
-  mini.fillStyle='#fff4cc';
-  for(const u of units)mini.fillRect(u.x/W*96,u.y/H*68,2,2);
-  mini.fillStyle='#ef4444';
-  for(const e of enemies)mini.fillRect(e.x/W*96,e.y/H*68,2,2);
-}
-
-function hud(){
-  for(const [id,v] of Object.entries({wood,stone,food,gold}))document.getElementById(id).textContent=v;
-  document.getElementById('myHpBar').style.width=`${clamp(myKeepHp,0,100)}%`;
-  document.getElementById('aiHpBar').style.width=`${clamp(aiKeepHp,0,100)}%`;
-  document.getElementById('day').textContent=`اليوم ${day} | جيشك: ${units.length}${enemies.length?` | أعداء: ${enemies.length}`:''}`;
-  document.getElementById('viewModeBtn').textContent=isoView?'منظر: مائل 3D':'منظر: مسطح 2D';
-}
-
-function msg(t){document.getElementById('message').textContent=t}
-
-function place(x,y){
-  x=Math.round(x);y=Math.round(y);
-  if(x<1||y<1||x>=W-1||y>=H-1){msg('اختر مكانًا داخل حدود الخريطة.');return}
-  let cost=costs[mode];if(!cost)return;
-  if(wood<cost[0]||stone<cost[1]){msg(`موارد غير كافية (${costLabels[mode]}).`);return}
-  wood-=cost[0];stone-=cost[1];
-  buildings.push({type:mode,x,y});
-  saveGame();msg('تم البناء بنجاح.');draw();
-}
-
-function selectAt(x,y){
-  selected=null;
-  for(const u of units){
-    u.selected=Math.hypot(u.x-x,u.y-y)<.9;
-    if(u.selected)selected=u;
-  }
-  msg(selected?'تم تحديد الوحدة. اضغط على الأرض لإصدار أمر الحركة.':'اختر وحدة أو مبنى من القائمة.');
-  draw();
-}
-
-document.getElementById('commanderCard').onclick=()=>document.getElementById('commanderCard').classList.toggle('collapsed');
-document.getElementById('viewModeBtn').onclick=()=>{
-  isoView=!isoView;centerOnKeep();saveGame();
-  msg(isoView?'تم تفعيل المنظر المائل (3D).':'تم تفعيل المنظر المسطح (2D خفيف).');draw();
-};
-document.getElementById('centerBtn').onclick=()=>{centerOnKeep();saveGame();draw()};
-document.getElementById('saveBtn').onclick=()=>saveGame(true);
-document.getElementById('waveBtn').onclick=spawnWave;
-document.getElementById('attackAllBtn').onclick=()=>{
-  if(gameOver)return;
-  for(const u of units){u.tx=AI_KEEP_X+rnd(-1,1);u.ty=AI_KEEP_Y+rnd(-1,1)}
-  msg('⚔️ كل جيشك والفرسان ينطلقون لاقتحام قصر العدو!');
-  draw();
+  saveState();renderAll();
+  setLog(`⚔️ شنّ جيشك وفرسانك هجوماً قوياً وألحقوا ${dmg}% ضرر بقصر العدو (صحة العدو المتبقية: ${state.aiHp}%).`);
 };
 
-canvas.addEventListener('pointerdown',e=>{
-  canvas.setPointerCapture(e.pointerId);
-  last={x:e.clientX,y:e.clientY};
-  drag={x:e.clientX,y:e.clientY,moved:false};
-});
-canvas.addEventListener('pointermove',e=>{
-  hoverTile=uniso(e.clientX,e.clientY);
-  if(!drag){draw();return}
-  let dx=e.clientX-last.x,dy=e.clientY-last.y;
-  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>7)drag.moved=true;
-  if(drag.moved){camX-=dx;camY-=dy}
-  draw();last={x:e.clientX,y:e.clientY};
-});
-canvas.addEventListener('pointerup',e=>{
-  if(!drag)return;
-  let moved=drag.moved;drag=null;
-  if(moved){saveGame();return}
-  let q=uniso(e.clientX,e.clientY);
-  if(mode==='select'){
-    if(selected){
-      selected.tx=clamp(q.x,1,W-2);selected.ty=clamp(q.y,1,H-2);
-      selected.selected=false;selected=null;saveGame();
-      msg('الوحدة تتحرك إلى الموقع المحدد.');
-    }else selectAt(q.x,q.y);
-  }else place(q.x,q.y);
-  draw();
-});
-
-document.querySelectorAll('[data-mode]').forEach(btn=>btn.onclick=()=>{
-  mode=btn.dataset.mode;selected=null;units.forEach(u=>u.selected=false);
-  document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b===btn));
-  msg(mode==='select'?'حدد وحدة أو اسحب الخريطة.':`وضع البناء (${costLabels[mode]}) — اضغط على الخريطة.`);
-  draw();
-});
-
-document.getElementById('recruit').onclick=()=>{
-  if(gold<25){msg('لا يوجد ذهب كافٍ (25 ذهب).');return}
-  gold-=25;
-  units.push({x:KEEP_X+1+rnd(-1,1),y:KEEP_Y+1+rnd(-1,1),kind:Math.random()>.5?'archer':'soldier',hp:2});
-  saveGame();msg('انضم جندي جديد إلى جيشك.');draw();
+document.getElementById('raidBtn').onclick=()=>{
+  const raidDmg=Math.max(4,state.aiLevel*7 - Math.round(getDefensePower()*0.25));
+  state.myHp=Math.max(10,state.myHp-raidDmg);
+  const loot=20 + state.aiLevel*6;
+  state.gold+=loot;state.score+=25;
+  saveState();renderAll();
+  setLog(`🔥 تصدّيت لغارة من قصر العدو (تأثرت قلعتك بـ ${raidDmg}% فقط) وغنمت ${loot} ذهب!`);
 };
 
-document.getElementById('recruitKnight').onclick=()=>{
-  if(gold<55){msg('لا يوجد ذهب كافٍ لتجنيد فارس (55 ذهب).');return}
-  gold-=55;
-  units.push({x:KEEP_X+1.5+rnd(-1,1),y:KEEP_Y+1+rnd(-1,1),kind:'knight',hp:4});
-  saveGame();msg('🐎 انضم فارس مدرّع قوي إلى جيشك!');draw();
-};
+document.getElementById('nextDayBtn').onclick=()=>{
+  state.day++;
+  const totalUnits=state.soldiers+state.archers+state.knights;
+  const foodNeed=Math.max(4,Math.floor(totalUnits*1.5));
+  state.food=Math.max(0,state.food-foodNeed);
 
-document.getElementById('endday').onclick=()=>{
-  if(gameOver)return;
-  day++;
-  food=Math.max(0,food-units.length);
-  gold+=16;wood+=8;stone+=6;
-  for(const b of buildings){
-    if(b.type==='farm')food+=16;
-    if(b.type==='market')gold+=14;
-    if(b.type==='house')gold+=4;
+  const farmGain=(state.buildings.farm||0)*18;
+  const marketGain=(state.buildings.market||0)*18;
+  const houseGain=(state.buildings.house||0)*6;
+
+  state.food+=farmGain;
+  state.gold+=20+marketGain+houseGain;
+  state.wood+=12;
+  state.stone+=10;
+
+  if(state.day%2===0){
+    state.aiLevel++;
+    const aiAttack=Math.max(5,state.aiLevel*6 - Math.round(getDefensePower()*0.3));
+    state.myHp=Math.max(15,state.myHp-aiAttack);
+    document.getElementById('leaderName').textContent='قائد الغارة المعادية';
+    document.getElementById('leaderDesc').textContent=`العدو رفع مستوى قصره إلى ${state.aiLevel} وشن غارة ألحقت ${aiAttack}% ضرر بقلعتك.`;
+    setLog(`🌅 اليوم ${state.day}: تم جمع الموارد، والعدو تطوّر للمستوى ${state.aiLevel} وهاجم قلعتك (-${aiAttack}% صحة).`);
+  }else{
+    document.getElementById('leaderName').textContent='السلطان صلاح الدين';
+    document.getElementById('leaderDesc').textContent='الموارد وصلت للقلعة. استعد لتجنيد الفرسان أو اقتحام قصر العدو.';
+    setLog(`🌅 اليوم ${state.day}: تم جمع +${farmGain} طعام و+${20+marketGain+houseGain} ذهب وموارد البناء.`);
   }
-  aiExpand();
-  if(day%2===0)spawnWave();
-  saveGame();msg('بدأ يوم جديد: زاد إنتاجك، والعدو وسّع قصره!');draw();
+  saveState();
+  renderAll();
 };
 
-let tick=0;
-function animate(){
-  tick++;
-  let dirty=false;
-  if(!gameOver){
-    // حركة جنودك والفرسان
-    for(const u of units){
-      const spd=u.kind==='knight'?0.085:0.05;
-      if(u.tx!==undefined){
-        dirty=true;
-        let dx=u.tx-u.x,dy=u.ty-u.y,dist=Math.hypot(dx,dy);
-        if(dist>.08){u.x+=dx/dist*spd;u.y+=dy/dist*spd}
-        else{delete u.tx;delete u.ty;saveGame()}
-      }
-      // مهاجمة قصر العدو عند الوصول له
-      if(Math.hypot(u.x-AI_KEEP_X,u.y-AI_KEEP_Y)<2.8 && tick%35===0){
-        dirty=true;
-        aiKeepHp-=u.kind==='knight'?6:3;
-        fx.push({x:AI_KEEP_X+rnd(-1,1),y:AI_KEEP_Y+rnd(-1,1),rise:4,r:10,life:1,fire:true});
-        if(aiKeepHp<=0){
-          aiKeepHp=0;gameOver=true;gold+=150;
-          msg('🏆 انتصار ساحق! دمرت قصر العدو وربحت 150 ذهب.');
-        }
-      }
-    }
-
-    // حركة الأعداء وهجومهم على قلعتك
-    for(let i=enemies.length-1;i>=0;i--){
-      dirty=true;
-      let e=enemies[i],dx=KEEP_X-e.x,dy=KEEP_Y-e.y,dist=Math.hypot(dx,dy);
-      if(dist>2.2){e.x+=dx/dist*.028;e.y+=dy/dist*.028}
-      else if(tick%40===0){
-        myKeepHp-=2;
-        fx.push({x:KEEP_X+rnd(-1,1),y:KEEP_Y+rnd(-1,1),rise:3,r:9,life:1,fire:true});
-        if(myKeepHp<=0){myKeepHp=0;gameOver=true;msg('💀 سقطت قلعتك! أعد تحميل الصفحة للمحاولة من جديد.')}
-      }
-      // رد قلعتك بالسهام
-      if(tick%45===0 && dist<14){
-        arrows.push({x:KEEP_X,y:KEEP_Y,tx:e.x,ty:e.y,t:0,fromAI:false});
-        e.hp--;
-        if(e.hp<=0){
-          fx.push({x:e.x,y:e.y,rise:1,r:10,life:1,fire:true});
-          fx.push({x:e.x,y:e.y,rise:6,r:12,life:1,fire:false});
-          enemies.splice(i,1);gold+=10;
-          if(!enemies.length){drawPortrait();msg('🎉 تم صد الغارة! ربحت ذهباً من الغنائم.')}
-        }
-      }
-    }
-  }
-  for(let i=arrows.length-1;i>=0;i--){dirty=true;arrows[i].t+=0.08;if(arrows[i].t>=1)arrows.splice(i,1)}
-  for(let i=fx.length-1;i>=0;i--){dirty=true;fx[i].rise+=0.25;fx[i].life-=0.03;if(fx[i].life<=0)fx.splice(i,1)}
-  if(dirty)draw();
-  requestAnimationFrame(animate);
-}
-
-for(let i=0;i<110;i++){
-  let x=rnd(1,W-1),y=rnd(1,H-1);
-  if(Math.hypot(x-KEEP_X,y-KEEP_Y)>6.6 && Math.hypot(x-AI_KEEP_X,y-AI_KEEP_Y)>6.2)trees.push({x,y});
-}
-
-if(!loadGame()){
-  aiBuildings.push(
-    {type:'wall',x:AI_KEEP_X-3,y:AI_KEEP_Y},
-    {type:'tower',x:AI_KEEP_X-3,y:AI_KEEP_Y-2}
-  );
-  units.push(
-    {x:KEEP_X+1.5,y:KEEP_Y+1,kind:'soldier',hp:2},
-    {x:KEEP_X+2.8,y:KEEP_Y+0.5,kind:'archer',hp:2},
-    {x:KEEP_X+2,y:KEEP_Y+2,kind:'soldier',hp:2},
-    {x:KEEP_X+3.5,y:KEEP_Y-0.2,kind:'archer',hp:2},
-    {x:KEEP_X+1,y:KEEP_Y+2.2,kind:'knight',hp:4}
-  );
-  saveGame();
-}
-
-addEventListener('resize',resize);
-drawPortrait();
-resize();
-animate();
+loadState();
+renderAll();
+saveState();
 })();
 </script>
 </body>
