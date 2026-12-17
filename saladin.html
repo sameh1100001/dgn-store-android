@@ -38,7 +38,7 @@ html,body{
 
 .right-col{display:flex;flex-direction:column;align-items:flex-end;gap:4px;pointer-events:auto}
 .status{font-size:10px;font-weight:bold;color:#ffebb8}
-.btns{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:320px}
+.btns{display:flex;gap:3px;flex-wrap:wrap;justify-content:flex-end;max-width:330px}
 .mbtn{
   font-family:inherit;font-weight:bold;cursor:pointer;
   border-radius:7px;border:1px solid #d4a65e;padding:3.5px 6px;font-size:9.5px;
@@ -53,7 +53,7 @@ html,body{
 .mbtn.inv{background:linear-gradient(180deg,#b45309,#78350f);border-color:#fde68a;color:#fff}
 
 .leader-badge{
-  position:fixed;z-index:10;top:152px;left:5px;width:78px;
+  position:fixed;z-index:10;top:156px;left:5px;width:78px;
   background:linear-gradient(180deg,rgba(52,36,21,.94),rgba(20,13,8,.97));
   border:1.5px solid #c29758;border-radius:10px;padding:5px;
   text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.5);cursor:pointer
@@ -69,7 +69,7 @@ html,body{
 .leader-badge.mini .ava,.leader-badge.mini .lsub{display:none}
 
 #msgBox{
-  position:fixed;z-index:10;bottom:84px;left:50%;transform:translateX(-50%);
+  position:fixed;z-index:10;bottom:86px;left:50%;transform:translateX(-50%);
   background:linear-gradient(180deg,rgba(48,34,20,.95),rgba(20,13,8,.98));
   border:1.5px solid #c69a58;border-radius:8px;padding:4px 11px;
   font-size:10px;color:#fff1c9;text-align:center;max-width:92%;
@@ -102,10 +102,10 @@ html,body{
   <div class="panel">
     <div class="title">⚔️ حصار الصحراء 3D — قلعة صلاح الدين</div>
     <div class="res">
-      <span>🪵 <b id="wood">180</b></span>
-      <span>🪨 <b id="stone">150</b></span>
-      <span>🍞 <b id="food">120</b></span>
-      <span>🪙 <b id="gold">320</b></span>
+      <span>🪵 <b id="wood">220</b></span>
+      <span>🪨 <b id="stone">180</b></span>
+      <span>🍞 <b id="food">150</b></span>
+      <span>🪙 <b id="gold">360</b></span>
     </div>
     <div class="hp-row">
       <div class="hp-box"><span>قلعتك</span><div class="hp-track"><div class="hp-fill hp-me" id="myHp" style="width:100%"></div></div></div>
@@ -115,15 +115,15 @@ html,body{
   </div>
 
   <div class="right-col">
-    <div class="panel status" id="statusTxt">اليوم 1 • جيشك: 6/12 • أعداء: 0</div>
+    <div class="panel status" id="statusTxt">اليوم 1 • جيشك: 7/14 • أعداء: 0</div>
     <div class="btns">
       <button type="button" class="mbtn inv" id="inviteBtn">🤝 دعوة صديق</button>
       <button type="button" class="mbtn ally" id="allyBtn">🛡️ نجدة الحليف</button>
       <button type="button" class="mbtn atk" id="atkBtn">⚔️ هجوم الكل</button>
-      <button type="button" class="mbtn raid" id="raidBtn">🔥 غارة</button>
+      <button type="button" class="mbtn raid" id="raidBtn">🔥 غارة العدو</button>
       <button type="button" class="mbtn" id="camBtn">كاميرا: حصار مائل</button>
-      <button type="button" class="mbtn" id="zoomInBtn">🔍+</button>
-      <button type="button" class="mbtn" id="zoomOutBtn">🔍-</button>
+      <button type="button" class="mbtn" id="zoomInBtn">🔍 تكبير +</button>
+      <button type="button" class="mbtn" id="zoomOutBtn">🔍 تصغير -</button>
       <button type="button" class="mbtn" id="centerBtn">🎯 توسيط</button>
       <button type="button" class="mbtn" id="saveBtn">💾 حفظ</button>
       <button type="button" class="mbtn" id="restartBtn">🔄 جولة جديدة</button>
@@ -138,7 +138,7 @@ html,body{
   <div class="lsub" id="leaderSub">قائد التحالف</div>
 </div>
 
-<div id="msgBox">اسحب لتحريك الكاميرا، واضغط على الأرض للبناء أو توجيه جنودك وفرسانك نحو قصر العدو!</div>
+<div id="msgBox">اسحب لتحريك الكاميرا، واستخدم الزوم للتقريب أو الإبعاد، واضغط على الأرض للبناء أو توجيه قواتك!</div>
 
 <div class="dock">
   <button type="button" class="cbtn active" data-mode="select">تحديد/أمر</button>
@@ -148,7 +148,8 @@ html,body{
   <button type="button" class="cbtn" data-mode="farm">مزرعة</button>
   <button type="button" class="cbtn" data-mode="market">سوق</button>
   <button type="button" class="cbtn" data-mode="barracks">ثكنة</button>
-  <button type="button" class="cbtn" id="recUnit">جندي (25🪙)</button>
+  <button type="button" class="cbtn" id="recBuilder">🔨 عامل (20🪙)</button>
+  <button type="button" class="cbtn" id="recUnit">⚔️ جندي/رامٍ (25🪙)</button>
   <button type="button" class="cbtn knight" id="recKnight">🐎 فارس (55🪙)</button>
   <button type="button" class="cbtn knight" id="gatherCav">🐎 تجميع الخيل</button>
   <button type="button" class="cbtn form" id="formInf">🛡️ تشكيل الجيش</button>
@@ -157,19 +158,19 @@ html,body{
 
 <script>
 (()=>{
-const SAVE_KEY='DGN_DESERT_3D_V5';
+const SAVE_KEY='DGN_DESERT_3D_V6';
 const canvas=document.getElementById('scene3d');
 const msg=t=>{document.getElementById('msgBox').textContent=t};
 
-let day=1,wood=180,stone=150,food=120,gold=320;
+let day=1,wood=220,stone=180,food=150,gold=360;
 let myHp=100,allyHp=100,aiHp=100,ended=false,topView=false;
 let mode='select',selectedUnit=null,tick=0;
 
-const MY_POS={x:-14,z:2};
-const ALLY_POS={x:-13,z:11};
-const AI_POS={x:14,z:-2};
-const CAVALRY_GATHER={x:-6.5,z:4.5};
-const INFANTRY_LINE={x:-5.5,z:-2.5};
+const MY_POS={x:-17,z:2};
+const ALLY_POS={x:-16,z:13};
+const AI_POS={x:17,z:-2};
+const CAVALRY_GATHER={x:-8.5,z:5.5};
+const INFANTRY_LINE={x:-7.5,z:-2.5};
 
 const costs={
   wall:[2,4],tower:[0,35],house:[20,0],
@@ -186,14 +187,14 @@ function makeSandTexture(){
   const ctx=c.getContext('2d');
   ctx.fillStyle='#c8a86e';
   ctx.fillRect(0,0,512,512);
-  for(let i=0;i<8500;i++){
+  for(let i=0;i<9000;i++){
     const x=Math.random()*512,y=Math.random()*512,r=0.7+Math.random()*2.5;
     ctx.fillStyle=Math.random()>0.5?'rgba(240,216,166,0.22)':'rgba(122,90,48,0.22)';
     ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill();
   }
   const tex=new THREE.CanvasTexture(c);
   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-  tex.repeat.set(15,15);
+  tex.repeat.set(18,18);
   return tex;
 }
 
@@ -229,11 +230,11 @@ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color('#c7a76d');
-scene.fog=new THREE.FogExp2('#c7a76d',0.01);
+scene.fog=new THREE.FogExp2('#c7a76d',0.0085);
 
-const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,220);
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,260);
 let camTarget=new THREE.Vector3(0,0,1);
-let camAngle=0.82,camDist=39,camPitch=0.58;
+let camAngle=0.82,camDist=44,camPitch=0.58;
 
 function updateCamera(){
   if(topView){
@@ -253,46 +254,48 @@ updateCamera();
 const hemi=new THREE.HemisphereLight('#fff3d6','#6b4c2a',0.95);
 scene.add(hemi);
 const sun=new THREE.DirectionalLight('#fff0c4',1.45);
-sun.position.set(24,32,20);
+sun.position.set(26,34,22);
 sun.castShadow=true;
 sun.shadow.mapSize.set(1024,1024);
-sun.shadow.camera.near=2;sun.shadow.camera.far=95;
-const d=34;
+sun.shadow.camera.near=2;sun.shadow.camera.far=110;
+const d=40;
 sun.shadow.camera.left=-d;sun.shadow.camera.right=d;sun.shadow.camera.top=d;sun.shadow.camera.bottom=-d;
 scene.add(sun);
 
 const ground=new THREE.Mesh(
-  new THREE.PlaneGeometry(100,100,1,1),
+  new THREE.PlaneGeometry(120,120,1,1),
   new THREE.MeshStandardMaterial({map:makeSandTexture(),roughness:0.9,metalness:0.03})
 );
 ground.rotation.x=-Math.PI/2;
 ground.receiveShadow=true;
 scene.add(ground);
 
+// خندق ومجرى مائي مع جسر
 const waterMat=new THREE.MeshStandardMaterial({color:'#197a7d',roughness:0.22,metalness:0.25});
-const moat=new THREE.Mesh(new THREE.RingGeometry(5.7,7.2,36),waterMat);
+const moat=new THREE.Mesh(new THREE.RingGeometry(6.0,7.5,36),waterMat);
 moat.rotation.x=-Math.PI/2;
 moat.position.set(MY_POS.x,0.03,MY_POS.z);
 scene.add(moat);
 
-const stream=new THREE.Mesh(new THREE.PlaneGeometry(3.6,82),waterMat);
+const stream=new THREE.Mesh(new THREE.PlaneGeometry(3.8,96),waterMat);
 stream.rotation.x=-Math.PI/2;
-stream.rotation.z=-0.22;
-stream.position.set(3.5,0.025,0);
+stream.rotation.z=-0.2;
+stream.position.set(4.2,0.025,0);
 stream.receiveShadow=true;
 scene.add(stream);
 
 const bridge=new THREE.Mesh(
-  new THREE.BoxGeometry(5.6,0.24,3.4),
+  new THREE.BoxGeometry(5.8,0.24,3.6),
   new THREE.MeshStandardMaterial({color:'#6e4726',roughness:0.85})
 );
-bridge.position.set(3.5,0.12,1.5);
-bridge.rotation.y=-0.22;
+bridge.position.set(4.2,0.12,1.2);
+bridge.rotation.y=-0.2;
 bridge.castShadow=true;bridge.receiveShadow=true;
 scene.add(bridge);
 
+// منطقة تجمع الخيول
 const corralRing=new THREE.Mesh(
-  new THREE.RingGeometry(2.1,2.45,28),
+  new THREE.RingGeometry(2.3,2.65,28),
   new THREE.MeshBasicMaterial({color:'#d97706',side:THREE.DoubleSide,transparent:true,opacity:0.65})
 );
 corralRing.rotation.x=-Math.PI/2;
@@ -317,13 +320,14 @@ let aiBuildData=[];
 let unitData=[];
 let allyData=[];
 let enemyData=[];
+let animals=[];
 let projectiles=[];
 let effects=[];
 let aiCastle=null;
 
 function getMaxPop(){
   const houses=buildData.filter(b=>b.type==='house').length;
-  return 12+houses*4;
+  return 14+houses*4;
 }
 
 function getBarracksBonus(){
@@ -358,7 +362,7 @@ function createFortressMesh(x,z,stoneHex,domeColor,isEnemy){
   const domeMat=new THREE.MeshStandardMaterial({color:domeColor,roughness:0.32,metalness:0.55});
   const gateMat=new THREE.MeshStandardMaterial({color:'#3f2512',roughness:0.85});
 
-  const outerW=8.8,outerD=8.8,wallH=1.8;
+  const outerW=9.2,outerD=9.2,wallH=1.85;
   const nWall=new THREE.Mesh(new THREE.BoxGeometry(outerW,wallH,0.58),wallMat);
   nWall.position.set(0,wallH/2,-outerD/2);nWall.castShadow=true;nWall.receiveShadow=true;
 
@@ -379,39 +383,39 @@ function createFortressMesh(x,z,stoneHex,domeColor,isEnemy){
   gate.position.set(gateX,0.7,0);
   g.add(gate);
 
-  const keep=new THREE.Mesh(new THREE.BoxGeometry(3.9,2.6,3.9),wallMat);
-  keep.position.set(0,1.3,0);keep.castShadow=true;keep.receiveShadow=true;
+  const keep=new THREE.Mesh(new THREE.BoxGeometry(4.0,2.65,4.0),wallMat);
+  keep.position.set(0,1.33,0);keep.castShadow=true;keep.receiveShadow=true;
   g.add(keep);
 
-  const upper=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.25,2.6),wallMat);
-  upper.position.set(0,3.2,0);upper.castShadow=true;
+  const upper=new THREE.Mesh(new THREE.BoxGeometry(2.7,1.25,2.7),wallMat);
+  upper.position.set(0,3.25,0);upper.castShadow=true;
   g.add(upper);
 
-  const dome=new THREE.Mesh(new THREE.SphereGeometry(1.22,24,16,0,Math.PI*2,0,Math.PI/2),domeMat);
-  dome.position.set(0,3.8,0);dome.castShadow=true;
+  const dome=new THREE.Mesh(new THREE.SphereGeometry(1.25,24,16,0,Math.PI*2,0,Math.PI/2),domeMat);
+  dome.position.set(0,3.88,0);dome.castShadow=true;
   g.add(dome);
 
-  const subDome=new THREE.Mesh(new THREE.SphereGeometry(0.7,18,12,0,Math.PI*2,0,Math.PI/2),domeMat);
-  subDome.position.set(1.25,2.6,1.15);subDome.castShadow=true;
+  const subDome=new THREE.Mesh(new THREE.SphereGeometry(0.72,18,12,0,Math.PI*2,0,Math.PI/2),domeMat);
+  subDome.position.set(1.28,2.65,1.18);subDome.castShadow=true;
   g.add(subDome);
 
   const spire=new THREE.Mesh(new THREE.ConeGeometry(0.12,0.75,12),trimMat);
-  spire.position.set(0,5.3,0);
+  spire.position.set(0,5.38,0);
   g.add(spire);
 
   const corners=[[-outerW/2,-outerD/2],[outerW/2,-outerD/2],[-outerW/2,outerD/2],[outerW/2,outerD/2]];
   corners.forEach(([cx,cz])=>{
-    const tow=new THREE.Mesh(new THREE.CylinderGeometry(0.76,0.88,3.3,16),wallMat);
-    tow.position.set(cx,1.65,cz);tow.castShadow=true;
-    const cap=new THREE.Mesh(new THREE.ConeGeometry(0.96,0.85,16),domeMat);
-    cap.position.set(cx,3.7,cz);cap.castShadow=true;
+    const tow=new THREE.Mesh(new THREE.CylinderGeometry(0.78,0.9,3.35,16),wallMat);
+    tow.position.set(cx,1.68,cz);tow.castShadow=true;
+    const cap=new THREE.Mesh(new THREE.ConeGeometry(0.98,0.85,16),domeMat);
+    cap.position.set(cx,3.75,cz);cap.castShadow=true;
     g.add(tow,cap);
   });
 
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.8,8),trimMat);
-  pole.position.set(0,5.8,0);
+  pole.position.set(0,5.88,0);
   const flag=new THREE.Mesh(new THREE.BoxGeometry(0.98,0.46,0.06),domeMat);
-  flag.position.set(0.49,6.4,0);
+  flag.position.set(0.49,6.48,0);
   g.add(pole,flag);
 
   worldGroup.add(g);
@@ -436,11 +440,11 @@ function addBuildingMesh(type,x,z,side='me'){
     tTop.position.y=3.8;tTop.castShadow=true;
     m.add(tBase,tTop);
   }else if(type==='farm'){
-    const plot=new THREE.Mesh(new THREE.BoxGeometry(2.7,0.12,2.7),new THREE.MeshStandardMaterial({color:'#6d8734',roughness:0.9}));
+    const plot=new THREE.Mesh(new THREE.BoxGeometry(2.8,0.12,2.8),new THREE.MeshStandardMaterial({color:'#6d8734',roughness:0.9}));
     plot.position.y=0.06;plot.receiveShadow=true;
     m.add(plot);
-    for(let r=-0.85;r<=0.85;r+=0.85){
-      const crop=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.36,0.34),new THREE.MeshStandardMaterial({color:'#a3b848',roughness:0.8}));
+    for(let r=-0.9;r<=0.9;r+=0.9){
+      const crop=new THREE.Mesh(new THREE.BoxGeometry(2.3,0.36,0.34),new THREE.MeshStandardMaterial({color:'#a3b848',roughness:0.8}));
       crop.position.set(0,0.22,r);crop.castShadow=true;
       m.add(crop);
     }
@@ -462,7 +466,8 @@ function addUnitMesh(kind,side,x,z){
   const g=new THREE.Group();
   g.position.set(x,0,z);
 
-  const clothColor=side==='ai'?'#23232b':(side==='ally'?'#0284c7':(kind==='knight'?'#b45309':'#8c1d1d'));
+  const isBuilder=kind==='builder';
+  const clothColor=side==='ai'?'#23232b':(side==='ally'?'#0284c7':(isBuilder?'#d97706':(kind==='knight'?'#b45309':'#8c1d1d')));
   const armorColor=kind==='knight'?'#e2e8f0':'#cbd5e1';
   const clothMat=new THREE.MeshStandardMaterial({color:clothColor,roughness:0.7});
   const armorMat=new THREE.MeshStandardMaterial({color:armorColor,roughness:0.28,metalness:0.78});
@@ -533,6 +538,9 @@ function addUnitMesh(kind,side,x,z){
 
     const quiver=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.08,0.55,8),new THREE.MeshStandardMaterial({color:'#5c3a21',roughness:0.8}));
     quiver.position.set(0,yBase+0.48,-0.25);quiver.rotation.x=0.25;g.add(quiver);
+  }else if(isBuilder){
+    weapon=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.12,0.78),new THREE.MeshStandardMaterial({color:'#78350f',roughness:0.8}));
+    weapon.position.set(0.34,yBase+0.45,0.35);weapon.castShadow=true;g.add(weapon);
   }else{
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.38,0.38,0.09,16),armorMat);
     shield.rotation.x=Math.PI/2;shield.position.set(-0.35,yBase+0.42,0.24);shield.castShadow=true;g.add(shield);
@@ -548,6 +556,32 @@ function addUnitMesh(kind,side,x,z){
   g.userData.weapon=weapon;
   worldGroup.add(g);
   return g;
+}
+
+function spawnAnimal(type,x,z){
+  const g=new THREE.Group();
+  g.position.set(x,0,z);
+  const bodyCol=type==='camel'?'#b5844c':'#d6cbb8';
+  const mat=new THREE.MeshStandardMaterial({color:bodyCol,roughness:0.85});
+
+  const torso=new THREE.Mesh(new THREE.BoxGeometry(type==='camel'?0.75:0.55,0.55,type==='camel'?1.4:0.95),mat);
+  torso.position.y=0.68;torso.castShadow=true;g.add(torso);
+
+  if(type==='camel'){
+    const hump=new THREE.Mesh(new THREE.SphereGeometry(0.36,12,10),mat);
+    hump.position.set(0,1.02,0);hump.castShadow=true;g.add(hump);
+  }
+
+  const head=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.28,0.45),mat);
+  head.position.set(0,1.05,type==='camel'?0.75:0.55);head.castShadow=true;g.add(head);
+
+  [[-0.2,0.35],[0.2,0.35],[-0.2,-0.35],[0.2,-0.35]].forEach(([lx,lz])=>{
+    const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.07,0.52,7),mat);
+    leg.position.set(lx,0.26,lz);leg.castShadow=true;g.add(leg);
+  });
+
+  worldGroup.add(g);
+  animals.push({mesh:g,x,z,tx:x,tz:z,cd:Math.floor(Math.random()*90)});
 }
 
 function spawnArrow(fromX,fromZ,toX,toZ,color='#f8fafc'){
@@ -584,7 +618,7 @@ function spawnFireEffect(x,z){
 function spawnUnit(kind,side,x,z){
   const mesh=addUnitMesh(kind,side,x,z);
   const bonus=side==='me'?getBarracksBonus():1;
-  const baseHp=kind==='knight'?4:2;
+  const baseHp=kind==='knight'?4:(kind==='builder'?1.5:2);
   const obj={kind,side,x,z,hp:baseHp*bonus,mesh,target:null,cd:0,moving:false,atkAnim:0};
   if(side==='me')unitData.push(obj);
   else if(side==='ally')allyData.push(obj);
@@ -611,7 +645,7 @@ function gatherCavalry(){
 }
 
 function formInfantry(){
-  const troops=unitData.filter(u=>u.kind!=='knight');
+  const troops=unitData.filter(u=>u.kind!=='knight'&&u.kind!=='builder');
   if(!troops.length){
     msg('لا يوجد مشاة أو رماة لتشكيلهم حاليًا.');
     return;
@@ -629,25 +663,30 @@ function formInfantry(){
 
 function aiBuildStep(){
   const spots=[
-    {type:'wall',x:AI_POS.x-4.8,z:AI_POS.z-2.2},
-    {type:'wall',x:AI_POS.x-4.8,z:AI_POS.z+2.2},
-    {type:'tower',x:AI_POS.x-5.2,z:AI_POS.z-3.8},
-    {type:'tower',x:AI_POS.x-5.2,z:AI_POS.z+3.8},
-    {type:'barracks',x:AI_POS.x+3.5,z:AI_POS.z-3.2}
+    {type:'wall',x:AI_POS.x-5.4,z:AI_POS.z-2.4},
+    {type:'wall',x:AI_POS.x-5.4,z:AI_POS.z+2.4},
+    {type:'tower',x:AI_POS.x-5.8,z:AI_POS.z-4.2},
+    {type:'tower',x:AI_POS.x-5.8,z:AI_POS.z+4.2},
+    {type:'barracks',x:AI_POS.x+4.2,z:AI_POS.z-3.5},
+    {type:'house',x:AI_POS.x+4.2,z:AI_POS.z+3.5}
   ];
   const next=spots[aiBuildData.length];
   if(next){
     aiBuildData.push(next);
     addBuildingMesh(next.type,next.x,next.z,'ai');
+    document.getElementById('leaderAva').textContent='🏰';
+    document.getElementById('leaderName').textContent='قائد العدو';
+    document.getElementById('leaderSub').textContent=`بنى ${next.type} في حصنه`;
+    msg(`🏰 العدو يبني «${next.type}» لتعزيز حصنه!`);
   }
 }
 
 function spawnRaid(){
   if(ended)return;
-  const n=3+Math.min(day,5);
+  const n=3+Math.min(day,6);
   for(let i=0;i<n;i++){
     const kind=i===0&&day>=2?'knight':(i%2===1?'archer':'soldier');
-    spawnUnit(kind,'ai',AI_POS.x-4.2+(Math.random()-0.5)*2,AI_POS.z+(Math.random()-0.5)*3.5);
+    spawnUnit(kind,'ai',AI_POS.x-4.8+(Math.random()-0.5)*2,AI_POS.z+(Math.random()-0.5)*4);
   }
   document.getElementById('leaderAva').textContent='🥷';
   document.getElementById('leaderName').textContent='قائد الغارة';
@@ -672,7 +711,7 @@ function loadGame(){
     const raw=localStorage.getItem(SAVE_KEY);
     if(!raw)return false;
     const d=JSON.parse(raw);
-    day=d.day??1;wood=d.wood??180;stone=d.stone??150;food=d.food??120;gold=d.gold??320;
+    day=d.day??1;wood=d.wood??220;stone=d.stone??180;food=d.food??150;gold=d.gold??360;
     myHp=d.myHp??100;allyHp=d.allyHp??100;aiHp=d.aiHp??100;topView=!!d.topView;
     (d.builds||[]).forEach(b=>{buildData.push({type:b.type,x:b.x,z:b.z,cd:0});addBuildingMesh(b.type,b.x,b.z,'me')});
     (d.aiBuilds||[]).forEach(b=>{aiBuildData.push(b);addBuildingMesh(b.type,b.x,b.z,'ai')});
@@ -685,22 +724,22 @@ function resetWorld(){
   while(worldGroup.children.length>0){
     worldGroup.remove(worldGroup.children[0]);
   }
-  buildData=[];aiBuildData=[];unitData=[];allyData=[];enemyData=[];projectiles=[];effects=[];
+  buildData=[];aiBuildData=[];unitData=[];allyData=[];enemyData=[];animals=[];projectiles=[];effects=[];
   selectedUnit=null;selectRing.visible=false;ended=false;
-  day=1;wood=180;stone=150;food=120;gold=320;myHp=100;allyHp=100;aiHp=100;
+  day=1;wood=220;stone=180;food=150;gold=360;myHp=100;allyHp=100;aiHp=100;
 
-  for(let i=0;i<34;i++){
-    const px=(Math.random()-0.5)*60;
-    const pz=(Math.random()-0.5)*48;
-    if(Math.hypot(px-MY_POS.x,pz-MY_POS.z)<8.8)continue;
-    if(Math.hypot(px-AI_POS.x,pz-AI_POS.z)<8.8)continue;
-    if(Math.hypot(px-ALLY_POS.x,pz-ALLY_POS.z)<7.8)continue;
-    if(Math.hypot(px-CAVALRY_GATHER.x,pz-CAVALRY_GATHER.z)<4.0)continue;
-    if(Math.abs(px-3.5)<2.8)continue;
+  for(let i=0;i<40;i++){
+    const px=(Math.random()-0.5)*72;
+    const pz=(Math.random()-0.5)*56;
+    if(Math.hypot(px-MY_POS.x,pz-MY_POS.z)<9.5)continue;
+    if(Math.hypot(px-AI_POS.x,pz-AI_POS.z)<9.5)continue;
+    if(Math.hypot(px-ALLY_POS.x,pz-ALLY_POS.z)<8.5)continue;
+    if(Math.hypot(px-CAVALRY_GATHER.x,pz-CAVALRY_GATHER.z)<4.2)continue;
+    if(Math.abs(px-4.2)<3.0)continue;
 
     if(i%3===0){
       const rock=new THREE.Mesh(
-        new THREE.DodecahedronGeometry(0.55+Math.random()*0.7,0),
+        new THREE.DodecahedronGeometry(0.55+Math.random()*0.75,0),
         new THREE.MeshStandardMaterial({color:'#8c7355',roughness:0.9})
       );
       rock.position.set(px,0.35,pz);rock.scale.set(1.25,0.75,1);
@@ -716,16 +755,25 @@ function resetWorld(){
     }
   }
 
+  // حيوانات الصحراء والماشية
+  for(let a=0;a<10;a++){
+    const ax=-26+Math.random()*52;
+    const az=-20+Math.random()*40;
+    if(Math.abs(ax-4.2)<3.2)continue;
+    spawnAnimal(a%2===0?'camel':'sheep',ax,az);
+  }
+
   createFortressMesh(MY_POS.x,MY_POS.z,'#bfa273','#d9a738',false);
   createFortressMesh(ALLY_POS.x,ALLY_POS.z,'#8da69e','#0284c7',false);
   aiCastle=createFortressMesh(AI_POS.x,AI_POS.z,'#967560','#b91c1c',true);
 
+  spawnUnit('builder','me',MY_POS.x+5.4,MY_POS.z-1.5);
+  spawnUnit('builder','me',MY_POS.x+5.4,MY_POS.z+1.5);
   spawnUnit('knight','me',CAVALRY_GATHER.x-0.6,CAVALRY_GATHER.z-0.6);
   spawnUnit('knight','me',CAVALRY_GATHER.x+0.6,CAVALRY_GATHER.z+0.6);
   spawnUnit('soldier','me',INFANTRY_LINE.x,INFANTRY_LINE.z-1.2);
   spawnUnit('soldier','me',INFANTRY_LINE.x,INFANTRY_LINE.z);
-  spawnUnit('archer','me',INFANTRY_LINE.x-1.2,INFANTRY_LINE.z-0.6);
-  spawnUnit('archer','me',INFANTRY_LINE.x-1.2,INFANTRY_LINE.z+0.6);
+  spawnUnit('archer','me',INFANTRY_LINE.x-1.2,INFANTRY_LINE.z);
   aiBuildStep();
   updateHud();
 }
@@ -759,8 +807,8 @@ canvas.addEventListener('pointermove',e=>{
   if(Math.hypot(e.clientX-dragStart.x,e.clientY-dragStart.y)>8)movedFlag=true;
   if(movedFlag){
     if(topView){
-      camTarget.x-=dx*0.04;
-      camTarget.z-=dy*0.04;
+      camTarget.x-=dx*0.045;
+      camTarget.z-=dy*0.045;
     }else{
       camAngle-=dx*0.008;
       camPitch=Math.max(0.28,Math.min(1.25,camPitch+dy*0.005));
@@ -782,8 +830,8 @@ canvas.addEventListener('pointerup',e=>{
   const hit=new THREE.Vector3();
   if(!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),hit))return;
 
-  const gx=Math.max(-28,Math.min(28,hit.x));
-  const gz=Math.max(-24,Math.min(24,hit.z));
+  const gx=Math.max(-34,Math.min(34,hit.x));
+  const gz=Math.max(-28,Math.min(28,hit.z));
 
   if(mode==='select'){
     if(selectedUnit){
@@ -792,7 +840,7 @@ canvas.addEventListener('pointerup',e=>{
       selectedUnit=null;
       selectRing.visible=false;
     }else{
-      let closest=null,best=2.2;
+      let closest=null,best=2.4;
       for(const u of unitData){
         const dist=Math.hypot(u.x-gx,u.z-gz);
         if(dist<best){best=dist;closest=u}
@@ -803,7 +851,7 @@ canvas.addEventListener('pointerup',e=>{
         selectRing.visible=true;
         msg('تم تحديد الوحدة. اضغط أي مكان على الأرض لتحريكها.');
       }else{
-        msg('اضغط على جندي أو فارس لتحديده، أو اختر مبنى من الأسفل.');
+        msg('اضغط على وحدة لتحديدها، أو اختر مبنى من الأسفل.');
       }
     }
   }else{
@@ -816,15 +864,20 @@ canvas.addEventListener('pointerup',e=>{
     wood-=cCost[0];stone-=cCost[1];
     buildData.push({type:mode,x:gx,z:gz,cd:0});
     addBuildingMesh(mode,gx,gz,'me');
+
+    // توجيه أقرب عامل بناء لتشييد الموقع
+    const builder=unitData.find(u=>u.kind==='builder');
+    if(builder)builder.target={x:gx-0.9,z:gz+0.9};
+
     saveGame();
     updateHud();
-    msg(`تم بناء «${mode}» بنجاح!`);
+    msg(`تم بدء بناء «${mode}» ويتوجه عمال البناء إليه!`);
   }
 });
 
 canvas.addEventListener('wheel',e=>{
   e.preventDefault();
-  camDist=Math.max(18,Math.min(58,camDist+Math.sign(e.deltaY)*3));
+  camDist=Math.max(16,Math.min(68,camDist+Math.sign(e.deltaY)*3.5));
   updateCamera();
 },{passive:false});
 
@@ -836,12 +889,20 @@ document.querySelectorAll('[data-mode]').forEach(btn=>{
   };
 });
 
+document.getElementById('recBuilder').onclick=()=>{
+  if(unitData.length>=getMaxPop()){msg(`بلغت الحد الأقصى (${getMaxPop()}). ابنِ منزلًا لزيادة السعة!`);return}
+  if(gold<20){msg('تحتاج 20 ذهب لتجنيد عامل بناء.');return}
+  gold-=20;
+  spawnUnit('builder','me',MY_POS.x+5.4+(Math.random()-0.5)*2,MY_POS.z+(Math.random()-0.5)*2.5);
+  saveGame();updateHud();msg('🔨 انضم عامل بناء جديد للمساعدة في التشييد والموارد.');
+};
+
 document.getElementById('recUnit').onclick=()=>{
   if(unitData.length>=getMaxPop()){msg(`بلغت الحد الأقصى لجيشك (${getMaxPop()}). ابنِ منزلًا لزيادة السعة!`);return}
-  if(gold<25){msg('تحتاج 25 ذهب لتجنيد جندي.');return}
+  if(gold<25){msg('تحتاج 25 ذهب لتجنيد جندي أو رامٍ.');return}
   gold-=25;
-  spawnUnit(Math.random()>0.5?'archer':'soldier','me',MY_POS.x+4.8+(Math.random()-0.5)*2,MY_POS.z+(Math.random()-0.5)*2.5);
-  saveGame();updateHud();msg('انضم جندي جديد إلى جيشك.');
+  spawnUnit(Math.random()>0.5?'archer':'soldier','me',INFANTRY_LINE.x+(Math.random()-0.5)*2,INFANTRY_LINE.z+(Math.random()-0.5)*3);
+  saveGame();updateHud();msg('⚔️ انضم مقاتل جديد إلى صفوف جيشك.');
 };
 
 document.getElementById('recKnight').onclick=()=>{
@@ -859,7 +920,8 @@ document.getElementById('formInf').onclick=formInfantry;
 document.getElementById('atkBtn').onclick=()=>{
   if(ended)return;
   [...unitData,...allyData].forEach(u=>{
-    u.target={x:AI_POS.x-4.4+(Math.random()-0.5)*2.5,z:AI_POS.z+(Math.random()-0.5)*2.5};
+    if(u.kind==='builder')return;
+    u.target={x:AI_POS.x-5.0+(Math.random()-0.5)*2.8,z:AI_POS.z+(Math.random()-0.5)*2.8};
   });
   msg('⚔️ هجوم شامل! الفرسان والمشاة والرماة يتجهون نحو حصن العدو!');
 };
@@ -869,8 +931,8 @@ document.getElementById('allyBtn').onclick=()=>{
   if(gold<40){msg('تحتاج 40 ذهب لطلب نجدة الحليف.');return}
   gold-=40;
   for(let i=0;i<3;i++){
-    const a=spawnUnit(i===0?'knight':'soldier','ally',ALLY_POS.x+4.4+(Math.random()-0.5)*2,ALLY_POS.z+(Math.random()-0.5)*2.5);
-    a.target={x:AI_POS.x-4.4+(Math.random()-0.5)*2,z:AI_POS.z+(Math.random()-0.5)*2.5};
+    const a=spawnUnit(i===0?'knight':'soldier','ally',ALLY_POS.x+5.0+(Math.random()-0.5)*2,ALLY_POS.z+(Math.random()-0.5)*2.5);
+    a.target={x:AI_POS.x-5.0+(Math.random()-0.5)*2,z:AI_POS.z+(Math.random()-0.5)*2.5};
   }
   updateHud();
   msg('🛡️ وصلت نجدة الحليف وتتحرك نحو العدو!');
@@ -887,7 +949,7 @@ document.getElementById('inviteBtn').onclick=()=>{
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(txt).catch(()=>{});
   }
-  msg('🤝 تم نسخ رسالة الدعوة إلى الحافظة!');
+  msg('🤝 تم نسخ دعوة اللعبة للمشاركة إلى الحافظة!');
 };
 
 document.getElementById('camBtn').onclick=()=>{
@@ -898,12 +960,12 @@ document.getElementById('camBtn').onclick=()=>{
 };
 
 document.getElementById('zoomInBtn').onclick=()=>{
-  camDist=Math.max(18,camDist-4);
+  camDist=Math.max(16,camDist-4.5);
   updateCamera();
 };
 
 document.getElementById('zoomOutBtn').onclick=()=>{
-  camDist=Math.min(58,camDist+4);
+  camDist=Math.min(68,camDist+4.5);
   updateCamera();
 };
 
@@ -911,7 +973,7 @@ document.getElementById('centerBtn').onclick=()=>{
   camTarget.set(0,0,1);
   camAngle=0.82;
   camPitch=0.58;
-  camDist=39;
+  camDist=44;
   updateCamera();
   msg('🎯 تم توسيط الكاميرا على ساحة الحصار.');
 };
@@ -927,27 +989,49 @@ document.getElementById('restartBtn').onclick=()=>{
 document.getElementById('nextDay').onclick=()=>{
   if(ended)return;
   day++;
+  const builders=unitData.filter(u=>u.kind==='builder').length;
   const farms=buildData.filter(b=>b.type==='farm').length;
   const markets=buildData.filter(b=>b.type==='market').length;
-  wood+=25;stone+=20;food+=20+farms*12;gold+=30+markets*15;
+  wood+=25+builders*6;
+  stone+=20+builders*5;
+  food+=20+farms*12;
+  gold+=30+markets*15;
 
+  // الكمبيوتر يبني ويجهز هجومه مع تقدم الأيام
   aiBuildStep();
-  if(day%2===0)spawnRaid();
+  if(day>=2)spawnRaid();
 
   enemyData.forEach(en=>{
     if(!en.target){
-      en.target={x:MY_POS.x+4.4+(Math.random()-0.5)*2,z:MY_POS.z+(Math.random()-0.5)*2};
+      en.target={x:MY_POS.x+5.0+(Math.random()-0.5)*2.5,z:MY_POS.z+(Math.random()-0.5)*2.5};
     }
   });
 
   saveGame();
   updateHud();
-  msg(`🌅 بدأ اليوم ${day} وتمت إضافة مواردك.`);
+  msg(`🌅 بدأ اليوم ${day} وتمت إضافة مواردك وتحديث تحركات العدو.`);
 };
 
 document.getElementById('leaderCard').onclick=()=>{
   document.getElementById('leaderCard').classList.toggle('mini');
 };
+
+function updateAnimals(){
+  for(const an of animals){
+    if(an.cd>0){an.cd--;continue}
+    const dx=an.tx-an.x,dz=an.tz-an.z,dist=Math.hypot(dx,dz);
+    if(dist>0.3){
+      an.x+=(dx/dist)*0.018;
+      an.z+=(dz/dist)*0.018;
+      an.mesh.position.set(an.x,0,an.z);
+      an.mesh.rotation.y=Math.atan2(dx,dz);
+    }else{
+      an.tx=Math.max(-32,Math.min(32,an.x+(Math.random()-0.5)*10));
+      an.tz=Math.max(-25,Math.min(25,an.z+(Math.random()-0.5)*10));
+      an.cd=120+Math.floor(Math.random()*140);
+    }
+  }
+}
 
 function animateUnitPose(u){
   const legs=u.mesh.userData.legs;
@@ -976,7 +1060,7 @@ function updateTowers(){
   for(const b of buildData){
     if(b.type!=='tower')continue;
     if(b.cd>0){b.cd--;continue}
-    const enemy=enemyData.find(en=>Math.hypot(en.x-b.x,en.z-b.z)<10.5);
+    const enemy=enemyData.find(en=>Math.hypot(en.x-b.x,en.z-b.z)<11.5);
     if(enemy){
       spawnArrow(b.x,b.z,enemy.x,enemy.z,'#fb923c');
       enemy.hp-=0.65;
@@ -1012,21 +1096,24 @@ function moveList(list,targets,speed,onHit){
         u.moving=true;
       }else{
         u.target=null;
+        if(u.kind==='builder')u.atkAnim=18;
         if(onHit)onHit(u);
       }
     }
 
     animateUnitPose(u);
 
+    if(u.kind==='builder')continue;
+
     for(let j=targets.length-1;j>=0;j--){
       const t=targets[j];
       const d=Math.hypot(t.x-u.x,t.z-u.z);
-      if(u.kind==='archer'&&d<9.0&&d>1.5&&u.cd===0){
+      if(u.kind==='archer'&&d<9.5&&d>1.5&&u.cd===0){
         spawnArrow(u.x,u.z,t.x,t.z,u.side==='ai'?'#fca5a5':'#fef08a');
         u.atkAnim=10;
         u.cd=50;
       }
-      if(d<1.3){
+      if(d<1.35){
         u.atkAnim=8;
         t.hp-=u.kind==='knight'?0.075:0.045;
         u.hp-=0.025;
@@ -1089,6 +1176,8 @@ function animate(){
   requestAnimationFrame(animate);
   tick++;
 
+  updateAnimals();
+
   if(selectedUnit){
     selectRing.position.set(selectedUnit.x,0.05,selectedUnit.z);
     selectRing.rotation.z=tick*0.03;
@@ -1096,24 +1185,24 @@ function animate(){
 
   if(!ended){
     moveList(unitData,enemyData,0.055,u=>{
-      if(Math.hypot(u.x-AI_POS.x,u.z-AI_POS.z)<5.6){
+      if(Math.hypot(u.x-AI_POS.x,u.z-AI_POS.z)<6.0){
         aiHp=Math.max(0,aiHp-(u.kind==='knight'?4:2));
-        spawnFireEffect(AI_POS.x-4.2,AI_POS.z+(Math.random()-0.5)*2);
+        spawnFireEffect(AI_POS.x-4.8,AI_POS.z+(Math.random()-0.5)*2.5);
         updateHud();
       }
     });
 
     moveList(allyData,enemyData,0.05,u=>{
-      if(Math.hypot(u.x-AI_POS.x,u.z-AI_POS.z)<5.6){
+      if(Math.hypot(u.x-AI_POS.x,u.z-AI_POS.z)<6.0){
         aiHp=Math.max(0,aiHp-2);
         updateHud();
       }
     });
 
     moveList(enemyData,[...unitData,...allyData],0.045,u=>{
-      if(Math.hypot(u.x-MY_POS.x,u.z-MY_POS.z)<5.6){
+      if(Math.hypot(u.x-MY_POS.x,u.z-MY_POS.z)<6.0){
         myHp=Math.max(0,myHp-2.5);
-        spawnFireEffect(MY_POS.x+4.2,MY_POS.z+(Math.random()-0.5)*2);
+        spawnFireEffect(MY_POS.x+4.8,MY_POS.z+(Math.random()-0.5)*2.5);
         updateHud();
       }
     });
@@ -1136,6 +1225,9 @@ window.addEventListener('resize',()=>{
 if(!loadGame()){
   resetWorld();
 }else{
+  for(let a=0;a<10;a++){
+    spawnAnimal(a%2===0?'camel':'sheep',-26+Math.random()*52,-20+Math.random()*40);
+  }
   createFortressMesh(MY_POS.x,MY_POS.z,'#bfa273','#d9a738',false);
   createFortressMesh(ALLY_POS.x,ALLY_POS.z,'#8da69e','#0284c7',false);
   aiCastle=createFortressMesh(AI_POS.x,AI_POS.z,'#967560','#b91c1c',true);
