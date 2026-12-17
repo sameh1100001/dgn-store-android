@@ -275,6 +275,7 @@
             cursor: pointer; white-space: nowrap;
             box-shadow: 0 4px 14px rgba(246, 139, 30, 0.45);
             animation: pulsePlay 1.9s infinite;
+            text-decoration: none; display: inline-block;
         }
         @keyframes pulsePlay { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 
@@ -714,7 +715,7 @@
 
     <div class="top-ticker">
         <div class="ticker-track">
-            ✨ أهلاً بك في DGN STORE — عروض أمازون مصر • كوبونات نون الفعالة (FTFTU • WOZXS • OMKJP) • تخفيضات جوميا الحصرية • العب واجمع عملات 🪙 ✨
+            ✨ أهلاً بك في DGN STORE — عروض أمازون مصر • كوبونات نون الفعالة (FTFTU • WOZXS • OMKJP) • تخفيضات جوميا الحصرية • العب قلعة صلاح الدين واجمع عملات 🪙 ✨
         </div>
     </div>
 
@@ -748,6 +749,7 @@
         <div class="drawer-item" data-page="jumia" onclick="goPage('jumia', true)" id="drawerJumiaCount">🟠 عروض جوميا</div>
 
         <div class="drawer-group">الألعاب والتحديات</div>
+        <div class="drawer-item" onclick="toggleDrawer(); window.location.href='saladin.html';">⚔️ قلعة صلاح الدين (ساحة الحرب)</div>
         <div class="drawer-item" data-page="games" onclick="goPage('games', true)">🎮 مركز الألعاب</div>
 
         <div class="drawer-group">تصفح حسب الفئة</div>
@@ -923,6 +925,14 @@
                 <p>سلم وتعبان، تحدي الأسئلة، وبطاقات المفاجآت اليومية</p>
             </div>
             <button class="play-now-btn" onclick="goPage('games')">العب الآن ▶</button>
+        </div>
+
+        <div class="play-spot" style="background: linear-gradient(135deg, #1e1b4b, #7c2d12, #451a03); border-color: #fbbf24;">
+            <div class="play-spot-text">
+                <h3>⚔️ قلعة صلاح الدين — ساحة الحرب</h3>
+                <p>ابنِ الطوب والأبراج، جنّد الخيول والمنجنيق، وواجه الخصوم واحفظ نقطتك</p>
+            </div>
+            <a href="saladin.html" class="play-now-btn" onclick="rewardUser(5, 10, '⚔️ دخول ساحة حرب قلعة صلاح الدين: +5 🪙')">دخول الحرب ▶</a>
         </div>
 
         <div class="quick-strip-wrap">
