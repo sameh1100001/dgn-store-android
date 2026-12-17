@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>قلعة صلاح الدين - ساحة الحرب الكاملة</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #090d16; color: #f8fafc; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 8px; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 540px; margin-bottom: 6px; gap: 6px; }
+    .top-bar a, .top-bar button { background: #1e293b; color: #fbbf24; border: 1px solid #334155; padding: 6px 10px; border-radius: 8px; text-decoration: none; font-size: 12px; font-weight: bold; cursor: pointer; }
+    h2 { margin: 0; color: #fbbf24; font-size: 17px; }
+    .stage-row { display: flex; gap: 5px; width: 100%; max-width: 540px; margin-bottom: 6px; }
+    .stage-btn { flex: 1; padding: 5px 4px; border-radius: 7px; border: 1px solid #334155; background: #111827; color: #cbd5e1; font-size: 11px; font-weight: bold; cursor: pointer; }
+    .stage-btn.active { background: #b45309; color: #fff; border-color: #fbbf24; }
+    .challenge-banner { width: 100%; max-width: 540px; background: #7c2d12; color: #fde68a; border: 1px solid #f97316; padding: 6px 10px; border-radius: 8px; font-size: 12px; text-align: center; margin-bottom: 6px; display: none; }
+    .hud { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; width: 100%; max-width: 540px; background: #111827; padding: 6px; border-radius: 10px; margin-bottom: 6px; font-size: 11px; text-align: center; border: 1px solid #1e293b; }
+    .stat { background: #1e293b; padding: 4px 2px; border-radius: 6px; font-weight: bold; }
+    .rivals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; max-width: 540px; margin-bottom: 6px; font-size: 11px; }
+    .rival-card { background: #111827; border: 1px solid #334155; border-radius: 8px; padding: 5px; text-align: center; }
+    .rival-card.dead { opacity: 0.45; border-color: #ef4444; }
+    .rival-bar { height: 5px; background: #1e293b; border-radius: 4px; overflow: hidden; margin-top: 3px; }
+    .rival-fill { height: 100%; transition: width 0.2s; }
+    canvas { border: 2px solid #fbbf24; border-radius: 10px; width: 100%; max-width: 540px; touch-action: none; display: block; box-shadow: 0 8px 24px rgba(0,0,0,0.6); }
+    .section-title { width: 100%; max-width: 540px; font-size: 11px; color: #94a3b8; margin-top: 6px; margin-bottom: 3px; font-weight: bold; }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; width: 100%; max-width: 540px; }
+    .cards-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; width: 100%; max-width: 540px; }
+    button.act { padding: 7px 3px; border: none; border-radius: 8px; font-weight: bold; font-size: 10.5px; cursor: pointer; background: #fbbf24; color: #0f172a; line-height: 1.25; }
+    button.act:active { transform: scale(0.96); }
+    button.build-brick { background: #d97706; color: #fff; }
+    button.build-tower { background: #0284c7; color: #fff; }
+    button.gather-btn { background: #16a34a; color: #fff; }
+    button.card-btn { padding: 6px 2px; border: 1px solid #334155; border-radius: 7px; font-weight: bold; font-size: 10px; cursor: pointer; background: #1e293b; color: #f8fafc; line-height: 1.2; }
+    button.card-btn:active { transform: scale(0.96); }
+    button.wave-btn { background: #22c55e; color: #0f172a; width: 100%; max-width: 540px; margin-top: 7px; padding: 10px; font-size: 13px; font-weight: bold; border: none; border-radius: 9px; cursor: pointer; }
+    .bottom-actions { display: flex; gap: 5px; width: 100%; max-width: 540px; margin-top: 7px; }
+    .bottom-actions button { flex: 1; padding: 8px 4px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: #f8fafc; font-size: 11px; font-weight: bold; cursor: pointer; }
+    .msg { margin-top: 6px; font-weight: bold; color: #4ade80; min-height: 20px; text-align: center; font-size: 12px; width: 100%; max-width: 540px; }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html">⬅ المتجر</a>
+    <h2>⚔️ قلعة صلاح الدين</h2>
+    <div style="display:flex;gap:4px;">
+      <button id="soundBtn" onclick="toggleSound()">🔊 صوت</button>
+      <button onclick="saveGame(true)">💾 حفظ</button>
+    </div>
+  </div>
+
+  <div class="stage-row">
+    <button class="stage-btn active" id="st1" onclick="selectStage(1)">1️⃣ بوابة الصحراء</button>
+    <button class="stage-btn" id="st2" onclick="selectStage(2)">2️⃣ مضيق الرمال</button>
+    <button class="stage-btn" id="st3" onclick="selectStage(3)">3️⃣ حصن النار</button>
+  </div>
+
+  <div id="challengeBanner" class="challenge-banner"></div>
+
+  <div class="hud">
+    <div class="stat">❤️ <span id="hp">250</span></div>
+    <div class="stat">🪵 <span id="wood">70</span></div>
+    <div class="stat">🪨 <span id="stone">55</span></div>
+    <div class="stat">🪙 <span id="gold">80</span></div>
+    <div class="stat">⚔️ <span id="wave">1</span>/5</div>
+    <div class="stat">🏆 <span id="score">0</span></div>
+  </div>
+
+  <div class="rivals" id="rivalsUI"></div>
+
+  <canvas id="game" width="540" height="265"></canvas>
+
+  <div class="section-title">الجنود والبناء والموارد:</div>
+  <div class="controls">
+    <button class="act" onclick="recruitUnit('archer')">🏹 رامي سهام<br><small>20 ذهب</small></button>
+    <button class="act" onclick="recruitUnit('knight')">🐎 فارس وحصان<br><small>35 ذهب، 10 خشب</small></button>
+    <button class="act" onclick="recruitUnit('catapult')">☄️ منجنيق<br><small>55 ذهب، 20 حجر</small></button>
+
+    <button class="act build-brick" onclick="buildBricks()">🧱 طوب السور<br><small>15 حجر، 10 خشب</small></button>
+    <button class="act build-tower" onclick="buildTower()">🏗️ برج دفاع<br><small>30 ذهب، 20 حجر</small></button>
+    <button class="act gather-btn" onclick="gatherResources()">⛏️ جمع موارد<br><small>مجاني</small></button>
+  </div>
+
+  <div class="section-title">الكروت الخاصة الـ 5:</div>
+  <div class="cards-grid">
+    <button class="card-btn" onclick="playCard('fire')">🔥 سهم ناري<br><small id="cd-fire">جاهز</small></button>
+    <button class="card-btn" onclick="playCard('fort')">🏰 تحصين<br><small>15 حجر</small></button>
+    <button class="card-btn" onclick="playCard('bolt')">⚡ صاعقة<br><small id="cd-bolt">جاهز</small></button>
+    <button class="card-btn" onclick="playCard('haste')">📯 حماسة<br><small id="cd-haste">جاهز</small></button>
+    <button class="card-btn" onclick="playCard('loot')">🪙 غنيمة<br><small id="cd-loot">جاهز</small></button>
+  </div>
+
+  <button class="wave-btn" onclick="nextWave()">⚔️ إطلاق الموجة التالية في ساحة الحرب</button>
+
+  <div class="msg" id="msg">أهلاً بك في ساحة الحرب! ابنِ أسوارك، جنّد فرسانك، وواجه الموجات.</div>
+
+  <div class="bottom-actions">
+    <button onclick="challengeFriend()">🤝 تحدّى صديقك</button>
+    <button onclick="saveGame(true)">💾 حفظ النقطة</button>
+    <button onclick="resetGame()">🔄 جولة جديدة</button>
+  </div>
+
+  <script>
+    const SAVE_KEY = 'saladin_war_full_v3';
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playTone(freq, duration = 0.08, type = 'triangle', vol = 0.06) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.value = vol;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('soundBtn').textContent = soundOn ? '🔊 صوت' : '🔇 صامت';
+    }
+
+    const STAGES = {
+      1: { name: 'بوابة الصحراء', skyTop: '#3b1d2a', skyBot: '#9a3412', ground: '#452c1a', mult: 1.0 },
+      2: { name: 'مضيق الرمال', skyTop: '#1e293b', skyBot: '#b45309', ground: '#573818', mult: 1.35 },
+      3: { name: 'حصن النار', skyTop: '#2a0808', skyBot: '#991b1b', ground: '#291717', mult: 1.75 }
+    };
+
+    function defaultState(stageNum = 1) {
+      return {
+        stage: stageNum,
+        hp: 250, maxHp: 250,
+        wood: 70, stone: 55, gold: 80,
+        score: 0, xp: 0,
+        wave: 1, maxWaves: 5,
+        brickLevel: 1,
+        towers: 0,
+        units: { archer: 1, knight: 1, catapult: 0 },
+        cavalryX: 140,
+        cavalryDir: 1,
+        enemies: [],
+        projectiles: [],
+        particles: [],
+        floatingTexts: [],
+        hasteTimer: 0,
+        cooldowns: { fire: 0, bolt: 0, haste: 0, loot: 0 },
+        waveActive: false,
+        gameOver: false,
+        won: false,
+        shake: 0,
+        rivals: [
+          { name: 'الخصم المهاجم', icon: '⚡', hp: 220, maxHp: 220, score: 20, style: 'aggro', color: '#f97316' },
+          { name: 'الخصم الحصين', icon: '🛡️', hp: 280, maxHp: 280, score: 15, style: 'tank', color: '#38bdf8' },
+          { name: 'الخصم التكتيكي', icon: '🎯', hp: 240, maxHp: 240, score: 25, style: 'balanced', color: '#a855f7' }
+        ]
+      };
+    }
+
+    let state = defaultState(1);
+
+    function loadGame() {
+      try {
+        const raw = localStorage.getItem(SAVE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.hp === 'number') {
+            state = Object.assign(defaultState(parsed.stage || 1), parsed);
+            state.particles = [];
+            state.floatingTexts = [];
+            setMsg('تم استكمال آخر نقطة حفظ تلقائياً! 💾', '#38bdf8');
+          }
+        }
+      } catch (e) {}
+    }
+
+    function saveGame(manual = false) {
+      try {
+        localStorage.setItem(SAVE_KEY, JSON.stringify({
+          stage: state.stage,
+          hp: state.hp, maxHp: state.maxHp,
+          wood: state.wood, stone: state.stone, gold: state.gold,
+          score: state.score, xp: state.xp,
+          wave: state.wave, maxWaves: state.maxWaves,
+          brickLevel: state.brickLevel, towers: state.towers,
+          units: state.units, cavalryX: state.cavalryX,
+          enemies: state.enemies, hasteTimer: state.hasteTimer,
+          cooldowns: state.cooldowns,
+          waveActive: state.waveActive, gameOver: state.gameOver, won: state.won,
+          rivals: state.rivals
+        }));
+        if (manual) setMsg('تم حفظ النقطة الحالية بنجاح ✅', '#4ade80');
+      } catch (e) {
+        if (manual) setMsg('تعذر الحفظ في هذا المتصفح', '#f87171');
+      }
+    }
+
+    function resetGame() {
+      const keepStage = state.stage || 1;
+      localStorage.removeItem(SAVE_KEY);
+      state = defaultState(keepStage);
+      updateUI();
+      setMsg(`بدأت جولة جديدة في ${STAGES[keepStage].name}!`, '#fbbf24');
+      requestAnimationFrame(loop);
+    }
+
+    function selectStage(num) {
+      if (!STAGES[num]) return;
+      state = defaultState(num);
+      updateUI();
+      saveGame();
+      setMsg(`انتقلت إلى المرحلة ${num}: ${STAGES[num].name}!`, '#fbbf24');
+      requestAnimationFrame(loop);
+    }
+
+    (function checkChallenge() {
+      const params = new URLSearchParams(window.location.search);
+      const ch = params.get('challenge');
+      if (ch) {
+        const banner = document.getElementById('challengeBanner');
+        banner.style.display = 'block';
+        banner.textContent = `⚔️ تحدٍ من صديق! كود النتيجة: ${ch} — حاول تتفوق عليه!`;
+      }
+    })();
+
+    const ui = {
+      hp: document.getElementById('hp'),
+      wood: document.getElementById('wood'),
+      stone: document.getElementById('stone'),
+      gold: document.getElementById('gold'),
+      wave: document.getElementById('wave'),
+      score: document.getElementById('score'),
+      rivals: document.getElementById('rivalsUI'),
+      msg: document.getElementById('msg'),
+      cdFire: document.getElementById('cd-fire'),
+      cdBolt: document.getElementById('cd-bolt'),
+      cdHaste: document.getElementById('cd-haste'),
+      cdLoot: document.getElementById('cd-loot')
+    };
+
+    function setMsg(text, color = '#4ade80') {
+      ui.msg.textContent = text;
+      ui.msg.style.color = color;
+    }
+
+    function updateUI() {
+      ui.hp.textContent = Math.max(0, Math.round(state.hp));
+      ui.wood.textContent = state.wood;
+      ui.stone.textContent = state.stone;
+      ui.gold.textContent = state.gold;
+      ui.wave.textContent = state.wave;
+      ui.score.textContent = state.score;
+
+      [1, 2, 3].forEach(n => {
+        const btn = document.getElementById('st' + n);
+        if (btn) btn.classList.toggle('active', state.stage === n);
+      });
+
+      const fmtCd = (v) => v > 0 ? `${Math.ceil(v / 60)}ث` : 'جاهز';
+      ui.cdFire.textContent = fmtCd(state.cooldowns.fire);
+      ui.cdBolt.textContent = fmtCd(state.cooldowns.bolt);
+      ui.cdHaste.textContent = state.hasteTimer > 0 ? 'نشط!' : fmtCd(state.cooldowns.haste);
+      ui.cdLoot.textContent = fmtCd(state.cooldowns.loot);
+
+      ui.rivals.innerHTML = state.rivals.map(r => {
+        const pct = Math.max(0, (r.hp / r.maxHp) * 100);
+        return `
+          <div class="rival-card ${r.hp <= 0 ? 'dead' : ''}">
+            <div>${r.icon} ${r.name}</div>
+            <div style="color:#fbbf24">نقاط: ${r.score} | ❤️ ${Math.max(0, Math.round(r.hp))}</div>
+            <div class="rival-bar"><div class="rival-fill" style="width:${pct}%; background:${r.color};"></div></div>
+          </div>`;
+      }).join('');
+    }
+
+    function addFloatText(x, y, text, color = '#fbbf24') {
+      state.floatingTexts.push({ x, y, text, color, life: 45 });
+    }
+
+    function spawnParticles(x, y, color, count = 8) {
+      for (let i = 0; i < count; i++) {
+        state.particles.push({
+          x, y,
+          vx: (Math.random() - 0.5) * 4.5,
+          vy: (Math.random() - 0.9) * 4.2,
+          life: 25 + Math.random() * 15,
+          color
+        });
+      }
+    }
+
+    function gatherResources() {
+      if (state.gameOver) return;
+      const bonus = state.towers * 4;
+      state.wood += 12 + bonus;
+      state.stone += 10 + bonus;
+      state.gold += 12 + bonus;
+      state.score += 5;
+      playTone(520, 0.07, 'sine', 0.05);
+      setMsg(`+${12 + bonus} خشب، +${10 + bonus} حجر، +${12 + bonus} ذهب`);
+      updateUI();
+      saveGame();
+    }
+
+    function buildBricks() {
+      if (state.gameOver) return;
+      if (state.stone < 15 || state.wood < 10) return setMsg('تحتاج 15 حجر و10 خشب لبناء طوب السور', '#f87171');
+      state.stone -= 15; state.wood -= 10;
+      state.brickLevel++;
+      state.maxHp += 35;
+      state.hp = Math.min(state.maxHp, state.hp + 45);
+      state.score += 15;
+      playTone(300, 0.1, 'square', 0.05);
+      spawnParticles(85, 170, '#f59e0b', 12);
+      addFloatText(70, 145, '🧱 طوب أقوى!', '#fbbf24');
+      setMsg(`تم بناء طبقة طوب جديدة (المستوى ${state.brickLevel})!`, '#fbbf24');
+      updateUI();
+      saveGame();
+    }
+
+    function buildTower() {
+      if (state.gameOver) return;
+      if (state.towers >= 3) return setMsg('وصلت للحد الأقصى من أبراج الدفاع (3 أبراج)!', '#38bdf8');
+      if (state.gold < 30 || state.stone < 20) return setMsg('تحتاج 30 ذهب و20 حجر لبناء برج دفاع', '#f87171');
+      state.gold -= 30; state.stone -= 20;
+      state.towers++;
+      state.score += 25;
+      playTone(440, 0.11, 'triangle', 0.06);
+      spawnParticles(105, 155, '#38bdf8', 14);
+      addFloatText(95, 135, '🏗️ برج جديد!', '#38bdf8');
+      setMsg(`تم بناء برج دفاع (${state.towers}/3)!`, '#38bdf8');
+      updateUI();
+      saveGame();
+    }
+
+    function recruitUnit(type) {
+      if (state.gameOver) return;
+      if (type === 'archer') {
+        if (state.gold < 20) return setMsg('تحتاج 20 ذهب لتجنيد رامي سهام', '#f87171');
+        state.gold -= 20; state.units.archer++; state.score += 10;
+        playTone(620, 0.08, 'triangle', 0.05);
+        setMsg(`تم تجنيد رامي سهام! (العدد: ${state.units.archer})`);
+      } else if (type === 'knight') {
+        if (state.gold < 35 || state.wood < 10) return setMsg('تحتاج 35 ذهب و10 خشب للفارس والحصان', '#f87171');
+        state.gold -= 35; state.wood -= 10; state.units.knight++; state.score += 20;
+        playTone(480, 0.1, 'sawtooth', 0.04);
+        setMsg(`تم تجنيد فارس على حصان! (العدد: ${state.units.knight})`);
+      } else if (type === 'catapult') {
+        if (state.gold < 55 || state.stone < 20) return setMsg('تحتاج 55 ذهب و20 حجر للمنجنيق', '#f87171');
+        state.gold -= 55; state.stone -= 20; state.units.catapult++; state.score += 35;
+        playTone(220, 0.14, 'square', 0.05);
+        setMsg(`تم تجهيز منجنيق ثقيل! (العدد: ${state.units.catapult})`);
+      }
+      updateUI();
+      saveGame();
+    }
+
+    function playCard(card) {
+      if (state.gameOver) return;
+      if (card === 'fort') {
+        if (state.stone < 15) return setMsg('تحتاج 15 حجر لكارت التحصين', '#f87171');
+        if (state.hp >= state.maxHp) return setMsg('القلعة سليمة تماماً!', '#fbbf24');
+        state.stone -= 15;
+        state.hp = Math.min(state.maxHp, state.hp + 65);
+        playTone(540, 0.12, 'sine', 0.06);
+        addFloatText(55, 115, '+65 تحصين', '#38bdf8');
+        spawnParticles(55, 135, '#38bdf8', 12);
+        setMsg('🏰 كارت التحصين قوّى القلعة (+65 صحة)!', '#38bdf8');
+        updateUI(); saveGame(); return;
+      }
+
+      if (state.cooldowns[card] > 0) return setMsg('الكارت قيد الشحن الآن!', '#fbbf24');
+
+      if (card === 'fire') {
+        if (state.enemies.length === 0) return setMsg('لا يوجد أعداء في الساحة الآن!', '#fbbf24');
+        state.cooldowns.fire = 360;
+        state.shake = 11;
+        playTone(150, 0.22, 'sawtooth', 0.08);
+        state.enemies.forEach(e => {
+          e.hp -= 55;
+          spawnParticles(e.x + 10, e.y + 10, '#f97316', 10);
+          addFloatText(e.x, e.y - 10, '-55🔥', '#f97316');
+        });
+        setMsg('🔥 السهم الناري ضرب صفوف الأعداء!', '#f97316');
+      } else if (card === 'bolt') {
+        if (state.enemies.length === 0) return setMsg('لا يوجد أعداء لاستهدافهم بالصاعقة!', '#fbbf24');
+        state.cooldowns.bolt = 300;
+        state.shake = 9;
+        playTone(880, 0.14, 'square', 0.06);
+        const target = state.enemies.reduce((best, cur) => (cur.hp > best.hp ? cur : best), state.enemies[0]);
+        target.hp -= 95;
+        spawnParticles(target.x + 10, target.y + 10, '#facc15', 16);
+        addFloatText(target.x, target.y - 14, '-95⚡', '#facc15');
+        setMsg('⚡ صاعقة القائد أصابت أخطر عدو بضرر ساحق!', '#facc15');
+      } else if (card === 'haste') {
+        state.cooldowns.haste = 420;
+        state.hasteTimer = 240; // 4 ثوانٍ سرعة هجوم مضاعفة
+        playTone(740, 0.12, 'triangle', 0.06);
+        addFloatText(90, 120, '📯 حماسة!', '#4ade80');
+        setMsg('📯 نفير الحماسة ضاعف سرعة هجوم قواتك مؤقتاً!', '#4ade80');
+      } else if (card === 'loot') {
+        state.cooldowns.loot = 360;
+        state.gold += 30; state.wood += 15; state.stone += 15; state.score += 20;
+        playTone(660, 0.12, 'sine', 0.06);
+        addFloatText(90, 110, '+30🪙 غنيمة!', '#fbbf24');
+        setMsg('🪙 غنيمة الحرب أضافت +30 ذهب و+15 خشب و+15 حجر!', '#fbbf24');
+      }
+      updateUI();
+      saveGame();
+    }
+
+    function nextWave() {
+      if (state.gameOver || state.waveActive) return;
+      state.waveActive = true;
+      const stageMult = STAGES[state.stage].mult;
+      const count = 3 + state.wave * 2;
+      for (let i = 0; i < count; i++) {
+        const roll = Math.random();
+        let type = 'grunt', hp = Math.round((28 + state.wave * 12) * stageMult), speed = 0.48 + state.wave * 0.08 + (state.stage - 1) * 0.08, dmg = Math.round(9 * stageMult), color = '#dc2626', reward = 10;
+        if (roll > 0.72) {
+          type = 'tank'; hp = Math.round((60 + state.wave * 22) * stageMult); speed = 0.32 + state.wave * 0.05; dmg = Math.round(16 * stageMult); color = '#7f1d1d'; reward = 18;
+        } else if (roll > 0.48) {
+          type = 'runner'; hp = Math.round((20 + state.wave * 8) * stageMult); speed = 0.85 + state.wave * 0.1; dmg = Math.round(7 * stageMult); color = '#ea580c'; reward = 12;
+        }
+        state.enemies.push({
+          type, x: canvas.width + 15 + i * 38, y: 175 + (i % 3) * 14,
+          hp, maxHp: hp, speed, dmg, color, reward
+        });
+      }
+      playTone(260, 0.16, 'sawtooth', 0.06);
+      setMsg(`⚔️ الموجة ${state.wave} انطلقت في ${STAGES[state.stage].name}!`, '#fbbf24');
+      saveGame();
+    }
+
+    function challengeFriend() {
+      const code = `SLD-ST${state.stage}-W${state.wave}-HP${Math.round(state.hp)}-S${state.score}`;
+      const url = `${window.location.origin}${window.location.pathname}?challenge=${code}`;
+      const text = `تحدّيني في قلعة صلاح الدين! نتيجتي: ${code}\n${url}`;
+      if (navigator.share) {
+        navigator.share({ title: 'تحدي قلعة صلاح الدين', text, url }).catch(() => {});
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => {
+          setMsg(`تم نسخ رابط التحدي! (${code})`, '#fbbf24');
+        }).catch(() => setMsg(`كود التحدي: ${code}`, '#fbbf24'));
+      } else {
+        setMsg(`كود التحدي: ${code}`, '#fbbf24');
+      }
+    }
+
+    function drawBricksWall() {
+      const wallX = 82, wallTop = 136, wallHeight = 74;
+      const rows = Math.min(6, 2 + state.brickLevel);
+      const rowH = wallHeight / rows;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < 2; c++) {
+          const bx = wallX + c * 9 + (r % 2 === 0 ? 0 : 3);
+          const by = wallTop + r * rowH;
+          ctx.fillStyle = (r + c) % 2 === 0 ? '#c2410c' : '#b45309';
+          ctx.fillRect(bx, by, 8, rowH - 1);
+        }
+      }
+    }
+
+    function drawCatapult() {
+      if (state.units.catapult <= 0) return;
+      const cx = 104, cy = 204;
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(cx - 10, cy - 6, 22, 5);
+      ctx.fillStyle = '#451a03';
+      ctx.beginPath(); ctx.arc(cx - 6, cy, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + 8, cy, 4, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#d97706';
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy - 6); ctx.lineTo(cx + 10, cy - 20); ctx.stroke();
+      ctx.fillStyle = '#e2e8f0';
+      ctx.beginPath(); ctx.arc(cx + 11, cy - 22, 4, 0, Math.PI * 2); ctx.fill();
+    }
+
+    function drawCavalry() {
+      if (state.units.knight <= 0) return;
+      const minX = 118, maxX = 250;
+      state.cavalryX += state.cavalryDir * 0.95;
+      if (state.cavalryX > maxX) { state.cavalryX = maxX; state.cavalryDir = -1; }
+      if (state.cavalryX < minX) { state.cavalryX = minX; state.cavalryDir = 1; }
+
+      if (frame % 14 === 0) {
+        state.particles.push({ x: state.cavalryX - state.cavalryDir * 8, y: 202, vx: -state.cavalryDir * 0.6, vy: -0.4, life: 16, color: '#a8a29e' });
+      }
+
+      const hx = state.cavalryX, hy = 200;
+      ctx.fillStyle = '#5c3a21';
+      ctx.fillRect(hx - 10, hy - 12, 20, 9);
+      ctx.fillRect(hx + (state.cavalryDir > 0 ? 7 : -13), hy - 18, 6, 9);
+      ctx.fillStyle = '#3b2314';
+      const legSwing = Math.sin(frame * 0.25) * 3;
+      ctx.fillRect(hx - 8 + legSwing, hy - 3, 3, 6);
+      ctx.fillRect(hx + 5 - legSwing, hy - 3, 3, 6);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fillRect(hx - 3, hy - 22, 7, 10);
+      ctx.fillStyle = '#fbbf24';
+      ctx.beginPath(); ctx.arc(hx + 1, hy - 25, 3.5, 0, Math.PI * 2); ctx.fill();
+    }
+
+    let frame = 0;
+    function loop() {
+      const st = STAGES[state.stage] || STAGES[1];
+      ctx.save();
+      if (state.shake > 0) {
+        ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+        state.shake *= 0.85;
+        if (state.shake < 0.5) state.shake = 0;
+      }
+
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, 210);
+      skyGrad.addColorStop(0, st.skyTop);
+      skyGrad.addColorStop(1, st.skyBot);
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, canvas.width, 210);
+
+      // أرض المعركة
+      ctx.fillStyle = st.ground;
+      ctx.fillRect(0, 210, canvas.width, 55);
+
+      // القلعة الأساسية
+      ctx.fillStyle = '#d6d3d1';
+      ctx.fillRect(12, 98, 70, 112);
+      ctx.fillStyle = '#a8a29e';
+      for (let i = 0; i < 4; i++) ctx.fillRect(12 + i * 19, 81, 13, 17);
+      ctx.fillStyle = '#78350f';
+      ctx.fillRect(34, 160, 24, 50);
+
+      // علم صلاح الدين المتحرك
+      const waveFlag = Math.sin(frame * 0.12) * 3;
+      ctx.fillStyle = '#16a34a';
+      ctx.beginPath();
+      ctx.moveTo(48, 46);
+      ctx.lineTo(82, 48 + waveFlag);
+      ctx.lineTo(80, 64 + waveFlag);
+      ctx.lineTo(48, 64);
+      ctx.fill();
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillRect(45, 46, 3, 52);
+
+      drawBricksWall();
+
+      // أبراج الدفاع
+      for (let t = 0; t < state.towers; t++) {
+        const tx = 104 + t * 25;
+        ctx.fillStyle = '#94a3b8';
+        ctx.fillRect(tx, 174, 14, 36);
+        ctx.fillStyle = '#0284c7';
+        ctx.beginPath();
+        ctx.moveTo(tx - 2, 174); ctx.lineTo(tx + 7, 162); ctx.lineTo(tx + 16, 174);
+        ctx.fill();
+      }
+
+      // رماة السهام على السور
+      const visibleArchers = Math.min(5, state.units.archer);
+      for (let a = 0; a < visibleArchers; a++) {
+        const ax = 18 + a * 12, ay = 135;
+        ctx.fillStyle = '#fbbf24';
+        ctx.fillRect(ax, ay, 5, 10);
+        ctx.beginPath(); ctx.arc(ax + 2.5, ay - 2, 3, 0, Math.PI * 2); ctx.fill();
+      }
+
+      drawCatapult();
+      drawCavalry();
+
+      ctx.fillStyle = '#f8fafc';
+      ctx.font = 'bold 11px sans-serif';
+      ctx.fillText(`🧱${state.brickLevel} 🏗️${state.towers} 🏹${state.units.archer} 🐎${state.units.knight} ☄️${state.units.catapult} | ${st.name}`, 10, 250);
+
+      if (state.hasteTimer > 0) state.hasteTimer--;
+      let cdChanged = false;
+      ['fire', 'bolt', 'haste', 'loot'].forEach(k => {
+        if (state.cooldowns[k] > 0) {
+          state.cooldowns[k]--;
+          if (frame % 30 === 0) cdChanged = true;
+        }
+      });
+      if (cdChanged) updateUI();
+
+      const rateMult = state.hasteTimer > 0 ? 0.55 : 1.0;
+
+      // هجوم القوات أثناء الموجة
+      if (state.waveActive && state.enemies.length > 0) {
+        const archerRate = Math.max(12, Math.round((46 - state.units.archer * 5) * rateMult));
+        if (state.units.archer > 0 && frame % archerRate === 0) {
+          state.projectiles.push({ kind: 'arrow', x: 88, y: 135, speed: 6.5, dmg: 12 + state.units.archer * 2 });
+        }
+        if (state.towers > 0 && frame % Math.max(18, Math.round(52 * rateMult)) === 0) {
+          state.projectiles.push({ kind: 'arrow', x: 112, y: 168, speed: 7, dmg: 14 * state.towers });
+        }
+        if (state.units.knight > 0 && frame % Math.max(14, Math.round(36 * rateMult)) === 0) {
+          for (let i = state.enemies.length - 1; i >= 0; i--) {
+            const e = state.enemies[i];
+            if (Math.abs(e.x - state.cavalryX) < 60) {
+              const dmg = 17 * state.units.knight;
+              e.hp -= dmg;
+              addFloatText(e.x, e.y - 8, `-${dmg}🐎`, '#38bdf8');
+              spawnParticles(e.x, e.y + 10, '#38bdf8', 5);
+              break;
+            }
+          }
+        }
+        if (state.units.catapult > 0 && frame % Math.max(28, Math.round(88 * rateMult)) === 0) {
+          state.projectiles.push({ kind: 'rock', x: 116, y: 180, speed: 4.8, dmg: 35 * state.units.catapult });
+        }
+      }
+
+      // حركة القذائف
+      for (let i = state.projectiles.length - 1; i >= 0; i--) {
+        const p = state.projectiles[i];
+        p.x += p.speed;
+        if (p.kind === 'arrow') {
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(p.x, p.y, 12, 3);
+        } else {
+          ctx.fillStyle = '#e2e8f0';
+          ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
+        }
+        let hit = false;
+        for (let j = state.enemies.length - 1; j >= 0; j--) {
+          const e = state.enemies[j];
+          if (p.x >= e.x - 10 && p.x <= e.x + 22) {
+            if (p.kind === 'rock') {
+              state.shake = 6;
+              playTone(180, 0.12, 'square', 0.05);
+              spawnParticles(e.x, e.y + 10, '#f59e0b', 12);
+              state.enemies.forEach(other => {
+                if (Math.abs(other.x - e.x) < 62) {
+                  other.hp -= p.dmg;
+                  addFloatText(other.x, other.y - 10, `-${p.dmg}☄️`, '#fbbf24');
+                }
+              });
+            } else {
+              e.hp -= p.dmg;
+              addFloatText(e.x, e.y - 6, `-${p.dmg}`, '#fef08a');
+            }
+            hit = true;
+            break;
+          }
+        }
+        if (hit || p.x > canvas.width) state.projectiles.splice(i, 1);
+      }
+
+      // حركة الأعداء وتلقي الضرر
+      for (let i = state.enemies.length - 1; i >= 0; i--) {
+        const e = state.enemies[i];
+        if (e.hp <= 0) {
+          state.gold += e.reward;
+          state.score += e.reward;
+          spawnParticles(e.x + 10, e.y + 12, '#ef4444', 7);
+          state.enemies.splice(i, 1);
+          updateUI();
+          continue;
+        }
+        if (e.x > 104) {
+          e.x -= e.speed;
+        } else if (frame % 42 === 0) {
+          const reducedDmg = Math.max(3, e.dmg - Math.floor((state.brickLevel - 1) * 1.5));
+          state.hp = Math.max(0, state.hp - reducedDmg);
+          state.shake = 4;
+          addFloatText(75, 132, `-${reducedDmg}`, '#ef4444');
+          updateUI();
+          if (state.hp === 0) {
+            state.gameOver = true;
+            setMsg('سقطت القلعة! اضغط "جولة جديدة" للمحاولة.', '#f87171');
+            saveGame();
+          }
+        }
+        ctx.fillStyle = e.color;
+        ctx.fillRect(e.x, e.y, e.type === 'tank' ? 24 : 18, e.type === 'tank' ? 34 : 28);
+        ctx.fillStyle = '#000';
+        ctx.fillRect(e.x - 2, e.y - 7, 24, 4);
+        ctx.fillStyle = '#22c55e';
+        ctx.fillRect(e.x - 2, e.y - 7, 24 * Math.max(0, e.hp / e.maxHp), 4);
+      }
+
+      // تحديث خصوم الكمبيوتر
+      if (state.waveActive && frame % 90 === 0 && !state.gameOver) {
+        state.rivals.forEach(r => {
+          if (r.hp > 0) {
+            const hitDmg = r.style === 'tank' ? 6 : (r.style === 'aggro' ? 14 : 10);
+            r.hp = Math.max(0, r.hp - hitDmg - Math.floor(Math.random() * 6));
+            r.score += r.style === 'aggro' ? 12 : 8;
+          }
+        });
+        updateUI();
+      }
+
+      // جسيمات وأرقام طائرة
+      for (let i = state.particles.length - 1; i >= 0; i--) {
+        const pt = state.particles[i];
+        pt.x += pt.vx; pt.y += pt.vy; pt.life--;
+        ctx.fillStyle = pt.color;
+        ctx.fillRect(pt.x, pt.y, 4, 4);
+        if (pt.life <= 0) state.particles.splice(i, 1);
+      }
+      ctx.font = 'bold 11px sans-serif';
+      for (let i = state.floatingTexts.length - 1; i >= 0; i--) {
+        const ft = state.floatingTexts[i];
+        ft.y -= 0.7; ft.life--;
+        ctx.fillStyle = ft.color;
+        ctx.fillText(ft.text, ft.x, ft.y);
+        if (ft.life <= 0) state.floatingTexts.splice(i, 1);
+      }
+
+      // انتهاء الموجة
+      if (state.waveActive && state.enemies.length === 0 && !state.gameOver) {
+        state.waveActive = false;
+        if (state.wave >= state.maxWaves) {
+          state.gameOver = true;
+          state.won = true;
+          state.score += 120;
+          playTone(780, 0.25, 'triangle', 0.07);
+          setMsg('🎉 انتصار عظيم! صمدت القلعة في جميع موجات المرحلة!', '#4ade80');
+        } else {
+          state.wave += 1;
+          state.wood += 20; state.stone += 15; state.gold += 35; state.xp += 25;
+          playTone(600, 0.14, 'triangle', 0.06);
+          setMsg(`تم صد الموجة! مكافأة: +35 ذهب، +20 خشب، +15 حجر`);
+        }
+        updateUI();
+        saveGame();
+      }
+
+      ctx.restore();
+      frame++;
+      if (!state.gameOver) requestAnimationFrame(loop);
+    }
+
+    loadGame();
+    updateUI();
+    loop();
+  </script>
+</body>
+</html>
