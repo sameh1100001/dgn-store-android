@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="DGN STORE">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234b0082'/%3E%3Ctext x='50' y='62' font-size='36' font-weight='bold' text-anchor='middle' fill='%23f68b1e' font-family='Arial'%3EDGN%3C/text%3E%3C/svg%3E">
-    <title>DGN STORE - المتجر التفاعلي الشامل والتوريد الذكي</title>
+    <title>DGN STORE - المنصة المتكاملة (السيارات • الإضاءة • IT • التنمية الاقتصادية)</title>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
@@ -32,7 +32,6 @@
             --text: #0f172a;
             --muted: #64748b;
             --success: #10b981;
-            --danger: #ef4444;
             --wa: #25d366;
             --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 14px 30px rgba(15, 23, 42, 0.14);
@@ -135,6 +134,9 @@
         .store-tab { padding: 7px 13px; border-radius: 999px; border: 1.5px solid #cbd5e1; background: #f8fafc; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
         .store-tab.active-all { background: var(--primary); color: #fff; border-color: var(--primary); }
         .store-tab.active-lighting { background: #0f172a; color: #fde047; border-color: #0f172a; }
+        .store-tab.active-cars { background: #0e7490; color: #fff; border-color: #0e7490; }
+        .store-tab.active-it { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+        .store-tab.active-economy { background: #047857; color: #fff; border-color: #047857; }
         .store-tab.active-amazon { background: var(--amazon); color: var(--amazon-accent); border-color: var(--amazon); }
         .store-tab.active-noon { background: var(--noon); color: var(--noon-text); border-color: #d6c800; }
         .store-tab.active-jumia { background: var(--jumia); color: #fff; border-color: var(--jumia); }
@@ -148,20 +150,60 @@
         .disclosure-box { margin: 10px 14px 4px; padding: 9px 13px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11.5px; font-weight: 700; line-height: 1.5; }
 
         /* بانر الصور المتحركة */
-        .motion-hero { margin: 10px 14px 12px; border-radius: 22px; overflow: hidden; position: relative; background: #0b1120; box-shadow: var(--shadow-md); min-height: 215px; }
-        .motion-slide { position: relative; width: 100%; height: 220px; overflow: hidden; }
+        .motion-hero { margin: 10px 14px 12px; border-radius: 22px; overflow: hidden; position: relative; background: #0b1120; box-shadow: var(--shadow-md); min-height: 220px; }
+        .motion-slide { position: relative; width: 100%; height: 225px; overflow: hidden; }
         .motion-slide img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenBurns 12s ease-in-out infinite alternate; }
         @keyframes kenBurns { 0% { transform: scale(1) translateX(0); } 100% { transform: scale(1.1) translateX(-2%); } }
         .motion-overlay { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(11,17,32,0.42), rgba(11,17,32,0.92)); display: flex; flex-direction: column; justify-content: center; padding: 16px 20px; color: #fff; }
         .motion-badge { align-self: flex-start; background: rgba(6,182,212,0.2); border: 1px solid #67e8f9; color: #67e8f9; padding: 3px 11px; border-radius: 999px; font-size: 10.5px; font-weight: 900; margin-bottom: 6px; }
         .motion-overlay h1 { font-size: 18px; font-weight: 900; line-height: 1.3; margin-bottom: 4px; }
-        .motion-overlay p { font-size: 11.5px; color: #cbd5e1; max-width: 520px; margin-bottom: 9px; }
+        .motion-overlay p { font-size: 11.5px; color: #cbd5e1; max-width: 540px; margin-bottom: 9px; }
         .motion-actions { display: flex; gap: 7px; flex-wrap: wrap; }
         .btn-hero-primary { background: var(--secondary); color: #fff; border: none; border-radius: 12px; padding: 7px 13px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
         .btn-hero-ghost { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.3); border-radius: 12px; padding: 7px 13px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
         .slide-dots { position: absolute; bottom: 10px; left: 16px; display: flex; gap: 6px; z-index: 5; }
         .slide-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; }
         .slide-dot.active { width: 22px; border-radius: 999px; background: var(--secondary); }
+
+        /* قسم السيارات المتحرك */
+        .car-showcase {
+            margin: 10px 14px; background: linear-gradient(135deg, #0b1120, #164e63);
+            color: #fff; border-radius: 22px; padding: 15px; box-shadow: var(--shadow-md);
+        }
+        .car-modes { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
+        .car-mode-btn {
+            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1);
+            color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+        }
+        .car-mode-btn.active { background: var(--secondary); border-color: var(--secondary); }
+        .car-stage {
+            position: relative; border-radius: 16px; overflow: hidden; height: 185px; background: #0f172a;
+        }
+        .car-stage img { width: 100%; height: 100%; object-fit: cover; display: block; animation: carPan 9s ease-in-out infinite alternate; }
+        @keyframes carPan { 0% { transform: scale(1.02) translateX(0); } 100% { transform: scale(1.12) translateX(-3%); } }
+        .car-caption {
+            position: absolute; inset: auto 0 0 0; padding: 12px 14px;
+            background: linear-gradient(transparent, rgba(11,17,32,0.92));
+            display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+        }
+
+        /* بطاقات IT والتنمية الاقتصادية */
+        .hub-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 11px; padding: 0 14px; }
+        .hub-card {
+            background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm);
+            border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+        }
+        .hub-card.it-card { border-top-color: #1d4ed8; }
+        .hub-card.eco-card { border-top-color: var(--success); }
+        .hub-card h3 { font-size: 14px; font-weight: 900; color: var(--surface); }
+        .hub-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+        .calc-box {
+            margin: 10px 14px; background: var(--card); border-radius: 18px; padding: 15px;
+            box-shadow: var(--shadow-sm); border-right: 5px solid var(--success);
+        }
+        .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
+        .calc-input { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 12.5px; }
+        .calc-result { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: 13px; font-weight: 900; }
 
         /* الإحصائيات والبطاقات التفاعلية */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 14px 6px; }
@@ -220,6 +262,8 @@
         .store-pill.jumia { background: var(--jumia); color: #fff; }
         .store-pill.handmade { background: #9d174d; color: #fff; }
         .store-pill.lighting { background: #0f172a; color: #fde047; border: 1px solid #fde047; }
+        .store-pill.cars { background: #0e7490; color: #fff; }
+        .store-pill.it { background: #1d4ed8; color: #fff; }
         .fav-btn { position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,0.94); font-size: 14px; cursor: pointer; }
         .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
         .prod-title { font-size: 12.5px; font-weight: 800; margin-bottom: 4px; color: var(--text); line-height: 1.35; }
@@ -325,10 +369,14 @@
         <a class="drawer-item" href="./suppliers.html">🏭 الصانعون والموردون والمصدرون</a>
         <a class="drawer-item" href="./lowest-price.html">📉 مقارنة أقل سعر (lowest-price.html)</a>
         <a class="drawer-item" href="./login.html">🔐 تسجيل الدخول والحساب</a>
-        <div class="drawer-group">داخل المتجر</div>
+        <div class="drawer-group">الأقسام الجديدة</div>
         <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية</div>
-        <div class="drawer-item" data-page="ads" onclick="goPage('ads', true)">📣 مركز الإعلانات المضافة</div>
+        <div class="drawer-item" data-page="cars" onclick="goPage('cars', true)">🚗 السيارات المتحركة</div>
         <div class="drawer-item" data-page="lighting" onclick="goPage('lighting', true)">💡 منتجات الإضاءة</div>
+        <div class="drawer-item" data-page="it" onclick="goPage('it', true)">💻 تقنية المعلومات (IT)</div>
+        <div class="drawer-item" data-page="economy" onclick="goPage('economy', true)">📈 التنمية الاقتصادية</div>
+        <div class="drawer-item" data-page="ads" onclick="goPage('ads', true)">📣 مركز الإعلانات المضافة</div>
+        <div class="drawer-group">المتاجر والتفاعل</div>
         <div class="drawer-item" data-page="amazon" onclick="goPage('amazon', true)">📦 أمازون مصر</div>
         <div class="drawer-item" data-page="noon" onclick="goPage('noon', true)">🟡 كوبونات نون وإضافة أكواد</div>
         <div class="drawer-item" data-page="jumia" onclick="goPage('jumia', true)">🟠 عروض جوميا</div>
@@ -340,15 +388,18 @@
 
     <!-- البحث الذكي -->
     <div class="search-bar">
-        <input type="text" id="searchBox" placeholder="ابحث: إضاءة، مورد، كود نون، موبايل..." oninput="applySearch()" onkeydown="if(event.key==='Enter') smartAiSearch()">
+        <input type="text" id="searchBox" placeholder="ابحث: سيارات، إضاءة، IT، اقتصاد، مورد، كود نون..." oninput="applySearch()" onkeydown="if(event.key==='Enter') smartAiSearch()">
         <button class="ai-search-btn" onclick="smartAiSearch()">🤖 بحث ذكي</button>
         <button class="clear-search-btn" onclick="resetSearch()">مسح</button>
     </div>
 
-    <!-- تبويبات المتاجر -->
+    <!-- تبويبات الأقسام -->
     <div class="store-tabs">
         <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ الكل</button>
+        <button class="store-tab" id="tab-cars" onclick="filterByStore('cars')">🚗 السيارات</button>
         <button class="store-tab" id="tab-lighting" onclick="filterByStore('lighting')">💡 الإضاءة</button>
+        <button class="store-tab" id="tab-it" onclick="filterByStore('it')">💻 تقنية المعلومات</button>
+        <button class="store-tab" id="tab-economy" onclick="goPage('economy')">📈 التنمية الاقتصادية</button>
         <button class="store-tab" id="tab-amazon" onclick="filterByStore('amazon')">📦 أمازون مصر</button>
         <button class="store-tab" id="tab-noon" onclick="filterByStore('noon')">🟡 كوبونات نون</button>
         <button class="store-tab" id="tab-jumia" onclick="filterByStore('jumia')">🟠 جوميا</button>
@@ -364,7 +415,7 @@
     </div>
 
     <div class="disclosure-box">
-        ℹ️ <b>إفصاح الشركاء:</b> قد نحصل على عمولة من المشتريات المؤهلة عبر أمازون مصر (<code>dgnstore06-21</code>) أو جوميا أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
+        ℹ️ <b>إفصاح الشركاء:</b> قد نحصل على عمولة من المشتريات المؤهلة عبر أمازون مصر (<code>dgnstore06-21</code>) أو جوميا أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك. إذا كان ملف المقارنة في مستودعك باسم <code>أقل سعر.html</code> فالأفضل توحيده لـ <code>lowest-price.html</code> لتفادي 404.
     </div>
 
     <!-- الرئيسية -->
@@ -374,13 +425,13 @@
             <div class="motion-slide">
                 <img id="heroSlideImg" src="" alt="عرض متحرك">
                 <div class="motion-overlay">
-                    <span class="motion-badge" id="heroSlideBadge">GLOBAL SOURCING</span>
-                    <h1 id="heroSlideTitle">منصة العروض والتوريد الذكية</h1>
-                    <p id="heroSlideDesc">منتجات الإضاءة، الصانعون والموردون والمصدرون، وأكواد نون الفعّالة.</p>
+                    <span class="motion-badge" id="heroSlideBadge">GLOBAL HUB</span>
+                    <h1 id="heroSlideTitle">منصة العروض والتوريد والابتكار</h1>
+                    <p id="heroSlideDesc">السيارات المتحركة، الإضاءة، تقنية المعلومات، التنمية الاقتصادية، وأكواد نون الفعّالة.</p>
                     <div class="motion-actions">
                         <a href="./suppliers.html" class="btn-hero-primary">🏭 الموردون والمصدرون</a>
                         <a href="./saladin.html" class="btn-hero-ghost">🎧 مشغل الموسيقى</a>
-                        <button class="btn-hero-ghost" onclick="goPage('ads')">+ أضف إعلان</button>
+                        <button class="btn-hero-ghost" onclick="goPage('economy')">📈 التنمية الاقتصادية</button>
                     </div>
                 </div>
                 <div class="slide-dots" id="heroDots"></div>
@@ -392,6 +443,29 @@
             <div class="stat-box"><strong id="statClicksHome">0</strong><span>نقرات العروض</span></div>
             <div class="stat-box"><strong id="statOrdersHome">0</strong><span>مشتريات مؤكدة</span></div>
         </div>
+
+        <!-- قسم السيارات بصورة متحركة -->
+        <section class="car-showcase">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                    <h3 style="font-size:15px; font-weight:900; color:#67e8f9;">🚗 جناح السيارات المتحرك</h3>
+                    <p style="font-size:11.5px; color:#cbd5e1;">اختر وضع العرض لحركة وتجهيز السيارة</p>
+                </div>
+                <button class="btn-hero-ghost" onclick="goPage('cars')">كل منتجات السيارات</button>
+            </div>
+            <div class="car-modes">
+                <button class="car-mode-btn active" onclick="setCarMode(0, this)">سيدان • سفر</button>
+                <button class="car-mode-btn" onclick="setCarMode(1, this)">SUV • إضاءة ليلية</button>
+                <button class="car-mode-btn" onclick="setCarMode(2, this)">طوارئ وعناية</button>
+            </div>
+            <div class="car-stage">
+                <img id="carStageImg" src="" alt="السيارات">
+                <div class="car-caption">
+                    <span id="carStageText" style="font-size:12px; font-weight:800;">باقة السفر والطرق الطويلة</span>
+                    <a id="carStageLink" href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer" class="btn-hero-primary">تسوق التجهيز ↗</a>
+                </div>
+            </div>
+        </section>
 
         <!-- مركز إضافة الإعلانات -->
         <section class="ad-builder-card">
@@ -407,6 +481,7 @@
                     <select id="adType" class="ad-input">
                         <option value="فرصة عاجلة">فرصة عاجلة</option>
                         <option value="إضاءة">إضاءة</option>
+                        <option value="سيارات">سيارات</option>
                         <option value="توريد وتصدير">توريد وتصدير</option>
                         <option value="كود خصم">كود خصم</option>
                     </select>
@@ -446,7 +521,7 @@
             <div class="noon-coupons-wrap"><div class="noon-grid" id="homeNoonGrid"></div></div>
         </div>
 
-        <div class="section-head">🔥 جميع العروض والإضاءة</div>
+        <div class="section-head">🔥 جميع العروض والإضاءة والسيارات وIT</div>
         <div class="grid-products" id="homeGrid"></div>
 
         <div class="game-panel">
@@ -463,25 +538,45 @@
         </div>
     </main>
 
-    <!-- صفحات فرعية -->
-    <section id="page-ads" class="page">
-        <div class="sub-header"><h2>📣 مركز الإعلانات المضافة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
-        <div class="custom-ads-grid" id="customAdsGrid"></div>
+    <!-- صفحة تقنية المعلومات -->
+    <section id="page-it" class="page">
+        <div class="sub-header"><h2>💻 تقنية المعلومات (IT)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
+        <div class="hub-cards-grid" style="margin-bottom:12px;">
+            <article class="hub-card it-card"><h3>مصفوفة اختيار التجهيز</h3><p>مقارنة سريعة بين إعدادات الموبايل، المكتب، وصناع المحتوى حسب الميزانية.</p><button class="btn-main" onclick="filterByStore('it')">عرض منتجات IT</button></article>
+            <article class="hub-card it-card"><h3>قائمة فحص قبل الشراء</h3><p>الضمان، التوافق، الكابلات، وتفعيل الكوبونات قبل إتمام الطلب.</p><a href="./lowest-price.html" class="btn-sec">مقارنة الأسعار ↗</a></article>
+            <article class="hub-card it-card"><h3>أدوات المستودع</h3><p>تنظيم الملفات والروابط في GitHub Pages لضمان سرعة التحميل.</p><a href="./suppliers.html" class="btn-sec">بوابة الموردين ↗</a></article>
+        </div>
+        <div class="grid-products" id="itOnlyGrid"></div>
     </section>
 
-    <section id="page-lighting" class="page">
-        <div class="sub-header"><h2>💡 منتجات الإضاءة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
-        <div class="grid-products" id="lightingOnlyGrid"></div>
+    <!-- صفحة التنمية الاقتصادية -->
+    <section id="page-economy" class="page">
+        <div class="sub-header"><h2>📈 التنمية الاقتصادية</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
+        <div class="calc-box">
+            <h3 style="font-size:14.5px; font-weight:900; color:var(--surface);">🧮 حاسبة نقطة التعادل والعمولة</h3>
+            <div class="calc-grid">
+                <input type="number" id="calcBudget" class="calc-input" placeholder="ميزانية الإعلان/التجهيز (ج.م)" value="1000">
+                <input type="number" id="calcProfit" class="calc-input" placeholder="متوسط الربح/العمولة للعملية" value="120">
+            </div>
+            <button class="btn-main" style="margin-top:9px; background:var(--success);" onclick="calculateBreakEven()">احسب عدد العمليات المطلوبة</button>
+            <div class="calc-result" id="calcResult">تحتاج إلى 9 عمليات تقريباً لتغطية التكلفة.</div>
+        </div>
+        <div class="hub-cards-grid">
+            <article class="hub-card eco-card"><h3>من فكرة لطلب</h3><p>اختيار منتج ← مقارنة سعر ← تواصل مع المورد في <code>suppliers.html</code> ← تسويق.</p><a href="./suppliers.html" class="btn-main" style="display:block;text-align:center;">افتح الموردين ↗</a></article>
+            <article class="hub-card eco-card"><h3>مقارنة قنوات البيع</h3><p>الموازنة بين التسويق بالعمولة، التوريد المباشر، والمشغولات اليدوية.</p><button class="btn-sec" onclick="goPage('handmade')">مشغولات يدوية</button></article>
+        </div>
     </section>
 
+    <!-- باقي الصفحات الفرعية -->
+    <section id="page-cars" class="page"><div class="sub-header"><h2>🚗 السيارات وإكسسواراتها</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="carsOnlyGrid"></div></section>
+    <section id="page-lighting" class="page"><div class="sub-header"><h2>💡 منتجات الإضاءة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="lightingOnlyGrid"></div></section>
+    <section id="page-ads" class="page"><div class="sub-header"><h2>📣 مركز الإعلانات المضافة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="custom-ads-grid" id="customAdsGrid"></div></section>
     <section id="page-noon" class="page">
         <div class="sub-header" style="border-right-color:#eab308;"><h2>🟡 الأكواد وإضافة أكواد جديدة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="promo-form-card">
             <form onsubmit="handleAddPromo(event)">
                 <div class="promo-form-grid">
-                    <select id="promoStore" class="promo-input">
-                        <option value="نون">نون</option><option value="أمازون">أمازون مصر</option><option value="جوميا">جوميا</option>
-                    </select>
+                    <select id="promoStore" class="promo-input"><option value="نون">نون</option><option value="أمازون">أمازون مصر</option><option value="جوميا">جوميا</option></select>
                     <input type="text" id="promoCode" class="promo-input" placeholder="الكود" required>
                     <input type="text" id="promoNote" class="promo-input" placeholder="الخصم" required>
                     <input type="url" id="promoLink" class="promo-input" placeholder="رابط المتجر (اختياري)">
@@ -491,7 +586,6 @@
         </div>
         <div class="noon-coupons-wrap"><div class="noon-grid" id="noonOnlyGrid"></div></div>
     </section>
-
     <section id="page-account" class="page">
         <div class="sub-header"><h2>👤 المشتريات والإحصائيات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="stats-grid">
@@ -502,7 +596,6 @@
         <div class="section-head">🛍️ سجل المشتريات</div>
         <div id="ordersHistoryList"></div>
     </section>
-
     <section id="page-amazon" class="page"><div class="sub-header"><h2>📦 أمازون مصر</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="amazonOnlyGrid"></div></section>
     <section id="page-jumia" class="page"><div class="sub-header"><h2>🟠 جوميا</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="jumiaOnlyGrid"></div></section>
     <section id="page-handmade" class="page"><div class="sub-header"><h2>🎨 مشغولات يدوية</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="handmadeOnlyGrid"></div></section>
@@ -533,8 +626,8 @@
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
         <a class="bar-item" href="./suppliers.html"><span>🏭</span><span>الموردون</span></a>
-        <div class="bar-item" id="nav-lighting" onclick="goPage('lighting')"><span>💡</span><span>الإضاءة</span></div>
-        <div class="bar-item" id="nav-noon" onclick="goPage('noon')"><span>🟡</span><span>الأكواد</span></div>
+        <div class="bar-item" id="nav-cars" onclick="goPage('cars')"><span>🚗</span><span>السيارات</span></div>
+        <div class="bar-item" id="nav-economy" onclick="goPage('economy')"><span>📈</span><span>الاقتصاد</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
     </nav>
 
@@ -570,7 +663,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_UNIFIED_V7";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V8";
         const PROMO_KEY = "DGN_PROMO_CODES_V1";
         const ADS_KEY = "DGN_CUSTOM_ADS_V1";
         const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
@@ -639,6 +732,28 @@
             document.getElementById("statClicksAcc").innerText = state.offerClicks;
             document.getElementById("statOrdersHome").innerText = state.orders.length;
             document.getElementById("statCopiesAcc").innerText = state.codeCopies;
+        }
+
+        const carModes = [
+            { text: "باقة السفر والطرق الطويلة", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { text: "إضاءة ليلية وتجهيز داخلي SUV", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { text: "حقيبة الطوارئ والعناية السريعة", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1000&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" }
+        ];
+        function setCarMode(idx, btn) {
+            document.querySelectorAll(".car-mode-btn").forEach(b => b.classList.remove("active"));
+            if (btn) btn.classList.add("active");
+            const m = carModes[idx % carModes.length];
+            const img = document.getElementById("carStageImg");
+            img.src = m.img; img.onerror = () => { img.src = FALLBACK_IMG; };
+            document.getElementById("carStageText").innerText = m.text;
+            document.getElementById("carStageLink").href = m.link;
+        }
+
+        function calculateBreakEven() {
+            const budget = Math.max(0, Number(document.getElementById("calcBudget").value) || 0);
+            const profit = Math.max(1, Number(document.getElementById("calcProfit").value) || 1);
+            const ops = Math.ceil(budget / profit);
+            document.getElementById("calcResult").innerText = `تحتاج إلى ${ops} عملية تقريباً لتغطية التكلفة.`;
         }
 
         function getCustomAds() { try { return JSON.parse(localStorage.getItem(ADS_KEY) || "[]"); } catch { return []; } }
@@ -714,9 +829,11 @@
         const products = [
             { id: 1, store: "lighting", storeLabel: "إضاءة", name: "لمبة LED ذكية RGB", desc: "تحكم بالألوان والسطوع", price: 320, badge: "إضاءة", img: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
             { id: 2, store: "lighting", storeLabel: "إضاءة", name: "رينج لايت تصوير وبث", desc: "إضاءة متوازنة مع حامل", price: 850, badge: "استوديو", img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
-            { id: 3, store: "amazon", storeLabel: "Amazon.eg", name: "عروض اليوم - أمازون مصر", desc: "صفقات متجددة بتاج dgnstore06-21", price: 0, badge: "عروض اليوم", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
-            { id: 4, store: "jumia", storeLabel: "Jumia", name: "باور بانك 10000 مللي أمبير", desc: "شحن سريع من المتجر الرسمي", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
-            { id: 5, store: "handmade", storeLabel: "هاند ميد", name: "إكسسوارات وهاند ميد أنيقة", desc: "قطع مختارة للهدايا", price: 220, badge: "هاند ميد", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" }
+            { id: 3, store: "cars", storeLabel: "سيارات", name: "باقة إكسسوارات وطوارئ السيارة", desc: "تجهيز عملي للسفر اليومي", price: 540, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { id: 4, store: "it", storeLabel: "IT", name: "باور بانك 10000 مللي أمبير", desc: "شحن سريع من المتجر الرسمي", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
+            { id: 5, store: "amazon", storeLabel: "Amazon.eg", name: "عروض اليوم - أمازون مصر", desc: "صفقات متجددة بتاج dgnstore06-21", price: 0, badge: "عروض اليوم", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { id: 6, store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية", desc: "صوت نقي وعزل جيد", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
+            { id: 7, store: "handmade", storeLabel: "هاند ميد", name: "إكسسوارات وهاند ميد أنيقة", desc: "قطع مختارة للهدايا", price: 220, badge: "هاند ميد", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" }
         ];
 
         function renderCouponCards() {
@@ -768,7 +885,9 @@
             document.getElementById("homeNoonGrid").innerHTML = cHtml;
             document.getElementById("noonOnlyGrid").innerHTML = cHtml;
             document.getElementById("homeGrid").innerHTML = renderProductCards(products);
+            document.getElementById("carsOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "cars"));
             document.getElementById("lightingOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "lighting"));
+            document.getElementById("itOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "it"));
             document.getElementById("amazonOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "amazon"));
             document.getElementById("jumiaOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "jumia"));
             document.getElementById("handmadeOnlyGrid").innerHTML = renderProductCards(products.filter(p => p.store === "handmade"));
@@ -824,7 +943,10 @@
             const q = document.getElementById("searchBox").value.trim().toLowerCase();
             if (!q) return filterByStore("all");
             if (q.includes("مورد") || q.includes("مصنع")) { window.location.href = "./suppliers.html"; return; }
+            if (q.includes("سيار") || q.includes("عرب")) return goPage("cars");
             if (q.includes("إضاءة") || q.includes("ليد")) return goPage("lighting");
+            if (q.includes("it") || q.includes("تقن")) return goPage("it");
+            if (q.includes("اقتصاد") || q.includes("تنمي")) return goPage("economy");
             if (q.includes("إعلان") || q.includes("اعلان")) return goPage("ads");
             if (q.includes("نون") || q.includes("كود")) return goPage("noon");
             applySearch();
@@ -930,7 +1052,7 @@
         function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
         const slides = [
-            { badge: "GLOBAL SOURCING", title: "منتجات الإضاءة والموردون والمصدرون", desc: "اكتشف المصانع وأكواد نون وأمازون وجوميا في واجهة واحدة.", img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop" },
+            { badge: "GLOBAL HUB", title: "السيارات والإضاءة وتقنية المعلومات والتنمية", desc: "اكتشف الفرص وأكواد نون وأمازون وجوميا في واجهة واحدة.", img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop" },
             { badge: "DGN MUSIC", title: "مشغل الموسيقى جاهز في صفحة مستقلة", desc: "انتقل مباشرة إلى saladin.html للاستماع أثناء التصفح.", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&h=550&fit=crop" }
         ];
         function applySlide(i) {
@@ -946,7 +1068,8 @@
             applySlide(0); setInterval(() => applySlide(slideIdx + 1), 5500);
         }
 
-        saveState(); initSlider(); syncHud(); renderAllGrids(); syncMysteryCards();
+        saveState(); initSlider(); setCarMode(0, document.querySelector(".car-mode-btn"));
+        syncHud(); renderAllGrids(); syncMysteryCards();
     </script>
 </body>
 </html>
