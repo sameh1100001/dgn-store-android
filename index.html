@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DGN STORE — المتجر المتكامل</title>
+  <title>DGN STORE — Full Mode Plus</title>
   <style>
     :root {
-      --bg: #0d1015;
-      --card: #161a22;
-      --card-2: #1d222d;
+      --bg: #0b0e14;
+      --panel: #141923;
+      --card: #1a202c;
+      --card-hi: #222a3a;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --accent: #f97316;
       --accent-2: #22c55e;
-      --border: #2a3140;
+      --info: #38bdf8;
+      --border: #2b3446;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,256 +23,193 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding: 14px;
+      padding: 12px;
     }
-    .wrap { max-width: 1180px; margin: 0 auto; }
+    .wrap { max-width: 1240px; margin: 0 auto; }
+    .ltr { white-space: nowrap; direction: ltr; display: inline-block; unicode-bidi: isolate; }
+
+    /* Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+      display: none; z-index: 900;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed; top: 0; right: -310px; width: 300px; height: 100%;
+      background: #121722; border-left: 1px solid var(--border);
+      z-index: 950; padding: 14px; overflow-y: auto; transition: 0.25s;
+    }
+    .drawer.open { right: 0; }
+    .drawer-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 10px; border-bottom: 1px solid var(--border); margin-bottom: 10px;
+    }
+    .drawer-item {
+      width: 100%; text-align: right; background: transparent; color: var(--text);
+      border: none; border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 10px 8px; font-size: 0.92rem; cursor: pointer; display: flex; justify-content: space-between;
+    }
+    .drawer-item:hover { background: var(--card); color: #fdba74; }
+    .drawer-sec { color: var(--muted); font-size: 0.78rem; margin: 10px 6px 4px; font-weight: 700; }
+
     header {
-      background: linear-gradient(135deg, #1b202b, #11151c);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      justify-content: space-between;
-      align-items: center;
+      background: linear-gradient(135deg, #1d2535, #111620);
+      border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px 16px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
     }
-    .brand h1 { color: var(--accent); font-size: 1.4rem; }
-    .brand p { color: var(--muted); font-size: 0.88rem; }
-    .ltr-nowrap { white-space: nowrap; direction: ltr; display: inline-block; unicode-bidi: isolate; }
-    .codes { display: flex; flex-wrap: wrap; gap: 8px; }
-    .code-btn {
-      background: var(--card);
-      color: #fdba74;
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      cursor: pointer;
+    .head-left { display: flex; align-items: center; gap: 10px; }
+    header h1 { color: var(--accent); font-size: 1.3rem; }
+    header p { color: var(--muted); font-size: 0.84rem; }
+
+    .btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 12px; font-size: 0.84rem; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .code-btn:hover { border-color: var(--accent); }
-    .top-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
+    .btn:hover { background: var(--card-hi); border-color: var(--accent); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+    .btn-ok { background: var(--accent-2); border-color: var(--accent-2); color: #051109; font-weight: 700; }
+
+    .hud { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .pill { background: var(--panel); border: 1px solid var(--border); border-radius: 999px; padding: 5px 13px; font-size: 0.83rem; }
+
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
+    .tab {
+      white-space: nowrap; padding: 8px 14px; border-radius: 12px; font-weight: 700;
+      cursor: pointer; background: var(--panel); border: 1px solid var(--border); color: var(--text);
     }
-    .pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.85rem;
-    }
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      margin-bottom: 14px;
-      padding-bottom: 4px;
-    }
-    .tab-btn {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 16px;
-      cursor: pointer;
-      white-space: nowrap;
-      font-weight: 600;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-    .controls {
-      display: grid;
-      grid-template-columns: 1fr auto auto;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
+    .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+    .controls { display: grid; grid-template-columns: 1fr auto auto; gap: 10px; margin-bottom: 10px; }
     @media (max-width: 720px) { .controls { grid-template-columns: 1fr; } }
-    input, select, button {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.92rem;
+    input, select {
+      background: var(--panel); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; width: 100%;
     }
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 14px;
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
+    .cat {
+      white-space: nowrap; border-radius: 999px; padding: 6px 13px; font-size: 0.82rem;
+      cursor: pointer; background: var(--panel); border: 1px solid var(--border); color: var(--text);
     }
-    .cat-btn {
-      white-space: nowrap;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.84rem;
-      cursor: pointer;
-    }
-    .cat-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-      font-weight: 700;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
-      gap: 14px;
-    }
+    .cat.active { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 700; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: 0.18s;
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
-    .card:hover { background: var(--card-2); transform: translateY(-2px); }
-    .thumb {
-      width: 100%;
-      height: 155px;
-      object-fit: cover;
-      background: #10141b;
-      display: block;
+    .thumb { width: 100%; height: 145px; object-fit: cover; background: #0f141d; display: block; }
+    .body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .meta { display: flex; justify-content: space-between; font-size: 0.76rem; color: var(--muted); }
+    .badge { background: rgba(249,115,22,0.16); color: #fdba74; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .title { font-size: 0.95rem; font-weight: 700; }
+    .url { font-family: ui-monospace, monospace; font-size: 0.75rem; color: #93c5fd; background: #0e131b; padding: 6px 8px; border-radius: 8px; word-break: break-all; }
+    .row { display: flex; gap: 6px; margin-top: auto; flex-wrap: wrap; }
+
+    /* Cup Game */
+    .cup-stage {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      background: #0e131b; border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-top: 10px;
     }
-    .card-body {
-      padding: 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-      flex: 1;
+    .cup-svg { width: 150px; height: 150px; }
+    .reading-box {
+      background: var(--card); border: 1px dashed var(--accent); border-radius: 12px;
+      padding: 12px; width: 100%; font-size: 0.9rem; color: #fde68a;
     }
-    .meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.78rem;
-      color: var(--muted);
+
+    /* Media Bar */
+    .media-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
+
+    /* Floating Robot */
+    .robot-fab {
+      position: fixed; bottom: 18px; left: 18px; z-index: 880;
+      background: var(--accent); color: #fff; border: none; border-radius: 999px;
+      padding: 12px 16px; font-weight: 800; cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.45);
     }
-    .badge {
-      background: rgba(249, 115, 22, 0.16);
-      color: #fdba74;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 600;
+    .robot-modal {
+      position: fixed; bottom: 74px; left: 18px; width: min(350px, calc(100vw - 36px));
+      background: #121722; border: 1px solid var(--accent); border-radius: 16px;
+      padding: 14px; z-index: 890; display: none; box-shadow: 0 12px 32px rgba(0,0,0,0.6);
     }
-    .title { font-size: 0.98rem; font-weight: 700; }
-    .url-box {
-      font-family: ui-monospace, monospace;
-      font-size: 0.78rem;
-      color: #93c5fd;
-      background: #0f1319;
-      border: 1px dashed var(--border);
-      border-radius: 8px;
-      padding: 7px 9px;
-      word-break: break-all;
-    }
-    .actions { display: flex; gap: 8px; margin-top: auto; }
-    .btn-open {
-      flex: 1;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      padding: 9px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-    }
-    .btn-copy { cursor: pointer; padding: 9px 12px; font-weight: 600; }
-    .panel {
-      display: none;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .panel.active { display: block; }
-    .compare-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .compare-card {
-      background: #11151c;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-    .game-box {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      margin-top: 12px;
-    }
-    .wheel-result {
-      background: #11151c;
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px;
-      margin-top: 12px;
-      font-weight: 700;
-      color: #fdba74;
-    }
+    .robot-modal.open { display: block; }
+    .chat-log { max-height: 210px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
+    .msg { padding: 8px 10px; border-radius: 10px; font-size: 0.85rem; }
+    .msg.bot { background: var(--card); border: 1px solid var(--border); }
+    .msg.user { background: rgba(249,115,22,0.2); align-self: flex-start; }
+
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(80px);
-      background: var(--accent-2);
-      color: #06130a;
-      font-weight: 700;
-      padding: 10px 18px;
-      border-radius: 999px;
-      opacity: 0;
-      transition: 0.25s;
-      z-index: 999;
+      position: fixed; bottom: 18px; right: 18px;
+      transform: translateY(80px); background: var(--accent-2); color: #051109;
+      font-weight: 800; padding: 10px 16px; border-radius: 999px; opacity: 0; transition: 0.25s; z-index: 999;
     }
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 <body>
+  <!-- Drawer Backdrop & Menu -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-head">
+      <strong style="color:var(--accent)">قائمة DGN STORE</strong>
+      <button class="btn" id="closeDrawerBtn">✕</button>
+    </div>
+    <button class="drawer-item" data-jump="store" data-cat="الكل"><span>📦 أمازون مصر</span><span class="ltr">dgnstore06-21</span></button>
+    <button class="drawer-item" data-jump="generator"><span>🟡 كوبونات نون</span><span>FTFTU</span></button>
+    <button class="drawer-item" data-jump="store" data-cat="عروض وتخفيضات"><span>🟠 عروض جوميا</span><span>33</span></button>
+    <button class="drawer-item" data-jump="store" data-cat="السيارات"><span>🚗 السيارات</span><span>→</span></button>
+    <button class="drawer-item" data-jump="store" data-cat="الأجهزة المنزلية"><span>💡 الإضاءة والمنزل</span><span>→</span></button>
+    <button class="drawer-item" data-jump="store" data-cat="الموبايلات"><span>💻 تقنية المعلومات</span><span>→</span></button>
+    <button class="drawer-item" data-jump="store" data-cat="إكسسوارات وموضة"><span>🎨 مشغولات يدوية</span><span>→</span></button>
+    <div class="drawer-sec">الحساب والتقارير</div>
+    <button class="drawer-item" data-jump="account"><span>👤 حسابي والمصادر</span><span>→</span></button>
+    <button class="drawer-item" data-jump="stats"><span>📊 الريبورت والإحصائيات</span><span>→</span></button>
+    <button class="drawer-item" data-jump="zodiac"><span>♈ الأبراج اليومية</span><span>12</span></button>
+    <button class="drawer-item" data-jump="games"><span>🎮 الألعاب والفنجان</span><span>→</span></button>
+    <button class="drawer-item" data-jump="media"><span>🎧 القرآن والموسيقى</span><span>▶</span></button>
+  </aside>
+
   <div class="wrap">
     <header>
-      <div class="brand">
-        <h1>DGN STORE — المتجر المتكامل</h1>
-        <p>
-          جوميا (JForce) • أمازون: <span class="ltr-nowrap">dgnstore06-21</span> • نُون:
-          <span class="ltr-nowrap">FTFTU</span>, <span class="ltr-nowrap">WOZXS</span>, <span class="ltr-nowrap">OMKJP</span>
-        </p>
+      <div class="head-left">
+        <button class="btn btn-accent" id="openDrawerBtn" type="button">☰ القائمة</button>
+        <div>
+          <h1>DGN STORE — Full Mode Plus</h1>
+          <p>
+            جوميا • أمازون: <span class="ltr">dgnstore06-21</span> • نُون:
+            <span class="ltr">FTFTU</span>, <span class="ltr">WOZXS</span>, <span class="ltr">OMKJP</span>
+          </p>
+        </div>
       </div>
-      <div class="codes">
-        <button class="code-btn" data-copy="dgnstore06-21">نسخ أمازون</button>
-        <button class="code-btn" data-copy="FTFTU">نسخ نُون FTFTU</button>
-        <button class="code-btn" data-copy="WOZXS">نسخ نُون WOZXS</button>
-        <button class="code-btn" data-copy="OMKJP">نسخ نُون OMKJP</button>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="btn btn-ok" id="quickQuranBtn" type="button">📖 تشغيل القرآن</button>
+        <button class="btn" id="openRobotTopBtn" type="button">🤖 الروبوت</button>
       </div>
     </header>
 
-    <div class="top-stats">
+    <div class="hud">
       <span class="pill" id="countPill">الروابط: 0</span>
-      <span class="pill" id="clicksPill">إجمالي النقرات: 0</span>
-      <span class="pill" id="xpPill">نقاطك (XP): 0</span>
+      <span class="pill" id="clicksPill">النقرات: 0</span>
+      <span class="pill" id="xpPill">XP: 0</span>
+      <span class="pill" id="coinsPill">عملات: 0</span>
     </div>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="store">المتجر والصور (33 عرض)</button>
-      <button class="tab-btn" data-tab="compare">مقارنة المنصات</button>
-      <button class="tab-btn" data-tab="games">عجلة الحظ والمكافآت</button>
+      <button class="tab active" data-view="store">المتجر والصور</button>
+      <button class="tab" data-view="zodiac">الأبراج (12)</button>
+      <button class="tab" data-view="games">الألعاب + قراءة الفنجان</button>
+      <button class="tab" data-view="media">القرآن والموسيقى</button>
+      <button class="tab" data-view="generator">مولّد الروابط</button>
+      <button class="tab" data-view="stats">الريبورت والإحصائيات</button>
+      <button class="tab" data-view="account">حسابي والدخول</button>
     </div>
 
-    <section id="tab-store" class="panel active" style="background:transparent;border:none;padding:0;">
+    <!-- STORE -->
+    <section id="view-store" class="view active">
       <div class="controls">
         <input id="searchInput" type="search" placeholder="ابحث باسم العرض أو الفئة أو الرابط..." />
         <select id="sortSelect">
@@ -278,82 +217,168 @@
           <option value="date_desc">الأحدث أولًا</option>
           <option value="title_asc">أبجديًا (أ - ي)</option>
         </select>
-        <button id="resetBtn" type="button">تصفير عداد الجلسة</button>
+        <button class="btn" id="resetClicksBtn" type="button">تصفير عداد الجلسة</button>
       </div>
       <div class="cats" id="catBar"></div>
       <div class="grid" id="grid"></div>
     </section>
 
-    <section id="tab-compare" class="panel">
-      <h2 style="color:var(--accent);font-size:1.15rem;">مقارنة عروض المنصات في DGN STORE</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">
-        اختر المنصة الأنسب للعميل مع الحفاظ على كود العمولة الخاص بك.
-      </p>
-      <div class="compare-grid">
-        <div class="compare-card">
-          <h3>Jumia Egypt (JForce)</h3>
-          <p style="color:var(--muted);font-size:0.85rem;margin:6px 0;">33 رابط جاهز + فلاش ديلز</p>
-          <button class="code-btn" onclick="switchTab('store')">عرض روابط جوميا</button>
+    <!-- ZODIAC -->
+    <section id="view-zodiac" class="view">
+      <div class="panel">
+        <h2 style="color:var(--accent);font-size:1.15rem;">الأبراج اليومية (12 برجًا)</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:4px;">اختر برجك لقراءة ملخص اليوم ونسخ التوقع.</p>
+        <div class="grid" id="zodiacGrid" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- GAMES + CUP READING -->
+    <section id="view-games" class="view">
+      <div class="grid">
+        <div class="panel" style="grid-column: 1 / -1;">
+          <h2 style="color:var(--accent);font-size:1.15rem;">☕ لعبة قراءة الفنجان</h2>
+          <p style="color:var(--muted);font-size:0.86rem;">اكتب نيتك أو اختر مزاجك واضغط "اقرأ الفنجان" لكشف الرموز والرسالة.</p>
+          <div class="controls" style="grid-template-columns:1fr auto;margin-top:10px;">
+            <input id="cupIntent" type="text" placeholder="مثال: الرزق، السفر، مشروع DGN STORE، راحة البال..." />
+            <button class="btn btn-accent" id="readCupBtn" type="button">اقرأ الفنجان (+20 XP)</button>
+          </div>
+          <div class="cup-stage">
+            <svg class="cup-svg" viewBox="0 0 160 160">
+              <circle cx="80" cy="82" r="56" fill="#181f2c" stroke="#f97316" stroke-width="4"/>
+              <circle cx="80" cy="82" r="40" fill="#0d1118" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 4"/>
+              <path d="M136 68 Q154 82 136 96" fill="none" stroke="#f97316" stroke-width="4"/>
+              <circle cx="65" cy="70" r="4" fill="#fde68a"/>
+              <circle cx="96" cy="92" r="5" fill="#fde68a"/>
+              <path d="M58 96 Q80 62 104 78" fill="none" stroke="#fdba74" stroke-width="2"/>
+            </svg>
+            <div class="reading-box" id="cupOutput">اضغط "اقرأ الفنجان" لبدء القراءة التفاعلية.</div>
+          </div>
         </div>
-        <div class="compare-card">
-          <h3>Amazon Egypt</h3>
-          <p style="color:var(--muted);font-size:0.85rem;margin:6px 0;">Tag: <span class="ltr-nowrap">dgnstore06-21</span></p>
-          <button class="code-btn" data-copy="dgnstore06-21">نسخ كود أمازون</button>
+
+        <div class="panel">
+          <h3>عجلة الحظ</h3>
+          <button class="btn btn-accent" id="wheelBtn" style="margin-top:8px;">لف العجلة</button>
+          <div id="wheelOut" style="margin-top:8px;color:#fde68a;">جاهز</div>
         </div>
-        <div class="compare-card">
-          <h3>Noon</h3>
-          <p style="color:var(--muted);font-size:0.85rem;margin:6px 0;">أكواد: <span class="ltr-nowrap">FTFTU, WOZXS, OMKJP</span></p>
-          <button class="code-btn" data-copy="FTFTU">نسخ كود نُون</button>
-        </div>
-        <div class="compare-card">
-          <h3>Alibaba</h3>
-          <p style="color:var(--muted);font-size:0.85rem;margin:6px 0;">مقارنة أسعار الجملة والكميات</p>
-          <button class="code-btn" data-copy="https://www.alibaba.com">نسخ رابط علي بابا</button>
+
+        <div class="panel">
+          <h3>لعبة المكعبات</h3>
+          <button class="btn btn-ok" id="cubeBtn" style="margin-top:8px;">اضغط المكعب (+XP)</button>
+          <div id="cubeOut" style="margin-top:8px;color:var(--muted);">الضغطات: 0</div>
         </div>
       </div>
     </section>
 
-    <section id="tab-games" class="panel">
-      <h2 style="color:var(--accent);font-size:1.15rem;">عجلة الحظ ونظام النقاط (XP)</h2>
-      <p style="color:var(--muted);font-size:0.9rem;margin-top:4px;">
-        لف العجلة واكسب نقاط XP، ومع كل فتح عرض أو نسخ رابط بتزيد نقاطك تلقائيًا.
-      </p>
-      <div class="game-box">
-        <button id="spinBtn" class="btn-open" style="max-width:220px;border:none;cursor:pointer;">لف العجلة (+XP)</button>
+    <!-- MEDIA: QURAN & MUSIC -->
+    <section id="view-media" class="view">
+      <div class="media-grid">
+        <div class="panel">
+          <h2 style="color:var(--accent-2);font-size:1.1rem;">📖 مشغّل القرآن الكريم</h2>
+          <p style="color:var(--muted);font-size:0.84rem;margin:4px 0 10px;">اختر سورة وشغّلها مباشرة.</p>
+          <select id="quranSelect">
+            <option value="https://server8.mp3quran.net/afs/001.mp3">سورة الفاتحة — مشاري العفاسي</option>
+            <option value="https://server8.mp3quran.net/afs/002.mp3">سورة البقرة — مشاري العفاسي</option>
+            <option value="https://server8.mp3quran.net/afs/018.mp3">سورة الكهف — مشاري العفاسي</option>
+            <option value="https://server8.mp3quran.net/afs/036.mp3">سورة يس — مشاري العفاسي</option>
+            <option value="https://server8.mp3quran.net/afs/067.mp3">سورة الملك — مشاري العفاسي</option>
+          </select>
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-ok" id="playQuranBtn" type="button">تشغيل القرآن</button>
+            <button class="btn" id="stopMediaBtn" type="button">إيقاف</button>
+          </div>
+          <audio id="quranAudio" controls style="width:100%;margin-top:10px;"></audio>
+        </div>
+
+        <div class="panel">
+          <h2 style="color:var(--info);font-size:1.1rem;">🎧 مشغّل الموسيقى (النسيقى)</h2>
+          <p style="color:var(--muted);font-size:0.84rem;margin:4px 0 10px;">شغّل ملف صوتي من جهازك أو رابط مباشر.</p>
+          <input id="musicFileInput" type="file" accept="audio/*" />
+          <input id="musicUrlInput" type="url" placeholder="أو الصق رابط MP3 مباشر..." style="margin-top:8px;" />
+          <div class="row" style="margin-top:10px;">
+            <button class="btn btn-accent" id="playMusicBtn" type="button">تشغيل الموسيقى</button>
+            <button class="btn" id="stopMusicBtn" type="button">إيقاف</button>
+          </div>
+          <audio id="musicAudio" controls style="width:100%;margin-top:10px;"></audio>
+        </div>
       </div>
-      <div class="wheel-result" id="wheelResult">جاهز للف العجلة!</div>
+    </section>
+
+    <!-- GENERATOR -->
+    <section id="view-generator" class="view">
+      <div class="panel">
+        <h2 style="color:var(--accent);font-size:1.1rem;">مولّد روابط المنصات وكوبونات نون</h2>
+        <div class="controls" style="grid-template-columns:1fr auto;margin-top:10px;">
+          <input id="genQuery" type="text" placeholder="اكتب اسم المنتج..." />
+          <button class="btn btn-accent" id="genBtn" type="button">توليد</button>
+        </div>
+        <div class="row" style="margin-bottom:10px;">
+          <button class="btn" data-copy="FTFTU">نسخ FTFTU</button>
+          <button class="btn" data-copy="WOZXS">نسخ WOZXS</button>
+          <button class="btn" data-copy="OMKJP">نسخ OMKJP</button>
+          <button class="btn" data-copy="dgnstore06-21">نسخ dgnstore06-21</button>
+        </div>
+        <div id="genOut" class="grid"></div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section id="view-stats" class="view">
+      <div class="panel">
+        <h2 style="color:var(--accent);font-size:1.1rem;">الريبورت والإحصائيات</h2>
+        <p id="statsSummary" style="margin-top:8px;color:var(--muted);"></p>
+      </div>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section id="view-account" class="view">
+      <div class="panel">
+        <h2 style="color:var(--accent);font-size:1.1rem;">حسابي وتسجيل الدخول</h2>
+        <p style="color:var(--muted);font-size:0.86rem;margin-top:4px;">حفظ سريع لبيانات الجلسة المحلية لمتجر DGN STORE.</p>
+        <div class="controls" style="grid-template-columns:1fr 1fr auto;margin-top:10px;">
+          <input id="accName" type="text" placeholder="الاسم (مثال: سامح)" />
+          <input id="accEmail" type="email" placeholder="البريد الإلكتروني" />
+          <button class="btn btn-ok" id="saveAccBtn" type="button">حفظ الدخول</button>
+        </div>
+        <div id="accStatus" style="color:#fde68a;font-size:0.88rem;"></div>
+      </div>
     </section>
   </div>
 
-  <div class="toast" id="toast">تم النسخ!</div>
+  <!-- Floating Robot -->
+  <button class="robot-fab" id="robotFab" type="button">🤖 الروبوت</button>
+  <div class="robot-modal" id="robotModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong style="color:var(--accent)">روبوت DGN STORE</strong>
+      <button class="btn" id="closeRobotBtn" type="button">✕</button>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="msg bot">أهلاً يا سامح! اسألني عن: أكواد نون، كود أمازون، أفضل رابط جوميا، الأبراج، أو القرآن.</div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <input id="robotInput" type="text" placeholder="اكتب سؤالك..." />
+      <button class="btn btn-accent" id="robotSend" type="button">إرسال</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تم!</div>
 
   <script>
+    const CAT_COLORS = {
+      "الأجهزة المنزلية": "#f97316", "عروض وتخفيضات": "#ef4444", "السيارات": "#3b82f6",
+      "الموبايلات": "#22c55e", "الأطفال والألعاب": "#a855f7", "إكسسوارات وموضة": "#ec4899",
+      "الأزياء": "#14b8a6", "إلكترونيات وصوتيات": "#06b6d4", "الألعاب": "#eab308", "أخرى": "#64748b"
+    };
     function makeSvg(label, color) {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
         <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#151922"/><stop offset="100%" stop-color="#252c3b"/>
+          <stop offset="0%" stop-color="#131822"/><stop offset="100%" stop-color="#252e40"/>
         </linearGradient></defs>
         <rect width="600" height="360" fill="url(#g)"/>
-        <circle cx="520" cy="70" r="95" fill="${color}" opacity="0.18"/>
-        <rect x="28" y="28" width="140" height="36" rx="18" fill="${color}" opacity="0.22"/>
-        <text x="98" y="52" fill="#fff" font-size="16" font-family="Tahoma,Arial" text-anchor="middle">DGN STORE</text>
-        <text x="300" y="192" fill="#f9fafb" font-size="30" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${label}</text>
+        <circle cx="520" cy="65" r="95" fill="${color}" opacity="0.2"/>
+        <text x="300" y="192" fill="#f9fafb" font-size="28" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${label}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
-
-    const CAT_COLORS = {
-      "الأجهزة المنزلية": "#f97316",
-      "عروض وتخفيضات": "#ef4444",
-      "السيارات": "#3b82f6",
-      "الموبايلات": "#22c55e",
-      "الأطفال والألعاب": "#a855f7",
-      "إكسسوارات وموضة": "#ec4899",
-      "الأزياء": "#14b8a6",
-      "إلكترونيات وصوتيات": "#06b6d4",
-      "الألعاب": "#eab308",
-      "أخرى": "#64748b"
-    };
 
     const ITEMS = [
       { id: "jforce-01", url: "https://jmia.io/dLWHs16", title: "الأجهزة المنزلية الصغيرة والكبيرة", category: "الأجهزة المنزلية", clicks: 12, date: "2026-12-03" },
@@ -391,130 +416,231 @@
       { id: "jforce-33", url: "https://jmia.io/kvi4K62", title: "خدمات ومستلزمات المطاعم التجارية", category: "أخرى", clicks: 0, date: "2026-12-04" }
     ];
 
-    const CLICKS_KEY = "dgn_clicks_v2";
-    const XP_KEY = "dgn_xp_v2";
-    let extraClicks = JSON.parse(localStorage.getItem(CLICKS_KEY) || "{}");
-    let xp = Number(localStorage.getItem(XP_KEY) || "0");
-    let activeCat = "الكل";
+    const ZODIACS = [
+      ["الحمل", "طاقة عالية ومبادرة سريعة في العمل."],
+      ["الثور", "استقرار مالي وفرصة صفقة ذكية."],
+      ["الجوزاء", "تواصل نشط وأفكار تسويقية جديدة."],
+      ["السرطان", "تركيز على البيت والراحة النفسية."],
+      ["الأسد", "حضور لافت ودعم من محيطك."],
+      ["العذراء", "تنظيم ممتاز وترتيب للأولويات."],
+      ["الميزان", "توازن في القرارات وتعاون مثمر."],
+      ["العقرب", "حدس قوي واكتشاف تفصيل مهم."],
+      ["القوس", "رغبة في التوسع وتجربة مختلفة."],
+      ["الجدي", "انضباط ونتائج ملموسة على المدى القريب."],
+      ["الدلو", "إبداع تقني وحلول غير تقليدية."],
+      ["الحوت", "إلهام عالٍ وهدوء بعد مجهود."]
+    ];
+
+    const K_CLICKS = "dgn_plus_clicks_v1", K_XP = "dgn_plus_xp_v1", K_COINS = "dgn_plus_coins_v1";
+    let extraClicks = JSON.parse(localStorage.getItem(K_CLICKS) || "{}");
+    let xp = Number(localStorage.getItem(K_XP) || "0");
+    let coins = Number(localStorage.getItem(K_COINS) || "0");
+    let activeCat = "الكل", cubeCount = 0;
 
     const toast = document.getElementById("toast");
-    const xpPill = document.getElementById("xpPill");
-    const searchInput = document.getElementById("searchInput");
-    const sortSelect = document.getElementById("sortSelect");
-    const catBar = document.getElementById("catBar");
-    const grid = document.getElementById("grid");
-
     function showToast(msg) {
-      toast.textContent = msg;
-      toast.classList.add("show");
-      setTimeout(() => toast.classList.remove("show"), 1700);
+      toast.textContent = msg; toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1600);
+    }
+    function reward(pts, c = 1) {
+      xp += pts; coins += c;
+      localStorage.setItem(K_XP, String(xp)); localStorage.setItem(K_COINS, String(coins));
+      updateHud();
+    }
+    function updateHud() {
+      const merged = ITEMS.map(i => i.clicks + (extraClicks[i.id] || 0));
+      const sum = merged.reduce((a, b) => a + b, 0);
+      document.getElementById("clicksPill").textContent = `النقرات: ${sum}`;
+      document.getElementById("xpPill").textContent = `XP: ${xp}`;
+      document.getElementById("coinsPill").textContent = `عملات: ${coins}`;
+      document.getElementById("statsSummary").textContent = `إجمالي الروابط: ${ITEMS.length} | إجمالي النقرات: ${sum} | XP: ${xp} | العملات: ${coins}`;
     }
 
-    function addXP(pts) {
-      xp += pts;
-      localStorage.setItem(XP_KEY, String(xp));
-      xpPill.textContent = `نقاطك (XP): ${xp}`;
+    function switchView(name) {
+      document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.view === name));
+      document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
     }
+    document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => switchView(t.dataset.view)));
 
-    function switchTab(name) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === name));
-      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + name));
-    }
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    document.querySelectorAll("[data-copy]").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
-        addXP(5);
-        showToast("تم النسخ (+5 XP)");
+    // Drawer
+    const drawer = document.getElementById("drawer"), backdrop = document.getElementById("drawerBackdrop");
+    function toggleDrawer(open) { drawer.classList.toggle("open", open); backdrop.classList.toggle("open", open); }
+    document.getElementById("openDrawerBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("closeDrawerBtn").addEventListener("click", () => toggleDrawer(false));
+    backdrop.addEventListener("click", () => toggleDrawer(false));
+    drawer.querySelectorAll("[data-jump]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.dataset.cat) activeCat = btn.dataset.cat;
+        switchView(btn.dataset.jump);
+        renderStore();
+        toggleDrawer(false);
       });
     });
 
-    function render() {
+    async function copyText(txt, pts = 5) {
+      try { await navigator.clipboard.writeText(txt); } catch {}
+      reward(pts, 1); showToast(`تم النسخ (+${pts} XP)`);
+    }
+    document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copy)));
+
+    // Store
+    const searchInput = document.getElementById("searchInput"), sortSelect = document.getElementById("sortSelect");
+    const catBar = document.getElementById("catBar"), grid = document.getElementById("grid");
+
+    function renderStore() {
       const merged = ITEMS.map(i => ({ ...i, total: i.clicks + (extraClicks[i.id] || 0) }));
       const cats = ["الكل", ...new Set(merged.map(i => i.category))];
-      catBar.innerHTML = cats.map(c =>
-        `<button class="cat-btn ${c === activeCat ? "active" : ""}" data-cat="${c}">${c}</button>`
-      ).join("");
-      catBar.querySelectorAll(".cat-btn").forEach(b => {
-        b.addEventListener("click", () => { activeCat = b.dataset.cat; render(); });
-      });
+      catBar.innerHTML = cats.map(c => `<button class="cat ${c === activeCat ? "active" : ""}" data-c="${c}">${c}</button>`).join("");
+      catBar.querySelectorAll(".cat").forEach(b => b.addEventListener("click", () => { activeCat = b.dataset.c; renderStore(); }));
 
       const q = searchInput.value.trim().toLowerCase();
-      let list = merged.filter(i =>
-        (activeCat === "الكل" || i.category === activeCat) &&
-        (!q || i.title.toLowerCase().includes(q) || i.category.toLowerCase().includes(q) || i.url.toLowerCase().includes(q))
-      );
+      let list = merged.filter(i => (activeCat === "الكل" || i.category === activeCat) &&
+        (!q || i.title.toLowerCase().includes(q) || i.category.toLowerCase().includes(q) || i.url.toLowerCase().includes(q)));
 
       if (sortSelect.value === "clicks_desc") list.sort((a, b) => b.total - a.total);
       if (sortSelect.value === "date_desc") list.sort((a, b) => b.date.localeCompare(a.date));
       if (sortSelect.value === "title_asc") list.sort((a, b) => a.title.localeCompare(b.title, "ar"));
 
       document.getElementById("countPill").textContent = `الروابط: ${list.length} / ${merged.length}`;
-      document.getElementById("clicksPill").textContent = `إجمالي النقرات: ${merged.reduce((s, i) => s + i.total, 0)}`;
-      xpPill.textContent = `نقاطك (XP): ${xp}`;
+      updateHud();
 
-      grid.innerHTML = list.map(i => {
-        const img = makeSvg(i.category, CAT_COLORS[i.category] || "#f97316");
-        return `
-          <article class="card">
-            <img class="thumb" src="${img}" alt="${i.title}" />
-            <div class="card-body">
-              <div class="meta">
-                <span class="badge">${i.category}</span>
-                <span>نقرات: ${i.total} • ${i.date}</span>
-              </div>
-              <h2 class="title">${i.title}</h2>
-              <div class="url-box">${i.url}</div>
-              <div class="actions">
-                <a class="btn-open" href="${i.url}" target="_blank" rel="noopener noreferrer" data-id="${i.id}">فتح العرض</a>
-                <button class="btn-copy" type="button" data-copy="${i.url}">نسخ</button>
-              </div>
+      grid.innerHTML = list.map(i => `
+        <article class="card">
+          <img class="thumb" src="${makeSvg(i.category, CAT_COLORS[i.category] || "#f97316")}" alt="${i.title}" />
+          <div class="body">
+            <div class="meta"><span class="badge">${i.category}</span><span>نقرات: ${i.total}</span></div>
+            <h3 class="title">${i.title}</h3>
+            <div class="url">${i.url}</div>
+            <div class="row">
+              <a class="btn btn-accent" style="flex:1" href="${i.url}" target="_blank" rel="noopener noreferrer" data-id="${i.id}">فتح</a>
+              <button class="btn" data-copy-link="${i.url}">نسخ</button>
+              <a class="btn" href="https://wa.me/?text=${encodeURIComponent(i.title + " - " + i.url)}" target="_blank" rel="noopener noreferrer">واتساب</a>
             </div>
-          </article>
-        `;
-      }).join("");
+          </div>
+        </article>
+      `).join("");
 
-      grid.querySelectorAll(".btn-open").forEach(a => {
-        a.addEventListener("click", () => {
-          const id = a.dataset.id;
-          extraClicks[id] = (extraClicks[id] || 0) + 1;
-          localStorage.setItem(CLICKS_KEY, JSON.stringify(extraClicks));
-          addXP(10);
-          setTimeout(render, 120);
-        });
-      });
-
-      grid.querySelectorAll(".btn-copy").forEach(btn => {
-        btn.addEventListener("click", async () => {
-          try { await navigator.clipboard.writeText(btn.dataset.copy); } catch {}
-          addXP(5);
-          showToast("تم نسخ الرابط (+5 XP)");
-        });
-      });
+      grid.querySelectorAll("[data-id]").forEach(a => a.addEventListener("click", () => {
+        extraClicks[a.dataset.id] = (extraClicks[a.dataset.id] || 0) + 1;
+        localStorage.setItem(K_CLICKS, JSON.stringify(extraClicks));
+        reward(10, 2); setTimeout(renderStore, 120);
+      }));
+      grid.querySelectorAll("[data-copy-link]").forEach(b => b.addEventListener("click", () => copyText(b.dataset.copyLink)));
     }
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      extraClicks = {};
-      localStorage.removeItem(CLICKS_KEY);
-      render();
-      showToast("تم تصفير عداد الجلسة");
+    document.getElementById("resetClicksBtn").addEventListener("click", () => {
+      extraClicks = {}; localStorage.removeItem(K_CLICKS); renderStore(); showToast("تم التصفير");
     });
 
-    document.getElementById("spinBtn").addEventListener("click", () => {
-      const prizes = [25, 50, 15, 100, 30];
-      const reward = prizes[Math.floor(Math.random() * prizes.length)];
-      addXP(reward);
-      document.getElementById("wheelResult").textContent = `مبروك! كسبت ${reward} نقطة XP في هذه اللفة.`;
-      showToast(`+${reward} XP`);
+    // Zodiac
+    document.getElementById("zodiacGrid").innerHTML = ZODIACS.map(([name, text]) => `
+      <div class="card"><div class="body">
+        <strong style="color:#fdba74;font-size:1.05rem;">${name}</strong>
+        <p style="font-size:0.88rem;color:var(--muted);">${text}</p>
+        <button class="btn" onclick="copyText('برج ${name}: ${text}')">نسخ التوقع</button>
+      </div></div>
+    `).join("");
+
+    // Cup game
+    const CUP_SYMBOLS = ["طريق مفتوح", "مفتاح رزق", "نجمة نجاح", "رسالة منتظرة", "لقاء قريب"];
+    document.getElementById("readCupBtn").addEventListener("click", () => {
+      const intent = document.getElementById("cupIntent").value.trim() || "عام";
+      const sym = CUP_SYMBOLS[Math.floor(Math.random() * CUP_SYMBOLS.length)];
+      reward(20, 4);
+      document.getElementById("cupOutput").textContent = `النية: (${intent}) — ظهر في الفنجان رمز "${sym}". المؤشرات إيجابية وخطوة هادئة تقرّبك من هدفك.`;
+      showToast("+20 XP");
     });
 
-    searchInput.addEventListener("input", render);
-    sortSelect.addEventListener("change", render);
-    render();
+    document.getElementById("wheelBtn").addEventListener("click", () => {
+      const pts = [15, 30, 50, 100][Math.floor(Math.random() * 4)];
+      reward(pts, 5);
+      document.getElementById("wheelOut").textContent = `مبروك! +${pts} XP`;
+    });
+    document.getElementById("cubeBtn").addEventListener("click", () => {
+      cubeCount++; reward(5, 1);
+      document.getElementById("cubeOut").textContent = `الضغطات: ${cubeCount}`;
+    });
+
+    // Media
+    const qAudio = document.getElementById("quranAudio"), mAudio = document.getElementById("musicAudio");
+    function playQuran() {
+      switchView("media");
+      mAudio.pause();
+      qAudio.src = document.getElementById("quranSelect").value;
+      qAudio.play().catch(() => {});
+      reward(5, 1);
+    }
+    document.getElementById("quickQuranBtn").addEventListener("click", playQuran);
+    document.getElementById("playQuranBtn").addEventListener("click", playQuran);
+    document.getElementById("stopMediaBtn").addEventListener("click", () => { qAudio.pause(); qAudio.currentTime = 0; });
+
+    document.getElementById("musicFileInput").addEventListener("change", e => {
+      const f = e.target.files[0];
+      if (!f) return;
+      qAudio.pause();
+      mAudio.src = URL.createObjectURL(f);
+      mAudio.play().catch(() => {});
+    });
+    document.getElementById("playMusicBtn").addEventListener("click", () => {
+      const u = document.getElementById("musicUrlInput").value.trim();
+      if (u) { qAudio.pause(); mAudio.src = u; }
+      mAudio.play().catch(() => {});
+    });
+    document.getElementById("stopMusicBtn").addEventListener("click", () => { mAudio.pause(); mAudio.currentTime = 0; });
+
+    // Generator
+    document.getElementById("genBtn").addEventListener("click", () => {
+      const q = encodeURIComponent(document.getElementById("genQuery").value.trim() || "عروض");
+      const targets = [
+        { name: "Amazon Egypt", url: `https://www.amazon.eg/s?k=${q}&tag=dgnstore06-21` },
+        { name: "Noon Egypt", url: `https://www.noon.com/egypt-ar/search/?q=${q}` },
+        { name: "Jumia Egypt", url: `https://www.jumia.com.eg/catalog/?q=${q}` }
+      ];
+      document.getElementById("genOut").innerHTML = targets.map(t => `
+        <div class="card"><div class="body">
+          <strong>${t.name}</strong>
+          <div class="url">${t.url}</div>
+          <div class="row">
+            <a class="btn btn-accent" style="flex:1" href="${t.url}" target="_blank" rel="noopener noreferrer">فتح</a>
+            <button class="btn" onclick="copyText('${t.url}')">نسخ</button>
+          </div>
+        </div></div>
+      `).join("");
+    });
+
+    // Account
+    document.getElementById("saveAccBtn").addEventListener("click", () => {
+      const n = document.getElementById("accName").value.trim() || "سامح";
+      localStorage.setItem("dgn_acc_name", n);
+      document.getElementById("accStatus").textContent = `تم تسجيل الدخول باسم: ${n}`;
+      showToast("تم الحفظ");
+    });
+
+    // Robot
+    const robotModal = document.getElementById("robotModal");
+    function toggleRobot(open) { robotModal.classList.toggle("open", open); }
+    document.getElementById("robotFab").addEventListener("click", () => toggleRobot(!robotModal.classList.contains("open")));
+    document.getElementById("openRobotTopBtn").addEventListener("click", () => toggleRobot(true));
+    document.getElementById("closeRobotBtn").addEventListener("click", () => toggleRobot(false));
+
+    document.getElementById("robotSend").addEventListener("click", () => {
+      const inp = document.getElementById("robotInput"), q = inp.value.trim();
+      if (!q) return;
+      const log = document.getElementById("chatLog");
+      log.innerHTML += `<div class="msg user">${q}</div>`;
+      let reply = "جرّب البحث في المتجر أو افتح تبويب الأبراج / الألعاب / القرآن.";
+      if (q.includes("نون")) reply = "أكواد نون الجاهزة: FTFTU, WOZXS, OMKJP.";
+      else if (q.includes("امازون") || q.includes("أمازون")) reply = "كود أمازون مصر: dgnstore06-21.";
+      else if (q.includes("قرآن") || q.includes("قران")) { reply = "شغّلتلك تبويب القرآن الكريم."; playQuran(); }
+      else if (q.includes("فنجان") || q.includes("برج")) reply = "تقدر تفتح تبويب (الألعاب + قراءة الفنجان) أو (الأبراج) من الأعلى.";
+      log.innerHTML += `<div class="msg bot">${reply}</div>`;
+      log.scrollTop = log.scrollHeight;
+      inp.value = "";
+    });
+
+    searchInput.addEventListener("input", renderStore);
+    sortSelect.addEventListener("change", renderStore);
+    renderStore();
   </script>
 </body>
 </html>
