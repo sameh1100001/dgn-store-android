@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>7D Flip — DGN STORE</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif}
+    body{background:radial-gradient(circle at top,#2b0752,#0b1120 70%);color:#fff;min-height:100vh;padding:18px 14px 120px}
+    .top{max-width:720px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .title{font-size:20px;font-weight:900;color:#fde047}
+    .back{background:#f68b1e;color:#fff;border:none;border-radius:12px;padding:7px 13px;font-weight:900;text-decoration:none;font-size:12.5px}
+    .hub{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;background:rgba(255,255,255,.08);padding:10px;border-radius:16px}
+    .btn{border:none;border-radius:11px;padding:8px 12px;background:#4b0082;color:#fff;font-size:12px;font-weight:900;cursor:pointer}
+    .btn.gold{background:#f68b1e}
+    .btn.green{background:#047857}
+    .panel{background:#fff;color:#0f172a;border-radius:18px;padding:16px;box-shadow:0 12px 28px rgba(0,0,0,.28);border-right:5px solid #f68b1e}
+    .flip-wrap{perspective:1000px;max-width:340px;margin:10px auto;cursor:pointer}
+    .flip-inner{position:relative;width:100%;height:190px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+    .flip-wrap.flipped .flip-inner{transform:rotateY(180deg)}
+    .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;font-weight:900}
+    .front{background:linear-gradient(135deg,#1d0833,#4b0082);color:#fde047;border:2px solid #f68b1e;font-size:22px}
+    .back{background:linear-gradient(135deg,#0f172a,#047857);color:#fff;transform:rotateY(180deg);font-size:15px;line-height:1.7}
+    .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:12.5px;font-weight:800}
+    .stat{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px}
+    .box{margin-top:10px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:12px;font-size:13px;font-weight:800;line-height:1.7}
+    #dgnBot{position:fixed;z-index:950;bottom:24px;right:14px;cursor:pointer;transition:all .45s ease}
+    .bot-pill{background:#0f172a;color:#fde047;border:2px solid #f68b1e;border-radius:999px;padding:8px 13px;font-size:12px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.35);display:flex;align-items:center;gap:6px}
+    #dgnBotModal{display:none;position:fixed;inset:0;background:rgba(15,23,42,.65);z-index:1100;align-items:center;justify-content:center;padding:16px}
+    .modal-card{background:#fff;color:#0f172a;width:100%;max-width:340px;border-radius:20px;padding:18px;text-align:center;border-top:5px solid #f68b1e}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <div class="title">🃏 7D Flip — DGN STORE</div>
+    <a class="back" href="./index.html">← العودة للمتجر</a>
+  </div>
+
+  <div class="hub">
+    <div class="tabs">
+      <button class="btn" onclick="openTab('flip')">🃏 البطاقة</button>
+      <button class="btn" onclick="openTab('account')">👤 قيم حسابي</button>
+      <button class="btn" onclick="openTab('zodiac')">♈ الأبراج</button>
+      <button class="btn" onclick="openTab('cup')">☕ الفنجان</button>
+      <button class="btn gold" onclick="openTab('fortune')">🔮 تفرئة</button>
+      <button class="btn green" onclick="openTab('quran')">📖 القرآن</button>
+    </div>
+
+    <div id="tab-flip" class="panel">
+      <h3 style="color:#4b0082;margin-bottom:6px;">بطاقة تتقلب زي الظهر</h3>
+      <div class="flip-wrap" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front">DGN STORE<br><small style="font-size:13px;color:#fff;">اضغط للقلب ↻</small></div>
+          <div class="face back">✨ كوبونات نون: FTFTU / WOZXS / OMKJP<br>تاج أمازون: dgnstore06-21</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-account" class="panel" style="display:none;">
+      <h3 style="color:#4b0082;margin-bottom:8px;">قيم حسابي</h3>
+      <div id="accountGrid" class="grid2"></div>
+      <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+        <button class="btn" onclick="refreshAccount()">🔄 تحديث</button>
+        <button class="btn gold" onclick="copyRef()">📋 نسخ كود الإحالة</button>
+      </div>
+    </div>
+
+    <div id="tab-zodiac" class="panel" style="display:none;">
+      <h3 style="color:#4b0082;margin-bottom:8px;">الأبراج اليوم</h3>
+      <div id="zodiacBtns" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+      <div id="zodiacBox" class="box">اختر برجك علشان تشوف حظك.</div>
+    </div>
+
+    <div id="tab-cup" class="panel" style="display:none;">
+      <h3 style="color:#4b0082;margin-bottom:8px;">قراءة الفنجان</h3>
+      <button class="btn" onclick="readCup()">اقرأ فنجاني (+10 XP)</button>
+      <div id="cupBox" class="box">اضغط الزر لقراءة فنجانك.</div>
+    </div>
+
+    <div id="tab-fortune" class="panel" style="display:none;">
+      <h3 style="color:#4b0082;margin-bottom:8px;">تفرئة سريعة</h3>
+      <button class="btn gold" onclick="rollFortune()">اسحب تفرئة اليوم</button>
+      <div id="fortuneBox" class="box">جاهز للتفرئة.</div>
+    </div>
+
+    <div id="tab-quran" class="panel" style="display:none;">
+      <h3 style="color:#047857;margin-bottom:8px;">القرآن الكريم</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn green" onclick="showQuran(0)">الفاتحة</button>
+        <button class="btn green" onclick="showQuran(1)">آية الكرسي</button>
+        <button class="btn green" onclick="showQuran(2)">الإخلاص</button>
+      </div>
+      <div id="quranBox" class="box" style="background:#ecfdf5;color:#064e3b;font-size:15px;"></div>
+    </div>
+  </div>
+
+  <div id="dgnBot" onclick="openBotModal()">
+    <div class="bot-pill"><span>🤖</span><span id="dgnBotMsg">شوف حظك!</span></div>
+  </div>
+
+  <div id="dgnBotModal" onclick="if(event.target===this)closeBotModal()">
+    <div class="modal-card">
+      <div style="font-size:28px;">🤖</div>
+      <h3 style="color:#4b0082;margin:6px 0;">نصيحة البوت</h3>
+      <p id="dgnBotModalText" style="font-size:13.5px;font-weight:800;margin:8px 0 14px;"></p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn" onclick="botGoRandom()">شوف حظك</button>
+        <button class="btn gold" onclick="closeBotModal()">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ZODIACS = [
+      ["الحمل","بداية قوية وصفقة ذكية."],["الثور","ثبات مالي وفرصة توفير."],
+      ["الجوزاء","تواصل ناجح ومعلومة مفيدة."],["السرطان","قرار هادئ يجيب نتيجة."],
+      ["الأسد","حضور لافت ومكافأة مستحقة."],["العذراء","ترتيب التفاصيل يفتح باب رزق."],
+      ["الميزان","توازن ممتاز بين السعر والجودة."],["العقرب","حدسك صح في اختيار العرض."],
+      ["القوس","مغامرة محسوبة ومكسب."],["الجدي","انضباطك يقربك للهدف."],
+      ["الدلو","فكرة مختلفة تشد الجمهور."],["الحوت","إلهام عالي وتوفيق."]
+    ];
+    const CUPS = ["☕ هلال واضح: خبر سار قريب.","☕ طريق مفتوح: خطوة جريئة في شغلك.","☕ نجمة صغيرة: دعم غير متوقع."];
+    const FORTUNES = ["🔮 راجع الكوبونات قبل الدفع.","🔮 ركّز على أكثر منتج عليه طلب.","🔮 يوم مناسب لمشاركة رابطك."];
+    const QURAN = [
+      "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ...",
+      "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...",
+      "قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ..."
+    ];
+
+    function openTab(name){
+      document.querySelectorAll(".panel").forEach(p => p.style.display = "none");
+      document.getElementById("tab-" + name).style.display = "block";
+      if (name === "account") refreshAccount();
+    }
+    function refreshAccount(){
+      let s = {};
+      try { s = JSON.parse(localStorage.getItem("DGN_STORE_UNIFIED_V100") || "{}"); } catch {}
+      const rows = [
+        ["🪙 العملات", s.coins ?? 100],["⭐ الخبرة XP", s.xp ?? 0],
+        ["👁️ الزيارات", s.visits ?? 1],["🖱️ النقرات", s.offerClicks ?? 0],
+        ["📋 نسخ الأكواد", s.codeCopies ?? 0],["🔑 الإحالة", s.refCode || "DGN-MAIN"]
+      ];
+      document.getElementById("accountGrid").innerHTML = rows.map(([k,v]) =>
+        `<div class="stat">${k}: <span style="color:#4b0082;">${v}</span></div>`
+      ).join("");
+    }
+    function copyRef(){
+      let s = {};
+      try { s = JSON.parse(localStorage.getItem("DGN_STORE_UNIFIED_V100") || "{}"); } catch {}
+      navigator.clipboard?.writeText(s.refCode || "DGN-MAIN").catch(()=>{});
+      alert("تم نسخ كود الإحالة: " + (s.refCode || "DGN-MAIN"));
+    }
+    document.getElementById("zodiacBtns").innerHTML = ZODIACS.map(([z],i) =>
+      `<button class="btn" style="background:#1e293b;" onclick="pickZodiac(${i})">${z}</button>`
+    ).join("");
+    function pickZodiac(i){
+      const [z,t] = ZODIACS[i];
+      document.getElementById("zodiacBox").innerHTML = `<b>برج ${z}:</b> ${t}`;
+    }
+    function readCup(){
+      document.getElementById("cupBox").textContent = CUPS[Math.floor(Math.random()*CUPS.length)];
+      try {
+        const s = JSON.parse(localStorage.getItem("DGN_STORE_UNIFIED_V100") || '{"coins":100,"xp":0}');
+        s.xp = (s.xp || 0) + 10;
+        localStorage.setItem("DGN_STORE_UNIFIED_V100", JSON.stringify(s));
+      } catch {}
+    }
+    function rollFortune(){
+      document.getElementById("fortuneBox").textContent = FORTUNES[Math.floor(Math.random()*FORTUNES.length)];
+    }
+    function showQuran(i){
+      document.getElementById("quranBox").textContent = QURAN[i] || QURAN[0];
+    }
+    showQuran(0);
+
+    const corners = [
+      {top:"76px",left:"12px",right:"auto",bottom:"auto"},
+      {top:"76px",right:"12px",left:"auto",bottom:"auto"},
+      {bottom:"24px",left:"12px",right:"auto",top:"auto"},
+      {bottom:"24px",right:"12px",left:"auto",top:"auto"}
+    ];
+    const tips = ["شوف حظك!","جرّب كود FTFTU","اقرأ فنجانك ☕","افتح الأبراج ♈"];
+    let cIdx = 0;
+    const bot = document.getElementById("dgnBot");
+    const botMsg = document.getElementById("dgnBotMsg");
+    setInterval(() => {
+      cIdx = (cIdx + 1) % corners.length;
+      const c = corners[cIdx];
+      bot.style.top = c.top;
+      bot.style.left = c.left;
+      bot.style.right = c.right;
+      bot.style.bottom = c.bottom;
+      botMsg.textContent = tips[cIdx % tips.length];
+    }, 6000);
+
+    function openBotModal(){
+      document.getElementById("dgnBotModalText").textContent = botMsg.textContent;
+      document.getElementById("dgnBotModal").style.display = "flex";
+    }
+    function closeBotModal(){
+      document.getElementById("dgnBotModal").style.display = "none";
+    }
+    function botGoRandom(){
+      closeBotModal();
+      const tabs = ["fortune","zodiac","cup","account"];
+      openTab(tabs[Math.floor(Math.random()*tabs.length)]);
+    }
+  </script>
+</body>
+</html>
