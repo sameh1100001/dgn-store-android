@@ -9,168 +9,182 @@
     <meta name="apple-mobile-web-app-title" content="DGN STORE">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234b0082'/%3E%3Ctext x='50' y='62' font-size='36' font-weight='bold' text-anchor='middle' fill='%23f68b1e' font-family='Arial'%3EDGN%3C/text%3E%3C/svg%3E">
-    <title>DGN STORE - المنصة المتكاملة (100 منتج • أسلوب حياة • قرآن • تمارين • رياضيات)</title>
+    <title>DGN STORE - المنصة المتكاملة (100 منتج • تخصصات • أسلوب حياة • قرآن • تمارين • رياضيات)</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
         :root { --primary:#4b0082; --primary-light:#7c2ae8; --primary-dark:#1d0833; --secondary:#f68b1e; --secondary-light:#ffaa4c; --cyan:#06b6d4; --surface:#0f172a; --amazon:#131921; --amazon-accent:#ff9900; --noon:#feee00; --noon-text:#1e293b; --jumia:#f68b1e; --bg:#f1f5f9; --card:#ffffff; --text:#0f172a; --muted:#64748b; --success:#10b981; --wa:#25d366; --shadow-sm:0 4px 14px rgba(15,23,42,.06); --shadow-md:0 14px 30px rgba(15,23,42,.14); }
         * { margin:0; padding:0; box-sizing:border-box; font-family:'Cairo',sans-serif; -webkit-tap-highlight-color:transparent; }
-        body { background:var(--bg); color:var(--text); padding-bottom:145px; overflow-x:hidden; }
+        body { background:var(--bg); color:var(--text); padding-bottom:105px; overflow-x:hidden; }
         a { text-decoration:none; color:inherit; }
         button,input,select { font-family:'Cairo',sans-serif; }
-        header { background:linear-gradient(135deg,#0b1120,var(--primary-dark),var(--primary)); color:#fff; padding:10px 14px; position:sticky; top:0; z-index:320; display:flex; justify-content:space-between; align-items:center; gap:8px; box-shadow:0 6px 20px rgba(15,23,42,.25); }
-        .header-right,.header-left { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-        .dots-btn { width:35px; height:35px; border-radius:12px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.12); color:#fff; font-size:20px; font-weight:900; cursor:pointer; }
-        .logo { font-size:16.5px; font-weight:900; cursor:pointer; white-space:nowrap; }
+        header { background:linear-gradient(135deg,#0b1120,var(--primary-dark),var(--primary)); color:#fff; padding:8px 12px; position:sticky; top:0; z-index:320; display:flex; justify-content:space-between; align-items:center; gap:6px; box-shadow:0 6px 20px rgba(15,23,42,.25); height:52px; }
+        .header-right,.header-left { display:flex; align-items:center; gap:5px; flex-wrap:nowrap; min-width:0; }
+        .dots-btn { width:32px; height:32px; border-radius:10px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.12); color:#fff; font-size:18px; font-weight:900; cursor:pointer; flex-shrink:0; }
+        .logo { font-size:15px; font-weight:900; cursor:pointer; white-space:nowrap; }
         .logo span { color:var(--secondary); }
-        .music-pill-btn { background:linear-gradient(135deg,var(--secondary),#ea580c); color:#fff; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:900; }
-        .nav-pill-top { background:rgba(6,182,212,.16); border:1px solid rgba(6,182,212,.55); color:#67e8f9; border-radius:999px; padding:4px 9px; font-size:10.5px; font-weight:800; }
-        .account-pill { display:inline-flex; align-items:center; gap:6px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:2px 9px 2px 3px; font-size:11px; font-weight:800; color:#fff; cursor:pointer; position:relative; }
-        .account-avatar-sm { width:26px; height:26px; border-radius:50%; object-fit:cover; border:1.5px solid var(--secondary); background:#1e293b; }
-        .level-pill,.streak-pill { background:rgba(255,255,255,.14); border-radius:20px; padding:3px 8px; font-size:10.5px; font-weight:800; color:#ffe58f; }
-        .coins-badge { background:rgba(255,255,255,.16); border:1.5px solid var(--secondary); padding:3px 10px; border-radius:20px; font-weight:900; font-size:12px; color:#fff; }
+        .music-pill-btn { background:linear-gradient(135deg,var(--secondary),#ea580c); color:#fff; border-radius:999px; padding:4px 9px; font-size:10.5px; font-weight:900; white-space:nowrap; }
+        .nav-pill-top { background:rgba(6,182,212,.16); border:1px solid rgba(6,182,212,.55); color:#67e8f9; border-radius:999px; padding:4px 8px; font-size:10px; font-weight:800; white-space:nowrap; }
+        .account-pill { display:inline-flex; align-items:center; gap:5px; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:2px 8px 2px 3px; font-size:10.5px; font-weight:800; color:#fff; cursor:pointer; white-space:nowrap; }
+        .account-avatar-sm { width:24px; height:24px; border-radius:50%; object-fit:cover; border:1.5px solid var(--secondary); background:#1e293b; }
+        .level-pill,.streak-pill { background:rgba(255,255,255,.14); border-radius:20px; padding:2px 7px; font-size:10px; font-weight:800; color:#ffe58f; white-space:nowrap; }
+        .coins-badge { background:rgba(255,255,255,.16); border:1.5px solid var(--secondary); padding:2px 8px; border-radius:20px; font-weight:900; font-size:11px; color:#fff; white-space:nowrap; }
         .coins-badge span { color:#ffd700; }
-        .deals-ticker { background:#0b1120; color:#fff; border-bottom:2px solid var(--secondary); overflow:hidden; white-space:nowrap; padding:8px 0; }
-        .deals-ticker-track { display:inline-flex; align-items:center; gap:26px; padding-inline-start:100%; animation:dealsSlide 28s linear infinite; font-size:12px; font-weight:800; }
-        .deal-tag { background:linear-gradient(135deg,var(--secondary),#fbbf24); color:#0f172a; padding:2px 9px; border-radius:999px; font-size:10.5px; font-weight:900; margin-inline-end:6px; }
-        .deal-link { color:#67e8f9; text-decoration:underline; }
+        .deals-ticker { background:#0b1120; color:#fff; border-bottom:2px solid var(--secondary); overflow:hidden; white-space:nowrap; padding:7px 0; }
+        .deals-ticker-track { display:inline-flex; align-items:center; gap:26px; padding-inline-start:100%; animation:dealsSlide 28s linear infinite; font-size:11.5px; font-weight:800; }
+        .deal-tag { background:linear-gradient(135deg,var(--secondary),#fbbf24); color:#0f172a; padding:2px 8px; border-radius:999px; font-size:10px; font-weight:900; margin-inline-end:6px; }
         @keyframes dealsSlide { 0%{transform:translateX(0)} 100%{transform:translateX(100%)} }
-        #toastContainer { position:fixed; top:98px; left:50%; transform:translateX(-50%); z-index:1200; display:flex; flex-direction:column; gap:8px; width:calc(100% - 32px); max-width:390px; pointer-events:none; }
-        .toast-msg { background:#0f172a; color:#fff; border-right:4px solid var(--secondary); padding:11px 14px; border-radius:12px; font-size:12.5px; font-weight:800; box-shadow:var(--shadow-md); text-align:right; }
+        #toastContainer { position:fixed; top:68px; left:50%; transform:translateX(-50%); z-index:1200; display:flex; flex-direction:column; gap:8px; width:calc(100% - 32px); max-width:390px; pointer-events:none; }
+        .toast-msg { background:#0f172a; color:#fff; border-right:4px solid var(--secondary); padding:10px 13px; border-radius:12px; font-size:12px; font-weight:800; box-shadow:var(--shadow-md); text-align:right; }
         .drawer-overlay { display:none; position:fixed; inset:0; background:rgba(15,23,42,.65); z-index:800; }
         .side-drawer { position:fixed; top:0; right:-300px; width:290px; height:100%; background:var(--card); z-index:850; transition:right .28s ease; overflow-y:auto; }
         .side-drawer.open { right:0; }
-        .drawer-header { background:linear-gradient(135deg,#0b1120,var(--primary)); color:#fff; padding:18px 16px; display:flex; justify-content:space-between; align-items:center; }
+        .drawer-header { background:linear-gradient(135deg,#0b1120,var(--primary)); color:#fff; padding:16px; display:flex; justify-content:space-between; align-items:center; }
         .drawer-close { background:none; border:none; color:#fff; font-size:26px; cursor:pointer; }
-        .drawer-group { padding:9px 16px 4px; font-size:11px; font-weight:900; color:var(--muted); background:#f8fafc; }
         .drawer-item { padding:12px 18px; display:flex; align-items:center; gap:10px; font-size:13px; font-weight:700; border-bottom:1px solid #f1f5f9; cursor:pointer; }
-        .search-bar { background:var(--surface); padding:10px 14px 12px; display:flex; gap:6px; align-items:center; }
-        .search-bar input { flex:1; min-width:0; padding:9px 14px; border-radius:999px; border:none; outline:none; font-size:13px; }
-        .ai-search-btn { background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:8px 12px; border-radius:999px; font-size:11.5px; font-weight:900; cursor:pointer; }
-        .clear-search-btn { background:rgba(255,255,255,.16); color:#fff; border:none; padding:8px 10px; border-radius:999px; font-size:11.5px; font-weight:800; cursor:pointer; }
-        .store-tabs { display:flex; gap:8px; padding:10px 14px; background:#fff; overflow-x:auto; border-bottom:1px solid #e2e8f0; scrollbar-width:none; }
-        .store-tab { padding:7px 13px; border-radius:999px; border:1.5px solid #cbd5e1; background:#f8fafc; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
-        .store-tab.active-all,.store-tab.active-ai { background:var(--primary); color:#fff; border-color:var(--primary); }
-        .account-hub-card,.xp-progress-wrap,.disclosure-box,.motion-hero,.car-showcase,.lifestyle-strip,.ad-builder-card,.calc-box,.game-panel,.promo-form-card,.share-banner-box,.play-spot { margin:10px 14px; }
-        .account-hub-card { background:var(--card); border-radius:20px; padding:14px; box-shadow:var(--shadow-sm); border-right:5px solid var(--primary); }
-        .account-hub-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-        .account-profile-mini { display:flex; align-items:center; gap:10px; }
-        .account-avatar-md { width:48px; height:48px; border-radius:50%; object-fit:cover; border:2px solid var(--secondary); background:#0f172a; }
-        .partner-links-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
-        .partner-chip { display:inline-flex; align-items:center; gap:5px; padding:6px 11px; border-radius:999px; font-size:11.5px; font-weight:800; border:1px solid #cbd5e1; background:#f8fafc; }
+        .search-bar { background:var(--surface); padding:9px 12px; display:flex; gap:6px; align-items:center; }
+        .search-bar input { flex:1; min-width:0; padding:8px 13px; border-radius:999px; border:none; outline:none; font-size:12.5px; }
+        .ai-search-btn { background:linear-gradient(135deg,#10b981,#059669); color:#fff; border:none; padding:7px 11px; border-radius:999px; font-size:11px; font-weight:900; cursor:pointer; }
+        .clear-search-btn { background:rgba(255,255,255,.16); color:#fff; border:none; padding:7px 9px; border-radius:999px; font-size:11px; font-weight:800; cursor:pointer; }
+        .store-tabs { display:flex; gap:7px; padding:9px 12px; background:#fff; overflow-x:auto; border-bottom:1px solid #e2e8f0; scrollbar-width:none; }
+        .store-tabs::-webkit-scrollbar { display:none; }
+        .store-tab { padding:6px 12px; border-radius:999px; border:1.5px solid #cbd5e1; background:#f8fafc; font-size:11.5px; font-weight:800; cursor:pointer; white-space:nowrap; }
+        .store-tab.active-all { background:var(--primary); color:#fff; border-color:var(--primary); }
+        .account-hub-card,.xp-progress-wrap,.disclosure-box,.motion-hero,.car-showcase,.lifestyle-strip,.ad-builder-card,.calc-box,.game-panel,.promo-form-card,.share-banner-box,.play-spot,.spec-lab { margin:10px 12px; }
+        .account-hub-card { background:var(--card); border-radius:18px; padding:12px; box-shadow:var(--shadow-sm); border-right:5px solid var(--primary); }
+        .account-hub-top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        .account-profile-mini { display:flex; align-items:center; gap:9px; }
+        .account-avatar-md { width:44px; height:44px; border-radius:50%; object-fit:cover; border:2px solid var(--secondary); background:#0f172a; }
+        .partner-links-row { display:flex; gap:7px; flex-wrap:wrap; margin-top:9px; }
+        .partner-chip { display:inline-flex; align-items:center; gap:4px; padding:5px 10px; border-radius:999px; font-size:11px; font-weight:800; border:1px solid #cbd5e1; background:#f8fafc; }
         .partner-chip.jforce { background:#fff7ed; border-color:#fdba74; color:#9a3412; }
         .partner-chip.amazon { background:#131921; color:#ff9900; }
         .partner-chip.noon { background:#fef9c3; border-color:#facc15; color:#1e293b; }
-        .xp-progress-wrap { background:var(--card); border-radius:14px; padding:9px 13px; box-shadow:var(--shadow-sm); }
-        .xp-progress-meta { display:flex; justify-content:space-between; font-size:11.5px; font-weight:800; color:var(--primary); }
-        .xp-track { width:100%; height:7px; background:#ece8f8; border-radius:999px; overflow:hidden; margin-top:5px; }
+        .xp-progress-wrap { background:var(--card); border-radius:14px; padding:8px 12px; box-shadow:var(--shadow-sm); }
+        .xp-progress-meta { display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:var(--primary); }
+        .xp-track { width:100%; height:7px; background:#ece8f8; border-radius:999px; overflow:hidden; margin-top:4px; }
         .xp-fill { height:100%; width:0%; background:linear-gradient(90deg,var(--primary),var(--secondary)); border-radius:999px; }
-        .disclosure-box { padding:9px 13px; border-radius:12px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:11.5px; font-weight:700; }
-        .motion-hero { border-radius:22px; overflow:hidden; position:relative; background:#0b1120; box-shadow:var(--shadow-md); min-height:220px; }
-        .motion-slide { position:relative; width:100%; height:225px; overflow:hidden; }
+        .disclosure-box { padding:8px 12px; border-radius:12px; background:#fffbeb; border:1px solid #fde68a; color:#92400e; font-size:11px; font-weight:700; }
+        .motion-hero { border-radius:20px; overflow:hidden; position:relative; background:#0b1120; box-shadow:var(--shadow-md); min-height:195px; }
+        .motion-slide { position:relative; width:100%; height:200px; overflow:hidden; }
         .motion-slide img { width:100%; height:100%; object-fit:cover; display:block; }
-        .motion-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(11,17,32,.42),rgba(11,17,32,.92)); display:flex; flex-direction:column; justify-content:center; padding:16px 20px; color:#fff; }
-        .motion-badge { align-self:flex-start; background:rgba(6,182,212,.2); border:1px solid #67e8f9; color:#67e8f9; padding:3px 11px; border-radius:999px; font-size:10.5px; font-weight:900; margin-bottom:6px; }
-        .motion-overlay h1 { font-size:18px; font-weight:900; margin-bottom:4px; }
-        .motion-overlay p { font-size:11.5px; color:#cbd5e1; margin-bottom:9px; }
-        .motion-actions { display:flex; gap:7px; flex-wrap:wrap; }
-        .btn-hero-primary { background:var(--secondary); color:#fff; border:none; border-radius:12px; padding:7px 13px; font-size:11.5px; font-weight:900; cursor:pointer; }
-        .btn-hero-ghost { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:12px; padding:7px 13px; font-size:11.5px; font-weight:800; cursor:pointer; }
-        .slide-dots { position:absolute; bottom:10px; left:16px; display:flex; gap:6px; }
-        .slide-dot { width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,.4); border:none; cursor:pointer; }
-        .slide-dot.active { width:22px; border-radius:999px; background:var(--secondary); }
-        .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 14px; }
-        .stat-box { background:var(--card); border-radius:14px; padding:9px 6px; text-align:center; box-shadow:var(--shadow-sm); border-top:3px solid var(--primary); }
-        .stat-box strong { display:block; font-size:17px; color:var(--primary); }
-        .lifestyle-strip { background:linear-gradient(135deg,#1d0833,#3b0764); color:#fff; border-radius:22px; padding:15px; }
-        .lifestyle-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:9px; margin-top:10px; }
-        .life-tile { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:6px; }
-        .life-tile b { color:#fde047; font-size:13px; }
-        .life-tile p { font-size:11.5px; color:#e2e8f0; }
-        .car-showcase { background:linear-gradient(135deg,#0b1120,#164e63); color:#fff; border-radius:22px; padding:15px; }
-        .car-modes { display:flex; gap:7px; flex-wrap:wrap; margin:10px 0; }
-        .car-mode-btn { border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); color:#fff; border-radius:999px; padding:5px 12px; font-size:11.5px; font-weight:800; cursor:pointer; }
+        .motion-overlay { position:absolute; inset:0; background:linear-gradient(90deg,rgba(11,17,32,.42),rgba(11,17,32,.92)); display:flex; flex-direction:column; justify-content:center; padding:14px 18px; color:#fff; }
+        .motion-badge { align-self:flex-start; background:rgba(6,182,212,.2); border:1px solid #67e8f9; color:#67e8f9; padding:2px 10px; border-radius:999px; font-size:10px; font-weight:900; margin-bottom:5px; }
+        .motion-overlay h1 { font-size:16px; font-weight:900; margin-bottom:4px; }
+        .motion-overlay p { font-size:11px; color:#cbd5e1; margin-bottom:8px; }
+        .motion-actions { display:flex; gap:6px; flex-wrap:wrap; }
+        .btn-hero-primary { background:var(--secondary); color:#fff; border:none; border-radius:11px; padding:6px 11px; font-size:11px; font-weight:900; cursor:pointer; }
+        .btn-hero-ghost { background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.3); border-radius:11px; padding:6px 11px; font-size:11px; font-weight:800; cursor:pointer; }
+        .stats-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 12px; }
+        .stat-box { background:var(--card); border-radius:14px; padding:8px 6px; text-align:center; box-shadow:var(--shadow-sm); border-top:3px solid var(--primary); }
+        .stat-box strong { display:block; font-size:16px; color:var(--primary); }
+        .spec-lab { background:#0f172a; color:#fff; border-radius:20px; padding:14px; border:1.5px solid rgba(246,139,30,.5); box-shadow:var(--shadow-md); }
+        .spec-head { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        .spec-head h3 { font-size:14.5px; font-weight:900; color:#fde047; }
+        .spec-head p { font-size:11px; color:#cbd5e1; }
+        .spec-badge { background:rgba(16,185,129,.18); color:#6ee7b7; border:1px solid rgba(16,185,129,.45); padding:3px 10px; border-radius:999px; font-size:11px; font-weight:900; }
+        .spec-tabs { display:flex; gap:6px; overflow-x:auto; margin:10px 0; scrollbar-width:none; }
+        .spec-tabs::-webkit-scrollbar { display:none; }
+        .spec-tab { background:rgba(255,255,255,.08); color:#e2e8f0; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:6px 11px; font-size:11px; font-weight:800; cursor:pointer; white-space:nowrap; }
+        .spec-tab.active { background:var(--secondary); color:#0f172a; border-color:var(--secondary); }
+        .spec-body { background:rgba(255,255,255,.06); border-radius:14px; padding:11px; display:grid; gap:8px; }
+        .spec-row { display:flex; gap:7px; flex-wrap:wrap; }
+        .spec-input,.spec-select { flex:1; min-width:130px; padding:8px 10px; border-radius:10px; border:1px solid rgba(255,255,255,.2); background:#0b1120; color:#fff; font-size:12px; }
+        .spec-btn { background:var(--primary); color:#fff; border:none; border-radius:10px; padding:8px 13px; font-size:11.5px; font-weight:900; cursor:pointer; }
+        .spec-btn.alt { background:var(--success); color:#06281e; }
+        .spec-out { background:#0b1120; border-right:3px solid var(--secondary); border-radius:10px; padding:10px; font-size:12px; line-height:1.6; color:#f8fafc; white-space:pre-line; }
+        .lifestyle-strip { background:linear-gradient(135deg,#1d0833,#3b0764); color:#fff; border-radius:20px; padding:13px; }
+        .lifestyle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin-top:10px; }
+        .life-tile { background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); border-radius:14px; padding:10px; display:flex; flex-direction:column; gap:6px; }
+        .life-tile b { color:#fde047; font-size:12px; }
+        .car-showcase { background:linear-gradient(135deg,#0b1120,#164e63); color:#fff; border-radius:20px; padding:14px; }
+        .car-modes { display:flex; gap:6px; flex-wrap:wrap; margin:9px 0; }
+        .car-mode-btn { border:1px solid rgba(255,255,255,.28); background:rgba(255,255,255,.1); color:#fff; border-radius:999px; padding:5px 11px; font-size:11px; font-weight:800; cursor:pointer; }
         .car-mode-btn.active { background:var(--secondary); border-color:var(--secondary); }
-        .car-stage { position:relative; border-radius:16px; overflow:hidden; height:185px; background:#0f172a; }
+        .car-stage { position:relative; border-radius:15px; overflow:hidden; height:175px; background:#0f172a; }
         .car-stage img { width:100%; height:100%; object-fit:cover; display:block; }
-        .car-caption { position:absolute; inset:auto 0 0 0; padding:12px 14px; background:linear-gradient(transparent,rgba(11,17,32,.92)); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
-        .ad-builder-card { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border-radius:20px; padding:15px; border:1.5px solid rgba(246,139,30,.55); }
-        .ad-builder-grid,.promo-form-grid,.calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:8px; margin-top:10px; }
-        .ad-input,.promo-input,.calc-input { width:100%; padding:9px 11px; border-radius:11px; border:1px solid #cbd5e1; font-size:12px; outline:none; }
+        .car-caption { position:absolute; inset:auto 0 0 0; padding:10px 12px; background:linear-gradient(transparent,rgba(11,17,32,.92)); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+        .ad-builder-card { background:linear-gradient(135deg,#0f172a,#1e293b); color:#fff; border-radius:18px; padding:14px; border:1.5px solid rgba(246,139,30,.55); }
+        .ad-builder-grid,.promo-form-grid,.calc-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); gap:8px; margin-top:8px; }
+        .ad-input,.promo-input,.calc-input { width:100%; padding:8px 10px; border-radius:10px; border:1px solid #cbd5e1; font-size:12px; outline:none; }
         .ad-input { background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.18); }
         .ad-input option { color:#0f172a; }
-        .section-head { display:flex; justify-content:space-between; align-items:center; padding:12px 14px 8px; font-size:15.5px; font-weight:900; color:var(--primary); flex-wrap:wrap; gap:8px; }
-        .media-strip { display:flex; gap:10px; padding:0 14px 6px; overflow-x:auto; scrollbar-width:none; }
-        .media-card { min-width:148px; background:var(--card); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); flex-shrink:0; border:1px solid #e2e8f0; cursor:pointer; }
-        .media-card img { width:100%; height:92px; object-fit:cover; display:block; }
-        .media-card-body { padding:8px 10px; }
-        .media-card-body b { display:block; font-size:11.5px; color:var(--primary); }
-        .media-card-body span { font-size:10.5px; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-        .play-spot { background:linear-gradient(135deg,var(--primary-dark),var(--primary),#8b2fc9); border:2px solid var(--secondary); border-radius:20px; padding:13px 15px; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px; }
-        .play-now-btn { background:linear-gradient(135deg,var(--secondary),var(--secondary-light)); color:#fff; border:none; border-radius:14px; padding:8px 13px; font-size:12px; font-weight:900; cursor:pointer; }
-        .share-banner-box { background:var(--card); border:1.5px solid #e0e7ff; border-radius:16px; padding:11px 13px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-        .btn-share-store { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; border:none; border-radius:12px; padding:8px 13px; font-size:11.5px; font-weight:900; cursor:pointer; }
-        .noon-coupons-wrap,.custom-ads-grid,.hub-cards-grid { padding:0 14px 6px; display:grid; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); gap:10px; }
-        .noon-card { background:linear-gradient(135deg,#fffdf0,#fff9c4); border:2px dashed #eab308; border-radius:16px; padding:12px; display:flex; flex-direction:column; justify-content:space-between; }
-        .noon-badge { display:inline-block; background:var(--noon); color:var(--noon-text); font-size:10.5px; font-weight:900; padding:2px 8px; border-radius:8px; margin-bottom:6px; }
-        .noon-code-box { background:#fff; border:1.5px solid #404553; border-radius:10px; padding:7px 10px; text-align:center; font-size:16px; font-weight:900; margin:6px 0; }
-        .btn-noon-copy { width:100%; border:none; border-radius:10px; padding:8px; background:#404553; color:var(--noon); font-size:12px; font-weight:900; cursor:pointer; }
-        .btn-noon-go { display:block; text-align:center; width:100%; border-radius:10px; padding:7px; background:var(--noon); color:#111; font-size:11.5px; font-weight:900; margin-top:5px; }
-        .grid-products { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:11px; padding:0 14px; }
-        .prod-card { background:var(--card); border-radius:16px; overflow:hidden; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; border:1px solid #e2e8f0; }
+        .section-head { display:flex; justify-content:space-between; align-items:center; padding:10px 12px 6px; font-size:14.5px; font-weight:900; color:var(--primary); flex-wrap:wrap; gap:8px; }
+        .media-strip { display:flex; gap:9px; padding:0 12px 6px; overflow-x:auto; scrollbar-width:none; }
+        .media-card { min-width:142px; background:var(--card); border-radius:15px; overflow:hidden; box-shadow:var(--shadow-sm); flex-shrink:0; border:1px solid #e2e8f0; cursor:pointer; }
+        .media-card img { width:100%; height:88px; object-fit:cover; display:block; }
+        .media-card-body { padding:7px 9px; }
+        .media-card-body b { display:block; font-size:11px; color:var(--primary); }
+        .media-card-body span { font-size:10px; color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+        .play-spot { background:linear-gradient(135deg,var(--primary-dark),var(--primary),#8b2fc9); border:2px solid var(--secondary); border-radius:18px; padding:12px 14px; color:#fff; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+        .play-now-btn { background:linear-gradient(135deg,var(--secondary),var(--secondary-light)); color:#fff; border:none; border-radius:13px; padding:7px 12px; font-size:11.5px; font-weight:900; cursor:pointer; }
+        .share-banner-box { background:var(--card); border:1.5px solid #e0e7ff; border-radius:15px; padding:10px 12px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+        .btn-share-store { background:linear-gradient(135deg,var(--primary),var(--primary-light)); color:#fff; border:none; border-radius:11px; padding:7px 12px; font-size:11px; font-weight:900; cursor:pointer; }
+        .noon-coupons-wrap,.custom-ads-grid { padding:0 12px 6px; display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:9px; }
+        .noon-card { background:linear-gradient(135deg,#fffdf0,#fff9c4); border:2px dashed #eab308; border-radius:15px; padding:11px; display:flex; flex-direction:column; justify-content:space-between; }
+        .noon-badge { display:inline-block; background:var(--noon); color:var(--noon-text); font-size:10px; font-weight:900; padding:2px 8px; border-radius:8px; margin-bottom:5px; }
+        .noon-code-box { background:#fff; border:1.5px solid #404553; border-radius:9px; padding:6px 8px; text-align:center; font-size:15px; font-weight:900; margin:6px 0; }
+        .btn-noon-copy { width:100%; border:none; border-radius:9px; padding:7px; background:#404553; color:var(--noon); font-size:11.5px; font-weight:900; cursor:pointer; }
+        .btn-noon-go { display:block; text-align:center; width:100%; border-radius:9px; padding:6px; background:var(--noon); color:#111; font-size:11px; font-weight:900; margin-top:5px; }
+        .grid-products { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; padding:0 12px; }
+        .prod-card { background:var(--card); border-radius:15px; overflow:hidden; box-shadow:var(--shadow-sm); display:flex; flex-direction:column; border:1px solid #e2e8f0; }
         .prod-img-box { position:relative; aspect-ratio:1/1; background:#eceef5; }
         .prod-img-box img { width:100%; height:100%; object-fit:cover; display:block; }
-        .badge-hot { position:absolute; top:8px; right:8px; background:var(--secondary); color:#fff; font-size:10px; font-weight:900; padding:3px 8px; border-radius:10px; }
-        .store-pill { position:absolute; bottom:8px; right:8px; font-size:10px; font-weight:900; padding:2px 8px; border-radius:8px; background:#0f172a; color:#fff; }
-        .fav-btn { position:absolute; top:8px; left:8px; width:30px; height:30px; border-radius:50%; border:none; background:rgba(255,255,255,.94); cursor:pointer; }
-        .prod-body { padding:10px; display:flex; flex-direction:column; flex:1; justify-content:space-between; }
-        .prod-title { font-size:12.5px; font-weight:800; margin-bottom:4px; }
-        .prod-desc { font-size:11px; color:var(--muted); margin-bottom:7px; }
-        .prod-price { font-size:13.5px; font-weight:900; color:var(--primary); margin-bottom:4px; }
-        .price-note { font-size:10px; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:8px; padding:4px 6px; margin-bottom:7px; }
-        .btn-main { width:100%; border:none; border-radius:10px; padding:8px; font-size:12px; font-weight:800; color:#fff; background:var(--primary); cursor:pointer; }
-        .btn-sec { display:block; text-align:center; width:100%; border-radius:10px; padding:7px; font-size:11.5px; font-weight:800; color:#fff; background:var(--secondary); margin-top:5px; border:none; cursor:pointer; }
-        .share-store-btn { background:#eef2ff; color:var(--primary); border:1px solid #c7d2fe; border-radius:10px; padding:6px 8px; font-size:11px; font-weight:800; cursor:pointer; margin-top:5px; width:100%; }
-        .btn-wa-ask { display:block; text-align:center; width:100%; border-radius:10px; padding:6px; font-size:11px; font-weight:800; color:#fff; background:var(--wa); margin-top:5px; }
+        .badge-hot { position:absolute; top:7px; right:7px; background:var(--secondary); color:#fff; font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:9px; }
+        .store-pill { position:absolute; bottom:7px; right:7px; font-size:9.5px; font-weight:900; padding:2px 7px; border-radius:8px; background:#0f172a; color:#fff; }
+        .fav-btn { position:absolute; top:7px; left:7px; width:28px; height:28px; border-radius:50%; border:none; background:rgba(255,255,255,.94); cursor:pointer; }
+        .prod-body { padding:9px; display:flex; flex-direction:column; flex:1; justify-content:space-between; }
+        .prod-title { font-size:12px; font-weight:800; margin-bottom:3px; }
+        .prod-desc { font-size:10.5px; color:var(--muted); margin-bottom:6px; }
+        .prod-price { font-size:13px; font-weight:900; color:var(--primary); margin-bottom:4px; }
+        .price-note { font-size:9.5px; color:#64748b; background:#f8fafc; border:1px dashed #cbd5e1; border-radius:7px; padding:3px 6px; margin-bottom:6px; }
+        .btn-main { width:100%; border:none; border-radius:9px; padding:7px; font-size:11.5px; font-weight:800; color:#fff; background:var(--primary); cursor:pointer; }
+        .btn-sec { display:block; text-align:center; width:100%; border-radius:9px; padding:6px; font-size:11px; font-weight:800; color:#fff; background:var(--secondary); margin-top:4px; border:none; cursor:pointer; }
+        .share-store-btn { background:#eef2ff; color:var(--primary); border:1px solid #c7d2fe; border-radius:9px; padding:5px 7px; font-size:10.5px; font-weight:800; cursor:pointer; margin-top:4px; width:100%; }
+        .btn-wa-ask { display:block; text-align:center; width:100%; border-radius:9px; padding:5px; font-size:10.5px; font-weight:800; color:#fff; background:var(--wa); margin-top:4px; }
         .page { display:none; }
         .page.active { display:block; }
-        .sub-header { background:var(--card); margin:12px 14px; padding:12px 14px; border-radius:16px; border-right:5px solid var(--secondary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
-        .sub-header h2 { font-size:16px; font-weight:900; color:var(--primary); }
-        .btn-back { background:var(--primary); color:#fff; border:none; padding:6px 12px; border-radius:16px; font-size:12px; font-weight:800; cursor:pointer; }
-        .reset-data-btn { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:12px; padding:6px 11px; font-size:11px; font-weight:800; cursor:pointer; }
-        .game-panel,.calc-box,.promo-form-card { background:var(--card); border-radius:18px; padding:15px; box-shadow:var(--shadow-sm); }
-        .result-box { margin-top:10px; padding:12px; border-radius:14px; background:#f8fafc; border:1px solid #cbd5e1; font-size:13px; }
-        .snl-board { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; margin-bottom:12px; }
-        .snl-cell { aspect-ratio:1/1; border-radius:10px; background:#fff; border:1px solid #ddd6fe; display:flex; flex-direction:column; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
+        .sub-header { background:var(--card); margin:10px 12px; padding:11px 13px; border-radius:15px; border-right:5px solid var(--secondary); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; }
+        .sub-header h2 { font-size:15px; font-weight:900; color:var(--primary); }
+        .btn-back { background:var(--primary); color:#fff; border:none; padding:6px 12px; border-radius:14px; font-size:11.5px; font-weight:800; cursor:pointer; }
+        .reset-data-btn { background:#fee2e2; color:#991b1b; border:1px solid #fca5a5; border-radius:11px; padding:5px 10px; font-size:10.5px; font-weight:800; cursor:pointer; }
+        .game-panel,.calc-box,.promo-form-card { background:var(--card); border-radius:16px; padding:13px; box-shadow:var(--shadow-sm); }
+        .result-box { margin-top:9px; padding:10px; border-radius:12px; background:#f8fafc; border:1px solid #cbd5e1; font-size:12.5px; }
+        .snl-board { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; margin-bottom:10px; }
+        .snl-cell { aspect-ratio:1/1; border-radius:9px; background:#fff; border:1px solid #ddd6fe; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
         .snl-cell.player-here { background:var(--secondary); color:#fff; }
-        .mystery-row { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:10px; }
-        .mystery-card { background:linear-gradient(135deg,var(--primary),#7e22ce); color:#fff; border-radius:14px; padding:16px 8px; text-align:center; font-weight:900; cursor:pointer; }
-        .bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--card); display:flex; justify-content:space-around; padding:8px 0; box-shadow:0 -3px 14px rgba(0,0,0,.08); z-index:330; }
-        .bar-item { display:flex; flex-direction:column; align-items:center; font-size:10.5px; font-weight:800; color:var(--muted); cursor:pointer; }
+        .mystery-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }
+        .mystery-card { background:linear-gradient(135deg,var(--primary),#7e22ce); color:#fff; border-radius:13px; padding:14px 6px; text-align:center; font-weight:900; cursor:pointer; font-size:12px; }
+        .bottom-bar { position:fixed; bottom:0; left:0; right:0; background:var(--card); display:flex; justify-content:space-around; padding:7px 0; box-shadow:0 -3px 14px rgba(0,0,0,.08); z-index:330; }
+        .bar-item { display:flex; flex-direction:column; align-items:center; font-size:10px; font-weight:800; color:var(--muted); cursor:pointer; }
         .bar-item.active { color:var(--primary); }
         .float-btn { position:fixed; z-index:260; cursor:pointer; display:flex; flex-direction:column; align-items:center; }
-        .float-tag { background:var(--primary); color:#fff; font-size:9.5px; font-weight:900; padding:1px 6px; border-radius:10px; margin-top:-5px; border:1px solid var(--secondary); }
-        #wa-float { left:10px; bottom:155px; }
-        .wa-circle { width:42px; height:42px; border-radius:50%; background:#25d366; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:18px; color:#fff; }
-        #wheel-float { right:10px; bottom:155px; }
-        .wheel-circle { width:44px; height:44px; border-radius:50%; border:2px solid #fff; background:conic-gradient(#ef4444 0 60deg,#f68b1e 60deg 120deg,#10b981 120deg 180deg,#3b82f6 180deg 240deg,#4b0082 240deg 300deg,#ec4899 300deg 360deg); }
+        .float-tag { background:var(--primary); color:#fff; font-size:9px; font-weight:900; padding:1px 6px; border-radius:10px; margin-top:-5px; border:1px solid var(--secondary); }
+        #wa-float { left:8px; bottom:74px; transform:scale(.84); }
+        .wa-circle { width:40px; height:40px; border-radius:50%; background:#25d366; border:2px solid #fff; display:flex; align-items:center; justify-content:center; font-size:17px; color:#fff; }
+        #wheel-float { right:8px; bottom:74px; transform:scale(.84); }
+        .wheel-circle { width:42px; height:42px; border-radius:50%; border:2px solid #fff; background:conic-gradient(#ef4444 0 60deg,#f68b1e 60deg 120deg,#10b981 120deg 180deg,#3b82f6 180deg 240deg,#4b0082 240deg 300deg,#ec4899 300deg 360deg); }
         .modal { display:none; position:fixed; inset:0; background:rgba(15,23,42,.68); z-index:1000; justify-content:center; align-items:center; padding:16px; }
-        .modal-box { background:var(--card); width:100%; max-width:400px; border-radius:22px; padding:22px; position:relative; text-align:center; max-height:88vh; overflow-y:auto; }
+        .modal-box { background:var(--card); width:100%; max-width:390px; border-radius:20px; padding:20px; position:relative; text-align:center; max-height:88vh; overflow-y:auto; }
         .modal-x { position:absolute; top:10px; left:14px; background:none; border:none; font-size:26px; color:#888; cursor:pointer; }
-        .form-field { width:100%; padding:10px 12px; border-radius:12px; border:1.5px solid #cbd5e1; font-size:13px; margin-top:8px; outline:none; }
-        .wheel-stage { position:relative; width:200px; height:200px; margin:14px auto; }
-        .wheel-arrow { position:absolute; top:-10px; left:50%; transform:translateX(-50%); border-left:11px solid transparent; border-right:11px solid transparent; border-top:20px solid var(--primary); }
+        .form-field { width:100%; padding:9px 11px; border-radius:11px; border:1.5px solid #cbd5e1; font-size:12.5px; margin-top:7px; outline:none; }
+        .wheel-stage { position:relative; width:190px; height:190px; margin:12px auto; }
+        .wheel-arrow { position:absolute; top:-10px; left:50%; transform:translateX(-50%); border-left:10px solid transparent; border-right:10px solid transparent; border-top:18px solid var(--primary); }
         #wheel-disc { width:100%; height:100%; border-radius:50%; border:4px solid var(--primary); background:conic-gradient(#ef4444 0 60deg,#f68b1e 60deg 120deg,#10b981 120deg 180deg,#3b82f6 180deg 240deg,#4b0082 240deg 300deg,#ec4899 300deg 360deg); transition:transform 3s ease; }
-        .footer-disclosure { margin:14px; padding:14px; border-radius:14px; background:#fff; text-align:center; font-size:12px; color:var(--muted); }
-        .hub-card { background:#fff; border-radius:16px; padding:13px; border-top:4px solid var(--primary); box-shadow:var(--shadow-sm); }
-        .order-card { background:#fff; margin:0 14px 10px; padding:12px; border-radius:14px; border-right:4px solid var(--success); }
-        .cart-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid #eee; font-size:13px; }
+        .footer-disclosure { margin:12px; padding:12px; border-radius:14px; background:#fff; text-align:center; font-size:11.5px; color:var(--muted); }
+        .order-card { background:#fff; margin:0 12px 9px; padding:11px; border-radius:13px; border-right:4px solid var(--success); }
+        .cart-row { display:flex; justify-content:space-between; align-items:center; padding:7px 0; border-bottom:1px solid #eee; font-size:12.5px; }
         .qty-controls { display:flex; align-items:center; gap:6px; }
         .qty-btn { width:24px; height:24px; border-radius:6px; border:1px solid #ddd; font-weight:900; cursor:pointer; }
-        .timer-display { font-size:32px; font-weight:900; color:var(--primary); text-align:center; margin:10px 0; }
-        .cup-box { width:112px; height:112px; margin:12px auto; border-radius:50%; background:#e2e8f0; border:4px solid var(--primary); display:flex; align-items:center; justify-content:center; font-size:38px; }
-        .quiz-options { display:flex; flex-direction:column; gap:8px; margin-top:10px; }
-        .quiz-opt-btn { text-align:right; padding:10px 14px; border-radius:12px; border:1.5px solid #e2e4f0; background:#fafafe; font-weight:700; cursor:pointer; }
-        .custom-ad-card { background:#fff; border-radius:16px; padding:12px; border-right:4px solid var(--secondary); box-shadow:var(--shadow-sm); }
+        .timer-display { font-size:30px; font-weight:900; color:var(--primary); text-align:center; margin:8px 0; }
+        .cup-box { width:104px; height:104px; margin:10px auto; border-radius:50%; background:#e2e8f0; border:4px solid var(--primary); display:flex; align-items:center; justify-content:center; font-size:36px; }
+        .quiz-options { display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+        .quiz-opt-btn { text-align:right; padding:9px 12px; border-radius:11px; border:1.5px solid #e2e4f0; background:#fafafe; font-weight:700; cursor:pointer; }
+        .custom-ad-card { background:#fff; border-radius:15px; padding:11px; border-right:4px solid var(--secondary); box-shadow:var(--shadow-sm); }
+        @media (max-width:640px) {
+            .music-pill-btn,.nav-pill-top,.streak-pill,.level-pill { display:none !important; }
+            .logo { font-size:13.5px !important; }
+            .motion-overlay { padding:12px 44px 12px 14px !important; }
+        }
     </style>
 </head>
 <body>
@@ -187,7 +201,7 @@
             <button class="account-pill" onclick="openAccountDataHub()">
                 <span style="position:relative;display:inline-flex;">
                     <img id="headerAvatar" class="account-avatar-sm" src="" alt="حسابي">
-                    <span style="position:absolute;bottom:-1px;left:-1px;width:9px;height:9px;border-radius:50%;background:#10b981;border:1.5px solid #0b1120;"></span>
+                    <span style="position:absolute;bottom:-1px;left:-1px;width:8px;height:8px;border-radius:50%;background:#10b981;border:1.5px solid #0b1120;"></span>
                 </span>
                 <span id="headerAccountName">سامح</span><span>▾</span>
             </button>
@@ -200,14 +214,18 @@
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-header"><h3>أقسام DGN</h3><button class="drawer-close" onclick="toggleDrawer()">×</button></div>
+        <a class="drawer-item" href="./saladin.html">🎧 مشغل الموسيقى</a>
+        <a class="drawer-item" href="./suppliers.html">🏭 الموردون والمصدرون</a>
+        <a class="drawer-item" href="./lowest-price.html">📉 مقارنة أقل سعر</a>
         <div class="drawer-item" onclick="goPage('home',true)">🏠 الرئيسية</div>
+        <div class="drawer-item" onclick="openSpecialty('it',true)">💻 مختبر IT</div>
+        <div class="drawer-item" onclick="openSpecialty('cars',true)">🚗 مرآب السيارات</div>
+        <div class="drawer-item" onclick="openSpecialty('ai',true)">🤖 استوديو AI والراب</div>
+        <div class="drawer-item" onclick="openSpecialty('eco',true)">📈 محاكي الاقتصاد</div>
         <div class="drawer-item" onclick="goPage('lifestyle',true)">🔮 الأبراج والفنجان</div>
         <div class="drawer-item" onclick="goPage('quran',true)">📖 القرآن (السديسي)</div>
         <div class="drawer-item" onclick="goPage('workout',true)">💪 التمارين</div>
         <div class="drawer-item" onclick="goPage('math',true)">🧮 الرياضيات</div>
-        <div class="drawer-item" onclick="goPage('it',true)">💻 تقنية المعلومات (IT)</div>
-        <div class="drawer-item" onclick="goPage('ai',true)">🤖 الذكاء الاصطناعي</div>
-        <div class="drawer-item" onclick="goPage('economy',true)">📈 التنمية الاقتصادية</div>
         <div class="drawer-item" onclick="goPage('ads',true)">📣 الإعلانات</div>
         <div class="drawer-item" onclick="goPage('noon',true)">🟡 كوبونات نون</div>
         <div class="drawer-item" onclick="goPage('games',true)">🎮 الألعاب</div>
@@ -221,37 +239,37 @@
     </div>
     <div class="store-tabs">
         <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ الكل (100)</button>
-        <button class="store-tab" onclick="goPage('lifestyle')">🔮 الأبراج</button>
-        <button class="store-tab" onclick="goPage('quran')">📖 القرآن</button>
-        <button class="store-tab" onclick="goPage('workout')">💪 التمارين</button>
-        <button class="store-tab" onclick="goPage('math')">🧮 الرياضيات</button>
-        <button class="store-tab" onclick="filterByStore('cars')">🚗 السيارات</button>
+        <button class="store-tab" onclick="openSpecialty('it')">💻 IT</button>
+        <button class="store-tab" onclick="openSpecialty('cars')">🚗 السيارات</button>
+        <button class="store-tab" onclick="openSpecialty('ai')">🤖 AI والراب</button>
+        <button class="store-tab" onclick="openSpecialty('eco')">📈 الاقتصاد</button>
         <button class="store-tab" onclick="filterByStore('lighting')">💡 الإضاءة</button>
-        <button class="store-tab" onclick="goPage('it')">💻 IT</button>
-        <button class="store-tab" onclick="goPage('economy')">📈 الاقتصاد</button>
         <button class="store-tab" onclick="filterByStore('amazon')">📦 أمازون</button>
         <button class="store-tab" onclick="filterByStore('noon')">🟡 نون</button>
         <button class="store-tab" onclick="filterByStore('jumia')">🟠 جوميا</button>
         <button class="store-tab" onclick="filterByStore('handmade')">🎨 هاند ميد</button>
-        <button class="store-tab" id="tab-ai" onclick="goPage('ai')">🤖 الذكاء الاصطناعي</button>
+        <button class="store-tab" onclick="goPage('lifestyle')">🔮 الأبراج</button>
+        <button class="store-tab" onclick="goPage('quran')">📖 القرآن</button>
+        <button class="store-tab" onclick="goPage('workout')">💪 التمارين</button>
+        <button class="store-tab" onclick="goPage('math')">🧮 الرياضيات</button>
     </div>
     <section class="account-hub-card" id="accountHubCard">
         <div class="account-hub-top">
             <div class="account-profile-mini">
                 <img id="cardAvatar" class="account-avatar-md" src="" alt="صورة الحساب">
                 <div>
-                    <b id="cardAccountName" style="font-size:14px;color:var(--primary);">حساب: سامح</b>
-                    <small id="cardAccountSub" style="display:block;font-size:11.5px;color:var(--muted);">dgnstore06-21 • FTFTU / WOZXS / OMKJP</small>
+                    <b id="cardAccountName" style="font-size:13.5px;color:var(--primary);">حساب: سامح</b>
+                    <small id="cardAccountSub" style="display:block;font-size:11px;color:var(--muted);">dgnstore06-21 • FTFTU / WOZXS / OMKJP</small>
                 </div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn-main" style="width:auto;padding:7px 13px;" onclick="toggleAccountDataPanel()">📂 بياناتي</button>
-                <button class="btn-sec" style="width:auto;margin-top:0;padding:7px 12px;" onclick="openModal('authModal')">تعديل</button>
+                <button class="btn-main" style="width:auto;padding:6px 12px;" onclick="toggleAccountDataPanel()">📂 بياناتي</button>
+                <button class="btn-sec" style="width:auto;margin-top:0;padding:6px 11px;" onclick="openModal('authModal')">تعديل</button>
             </div>
         </div>
-        <div id="accountDataPanel" style="display:none;margin-top:12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:16px;padding:12px;">
-            <div id="accountDataSummary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;font-size:12px;"></div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+        <div id="accountDataPanel" style="display:none;margin-top:10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:10px;">
+            <div id="accountDataSummary" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;font-size:11.5px;"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
                 <button class="btn-main" style="flex:1;" onclick="goPage('account')">المشتريات</button>
                 <button class="btn-sec" style="flex:1;margin-top:0;" onclick="goPage('wishlist')">المفضلة</button>
                 <button class="btn-share-store" style="flex:1;margin-top:0;" onclick="exportAccountBackup()">نسخ JSON</button>
@@ -275,15 +293,14 @@
                 <img id="heroSlideImg" src="" alt="عرض متحرك">
                 <div class="motion-overlay">
                     <span class="motion-badge" id="heroSlideBadge">DGN STORE</span>
-                    <h1 id="heroSlideTitle">متجر + IT + ذكاء اصطناعي + أسلوب حياة</h1>
-                    <p id="heroSlideDesc">100 منتج بالصور والروابط المباشرة.</p>
+                    <h1 id="heroSlideTitle">متجر + تخصصات + AI + أسلوب حياة</h1>
+                    <p id="heroSlideDesc">100 منتج بالصور + مختبر تفاعلي + مكافآت.</p>
                     <div class="motion-actions">
-                        <button class="btn-hero-primary" onclick="goPage('ai')">🤖 الذكاء الاصطناعي</button>
-                        <button class="btn-hero-ghost" onclick="goPage('it')">💻 تقنية المعلومات</button>
-                        <button class="btn-hero-ghost" onclick="goPage('lifestyle')">🔮 الأبراج</button>
+                        <button class="btn-hero-primary" onclick="openSpecialty('ai')">🤖 AI والراب</button>
+                        <button class="btn-hero-ghost" onclick="openSpecialty('it')">💻 IT</button>
+                        <button class="btn-hero-ghost" onclick="openSpecialty('cars')">🚗 السيارات</button>
                     </div>
                 </div>
-                <div class="slide-dots" id="heroDots"></div>
             </div>
         </section>
         <div class="stats-grid">
@@ -291,39 +308,55 @@
             <div class="stat-box"><strong id="statClicksHome">0</strong><span>نقرات</span></div>
             <div class="stat-box"><strong id="statOrdersHome">0</strong><span>مشتريات</span></div>
         </div>
+        <section class="spec-lab" id="specialtyLab">
+            <div class="spec-head">
+                <div>
+                    <h3>⚡ مختبر التخصصات التفاعلي (تطور + متعة)</h3>
+                    <p>أدوات عملية + ألعاب سريعة + مكافآت عملات</p>
+                </div>
+                <span class="spec-badge" id="specScoreBadge">🏆 0 نقطة</span>
+            </div>
+            <div class="spec-tabs">
+                <button class="spec-tab active" data-spec="it" onclick="renderSpecialty('it')">💻 IT</button>
+                <button class="spec-tab" data-spec="cars" onclick="renderSpecialty('cars')">🚗 السيارات</button>
+                <button class="spec-tab" data-spec="ai" onclick="renderSpecialty('ai')">🤖 AI والراب</button>
+                <button class="spec-tab" data-spec="eco" onclick="renderSpecialty('eco')">📈 الاقتصاد</button>
+            </div>
+            <div class="spec-body" id="specBody"></div>
+        </section>
         <section class="lifestyle-strip">
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
-                <b>✨ أركان أسلوب الحياة والتفاعل — أختام اليوم: <span id="stampsCount">0</span>/4</b>
+                <b>✨ أختام اليوم: <span id="stampsCount">0</span>/4</b>
                 <button class="btn-hero-ghost" onclick="toggleAllInlinePanels()">تبديل الكل</button>
             </div>
             <div class="lifestyle-grid">
                 <div class="life-tile">
                     <b>🔮 الأبراج والفنجان</b>
                     <button class="btn-main" onclick="toggleInlinePanel('panel-zodiac')">فتح</button>
-                    <div id="panel-zodiac" style="display:none;margin-top:6px;">
+                    <div id="panel-zodiac" style="display:none;">
                         <select id="inlineZodiacSelect" class="form-field" style="margin-top:0;"><option>الحمل</option><option>الثور</option><option>الأسد</option><option>العقرب</option></select>
-                        <button class="btn-hero-primary" style="margin-top:6px;" onclick="runInlineZodiac()">برجك</button>
-                        <button class="btn-hero-ghost" style="margin-top:6px;" onclick="runInlineCup()">الفنجان</button>
-                        <div id="inlineZodiacOutput" style="font-size:11.5px;color:#fef08a;margin-top:6px;"></div>
+                        <button class="btn-hero-primary" style="margin-top:5px;" onclick="runInlineZodiac()">برجك</button>
+                        <button class="btn-hero-ghost" style="margin-top:5px;" onclick="runInlineCup()">الفنجان</button>
+                        <div id="inlineZodiacOutput" style="font-size:11px;color:#fef08a;margin-top:5px;"></div>
                     </div>
                 </div>
                 <div class="life-tile">
                     <b>📖 القرآن (السديسي)</b>
                     <button class="btn-main" onclick="toggleInlinePanel('panel-quran')">فتح</button>
-                    <div id="panel-quran" style="display:none;margin-top:6px;">
+                    <div id="panel-quran" style="display:none;">
                         <select id="inlineQuranSelect" class="form-field" style="margin-top:0;" onchange="changeInlineQuran()">
                             <option value="https://server11.mp3quran.net/sds/001.mp3">الفاتحة</option>
                             <option value="https://server11.mp3quran.net/sds/018.mp3">الكهف</option>
                             <option value="https://server11.mp3quran.net/sds/036.mp3">يس</option>
                         </select>
-                        <audio id="inlineQuranAudio" controls preload="none" style="width:100%;margin-top:6px;height:32px;" src="https://server11.mp3quran.net/sds/001.mp3"></audio>
+                        <audio id="inlineQuranAudio" controls preload="none" style="width:100%;margin-top:5px;height:30px;" src="https://server11.mp3quran.net/sds/001.mp3"></audio>
                     </div>
                 </div>
                 <div class="life-tile">
                     <b>💪 التمارين</b>
                     <button class="btn-main" onclick="toggleInlinePanel('panel-workout')">فتح</button>
-                    <div id="panel-workout" style="display:none;margin-top:6px;">
-                        <div id="inlineWorkoutTimer" style="font-size:18px;font-weight:900;color:#fde047;">01:00</div>
+                    <div id="panel-workout" style="display:none;">
+                        <div id="inlineWorkoutTimer" style="font-size:17px;font-weight:900;color:#fde047;">01:00</div>
                         <button class="btn-hero-primary" onclick="startInlineWorkout()">ابدأ</button>
                         <button class="btn-hero-ghost" onclick="stopInlineWorkout()">إيقاف</button>
                     </div>
@@ -331,23 +364,23 @@
                 <div class="life-tile">
                     <b>🧮 الرياضيات</b>
                     <button class="btn-main" onclick="toggleInlinePanel('panel-math')">فتح</button>
-                    <div id="panel-math" style="display:none;margin-top:6px;">
+                    <div id="panel-math" style="display:none;">
                         <div id="inlineMathProblem" style="font-weight:900;color:#93c5fd;"></div>
                         <input type="number" id="inlineMathInput" class="form-field" placeholder="الناتج">
-                        <button class="btn-hero-primary" style="margin-top:6px;" onclick="checkInlineMath()">تحقق</button>
+                        <button class="btn-hero-primary" style="margin-top:5px;" onclick="checkInlineMath()">تحقق</button>
                         <div id="inlineMathStatus" style="font-size:11px;margin-top:4px;">النقاط: 0</div>
                     </div>
                 </div>
                 <div class="life-tile" style="grid-column:1/-1;">
                     <b>🤝 تعارف وتبادل أفكار</b>
-                    <form onsubmit="handleAddFriendPost(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:6px;">
+                    <form onsubmit="handleAddFriendPost(event)" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;">
                         <input type="text" id="friendNameInput" class="ad-input" placeholder="اسمك" required>
                         <select id="friendTopicSelect" class="ad-input"><option>تعارف وصداقة</option><option>فكرة مشروع</option><option>أفكار تسويق وعمولة</option></select>
                         <input type="text" id="friendIdeaInput" class="ad-input" placeholder="فكرتك..." required>
                         <button class="btn-hero-primary">انشر (+10 🪙)</button>
                     </form>
-                    <button class="btn-hero-ghost" style="margin-top:6px;align-self:flex-start;" onclick="shareMyIntroWhatsApp()">📤 مشاركة تعارفي واتساب</button>
-                    <div id="socialWallList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:8px;"></div>
+                    <button class="btn-hero-ghost" style="margin-top:5px;align-self:flex-start;" onclick="shareMyIntroWhatsApp()">📤 مشاركة تعارفي واتساب</button>
+                    <div id="socialWallList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:7px;margin-top:7px;"></div>
                 </div>
             </div>
         </section>
@@ -375,7 +408,7 @@
                     <input type="text" id="adNote" class="ad-input" placeholder="التفاصيل" required>
                     <input type="url" id="adUrl" class="ad-input" placeholder="الرابط (اختياري)">
                 </div>
-                <button class="btn-hero-primary" style="margin-top:9px;width:100%;">نشر (+10 🪙)</button>
+                <button class="btn-hero-primary" style="margin-top:8px;width:100%;">نشر (+10 🪙)</button>
             </form>
         </section>
         <div class="section-head">🖼️ معرض سريع</div>
@@ -385,79 +418,22 @@
         <div id="noonHomeSection"><div class="section-head">🟡 أكواد الخصم</div><div class="noon-coupons-wrap" id="homeNoonGrid"></div></div>
         <div class="section-head">🔥 كتالوج المنتجات (100 منتج)</div>
         <div class="grid-products" id="homeGrid"></div>
-        <div class="game-panel">
+        <div class="game-panel" style="margin:10px 12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;"><b>🃏 بطاقات المفاجآت</b><button class="reset-data-btn" onclick="resetDailyLimits()">🔄 تجديد</button></div>
             <div class="mystery-row"><div class="mystery-card">بطاقة 1<br>🎁</div><div class="mystery-card">بطاقة 2<br>🎁</div><div class="mystery-card">بطاقة 3<br>🎁</div></div>
-            <p id="mysteryTimer" style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px;"></p>
+            <p id="mysteryTimer" style="font-size:11px;color:var(--muted);text-align:center;margin-top:7px;"></p>
         </div>
     </main>
 
-    <section id="page-it" class="page">
-        <div class="sub-header"><h2>💻 تقنية المعلومات (IT) — مركز الأدوات الكامل</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
-        <div class="game-panel">
-            <h3>🛠️ أداة توليد روابط التتبع (UTM)</h3>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-                <input type="text" id="itCampaignInput" class="form-field" style="margin-top:0;" placeholder="اسم الحملة (مثال: facebook_reels)">
-                <select id="itSourceSelect" class="form-field" style="margin-top:0;">
-                    <option value="dgnstore06-21">أمازون مصر (dgnstore06-21)</option>
-                    <option value="FTFTU">نون مصر (FTFTU)</option>
-                    <option value="jforce">جوميا JForce</option>
-                </select>
-                <button class="btn-main" onclick="buildItTrackingLink()">توليد ونسخ الرابط</button>
-            </div>
-            <div class="result-box" id="itTrackingOutput">جاهز لتوليد رابط تتبع.</div>
-        </div>
-        <div class="game-panel">
-            <h3>📋 قائمة فحص قبل النشر</h3>
-            <label style="display:block;font-size:12.5px;"><input type="checkbox" checked> روابط نسبية صحيحة (<code>./</code>)</label>
-            <label style="display:block;font-size:12.5px;"><input type="checkbox" checked> إفصاح الشركاء والأسعار ظاهر</label>
-            <label style="display:block;font-size:12.5px;"><input type="checkbox" checked> حفظ محلي <code>localStorage</code></label>
-        </div>
-        <div class="grid-products" id="itOnlyGrid"></div>
-    </section>
-
-    <section id="page-ai" class="page">
-        <div class="sub-header" style="border-right-color:#10b981;"><h2>🤖 ركن الذكاء الاصطناعي التفاعلي (DGN AI Studio)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
-        <div class="game-panel">
-            <h3>⚡ مولّد الأفكار والسكريبتات والردود</h3>
-            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;">
-                <select id="aiModeSelect" class="form-field" style="margin-top:0;">
-                    <option value="promo">بوست تسويقي</option>
-                    <option value="rap">فكرة راب عربي</option>
-                    <option value="bundle">مقارنة متاجر</option>
-                    <option value="reply">رد واتساب</option>
-                </select>
-                <input type="text" id="aiTopicInput" class="form-field" style="margin-top:0;" placeholder="اكتب المنتج أو الفكرة">
-                <button class="btn-main" style="background:#059669;" onclick="generateAiStudioOutput()">ولّد الآن (+10 🪙)</button>
-            </div>
-            <div class="result-box" id="aiStudioResult" style="white-space:pre-line;">جاهز للتوليد.</div>
-            <div style="display:flex;gap:8px;margin-top:10px;">
-                <button class="btn-sec" style="flex:1;margin-top:0;" onclick="copyAiStudioResult()">📋 نسخ</button>
-                <button class="btn-wa-ask" style="flex:1;margin-top:0;border:none;cursor:pointer;" onclick="sendAiToWall()">📌 انشر في الحائط</button>
-            </div>
-        </div>
-    </section>
-
-    <section id="page-lifestyle" class="page">
-        <div class="sub-header"><h2>🔮 الأبراج والفنجان</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
-        <div class="game-panel">
-            <select id="zodiacSelect" class="form-field"><option>الحمل</option><option>الثور</option><option>الجوزاء</option><option>الأسد</option><option>العقرب</option></select>
-            <button class="btn-main" style="margin-top:8px;" onclick="showZodiacReading()">اعرض برجك</button>
-            <div class="result-box" id="zodiacResult"></div>
-            <div class="cup-box" id="cupBox">☕</div>
-            <button class="btn-sec" onclick="flipCoffeeCup()">اقلب الفنجان</button>
-            <div class="result-box" id="cupResult"></div>
-        </div>
-    </section>
-    <section id="page-quran" class="page"><div class="sub-header"><h2>📖 القرآن (السديسي)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel"><audio id="quranAudio" controls preload="none" style="width:100%;" src="https://server11.mp3quran.net/sds/001.mp3"></audio></div></section>
-    <section id="page-workout" class="page"><div class="sub-header"><h2>💪 التمارين</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel"><div class="timer-display" id="workoutTimer">01:00</div><button class="btn-main" onclick="startWorkout()">ابدأ</button><button class="btn-sec" onclick="stopWorkout()">إيقاف</button></div></section>
-    <section id="page-math" class="page"><div class="sub-header"><h2>🧮 الرياضيات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel"><p id="mathProblem" style="font-size:20px;font-weight:900;text-align:center;"></p><input type="number" id="mathAnswerInput" class="form-field"><button class="btn-main" style="margin-top:8px;" onclick="checkMathAnswer()">تحقق</button><div class="result-box" id="mathFeedback">النقاط: 0</div></div></section>
-    <section id="page-economy" class="page"><div class="sub-header"><h2>📈 الاقتصاد</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="calc-box"><div class="calc-grid"><input type="number" id="calcBudget" class="calc-input" value="1000"><input type="number" id="calcProfit" class="calc-input" value="120"></div><button class="btn-main" style="margin-top:8px;" onclick="calculateBreakEven()">احسب التعادل</button><div class="result-box" id="calcResult"></div></div></section>
+    <section id="page-lifestyle" class="page"><div class="sub-header"><h2>🔮 الأبراج والفنجان</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel" style="margin:0 12px;"><select id="zodiacSelect" class="form-field"><option>الحمل</option><option>الثور</option><option>الجوزاء</option><option>الأسد</option><option>العقرب</option></select><button class="btn-main" style="margin-top:8px;" onclick="showZodiacReading()">اعرض برجك</button><div class="result-box" id="zodiacResult"></div><div class="cup-box" id="cupBox">☕</div><button class="btn-sec" onclick="flipCoffeeCup()">اقلب الفنجان</button><div class="result-box" id="cupResult"></div></div></section>
+    <section id="page-quran" class="page"><div class="sub-header"><h2>📖 القرآن (السديسي)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel" style="margin:0 12px;"><audio id="quranAudio" controls preload="none" style="width:100%;" src="https://server11.mp3quran.net/sds/001.mp3"></audio></div></section>
+    <section id="page-workout" class="page"><div class="sub-header"><h2>💪 التمارين</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel" style="margin:0 12px;"><div class="timer-display" id="workoutTimer">01:00</div><button class="btn-main" onclick="startInlineWorkout()">ابدأ</button><button class="btn-sec" onclick="stopInlineWorkout()">إيقاف</button></div></section>
+    <section id="page-math" class="page"><div class="sub-header"><h2>🧮 الرياضيات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel" style="margin:0 12px;"><p id="mathProblem" style="font-size:20px;font-weight:900;text-align:center;"></p><input type="number" id="mathAnswerInput" class="form-field"><button class="btn-main" style="margin-top:8px;" onclick="checkMathAnswer()">تحقق</button><div class="result-box" id="mathFeedback">النقاط: 0</div></div></section>
     <section id="page-ads" class="page"><div class="sub-header"><h2>📣 الإعلانات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="custom-ads-grid" id="customAdsGrid"></div></section>
-    <section id="page-noon" class="page"><div class="sub-header"><h2>🟡 أكواد نون</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><form class="promo-form-card" onsubmit="handleAddPromo(event)"><div class="promo-form-grid"><select id="promoStore" class="promo-input"><option>نون</option><option>أمازون</option><option>جوميا</option></select><input type="text" id="promoCode" class="promo-input" placeholder="الكود" required><input type="text" id="promoNote" class="promo-input" placeholder="الخصم" required></div><button class="btn-main" style="margin-top:8px;">حفظ (+10 🪙)</button></form><div class="noon-coupons-wrap" id="noonOnlyGrid"></div></section>
+    <section id="page-noon" class="page"><div class="sub-header"><h2>🟡 أكواد نون</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><form class="promo-form-card" style="margin:0 12px 10px;" onsubmit="handleAddPromo(event)"><div class="promo-form-grid"><select id="promoStore" class="promo-input"><option>نون</option><option>أمازون</option><option>جوميا</option></select><input type="text" id="promoCode" class="promo-input" placeholder="الكود" required><input type="text" id="promoNote" class="promo-input" placeholder="الخصم" required></div><button class="btn-main" style="margin-top:8px;">حفظ (+10 🪙)</button></form><div class="noon-coupons-wrap" id="noonOnlyGrid"></div></section>
     <section id="page-account" class="page"><div class="sub-header"><h2>👤 المشتريات</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div id="ordersHistoryList"></div></section>
     <section id="page-wishlist" class="page"><div class="sub-header"><h2>❤️ المفضلة (<span id="wishlistCountTitle">0</span>)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="wishlistGrid"></div></section>
-    <section id="page-games" class="page"><div class="sub-header"><h2>🎮 الألعاب</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel"><div class="snl-board" id="snlBoard"></div><button class="btn-main" onclick="rollSnlDice()">🎲 ارمِ النرد</button><div id="snlStatus" style="margin-top:8px;font-weight:900;"></div></div><div class="game-panel"><p id="quizQuestionText"></p><div class="quiz-options" id="quizOptions"></div></div></section>
+    <section id="page-games" class="page"><div class="sub-header"><h2>🎮 الألعاب</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="game-panel" style="margin:0 12px 10px;"><div class="snl-board" id="snlBoard"></div><button class="btn-main" onclick="rollSnlDice()">🎲 ارمِ النرد</button><div id="snlStatus" style="margin-top:8px;font-weight:900;"></div></div><div class="game-panel" style="margin:0 12px;"><p id="quizQuestionText"></p><div class="quiz-options" id="quizOptions"></div></div></section>
 
     <div class="footer-disclosure"><b>DGN STORE</b> • <a href="./suppliers.html">الموردون</a> • <a href="./saladin.html">الموسيقى</a> • <a href="./lowest-price.html">أقل سعر</a></div>
     <a id="wa-float" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer" class="float-btn"><div class="wa-circle">💬</div><div class="float-tag">واتساب</div></a>
@@ -465,8 +441,8 @@
 
     <nav class="bottom-bar">
         <div class="bar-item active" id="nav-home" onclick="goPage('home')"><span>🏠</span><span>الرئيسية</span></div>
-        <div class="bar-item" id="nav-it" onclick="goPage('it')"><span>💻</span><span>IT</span></div>
-        <div class="bar-item" id="nav-ai" onclick="goPage('ai')"><span>🤖</span><span>AI</span></div>
+        <div class="bar-item" onclick="openSpecialty('it')"><span>💻</span><span>IT</span></div>
+        <div class="bar-item" onclick="openSpecialty('ai')"><span>🤖</span><span>AI</span></div>
         <div class="bar-item" onclick="openModal('cartModal')"><span>🛒</span><span>السلة <b id="cartBadge">(0)</b></span></div>
     </nav>
 
@@ -476,15 +452,15 @@
     <div id="previewModal" class="modal" onclick="if(event.target===this)closeModal('previewModal')"><div class="modal-box"><button class="modal-x" onclick="closeModal('previewModal')">×</button><img id="previewImg" src="" style="width:100%;height:190px;object-fit:cover;border-radius:12px;"><h3 id="previewTitle"></h3><p id="previewDesc"></p><a id="previewLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-main" style="display:block;margin-top:8px;">فتح ↗</a></div></div>
 
     <script>
-        const WHATSAPP_NUMBER="201158004119", STORAGE_KEY="DGN_STORE_UNIFIED_V102", PROMO_KEY="DGN_PROMO_CODES_V1", ADS_KEY="DGN_CUSTOM_ADS_V1", SOCIAL_KEY="DGN_SOCIAL_WALL_V1";
+        const WHATSAPP_NUMBER="201158004119", STORAGE_KEY="DGN_STORE_UNIFIED_V103", PROMO_KEY="DGN_PROMO_CODES_V1", ADS_KEY="DGN_CUSTOM_ADS_V1", SOCIAL_KEY="DGN_SOCIAL_WALL_V1";
         const NOON_AFFILIATE_LINK="https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
         const DEFAULT_AVATAR="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Ccircle cx='60' cy='60' r='56' fill='%234b0082'/%3E%3Ctext x='60' y='74' font-size='44' font-weight='900' text-anchor='middle' fill='%23ffd700' font-family='Cairo,Arial'%3E%D8%B3%3C/text%3E%3Ccircle cx='94' cy='94' r='14' fill='%2310b981' stroke='%230b1120' stroke-width='4'/%3E%3C/svg%3E";
         const FALLBACK_IMG="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=500&h=500&fit=crop";
         const todayKey=()=>new Date().toISOString().slice(0,10);
         const genRef=()=>"DGN-"+Math.random().toString(36).slice(2,7).toUpperCase();
         const safeUrl=u=>/^(https?:\/\/|\.)/.test((u||"").trim())?u.trim():"./lowest-price.html";
-        const defaultState={coins:100,xp:0,streak:1,snlPos:1,quizIdx:0,cart:[],wishlist:[],orders:[],visits:0,offerClicks:0,codeCopies:0,mysteryPickedDate:"",mysteryPickedIdx:-1,mysteryWonAmount:0,wheelSpunDate:"",refCode:genRef(),shareDate:"",shareCountToday:0,stamps:[],mathScore:0,customer:{name:"سامح",phone:"",avatar:""}};
-        let state=loadState(), wheelDeg=0, isSpinning=false, currentStoreFilter="all", slideIdx=0, workoutSec=60, workoutInterval=null, currentMathAns=0, inlineMathAns=0, inlineWorkoutSec=60, inlineWorkoutTimerId=null, currentSocialFilter="all";
+        const defaultState={coins:100,xp:0,streak:1,snlPos:1,quizIdx:0,cart:[],wishlist:[],orders:[],visits:0,offerClicks:0,codeCopies:0,mysteryPickedDate:"",wheelSpunDate:"",refCode:genRef(),shareDate:"",shareCountToday:0,stamps:[],mathScore:0,specScore:0,customer:{name:"سامح",phone:"",avatar:""}};
+        let state=loadState(), wheelDeg=0, isSpinning=false, currentStoreFilter="all", slideIdx=0, inlineMathAns=0, inlineWorkoutSec=60, inlineWorkoutTimerId=null;
         state.visits=(state.visits||0)+1;
         function loadState(){try{const r=JSON.parse(localStorage.getItem(STORAGE_KEY)||"{}");const s={...defaultState,...r,customer:{...defaultState.customer,...(r.customer||{})}};if(s.shareDate!==todayKey()){s.shareDate=todayKey();s.shareCountToday=0;}return s;}catch{return{...defaultState};}}
         function saveState(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(state));}catch{}}
@@ -504,12 +480,32 @@
             document.getElementById("myRefCodeHome").innerText=state.refCode; document.getElementById("shareLeftHome").innerText=Math.max(0,5-state.shareCountToday);
             document.getElementById("stampsCount").innerText=state.stamps.length;
             document.getElementById("statVisitsHome").innerText=state.visits; document.getElementById("statClicksHome").innerText=state.offerClicks; document.getElementById("statOrdersHome").innerText=state.orders.length;
+            document.getElementById("specScoreBadge").innerText=`🏆 ${state.specScore||0} نقطة`;
             document.getElementById("accountDataSummary").innerHTML=`<div><b>الاسم:</b> ${nm}</div><div><b>العملات:</b> ${state.coins} 🪙</div><div><b>XP:</b> ${state.xp}</div><div><b>الكود:</b> ${state.refCode}</div>`;
         }
+        function renderSpecialty(tab){
+            document.querySelectorAll(".spec-tab").forEach(b=>b.classList.toggle("active",b.dataset.spec===tab));
+            const body=document.getElementById("specBody");
+            if(tab==="it"){
+                body.innerHTML=`<div class="spec-row"><select id="itPreset" class="spec-select"><option value="dgnstore06-21">أمازون (dgnstore06-21)</option><option value="FTFTU">نون (FTFTU)</option><option value="WOZXS">نون (WOZXS)</option></select><input id="itCamp" class="spec-input" placeholder="اسم الحملة"><button class="spec-btn" onclick="runSpecIt()">توليد ونسخ (+5)</button></div><div class="spec-out" id="itOut">مختبر الأعطال: افحص الكابل والمنفذ قبل الشراء.</div>`;
+            }else if(tab==="cars"){
+                body.innerHTML=`<div class="spec-row"><input id="carKm" type="number" class="spec-input" value="120" placeholder="المسافة كم"><input id="carRate" type="number" class="spec-input" value="2.5" step="0.1" placeholder="تكلفة/كم"><button class="spec-btn" onclick="runSpecCar()">احسب الرحلة (+5)</button></div><div class="spec-out" id="carOut">تجهيز مقترح: حامل موبايل + شاحن سيارة + إضاءة طوارئ.</div>`;
+            }else if(tab==="ai"){
+                body.innerHTML=`<div class="spec-row"><input id="aiProd" class="spec-input" placeholder="المنتج أو الفكرة"><button class="spec-btn alt" onclick="runSpecAi()">ولّد راب + بوست (+10)</button></div><div class="spec-out" id="aiOut">اكتب منتج أو فكرة واضغط توليد.</div>`;
+            }else{
+                body.innerHTML=`<div class="spec-row"><input id="ecoCost" type="number" class="spec-input" value="600" placeholder="الميزانية"><input id="ecoAvg" type="number" class="spec-input" value="75" placeholder="متوسط العمولة"><button class="spec-btn" onclick="runSpecEco()">احسب التعادل (+5)</button></div><div class="spec-out" id="ecoOut">أدخل الميزانية ومتوسط العمولة.</div>`;
+            }
+        }
+        function addSpecPts(pts,msg){state.specScore=(state.specScore||0)+pts;rewardUser(pts,pts,msg);}
+        function runSpecIt(){const tag=itPreset.value,camp=(itCamp.value||"dgn").trim().replace(/\s+/g,"_"),u=`${location.origin}${location.pathname}?tag=${encodeURIComponent(tag)}&utm_campaign=${encodeURIComponent(camp)}`;navigator.clipboard?.writeText(u).catch(()=>{});itOut.innerText="تم النسخ:\n"+u;addSpecPts(5,"💻 رابط IT (+5 🪙)");}
+        function runSpecCar(){const km=Math.max(0,Number(carKm.value)||0),rt=Math.max(0,Number(carRate.value)||0);carOut.innerText=`التكلفة التقديرية: ${(km*rt).toFixed(0)} ج.م`;addSpecPts(5,"🚗 حساب رحلة (+5 🪙)");}
+        function runSpecAi(){const p=(aiProd.value||"DGN STORE").trim();aiOut.innerText=`🎤 راب: "${p} في إيدي والمقارنة واضحة"\n🛒 أمازون (dgnstore06-21) • جوميا • نون (FTFTU)`;addSpecPts(10,"🤖 محتوى AI (+10 🪙)");}
+        function runSpecEco(){const c=Math.max(0,Number(ecoCost.value)||0),a=Math.max(1,Number(ecoAvg.value)||1);ecoOut.innerText=`نقطة التعادل: ${Math.ceil(c/a)} عملية تقريباً.`;addSpecPts(5,"📈 تعادل (+5 🪙)");}
+        function openSpecialty(tab,fromDrawer=false){goPage("home",fromDrawer);renderSpecialty(tab);document.getElementById("specialtyLab").scrollIntoView({behavior:"smooth",block:"center"});}
         function toggleAccountDataPanel(){const p=document.getElementById("accountDataPanel");p.style.display=p.style.display==="none"?"block":"none";}
         function openAccountDataHub(){document.getElementById("accountDataPanel").style.display="block";document.getElementById("accountHubCard").scrollIntoView({behavior:"smooth"});}
         function exportAccountBackup(){navigator.clipboard?.writeText(JSON.stringify(state,null,2)).catch(()=>{});showToast("📋 تم نسخ JSON");}
-        function saveCustomerAccount(e){e.preventDefault();state.customer={name:document.getElementById("accNameInput").value.trim()||"سامح",phone:document.getElementById("accPhoneInput").value.trim(),avatar:document.getElementById("accAvatarInput").value.trim()};closeModal("authModal");rewardUser(10,15,"✅ تم الحفظ (+10 🪙)");}
+        function saveCustomerAccount(e){e.preventDefault();state.customer={name:accNameInput.value.trim()||"سامح",phone:accPhoneInput.value.trim(),avatar:accAvatarInput.value.trim()};closeModal("authModal");rewardUser(10,15,"✅ تم الحفظ (+10 🪙)");}
         const baseCatalog=[
             {store:"jumia",storeLabel:"Jumia",name:"سماعات أنكر بلوتوث",desc:"صوت نقي",price:1150,badge:"Anker",img:"https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop",link:"https://jmia.io/qTbwxcT"},
             {store:"cars",storeLabel:"سيارات",name:"باقة تجهيز السيارات",desc:"سفر وطرق",price:540,badge:"سيارات",img:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop",link:"https://jmia.io/zf8TPL4"},
@@ -523,14 +519,13 @@
         const baseCoupons=[{store:"نون",code:"FTFTU",note:"خصم حتى 10%",link:NOON_AFFILIATE_LINK,isBase:true},{store:"نون",code:"WOZXS",note:"خصم حتى 10%",link:NOON_AFFILIATE_LINK,isBase:true},{store:"نون",code:"OMKJP",note:"خصم إضافي",link:NOON_AFFILIATE_LINK,isBase:true}];
         const getCoupons=()=>[...JSON.parse(localStorage.getItem(PROMO_KEY)||"[]"),...baseCoupons];
         const getAds=()=>JSON.parse(localStorage.getItem(ADS_KEY)||"[]");
-        const getSocial=()=>JSON.parse(localStorage.getItem(SOCIAL_KEY)||"null")||[{name:"سامح",topic:"أفكار تسويق وعمولة",idea:"تجميع العروض في مكان واحد مع ألعاب وAI."}];
+        const getSocial=()=>JSON.parse(localStorage.getItem(SOCIAL_KEY)||"null")||[{name:"سامح",topic:"أفكار تسويق وعمولة",idea:"تجميع العروض في مكان واحد مع مختبر تخصصات وألعاب."}];
         function renderProducts(list){return list.map(p=>`<article class="prod-card"><div class="prod-img-box"><span class="badge-hot">${p.badge}</span><span class="store-pill">${p.storeLabel}</span><button class="fav-btn" onclick="toggleWishlist(${p.id})">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button><img src="${p.img}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'"></div><div class="prod-body"><div><h3 class="prod-title">${p.name}</h3><p class="prod-desc">${p.desc}</p></div><div><div class="prod-price">${p.price?p.price+" ج.م":"عرض مميز"}</div><div class="price-note">⚠️ استرشادي</div><button class="btn-main" onclick="addToCart(${p.id})">أضف للسلة</button><a href="${p.link}" target="_blank" rel="noopener noreferrer" class="btn-sec" onclick="state.offerClicks++;saveState();syncHud();">العرض ↗</a><button class="share-store-btn" onclick="shareStoreLink()">🔗 مشاركة</button><a href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(p.name)}" target="_blank" rel="noopener noreferrer" class="btn-wa-ask">💬 واتساب</a></div></div></article>`).join("");}
         function renderAllGrids(){
             document.getElementById("mediaStrip").innerHTML=baseCatalog.map((p,i)=>`<div class="media-card" onclick="openPreview(${i+1})"><img src="${p.img}" onerror="this.src='${FALLBACK_IMG}'"><div class="media-card-body"><b>${p.storeLabel}</b><span>${p.name}</span></div></div>`).join("");
             const ch=getCoupons().map(c=>`<div class="noon-card"><div><span class="noon-badge">${c.store}</span><div>${c.note}</div></div><div><div class="noon-code-box">${c.code}</div><button class="btn-noon-copy" onclick="copyCode('${c.code}')">📋 نسخ (+10 🪙)</button><a href="${c.link}" target="_blank" rel="noopener noreferrer" class="btn-noon-go">المتجر ↗</a></div></div>`).join("");
             document.getElementById("homeNoonGrid").innerHTML=ch; document.getElementById("noonOnlyGrid").innerHTML=ch;
             document.getElementById("homeGrid").innerHTML=renderProducts(products);
-            document.getElementById("itOnlyGrid").innerHTML=renderProducts(products.filter(p=>p.store==="it"));
             const favs=products.filter(p=>state.wishlist.includes(p.id));
             document.getElementById("wishlistCountTitle").innerText=favs.length;
             document.getElementById("wishlistGrid").innerHTML=renderProducts(favs);
@@ -541,7 +536,7 @@
             document.getElementById("dealsTickerTrack").innerHTML=t+t;
             renderSocialWall();
         }
-        function renderSocialWall(){document.getElementById("socialWallList").innerHTML=getSocial().map(p=>`<div style="background:#fff;color:#0f172a;border-radius:12px;padding:10px;border-right:4px solid var(--secondary);"><b>👤 ${p.name}</b> <small>(${p.topic})</small><p style="font-size:12px;">${p.idea}</p></div>`).join("");}
+        function renderSocialWall(){document.getElementById("socialWallList").innerHTML=getSocial().map(p=>`<div style="background:#fff;color:#0f172a;border-radius:11px;padding:9px;border-right:4px solid var(--secondary);"><b>👤 ${p.name}</b> <small>(${p.topic})</small><p style="font-size:11.5px;">${p.idea}</p></div>`).join("");}
         function handleAddFriendPost(e){e.preventDefault();const arr=getSocial();arr.unshift({name:friendNameInput.value.trim(),topic:friendTopicSelect.value,idea:friendIdeaInput.value.trim()});localStorage.setItem(SOCIAL_KEY,JSON.stringify(arr));e.target.reset();renderSocialWall();rewardUser(10,15,"🤝 تم النشر (+10 🪙)");}
         function shareMyIntroWhatsApp(){window.open(`https://wa.me/?text=${encodeURIComponent("تعارف DGN STORE: "+state.refCode)}`,"_blank","noopener,noreferrer");}
         function copyCode(c){navigator.clipboard?.writeText(c).catch(()=>{});state.codeCopies++;rewardUser(10,15,`📋 ${c} (+10 🪙)`);}
@@ -551,7 +546,7 @@
         function goPage(p,fromDrawer=false){if(fromDrawer)toggleDrawer();document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById("page-"+p)?.classList.add("active");if(p==="games")renderSnlBoard();window.scrollTo({top:0,behavior:"smooth"});}
         function filterByStore(s){currentStoreFilter=s;goPage("home");document.getElementById("homeGrid").innerHTML=renderProducts(s==="all"?products:products.filter(p=>p.store===s));}
         function applySearch(){const q=searchBox.value.trim().toLowerCase();document.getElementById("homeGrid").innerHTML=renderProducts(q?products.filter(p=>(p.name+p.desc).toLowerCase().includes(q)):products);}
-        function smartAiSearch(){const q=searchBox.value.trim().toLowerCase();if(q.includes("ai")||q.includes("ذكاء"))return goPage("ai");if(q.includes("it")||q.includes("تقن"))return goPage("it");applySearch();}
+        function smartAiSearch(){const q=searchBox.value.trim().toLowerCase();if(q.includes("ai")||q.includes("راب"))return openSpecialty("ai");if(q.includes("it")||q.includes("تقن"))return openSpecialty("it");if(q.includes("سيار"))return openSpecialty("cars");applySearch();}
         function resetSearch(){searchBox.value="";filterByStore("all");}
         function toggleWishlist(id){const i=state.wishlist.indexOf(id);if(i===-1)state.wishlist.push(id);else state.wishlist.splice(i,1);saveState();renderAllGrids();}
         function addToCart(id){const p=products.find(x=>x.id===id);const ex=state.cart.find(x=>x.id===id);if(ex)ex.qty++;else state.cart.push({id:p.id,name:p.name,price:p.price,qty:1});rewardUser(5,10,"🛒 أُضيف للسلة (+5 🪙)");}
@@ -562,10 +557,6 @@
         function openPreview(id){const p=products.find(x=>x.id===id);previewImg.src=p.img;previewTitle.innerText=p.name;previewDesc.innerText=p.desc;previewLink.href=p.link;openModal("previewModal");}
         function openModal(id){if(id==="cartModal")renderCartModal();document.getElementById(id).style.display="flex";}
         function closeModal(id){document.getElementById(id).style.display="none";}
-        function buildItTrackingLink(){const camp=(itCampaignInput.value||"dgn").trim().replace(/\s+/g,"_");const tag=itSourceSelect.value;const u=`${location.origin}${location.pathname}?ref=${state.refCode}&tag=${tag}&utm_campaign=${camp}`;itTrackingOutput.innerText=u;navigator.clipboard?.writeText(u).catch(()=>{});rewardUser(5,10,"🛠️ تم النسخ (+5 🪙)");}
-        function generateAiStudioOutput(){const t=aiTopicInput.value||"DGN STORE";const m=aiModeSelect.value;const out=m==="rap"?`🎤 هوك راب: "${t} في إيدي والفكرة سابقة"` : m==="bundle"?`⚖️ مقارنة ${t}: أمازون / جوميا / نون (FTFTU)` : m==="reply"?`👋 بخصوص ${t}: السعر يُراجع في المتجر الرسمي.` : `🔥 ${t} في DGN STORE • كودك: ${state.refCode}`;aiStudioResult.innerText=out;rewardUser(10,15,"🤖 تم التوليد (+10 🪙)");}
-        function copyAiStudioResult(){navigator.clipboard?.writeText(aiStudioResult.innerText).catch(()=>{});showToast("📋 تم النسخ");}
-        function sendAiToWall(){const arr=getSocial();arr.unshift({name:state.customer.name,topic:"فكرة مشروع",idea:aiStudioResult.innerText.slice(0,180)});localStorage.setItem(SOCIAL_KEY,JSON.stringify(arr));renderSocialWall();goPage("home");}
         function toggleInlinePanel(id){const el=document.getElementById(id);el.style.display=el.style.display==="none"?"block":"none";}
         function toggleAllInlinePanels(){["panel-zodiac","panel-quran","panel-workout","panel-math"].forEach(id=>toggleInlinePanel(id));}
         function runInlineZodiac(){inlineZodiacOutput.innerText=`برج ${inlineZodiacSelect.value}: تركيز عالي اليوم.`;markStamp("zodiac");}
@@ -573,25 +564,22 @@
         function showZodiacReading(){zodiacResult.innerText=`برج ${zodiacSelect.value}: يوم مناسب للتنظيم.`;markStamp("zodiac");}
         function flipCoffeeCup(){cupResult.innerText="☕ هدية قريبة (ترفيهي).";markStamp("cup");}
         function changeInlineQuran(){inlineQuranAudio.src=inlineQuranSelect.value;inlineQuranAudio.play().catch(()=>{});}
-        function startInlineWorkout(){if(inlineWorkoutTimerId)return;inlineWorkoutTimerId=setInterval(()=>{if(inlineWorkoutSec>0){inlineWorkoutSec--;inlineWorkoutTimer.innerText=`00:${String(inlineWorkoutSec).padStart(2,"0")}`;}else{clearInterval(inlineWorkoutTimerId);inlineWorkoutTimerId=null;markStamp("workout");}},1000);}
+        function startInlineWorkout(){if(inlineWorkoutTimerId)return;inlineWorkoutTimerId=setInterval(()=>{if(inlineWorkoutSec>0){inlineWorkoutSec--;inlineWorkoutTimer.innerText=`00:${String(inlineWorkoutSec).padStart(2,"0")}`;workoutTimer.innerText=inlineWorkoutTimer.innerText;}else{clearInterval(inlineWorkoutTimerId);inlineWorkoutTimerId=null;markStamp("workout");}},1000);}
         function stopInlineWorkout(){clearInterval(inlineWorkoutTimerId);inlineWorkoutTimerId=null;}
-        function startWorkout(){startInlineWorkout();}
-        function stopWorkout(){stopInlineWorkout();}
         function genInlineMath(){const a=Math.floor(Math.random()*12)+3,b=Math.floor(Math.random()*9)+2;inlineMathAns=a*b;inlineMathProblem.innerText=`${a} × ${b} = ?`;mathProblem.innerText=inlineMathProblem.innerText;}
         function checkInlineMath(){if(Number(inlineMathInput.value)===inlineMathAns){state.mathScore++;rewardUser(10,15,"✅ صح (+10 🪙)");genInlineMath();}inlineMathStatus.innerText="النقاط: "+state.mathScore;}
         function checkMathAnswer(){if(Number(mathAnswerInput.value)===inlineMathAns){state.mathScore++;rewardUser(10,15,"✅ صح (+10 🪙)");genInlineMath();}mathFeedback.innerText="النقاط: "+state.mathScore;}
         const carModes=[{text:"باقة السفر",img:"https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&h=450&fit=crop",link:"https://jmia.io/zf8TPL4"},{text:"إضاءة ليلية",img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&h=450&fit=crop",link:"https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl"},{text:"طوارئ",img:"https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1000&h=450&fit=crop",link:"https://jmia.io/5RpMKps"}];
         function setCarMode(i,btn){document.querySelectorAll(".car-mode-btn").forEach(b=>b.classList.remove("active"));btn?.classList.add("active");carStageImg.src=carModes[i].img;carStageText.innerText=carModes[i].text;carStageLink.href=carModes[i].link;}
-        function calculateBreakEven(){calcResult.innerText=`تحتاج ${Math.ceil((Number(calcBudget.value)||0)/Math.max(1,Number(calcProfit.value)||1))} عملية.`;}
         function renderSnlBoard(){snlBoard.innerHTML=Array.from({length:25},(_,i)=>`<div class="snl-cell ${state.snlPos===i+1?"player-here":""}">${i+1}</div>`).join("");snlStatus.innerText=`المربع: ${state.snlPos}/25`;}
         function rollSnlDice(){state.snlPos=(state.snlPos+Math.floor(Math.random()*6)+1)%25||25;saveState();renderSnlBoard();rewardUser(5,5,"🎲");}
         function resetDailyLimits(){state.mysteryPickedDate="";state.wheelSpunDate="";saveState();showToast("🔄 تم التجديد");}
         function spinWheel(){if(isSpinning)return;isSpinning=true;wheelDeg+=1440;wheelDisc.style.transform=`rotate(${wheelDeg}deg)`;setTimeout(()=>{isSpinning=false;rewardUser(50,20,"🎡 +50 🪙");wheelStatus.innerText="🎉 +50 🪙";},3050);}
-        const slides=[{badge:"DGN STORE",title:"متجر + IT + AI + أسلوب حياة",desc:"100 منتج بالصور.",img:"https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop"},{badge:"DGN MUSIC",title:"مشغل الموسيقى",desc:"saladin.html",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&h=550&fit=crop"}];
+        const slides=[{badge:"DGN STORE",title:"متجر + تخصصات + AI + أسلوب حياة",desc:"100 منتج بالصور + مختبر تفاعلي.",img:"https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop"},{badge:"DGN MUSIC",title:"مشغل الموسيقى",desc:"saladin.html",img:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&h=550&fit=crop"}];
         function applySlide(i){slideIdx=i%slides.length;const s=slides[slideIdx];heroSlideBadge.innerText=s.badge;heroSlideTitle.innerText=s.title;heroSlideDesc.innerText=s.desc;heroSlideImg.src=s.img;}
         document.querySelectorAll(".mystery-card").forEach((c,i)=>c.onclick=()=>{if(state.mysteryPickedDate===todayKey())return showToast("فتحت اليوم");state.mysteryPickedDate=todayKey();rewardUser([30,50,75][i],20,"🎁 مكافأة!");});
         const wheelDisc=document.getElementById("wheel-disc");
-        genInlineMath(); saveState(); applySlide(0); setCarMode(0,document.querySelector(".car-mode-btn")); syncHud(); renderAllGrids();
+        renderSpecialty("it"); genInlineMath(); saveState(); applySlide(0); setCarMode(0,document.querySelector(".car-mode-btn")); syncHud(); renderAllGrids();
     </script>
 </body>
 </html>
