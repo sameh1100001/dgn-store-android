@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0f172a">
+    <title>الصانعون والموردون والمصدرون - DGN STORE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+        :root {
+            --primary: #4b0082;
+            --primary-dark: #1d0833;
+            --secondary: #f68b1e;
+            --cyan: #06b6d4;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --text: #0f172a;
+            --muted: #64748b;
+            --wa: #25d366;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+        a { text-decoration: none; color: inherit; }
+        header {
+            background: linear-gradient(135deg, #0b1120, var(--primary-dark), var(--primary));
+            color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+            position: sticky; top: 0; z-index: 50;
+        }
+        .brand { font-size: 17px; font-weight: 900; }
+        .brand span { color: var(--secondary); }
+        .nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+        .nav-pill {
+            padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+            background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); color: #fff;
+        }
+        .nav-pill.music { background: var(--secondary); border-color: var(--secondary); }
+        .ticker {
+            background: #0b1120; color: #fff; border-bottom: 2px solid var(--secondary);
+            overflow: hidden; white-space: nowrap; padding: 8px 0;
+        }
+        .ticker-track {
+            display: inline-flex; gap: 28px; padding-inline-start: 100%;
+            animation: slideX 24s linear infinite; font-size: 12px; font-weight: 800;
+        }
+        .ticker:hover .ticker-track { animation-play-state: paused; }
+        @keyframes slideX { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+        .wrap { max-width: 1040px; margin: 14px auto; padding: 0 14px; }
+        .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+        .f-btn {
+            border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+            padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+        }
+        .f-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+        .card {
+            background: var(--card); border-radius: 18px; padding: 15px;
+            box-shadow: 0 4px 14px rgba(15,23,42,0.06); border-top: 4px solid var(--cyan);
+            display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+        }
+        .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+        .badge { background: #ecfeff; color: #0e7490; border: 1px solid #a5f3fc; font-size: 11px; font-weight: 900; padding: 2px 9px; border-radius: 999px; }
+        .meta { font-size: 12px; color: var(--muted); line-height: 1.6; }
+        .tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+        .tags span { background: #f1f5f9; color: #334155; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 8px; }
+        .actions { display: flex; gap: 6px; }
+        .btn-wa { flex: 1; text-align: center; background: var(--wa); color: #fff; padding: 8px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+        .btn-link { background: var(--primary); color: #fff; padding: 8px 12px; border-radius: 10px; font-size: 12px; font-weight: 800; }
+        .ad-box {
+            margin-top: 18px; background: #0f172a; color: #fff; border-radius: 18px;
+            padding: 15px; border: 1.5px solid rgba(246,139,30,0.5);
+        }
+        .ad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-top: 10px; }
+        .ad-input { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; }
+        .ad-input option { color: #0f172a; }
+        .btn-save { margin-top: 9px; width: 100%; border: none; border-radius: 11px; padding: 9px; background: var(--secondary); color: #fff; font-size: 13px; font-weight: 900; cursor: pointer; }
+        .note { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">DGN <span>Suppliers</span></div>
+        <nav class="nav-links">
+            <a class="nav-pill" href="./index.html">الرئيسية</a>
+            <a class="nav-pill" href="./lowest-price.html">أقل سعر</a>
+            <a class="nav-pill" href="./login.html">الحساب</a>
+            <a class="nav-pill music" href="./saladin.html">🎧 موسيقى</a>
+        </nav>
+    </header>
+
+    <div class="ticker">
+        <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <main class="wrap">
+        <div class="filters">
+            <button class="f-btn active" onclick="filterSuppliers('all', this)">الكل</button>
+            <button class="f-btn" onclick="filterSuppliers('صانع', this)">الصانعون</button>
+            <button class="f-btn" onclick="filterSuppliers('مورد', this)">الموردون</button>
+            <button class="f-btn" onclick="filterSuppliers('مصدّر', this)">المصدرون</button>
+        </div>
+
+        <div class="grid" id="suppliersGrid"></div>
+
+        <section class="ad-box">
+            <h3 style="font-size:15px; font-weight:900; color:#fde047;">📣 أضف إعلان فرصة أو توريد للشريط المتحرك</h3>
+            <form onsubmit="addAd(event)">
+                <div class="ad-grid">
+                    <select id="adRole" class="ad-input">
+                        <option value="فرصة توريد">فرصة توريد</option>
+                        <option value="إضاءة LED">إضاءة LED</option>
+                        <option value="تصدير">تصدير</option>
+                    </select>
+                    <input type="text" id="adTitle" class="ad-input" placeholder="عنوان الإعلان" required>
+                    <input type="url" id="adUrl" class="ad-input" placeholder="رابط العرض (اختياري)">
+                </div>
+                <button type="submit" class="btn-save">حفظ ونشر في الشريط</button>
+            </form>
+        </section>
+
+        <p class="note">قد تحتوي بعض الروابط الخارجية على تسويق بالعمولة (مثل أمازون مصر وجوميا).</p>
+    </main>
+
+    <script>
+        const WA = "201158004119";
+        const ADS_KEY = "DGN_SUPPLIERS_ADS_V1";
+        const items = [
+            { name: "شركة النور للإضاءة الصناعية", type: "صانع", place: "مصر • العاشر من رمضان", moq: "MOQ: 50 وحدة", tags: ["LED", "كشافات", "OEM"], link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { name: "مجموعة الشرق للتوريد الذكي", type: "مورد", place: "مصر • القاهرة", moq: "توريد فوري وجملة", tags: ["إضاءة ذكية", "موبايلات", "شواحن"], link: "https://jforce.jumia.com.eg/" },
+            { name: "أورا للتصدير والتجارة", type: "مصدّر", place: "إقليمي • شحن دولي", moq: "طلبات تصدير مرنة", tags: ["ديكور", "هدايا", "تغليف"], link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" }
+        ];
+
+        function safeLink(url) {
+            const u = (url || "").trim();
+            return (u.startsWith("https://") || u.startsWith("http://") || u.startsWith("./")) ? u : "./index.html";
+        }
+
+        function getAds() {
+            try { return JSON.parse(localStorage.getItem(ADS_KEY) || "[]"); }
+            catch { return []; }
+        }
+
+        function addAd(e) {
+            e.preventDefault();
+            const list = getAds();
+            list.unshift({
+                role: document.getElementById("adRole").value,
+                title: document.getElementById("adTitle").value.trim(),
+                url: safeLink(document.getElementById("adUrl").value)
+            });
+            localStorage.setItem(ADS_KEY, JSON.stringify(list));
+            e.target.reset();
+            renderTicker();
+        }
+
+        function renderTicker() {
+            const custom = getAds().map(a => `<span><b>[${a.role}]</b> ${a.title} — <a href="${a.url}" target="_blank" rel="noopener noreferrer" style="color:#67e8f9;text-decoration:underline;">افتح ↗</a></span>`);
+            const base = [
+                `<span><b>[نون]</b> أكواد FTFTU / WOZXS / OMKJP فعّالة</span>`,
+                `<span><b>[مقارنة]</b> راجع <a href="./lowest-price.html" style="color:#67e8f9;text-decoration:underline;">أقل سعر</a></span>`,
+                `<span><b>[موسيقى]</b> افتح <a href="./saladin.html" style="color:#fde047;text-decoration:underline;">مشغل DGN Music</a></span>`
+            ];
+            const all = [...custom, ...base].join("");
+            document.getElementById("tickerTrack").innerHTML = all + all;
+        }
+
+        function filterSuppliers(type, btn) {
+            document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            const list = type === "all" ? items : items.filter(i => i.type === type);
+            document.getElementById("suppliersGrid").innerHTML = list.map(i => `
+                <article class="card">
+                    <div>
+                        <div class="top"><h3 style="font-size:14px;font-weight:900;">${i.name}</h3><span class="badge">${i.type}</span></div>
+                        <p class="meta" style="margin-top:6px;">${i.place} • ${i.moq}</p>
+                        <div class="tags">${i.tags.map(t => `<span>${t}</span>`).join("")}</div>
+                    </div>
+                    <div class="actions">
+                        <a class="btn-wa" href="https://wa.me/${WA}?text=${encodeURIComponent('طلب عرض سعر من: ' + i.name)}" target="_blank" rel="noopener noreferrer">واتساب</a>
+                        <a class="btn-link" href="${i.link}" target="_blank" rel="noopener noreferrer">الرابط ↗</a>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        filterSuppliers("all", document.querySelector(".f-btn"));
+        renderTicker();
+    </script>
+</body>
+</html>
