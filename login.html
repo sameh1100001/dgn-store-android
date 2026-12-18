@@ -1,54 +1,217 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - DGN STORE</title>
-    
-    <!-- ✨ ربط ملف السكريبت الجديد عشان يبعت الأرقام لجوجل شيت -->
-    <script src="script.js"></script>
-
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
-        body { font-family: 'Cairo', sans-serif; background-color: #f4f4f9; text-align: center; padding-top: 50px; margin: 0;}
-        .login-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); max-width: 350px; margin: auto; }
-        h2 { color: #4b0082; }
-        input { width: 90%; padding: 12px; margin: 15px 0; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; text-align: center; outline: none;}
-        input:focus { border-color: #4b0082; }
-        button { width: 100%; padding: 12px; background-color: #4b0082; color: white; border: none; border-radius: 8px; font-size: 18px; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        button:hover { background-color: #3c096c; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الدخول | DGN STORE</title>
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --card: #1a122b;
+      --card-2: #24193d;
+      --gold: #f5b301;
+      --green: #16a34a;
+      --text: #f8fafc;
+      --muted: #b8b2c8;
+      --border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #2e1065 0%, var(--bg) 60%);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, #2e1065, #581c87);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    header h1 { font-size: 15px; color: var(--gold); }
+    .wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .brand { text-align: center; display: grid; gap: 4px; }
+    .brand .badge {
+      display: inline-block;
+      margin: 0 auto 4px;
+      background: rgba(245, 179, 1, 0.16);
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .brand h2 { font-size: 20px; color: #fff; }
+    .brand p { font-size: 12.5px; color: var(--muted); }
+    .field { display: grid; gap: 6px; }
+    label { font-size: 12.5px; color: #e2e8f0; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--gold); }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: var(--gold);
+      color: #111;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: var(--card-2);
+      color: #fff;
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .status {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: rgba(22, 163, 74, 0.16);
+      border: 1px solid var(--green);
+      color: #dcfce7;
+    }
+    .links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding-top: 4px;
+      border-top: 1px solid var(--border);
+    }
+    .links a { color: var(--gold); text-decoration: none; font-weight: 700; }
+  </style>
 </head>
 <body>
+  <header>
+    <a class="back-btn" href="index.html">← الرئيسية</a>
+    <h1>DGN STORE</h1>
+    <span style="font-size:12px;color:#e9d5ff;">حسابي</span>
+  </header>
 
-    <div class="login-box">
-        <h2>أهلاً بك في DGN STORE</h2>
-        <p>برجاء إدخال رقم الموبايل للدخول</p>
-        <input type="tel" id="phoneInput" placeholder="01xxxxxxxxx" required>
-        <button onclick="login()">دخول</button>
-    </div>
+  <main class="wrap">
+    <form class="card" id="loginForm">
+      <div class="brand">
+        <span class="badge">عضوية المتجر</span>
+        <h2>تسجيل الدخول</h2>
+        <p>ادخل لمتابعة عملاتك، كود الإحالة، ومقارنة الأسعار</p>
+      </div>
 
-    <script>
-        function login() {
-            // بنشيل أي مسافات من الرقم عشان ميعملش مشاكل
-            let phone = document.getElementById("phoneInput").value.trim(); 
+      <div class="status" id="statusBox"></div>
 
-            // التأكد إن الرقم 11 رقم بالظبط
-            if (phone.length !== 11) {
-                alert("برجاء إدخال رقم صحيح (11 رقم بالظبط)");
-                return;
-            }
+      <div class="field">
+        <label for="userInput">البريد الإلكتروني أو رقم الموبايل</label>
+        <input id="userInput" type="text" required placeholder="example@mail.com أو 01xxxxxxxxx" />
+      </div>
 
-            // 1. حفظ الرقم في المتصفح
-            localStorage.setItem("userPhone", phone);
+      <div class="field">
+        <label for="passInput">كلمة المرور</label>
+        <input id="passInput" type="password" required placeholder="••••••••" />
+      </div>
 
-            // 2. إرسال الرقم لجوجل شيتس (بيستخدم الملف script.js)
-            sendPhoneToSheet(phone);
-            
-            // 3. التوجيه للمتجر
-            alert("تم تسجيل الدخول بنجاح!");
-            window.location.replace("index.html"); 
+      <div class="row">
+        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+          <input id="rememberCheck" type="checkbox" style="width:auto;" checked />
+          تذكر بياناتي على هذا الجهاز
+        </label>
+        <a href="lowest-price.html" style="color:var(--gold);text-decoration:none;">رادار أقل سعر</a>
+      </div>
+
+      <button class="btn" type="submit">دخول إلى المتجر</button>
+      <button class="btn btn-secondary" type="button" id="guestBtn">متابعة كزائر</button>
+
+      <div class="links">
+        <a href="index.html">العودة للرئيسية</a>
+        <a href="saladin.html">صلاح الدين للموسيقى</a>
+      </div>
+    </form>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "dgn_store_session_v1";
+    const form = document.getElementById("loginForm");
+    const userInput = document.getElementById("userInput");
+    const rememberCheck = document.getElementById("rememberCheck");
+    const statusBox = document.getElementById("statusBox");
+
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        const data = JSON.parse(saved);
+        if (data.user) {
+          userInput.value = data.user;
+          statusBox.style.display = "block";
+          statusBox.textContent = `مرحباً بعودتك: ${data.user}`;
         }
-    </script>
+      } catch (_) {}
+    }
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const user = userInput.value.trim();
+      if (!user) return;
+      if (rememberCheck.checked) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ user, loggedAt: new Date().toISOString() }));
+      } else {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+      statusBox.style.display = "block";
+      statusBox.textContent = `تم حفظ الجلسة محلياً لـ ${user} — جاري التحويل...`;
+      setTimeout(() => { window.location.href = "index.html"; }, 900);
+    });
+
+    document.getElementById("guestBtn").addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+  </script>
 </body>
 </html>
