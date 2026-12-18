@@ -1,1 +1,314 @@
-q
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4b0082">
+    <title>DGN Music - مشغل موسيقى المتجر</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap');
+        :root {
+            --primary: #4b0082;
+            --primary-dark: #1d0533;
+            --secondary: #f68b1e;
+            --card: rgba(255, 255, 255, 0.08);
+            --text: #ffffff;
+            --muted: #d8c8f5;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        body {
+            min-height: 100vh;
+            background: radial-gradient(circle at top, #5c1699, #1b0630 55%, #0d0218);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .player-card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--card);
+            backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(246, 139, 30, 0.45);
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+        }
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .brand { font-size: 16px; font-weight: 900; }
+        .brand span { color: var(--secondary); }
+        .back-link {
+            text-decoration: none;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .disc-wrap {
+            width: 140px;
+            height: 140px;
+            margin: 10px auto 14px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #4b0082, #f68b1e, #7c2ae8, #1a062e, #4b0082);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 30px rgba(246, 139, 30, 0.35);
+            animation: spin 10s linear infinite;
+            animation-play-state: paused;
+        }
+        .disc-wrap.playing { animation-play-state: running; }
+        .disc-center {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #140424;
+            border: 3px solid #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .track-title { text-align: center; font-size: 18px; font-weight: 900; margin-bottom: 2px; }
+        .track-artist { text-align: center; font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+
+        /* Equalizer */
+        .eq {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 5px;
+            height: 24px;
+            margin-bottom: 12px;
+        }
+        .eq span {
+            width: 5px;
+            height: 6px;
+            border-radius: 4px;
+            background: var(--secondary);
+            transition: height 0.2s ease;
+        }
+        .eq.playing span:nth-child(1) { animation: bounce 0.6s infinite alternate; }
+        .eq.playing span:nth-child(2) { animation: bounce 0.45s 0.1s infinite alternate; }
+        .eq.playing span:nth-child(3) { animation: bounce 0.7s 0.2s infinite alternate; }
+        .eq.playing span:nth-child(4) { animation: bounce 0.5s 0.15s infinite alternate; }
+        .eq.playing span:nth-child(5) { animation: bounce 0.65s 0.05s infinite alternate; }
+        @keyframes bounce { from { height: 5px; } to { height: 22px; } }
+
+        .progress-wrap { margin-bottom: 14px; }
+        .progress-wrap input[type="range"] {
+            width: 100%;
+            accent-color: var(--secondary);
+            cursor: pointer;
+        }
+        .time-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--muted);
+            font-weight: 700;
+        }
+        .controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 14px;
+            margin: 12px 0 16px;
+        }
+        .ctrl-btn {
+            border: none;
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            background: rgba(255,255,255,0.14);
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .ctrl-btn.play {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--secondary), #ffb14e);
+            color: #160426;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(246, 139, 30, 0.45);
+        }
+        .upload-box {
+            display: block;
+            text-align: center;
+            background: rgba(255,255,255,0.08);
+            border: 1.5px dashed rgba(255,255,255,0.35);
+            border-radius: 14px;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-bottom: 14px;
+        }
+        .upload-box input { display: none; }
+        .playlist { display: flex; flex-direction: column; gap: 6px; max-height: 150px; overflow-y: auto; }
+        .pl-item {
+            background: rgba(255,255,255,0.06);
+            border-radius: 12px;
+            padding: 8px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+        .pl-item.active {
+            background: rgba(246, 139, 30, 0.22);
+            border-color: var(--secondary);
+            color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="player-card">
+        <div class="top-row">
+            <div class="brand">DGN <span>MUSIC</span></div>
+            <a href="index.html" class="back-link">← المتجر</a>
+        </div>
+
+        <div class="disc-wrap" id="disc">
+            <div class="disc-center">🎧</div>
+        </div>
+
+        <div class="track-title" id="trackTitle">موسيقى DGN STORE</div>
+        <div class="track-artist" id="trackArtist">اختر تراك أو ارفع أغنية MP3 من جهازك</div>
+
+        <div class="eq" id="eq">
+            <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="progress-wrap">
+            <input type="range" id="seekBar" value="0" min="0" max="100">
+            <div class="time-row">
+                <span id="currTime">0:00</span>
+                <span id="durTime">0:00</span>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="ctrl-btn" onclick="prevTrack()" title="السابق">⏮</button>
+            <button class="ctrl-btn play" id="playBtn" onclick="togglePlay()" title="تشغيل/إيقاف">▶</button>
+            <button class="ctrl-btn" onclick="nextTrack()" title="التالي">⏭</button>
+        </div>
+
+        <label class="upload-box">
+            ➕ اختر ملفات MP3 من موبايلك لتشغيلها فوراً
+            <input type="file" id="fileInput" accept="audio/*" multiple>
+        </label>
+
+        <div class="playlist" id="playlist"></div>
+        <audio id="audio" preload="metadata"></audio>
+    </div>
+
+    <script>
+        const audio = document.getElementById("audio");
+        const playBtn = document.getElementById("playBtn");
+        const disc = document.getElementById("disc");
+        const eq = document.getElementById("eq");
+        const seekBar = document.getElementById("seekBar");
+
+        // غيّر الأسماء دي لو رفعت ملفات MP3 بنفس الاسم على GitHub
+        const tracks = [
+            { title: "التراك الرئيسي (music.mp3)", artist: "DGN STORE", src: "./music.mp3" },
+            { title: "تراك إضافي (beat2.mp3)", artist: "DGN STORE", src: "./beat2.mp3" }
+        ];
+
+        let idx = 0;
+
+        function fmt(sec) {
+            if (!isFinite(sec)) return "0:00";
+            const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+            return `${m}:${s < 10 ? "0" : ""}${s}`;
+        }
+
+        function renderPlaylist() {
+            document.getElementById("playlist").innerHTML = tracks.map((t, i) => `
+                <div class="pl-item ${i === idx ? "active" : ""}" onclick="selectTrack(${i}, true)">
+                    <span>${i === idx ? "🎶" : "🎵"} ${t.title}</span>
+                    <small>${t.artist}</small>
+                </div>
+            `).join("");
+        }
+
+        function selectTrack(i, autoPlay = false) {
+            idx = (i + tracks.length) % tracks.length;
+            const t = tracks[idx];
+            audio.src = t.src;
+            document.getElementById("trackTitle").innerText = t.title;
+            document.getElementById("trackArtist").innerText = t.artist;
+            renderPlaylist();
+            if (autoPlay) audio.play().catch(() => {});
+        }
+
+        function togglePlay() {
+            if (audio.paused) {
+                if (!audio.src) selectTrack(idx, false);
+                audio.play().catch(() => {
+                    document.getElementById("trackArtist").innerText = "ارفع music.mp3 على GitHub أو اختر ملف من موبايلك";
+                });
+            } else {
+                audio.pause();
+            }
+        }
+
+        function nextTrack() { selectTrack(idx + 1, true); }
+        function prevTrack() { selectTrack(idx - 1, true); }
+
+        audio.addEventListener("play", () => {
+            playBtn.innerText = "⏸";
+            disc.classList.add("playing");
+            eq.classList.add("playing");
+        });
+        audio.addEventListener("pause", () => {
+            playBtn.innerText = "▶";
+            disc.classList.remove("playing");
+            eq.classList.remove("playing");
+        });
+        audio.addEventListener("timeupdate", () => {
+            if (!audio.duration) return;
+            seekBar.value = (audio.currentTime / audio.duration) * 100;
+            document.getElementById("currTime").innerText = fmt(audio.currentTime);
+            document.getElementById("durTime").innerText = fmt(audio.duration);
+        });
+        audio.addEventListener("ended", nextTrack);
+        seekBar.addEventListener("input", () => {
+            if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
+        });
+
+        document.getElementById("fileInput").addEventListener("change", (e) => {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            files.forEach(f => {
+                tracks.unshift({
+                    title: f.name.replace(/\.[^/.]+$/, ""),
+                    artist: "ملف من جهازك",
+                    src: URL.createObjectURL(f)
+                });
+            });
+            selectTrack(0, true);
+        });
+
+        selectTrack(0, false);
+    </script>
+</body>
+</html>
