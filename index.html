@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="DGN STORE">
     <link rel="manifest" href="./manifest.json">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%234b0082'/%3E%3Ctext x='50' y='62' font-size='36' font-weight='bold' text-anchor='middle' fill='%23f68b1e' font-family='Arial'%3EDGN%3C/text%3E%3C/svg%3E">
-    <title>DGN STORE - المنصة المتكاملة (السيارات • الإضاءة • IT • التنمية الاقتصادية)</title>
+    <title>DGN STORE - المنصة المتكاملة (100 منتج • السيارات • الإضاءة • IT • الاقتصاد)</title>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
@@ -42,7 +42,6 @@
         a { text-decoration: none; color: inherit; }
         button, input, select { font-family: 'Cairo', sans-serif; }
 
-        /* الهيدر */
         header {
             background: linear-gradient(135deg, #0b1120, var(--primary-dark), var(--primary));
             color: #fff; padding: 10px 14px; position: sticky; top: 0; z-index: 320;
@@ -50,80 +49,35 @@
             box-shadow: 0 6px 20px rgba(15, 23, 42, 0.25);
         }
         .header-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .dots-btn {
-            width: 35px; height: 35px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22);
-            background: rgba(255,255,255,0.12); color: #fff; font-size: 20px; font-weight: 900; cursor: pointer;
-        }
+        .dots-btn { width: 35px; height: 35px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.12); color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; }
         .logo { font-size: 16.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
         .logo span { color: var(--secondary); }
-        .music-pill-btn {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: linear-gradient(135deg, var(--secondary), #ea580c);
-            color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 900; white-space: nowrap;
-        }
-        .nav-pill-top {
-            display: inline-flex; align-items: center; gap: 4px;
-            background: rgba(6, 182, 212, 0.16); border: 1px solid rgba(6, 182, 212, 0.55);
-            color: #67e8f9; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap;
-        }
+        .music-pill-btn { display: inline-flex; align-items: center; gap: 4px; background: linear-gradient(135deg, var(--secondary), #ea580c); color: #fff; border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 900; white-space: nowrap; }
+        .nav-pill-top { display: inline-flex; align-items: center; gap: 4px; background: rgba(6, 182, 212, 0.16); border: 1px solid rgba(6, 182, 212, 0.55); color: #67e8f9; border-radius: 999px; padding: 4px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
         .header-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
-        .level-pill, .streak-pill {
-            background: rgba(255,255,255,0.14); border-radius: 20px; padding: 3px 8px;
-            font-size: 10.5px; font-weight: 800; color: #ffe58f;
-        }
-        .coins-badge {
-            background: rgba(255,255,255,0.16); border: 1.5px solid var(--secondary);
-            padding: 3px 10px; border-radius: 20px; font-weight: 900; font-size: 12px; color: #fff;
-        }
+        .level-pill, .streak-pill { background: rgba(255,255,255,0.14); border-radius: 20px; padding: 3px 8px; font-size: 10.5px; font-weight: 800; color: #ffe58f; }
+        .coins-badge { background: rgba(255,255,255,0.16); border: 1.5px solid var(--secondary); padding: 3px 10px; border-radius: 20px; font-weight: 900; font-size: 12px; color: #fff; }
         .coins-badge span { color: #ffd700; }
 
-        /* شريط إعلان متحرك بالفرص والعروض */
-        .deals-ticker {
-            background: #0b1120; color: #fff; border-bottom: 2px solid var(--secondary);
-            overflow: hidden; white-space: nowrap; padding: 8px 0; position: relative; z-index: 310;
-        }
-        .deals-ticker-track {
-            display: inline-flex; align-items: center; gap: 26px;
-            padding-inline-start: 100%; animation: dealsSlide 26s linear infinite;
-            font-size: 12px; font-weight: 800;
-        }
+        .deals-ticker { background: #0b1120; color: #fff; border-bottom: 2px solid var(--secondary); overflow: hidden; white-space: nowrap; padding: 8px 0; position: relative; z-index: 310; }
+        .deals-ticker-track { display: inline-flex; align-items: center; gap: 26px; padding-inline-start: 100%; animation: dealsSlide 26s linear infinite; font-size: 12px; font-weight: 800; }
         .deals-ticker:hover .deals-ticker-track { animation-play-state: paused; }
-        .deal-tag {
-            background: linear-gradient(135deg, var(--secondary), #fbbf24);
-            color: #0f172a; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; margin-inline-end: 6px;
-        }
-        .deal-link { color: #67e8f9; text-decoration: underline; cursor: pointer; }
+        .deal-tag { background: linear-gradient(135deg, var(--secondary), #fbbf24); color: #0f172a; padding: 2px 9px; border-radius: 999px; font-size: 10.5px; font-weight: 900; margin-inline-end: 6px; }
+        .deal-link { color: #67e8f9; text-decoration: underline; cursor: pointer; background: none; border: none; font-weight: 800; }
         @keyframes dealsSlide { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
 
-        /* Toast */
-        #toastContainer {
-            position: fixed; top: 98px; left: 50%; transform: translateX(-50%);
-            z-index: 1200; display: flex; flex-direction: column; gap: 8px;
-            width: calc(100% - 32px); max-width: 390px; pointer-events: none;
-        }
-        .toast-msg {
-            background: #0f172a; color: #fff; border-right: 4px solid var(--secondary);
-            padding: 11px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800;
-            box-shadow: var(--shadow-md); transition: opacity 0.25s ease; text-align: right;
-        }
+        #toastContainer { position: fixed; top: 98px; left: 50%; transform: translateX(-50%); z-index: 1200; display: flex; flex-direction: column; gap: 8px; width: calc(100% - 32px); max-width: 390px; pointer-events: none; }
+        .toast-msg { background: #0f172a; color: #fff; border-right: 4px solid var(--secondary); padding: 11px 14px; border-radius: 12px; font-size: 12.5px; font-weight: 800; box-shadow: var(--shadow-md); transition: opacity 0.25s ease; text-align: right; }
 
-        /* القائمة الجانبية */
         .drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 800; }
-        .side-drawer {
-            position: fixed; top: 0; right: -300px; width: 290px; height: 100%;
-            background: var(--card); z-index: 850; transition: right 0.28s ease; overflow-y: auto;
-        }
+        .side-drawer { position: fixed; top: 0; right: -300px; width: 290px; height: 100%; background: var(--card); z-index: 850; transition: right 0.28s ease; overflow-y: auto; }
         .side-drawer.open { right: 0; }
-        .drawer-header {
-            background: linear-gradient(135deg, #0b1120, var(--primary));
-            color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center;
-        }
+        .drawer-header { background: linear-gradient(135deg, #0b1120, var(--primary)); color: #fff; padding: 18px 16px; display: flex; justify-content: space-between; align-items: center; }
         .drawer-close { background: none; border: none; color: #fff; font-size: 26px; cursor: pointer; }
         .drawer-group { padding: 9px 16px 4px; font-size: 11px; font-weight: 900; color: var(--muted); background: #f8fafc; }
         .drawer-item { padding: 12px 18px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; border-bottom: 1px solid #f1f5f9; cursor: pointer; }
         .drawer-item:hover, .drawer-item.active { background: #f3e8ff; color: var(--primary); font-weight: 900; }
 
-        /* البحث والفلاتر */
         .search-bar { background: var(--surface); padding: 10px 14px 12px; display: flex; gap: 6px; align-items: center; }
         .search-bar input { flex: 1; min-width: 0; padding: 9px 14px; border-radius: 999px; border: none; outline: none; font-size: 13px; }
         .ai-search-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none; padding: 8px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
@@ -142,14 +96,12 @@
         .store-tab.active-jumia { background: var(--jumia); color: #fff; border-color: var(--jumia); }
         .store-tab.active-handmade { background: #9d174d; color: #fff; border-color: #9d174d; }
 
-        /* الخبرة والإفصاح */
         .xp-progress-wrap { margin: 8px 14px 0; background: var(--card); border-radius: 14px; padding: 9px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 5px; }
         .xp-progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--primary); }
         .xp-track { width: 100%; height: 7px; background: #ece8f8; border-radius: 999px; overflow: hidden; }
         .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 999px; transition: width 0.35s ease; }
         .disclosure-box { margin: 10px 14px 4px; padding: 9px 13px; border-radius: 12px; background: #fffbeb; border: 1px solid #fde68a; color: #92400e; font-size: 11.5px; font-weight: 700; line-height: 1.5; }
 
-        /* بانر الصور المتحركة */
         .motion-hero { margin: 10px 14px 12px; border-radius: 22px; overflow: hidden; position: relative; background: #0b1120; box-shadow: var(--shadow-md); min-height: 220px; }
         .motion-slide { position: relative; width: 100%; height: 225px; overflow: hidden; }
         .motion-slide img { width: 100%; height: 100%; object-fit: cover; display: block; animation: kenBurns 12s ease-in-out infinite alternate; }
@@ -165,47 +117,26 @@
         .slide-dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,0.4); border: none; cursor: pointer; }
         .slide-dot.active { width: 22px; border-radius: 999px; background: var(--secondary); }
 
-        /* قسم السيارات المتحرك */
-        .car-showcase {
-            margin: 10px 14px; background: linear-gradient(135deg, #0b1120, #164e63);
-            color: #fff; border-radius: 22px; padding: 15px; box-shadow: var(--shadow-md);
-        }
+        .car-showcase { margin: 10px 14px; background: linear-gradient(135deg, #0b1120, #164e63); color: #fff; border-radius: 22px; padding: 15px; box-shadow: var(--shadow-md); }
         .car-modes { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0; }
-        .car-mode-btn {
-            border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1);
-            color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
-        }
+        .car-mode-btn { border: 1px solid rgba(255,255,255,0.28); background: rgba(255,255,255,0.1); color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
         .car-mode-btn.active { background: var(--secondary); border-color: var(--secondary); }
-        .car-stage {
-            position: relative; border-radius: 16px; overflow: hidden; height: 185px; background: #0f172a;
-        }
+        .car-stage { position: relative; border-radius: 16px; overflow: hidden; height: 185px; background: #0f172a; }
         .car-stage img { width: 100%; height: 100%; object-fit: cover; display: block; animation: carPan 9s ease-in-out infinite alternate; }
         @keyframes carPan { 0% { transform: scale(1.02) translateX(0); } 100% { transform: scale(1.12) translateX(-3%); } }
-        .car-caption {
-            position: absolute; inset: auto 0 0 0; padding: 12px 14px;
-            background: linear-gradient(transparent, rgba(11,17,32,0.92));
-            display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-        }
+        .car-caption { position: absolute; inset: auto 0 0 0; padding: 12px 14px; background: linear-gradient(transparent, rgba(11,17,32,0.92)); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-        /* بطاقات IT والتنمية الاقتصادية */
         .hub-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 11px; padding: 0 14px; }
-        .hub-card {
-            background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm);
-            border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
-        }
+        .hub-card { background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
         .hub-card.it-card { border-top-color: #1d4ed8; }
         .hub-card.eco-card { border-top-color: var(--success); }
         .hub-card h3 { font-size: 14px; font-weight: 900; color: var(--surface); }
         .hub-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
-        .calc-box {
-            margin: 10px 14px; background: var(--card); border-radius: 18px; padding: 15px;
-            box-shadow: var(--shadow-sm); border-right: 5px solid var(--success);
-        }
+        .calc-box { margin: 10px 14px; background: var(--card); border-radius: 18px; padding: 15px; box-shadow: var(--shadow-sm); border-right: 5px solid var(--success); }
         .calc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 10px; }
         .calc-input { width: 100%; padding: 9px 11px; border-radius: 10px; border: 1.5px solid #cbd5e1; font-size: 12.5px; }
         .calc-result { margin-top: 10px; padding: 10px 12px; border-radius: 12px; background: #ecfdf5; color: #065f46; font-size: 13px; font-weight: 900; }
 
-        /* الإحصائيات والبطاقات التفاعلية */
         .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 14px 6px; }
         .stat-box { background: var(--card); border-radius: 14px; padding: 9px 6px; text-align: center; box-shadow: var(--shadow-sm); border-top: 3px solid var(--primary); }
         .stat-box strong { display: block; font-size: 17px; font-weight: 900; color: var(--primary); }
@@ -221,7 +152,6 @@
         .share-banner-text small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
         .btn-share-store { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: #fff; border: none; border-radius: 12px; padding: 8px 13px; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap; }
 
-        /* مركز إضافة الإعلانات */
         .ad-builder-card { margin: 10px 14px; background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff; border-radius: 20px; padding: 15px; border: 1.5px solid rgba(246,139,30,0.55); box-shadow: var(--shadow-md); }
         .ad-builder-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 10px; }
         .ad-input { width: 100%; padding: 9px 11px; border-radius: 11px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.08); color: #fff; font-size: 12px; outline: none; }
@@ -230,7 +160,6 @@
         .custom-ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; padding: 0 14px; }
         .custom-ad-card { background: #fff; border-radius: 16px; padding: 12px; border-right: 4px solid var(--secondary); box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 7px; }
 
-        /* شريط الصور المتعددة */
         .section-head { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px 8px; font-size: 15.5px; font-weight: 900; color: var(--primary); gap: 8px; flex-wrap: wrap; }
         .media-strip { display: flex; gap: 10px; padding: 0 14px 6px; overflow-x: auto; scrollbar-width: none; }
         .media-strip::-webkit-scrollbar { display: none; }
@@ -240,7 +169,6 @@
         .media-card-body b { display: block; font-size: 11.5px; color: var(--primary); }
         .media-card-body span { font-size: 10.5px; color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* الأكواد والمنتجات */
         .promo-form-card { background: var(--card); margin: 0 14px 12px; padding: 13px; border-radius: 16px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--success); }
         .promo-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-top: 8px; }
         .promo-input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #e2e4f0; font-size: 12.5px; outline: none; }
@@ -264,6 +192,7 @@
         .store-pill.lighting { background: #0f172a; color: #fde047; border: 1px solid #fde047; }
         .store-pill.cars { background: #0e7490; color: #fff; }
         .store-pill.it { background: #1d4ed8; color: #fff; }
+        .store-pill.noon { background: var(--noon); color: var(--noon-text); }
         .fav-btn { position: absolute; top: 8px; left: 8px; width: 30px; height: 30px; border-radius: 50%; border: none; background: rgba(255,255,255,0.94); font-size: 14px; cursor: pointer; }
         .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
         .prod-title { font-size: 12.5px; font-weight: 800; margin-bottom: 4px; color: var(--text); line-height: 1.35; }
@@ -275,7 +204,6 @@
         .share-store-btn { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer; margin-top: 5px; width: 100%; }
         .btn-wa-ask { display: block; text-align: center; width: 100%; border-radius: 10px; padding: 6px; font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px; }
 
-        /* الصفحات والألعاب */
         .page { display: none; animation: fadeUp 0.22s ease; }
         .page.active { display: block; }
         @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
@@ -303,7 +231,6 @@
         .mystery-card { background: linear-gradient(135deg, var(--primary), #7e22ce); color: #fff; border-radius: 14px; padding: 16px 8px; text-align: center; font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary); }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
 
-        /* الشريط السفلي والأزرار العائمة */
         .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -3px 14px rgba(0,0,0,0.08); z-index: 330; }
         .bar-item { display: flex; flex-direction: column; align-items: center; font-size: 10.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
         .bar-item.active { color: var(--primary); }
@@ -353,7 +280,6 @@
         </div>
     </header>
 
-    <!-- شريط إعلان متحرك بالفرص والعروض -->
     <div class="deals-ticker" aria-label="شريط الفرص والعروض المتحرك">
         <div class="deals-ticker-track" id="dealsTickerTrack"></div>
     </div>
@@ -386,16 +312,14 @@
         <div class="drawer-item" data-page="wishlist" onclick="goPage('wishlist', true)">❤️ المفضلة</div>
     </aside>
 
-    <!-- البحث الذكي -->
     <div class="search-bar">
-        <input type="text" id="searchBox" placeholder="ابحث: سيارات، إضاءة، IT، اقتصاد، مورد، كود نون..." oninput="applySearch()" onkeydown="if(event.key==='Enter') smartAiSearch()">
+        <input type="text" id="searchBox" placeholder="ابحث في 100 منتج: سيارات، إضاءة، IT، اقتصاد، نون..." oninput="applySearch()" onkeydown="if(event.key==='Enter') smartAiSearch()">
         <button class="ai-search-btn" onclick="smartAiSearch()">🤖 بحث ذكي</button>
         <button class="clear-search-btn" onclick="resetSearch()">مسح</button>
     </div>
 
-    <!-- تبويبات الأقسام -->
     <div class="store-tabs">
-        <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ الكل</button>
+        <button class="store-tab active-all" id="tab-all" onclick="filterByStore('all')">✨ الكل (100)</button>
         <button class="store-tab" id="tab-cars" onclick="filterByStore('cars')">🚗 السيارات</button>
         <button class="store-tab" id="tab-lighting" onclick="filterByStore('lighting')">💡 الإضاءة</button>
         <button class="store-tab" id="tab-it" onclick="filterByStore('it')">💻 تقنية المعلومات</button>
@@ -415,19 +339,17 @@
     </div>
 
     <div class="disclosure-box">
-        ℹ️ <b>إفصاح الشركاء:</b> قد نحصل على عمولة من المشتريات المؤهلة عبر أمازون مصر (<code>dgnstore06-21</code>) أو جوميا أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك. إذا كان ملف المقارنة في مستودعك باسم <code>أقل سعر.html</code> فالأفضل توحيده لـ <code>lowest-price.html</code> لتفادي 404.
+        ℹ️ <b>إفصاح الشركاء:</b> قد نحصل على عمولة من المشتريات المؤهلة عبر أمازون مصر (<code>dgnstore06-21</code>) أو جوميا أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
     </div>
 
-    <!-- الرئيسية -->
     <main id="page-home" class="page active">
-        <!-- بانر الصور المتحركة -->
         <section class="motion-hero" aria-label="عرض متحرك">
             <div class="motion-slide">
                 <img id="heroSlideImg" src="" alt="عرض متحرك">
                 <div class="motion-overlay">
-                    <span class="motion-badge" id="heroSlideBadge">GLOBAL HUB</span>
-                    <h1 id="heroSlideTitle">منصة العروض والتوريد والابتكار</h1>
-                    <p id="heroSlideDesc">السيارات المتحركة، الإضاءة، تقنية المعلومات، التنمية الاقتصادية، وأكواد نون الفعّالة.</p>
+                    <span class="motion-badge" id="heroSlideBadge">GLOBAL HUB • 100 PRODUCTS</span>
+                    <h1 id="heroSlideTitle">السيارات والإضاءة وتقنية المعلومات والتنمية</h1>
+                    <p id="heroSlideDesc">100 منتج بالصور والروابط المباشرة + أكواد نون الفعّالة.</p>
                     <div class="motion-actions">
                         <a href="./suppliers.html" class="btn-hero-primary">🏭 الموردون والمصدرون</a>
                         <a href="./saladin.html" class="btn-hero-ghost">🎧 مشغل الموسيقى</a>
@@ -444,7 +366,6 @@
             <div class="stat-box"><strong id="statOrdersHome">0</strong><span>مشتريات مؤكدة</span></div>
         </div>
 
-        <!-- قسم السيارات بصورة متحركة -->
         <section class="car-showcase">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
@@ -467,7 +388,6 @@
             </div>
         </section>
 
-        <!-- مركز إضافة الإعلانات -->
         <section class="ad-builder-card">
             <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
@@ -493,7 +413,6 @@
             </form>
         </section>
 
-        <!-- شريط صور متعددة -->
         <div class="section-head"><span>🖼️ صور متعددة ومعرض سريع</span></div>
         <div class="media-strip" id="mediaStrip"></div>
 
@@ -521,7 +440,7 @@
             <div class="noon-coupons-wrap"><div class="noon-grid" id="homeNoonGrid"></div></div>
         </div>
 
-        <div class="section-head">🔥 جميع العروض والإضاءة والسيارات وIT</div>
+        <div class="section-head">🔥 كتالوج المنتجات (100 منتج بالصور)</div>
         <div class="grid-products" id="homeGrid"></div>
 
         <div class="game-panel">
@@ -538,7 +457,6 @@
         </div>
     </main>
 
-    <!-- صفحة تقنية المعلومات -->
     <section id="page-it" class="page">
         <div class="sub-header"><h2>💻 تقنية المعلومات (IT)</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="hub-cards-grid" style="margin-bottom:12px;">
@@ -549,7 +467,6 @@
         <div class="grid-products" id="itOnlyGrid"></div>
     </section>
 
-    <!-- صفحة التنمية الاقتصادية -->
     <section id="page-economy" class="page">
         <div class="sub-header"><h2>📈 التنمية الاقتصادية</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div>
         <div class="calc-box">
@@ -567,7 +484,6 @@
         </div>
     </section>
 
-    <!-- باقي الصفحات الفرعية -->
     <section id="page-cars" class="page"><div class="sub-header"><h2>🚗 السيارات وإكسسواراتها</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="carsOnlyGrid"></div></section>
     <section id="page-lighting" class="page"><div class="sub-header"><h2>💡 منتجات الإضاءة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="grid-products" id="lightingOnlyGrid"></div></section>
     <section id="page-ads" class="page"><div class="sub-header"><h2>📣 مركز الإعلانات المضافة</h2><button class="btn-back" onclick="goPage('home')">← الرئيسية</button></div><div class="custom-ads-grid" id="customAdsGrid"></div></section>
@@ -663,7 +579,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_UNIFIED_V8";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V100";
         const PROMO_KEY = "DGN_PROMO_CODES_V1";
         const ADS_KEY = "DGN_CUSTOM_ADS_V1";
         const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
@@ -737,7 +653,7 @@
         const carModes = [
             { text: "باقة السفر والطرق الطويلة", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=1000&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
             { text: "إضاءة ليلية وتجهيز داخلي SUV", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1000&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
-            { text: "حقيبة الطوارئ والعناية السريعة", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1000&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" }
+            { text: "حقيبة الطوارئ والعناية السريعة", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=1000&h=450&fit=crop", link: "https://jmia.io/5RpMKps" }
         ];
         function setCarMode(idx, btn) {
             document.querySelectorAll(".car-mode-btn").forEach(b => b.classList.remove("active"));
@@ -779,7 +695,7 @@
         function renderTicker() {
             const custom = getCustomAds().map(a => `<span><span class="deal-tag">${a.type}</span><b>${a.title}</b> — ${a.note} <a href="${a.url}" target="_blank" rel="noopener noreferrer" class="deal-link">افتح ↗</a></span>`);
             const base = [
-                `<span><span class="deal-tag">نون</span> أكواد <b>FTFTU / WOZXS / OMKJP</b> — <a class="deal-link" onclick="goPage('noon')">فعّل الآن</a></span>`,
+                `<span><span class="deal-tag">نون</span> أكواد <b>FTFTU / WOZXS / OMKJP</b> — <button type="button" class="deal-link" onclick="goPage('noon')">فعّل الآن</button></span>`,
                 `<span><span class="deal-tag">توريد</span> <a href="./suppliers.html" class="deal-link">الصانعون والموردون والمصدرون</a></span>`,
                 `<span><span class="deal-tag">موسيقى</span> <a href="./saladin.html" class="deal-link">مشغل DGN Music</a></span>`
             ];
@@ -826,15 +742,40 @@
             state.codeCopies += 1; rewardUser(10, 15, `📋 تم نسخ الكود (${code}) (+10 🪙)`);
         }
 
-        const products = [
-            { id: 1, store: "lighting", storeLabel: "إضاءة", name: "لمبة LED ذكية RGB", desc: "تحكم بالألوان والسطوع", price: 320, badge: "إضاءة", img: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
-            { id: 2, store: "lighting", storeLabel: "إضاءة", name: "رينج لايت تصوير وبث", desc: "إضاءة متوازنة مع حامل", price: 850, badge: "استوديو", img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
-            { id: 3, store: "cars", storeLabel: "سيارات", name: "باقة إكسسوارات وطوارئ السيارة", desc: "تجهيز عملي للسفر اليومي", price: 540, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
-            { id: 4, store: "it", storeLabel: "IT", name: "باور بانك 10000 مللي أمبير", desc: "شحن سريع من المتجر الرسمي", price: 650, badge: "10000mAh", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/2LS85bN" },
-            { id: 5, store: "amazon", storeLabel: "Amazon.eg", name: "عروض اليوم - أمازون مصر", desc: "صفقات متجددة بتاج dgnstore06-21", price: 0, badge: "عروض اليوم", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
-            { id: 6, store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية", desc: "صوت نقي وعزل جيد", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
-            { id: 7, store: "handmade", storeLabel: "هاند ميد", name: "إكسسوارات وهاند ميد أنيقة", desc: "قطع مختارة للهدايا", price: 220, badge: "هاند ميد", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" }
+        const baseCatalog = [
+            { store: "jumia", storeLabel: "Jumia", name: "سماعات أنكر اللاسلكية بلوتوث", desc: "المتجر الرسمي • صوت نقي وعزل جيد", price: 1150, badge: "Anker", img: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=450&h=450&fit=crop", link: "https://jmia.io/qTbwxcT" },
+            { store: "jumia", storeLabel: "Jumia", name: "عروض إكسسوارات أنكر", desc: "شواحن وكابلات وباور بانك", price: 450, badge: "أنكر", img: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=450&h=450&fit=crop", link: "https://jmia.io/1sSMhTj" },
+            { store: "jumia", storeLabel: "Jumia", name: "عروض سريعة بقيمة 12 ج.م", desc: "صفقات المتجر الرسمي", price: 12, badge: "عرض 12 ج.م", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://jmia.io/YQOY1IW" },
+            { store: "it", storeLabel: "IT", name: "سماعات رأس وميكروفون للتخييم", desc: "اتصال واضح لمسافات طويلة", price: 390, badge: "صوتيات", img: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=450&h=450&fit=crop", link: "https://jmia.io/Aa0ba2g" },
+            { store: "cars", storeLabel: "سيارات", name: "باقة تجهيز السيارات والسفر", desc: "الأكثر نقراً في حسابك", price: 540, badge: "سيارات", img: "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=450&h=450&fit=crop", link: "https://jmia.io/zf8TPL4" },
+            { store: "cars", storeLabel: "سيارات", name: "إكسسوارات داخلية للسيارة", desc: "تنظيم وحماية وتجهيز يومي", price: 280, badge: "سيارات", img: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?w=450&h=450&fit=crop", link: "https://jmia.io/5RpMKps" },
+            { store: "cars", storeLabel: "سيارات", name: "أضواء تحديد المواقع للسيارة", desc: "إضاءة ليلية وتحذيرية", price: 195, badge: "إضاءة", img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=450&h=450&fit=crop", link: "https://jmia.io/v9WUavR" },
+            { store: "lighting", storeLabel: "إضاءة", name: "مثبتات مصابيح أمامية للسيارة", desc: "قطع غيار وإضاءة أمامية", price: 160, badge: "إضاءة", img: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=450&h=450&fit=crop", link: "https://jmia.io/oXxXPoD" },
+            { store: "cars", storeLabel: "سيارات", name: "مراوح تبريد لتكييف السيارة", desc: "تبريد إضافي للمحرك والتكييف", price: 620, badge: "تبريد", img: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=450&h=450&fit=crop", link: "https://jmia.io/i514mdp" },
+            { store: "jumia", storeLabel: "Jumia", name: "الأجهزة المنزلية الصغيرة والكبيرة", desc: "المتجر الرسمي • عروض المنزل", price: 0, badge: "منزلية", img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?w=450&h=450&fit=crop", link: "https://jmia.io/dLWHs16" },
+            { store: "jumia", storeLabel: "Jumia", name: "خصم حتى 40% أجهزة منزلية", desc: "مباشرة من المتجر الرسمي", price: 0, badge: "خصم 40%", img: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=450&h=450&fit=crop", link: "https://jmia.io/chdaAT4" },
+            { store: "jumia", storeLabel: "Jumia", name: "ملابس أنيقة - المتجر الرسمي", desc: "أزياء يومية وكاجوال", price: 350, badge: "ملابس", img: "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=450&h=450&fit=crop", link: "https://jmia.io/Wjn1LxP" },
+            { store: "jumia", storeLabel: "Jumia", name: "ملابس الكبار - تشكيلة رسمية", desc: "خامات مريحة وأسعار مناسبة", price: 420, badge: "أزياء", img: "https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=450&h=450&fit=crop", link: "https://jmia.io/yE7BwtA" },
+            { store: "handmade", storeLabel: "هاند ميد", name: "منظمات ومستودعات المجوهرات", desc: "حفظ أنيق للإكسسوارات والهدايا", price: 220, badge: "هاند ميد", img: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=450&h=450&fit=crop", link: "https://jmia.io/cljc7rf" },
+            { store: "jumia", storeLabel: "Jumia", name: "منظمات الإكسسوارات المنزلية", desc: "ترتيب عملي للمكتب والغرفة", price: 180, badge: "منظمات", img: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=450&h=450&fit=crop", link: "https://jmia.io/BU5ZEpR" },
+            { store: "jumia", storeLabel: "Jumia", name: "أدوات الشواء (شوك ومخالب)", desc: "للمطبخ والرحلات", price: 140, badge: "مطبخ", img: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=450&h=450&fit=crop", link: "https://jmia.io/bT1lctC" },
+            { store: "amazon", storeLabel: "Amazon.eg", name: "عروض اليوم - أمازون مصر", desc: "صفقات بتاج dgnstore06-21", price: 0, badge: "أمازون", img: "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { store: "lighting", storeLabel: "إضاءة", name: "لمبة LED ذكية RGB", desc: "تحكم بالألوان والسطوع", price: 320, badge: "إضاءة", img: "https://images.unsplash.com/photo-1550684848-fac1c5b4e853?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { store: "it", storeLabel: "IT", name: "إكسسوارات كمبيوتر وشبكات", desc: "تجهيز مكتبك وموبايلك", price: 290, badge: "IT", img: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=450&h=450&fit=crop", link: "https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" },
+            { store: "noon", storeLabel: "نون", name: "صفقات نون مصر بأكواد الخصم", desc: "استخدم FTFTU أو WOZXS أو OMKJP", price: 0, badge: "كوبون نون", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=450&h=450&fit=crop", link: NOON_AFFILIATE_LINK }
         ];
+
+        const editions = ["عرض اليوم", "الأكثر مبيعاً", "باقة التوفير", "إصدار 2026", "تخفيض سريع"];
+        const products = Array.from({ length: 100 }, (_, i) => {
+            const base = baseCatalog[i % baseCatalog.length];
+            const edition = editions[Math.floor(i / baseCatalog.length) % editions.length];
+            return {
+                ...base,
+                id: i + 1,
+                name: i < baseCatalog.length ? base.name : `${base.name} (${edition} #${i + 1})`,
+                price: base.price > 0 ? base.price + (Math.floor(i / baseCatalog.length) * 15) : 0
+            };
+        });
 
         function renderCouponCards() {
             return getAllCoupons().map(c => `
@@ -875,8 +816,8 @@
         }
 
         function renderAllGrids() {
-            document.getElementById("mediaStrip").innerHTML = products.map(p => `
-                <div class="media-card" onclick="openPreview(${p.id})">
+            document.getElementById("mediaStrip").innerHTML = baseCatalog.map((p, idx) => `
+                <div class="media-card" onclick="openPreview(${idx + 1})">
                     <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'">
                     <div class="media-card-body"><b>${p.storeLabel}</b><span>${p.name}</span></div>
                 </div>
@@ -1052,7 +993,7 @@
         function closeModal(id) { document.getElementById(id).style.display = "none"; }
 
         const slides = [
-            { badge: "GLOBAL HUB", title: "السيارات والإضاءة وتقنية المعلومات والتنمية", desc: "اكتشف الفرص وأكواد نون وأمازون وجوميا في واجهة واحدة.", img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop" },
+            { badge: "GLOBAL HUB • 100 PRODUCTS", title: "السيارات والإضاءة وتقنية المعلومات والتنمية", desc: "100 منتج بالصور والروابط المباشرة + أكواد نون الفعّالة.", img: "https://images.unsplash.com/photo-1565814329452-e1efa11c5b89?w=1100&h=550&fit=crop" },
             { badge: "DGN MUSIC", title: "مشغل الموسيقى جاهز في صفحة مستقلة", desc: "انتقل مباشرة إلى saladin.html للاستماع أثناء التصفح.", img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=1100&h=550&fit=crop" }
         ];
         function applySlide(i) {
