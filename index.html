@@ -36,39 +36,60 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; -webkit-tap-highlight-color: transparent; }
-        body { background: var(--bg); color: var(--text); padding-bottom: 140px; overflow-x: hidden; }
+        body { background: var(--bg); color: var(--text); padding-bottom: 145px; overflow-x: hidden; }
         a { text-decoration: none; color: inherit; }
         button, input, select { font-family: 'Cairo', sans-serif; }
 
         /* الهيدر */
         header {
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--primary-light));
-            color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 300;
-            display: flex; justify-content: space-between; align-items: center;
+            color: #fff; padding: 11px 14px; position: sticky; top: 0; z-index: 300;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
             box-shadow: 0 4px 15px rgba(44, 0, 79, 0.28);
         }
-        .header-right { display: flex; align-items: center; gap: 10px; }
+        .header-right { display: flex; align-items: center; gap: 8px; }
         .dots-btn {
-            width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28);
+            width: 36px; height: 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28);
             background: rgba(255,255,255,0.14); color: #fff; font-size: 20px; font-weight: 900;
             cursor: pointer; display: flex; align-items: center; justify-content: center;
         }
-        .logo { font-size: 20px; font-weight: 900; cursor: pointer; }
+        .logo { font-size: 18px; font-weight: 900; cursor: pointer; white-space: nowrap; }
         .logo span { color: var(--secondary); }
-        .header-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+        .music-link-btn {
+            background: rgba(246, 139, 30, 0.22); border: 1px solid var(--secondary);
+            color: #ffd700; border-radius: 999px; padding: 4px 9px; font-size: 11px; font-weight: 900;
+            white-space: nowrap;
+        }
+        .header-left { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; justify-content: flex-end; }
         .level-pill, .streak-pill {
-            background: rgba(255,255,255,0.15); border-radius: 20px; padding: 4px 9px;
-            font-size: 11px; font-weight: 800; color: #ffe58f;
+            background: rgba(255,255,255,0.15); border-radius: 20px; padding: 3px 8px;
+            font-size: 10.5px; font-weight: 800; color: #ffe58f;
         }
         .coins-badge {
             background: rgba(255,255,255,0.2); border: 1.5px solid var(--secondary);
-            padding: 4px 11px; border-radius: 20px; font-weight: 900; font-size: 13px; color: #fff;
+            padding: 3px 10px; border-radius: 20px; font-weight: 900; font-size: 12px; color: #fff;
         }
         .coins-badge span { color: #ffd700; }
 
+        /* شريط إعلان متحرك من فوق */
+        .top-ticker {
+            background: linear-gradient(90deg, #1a122b, #4b0082, #1a122b);
+            color: #fff; border-bottom: 2px solid var(--secondary);
+            overflow: hidden; white-space: nowrap; padding: 7px 0; position: relative; z-index: 295;
+        }
+        .top-ticker-track {
+            display: inline-flex; align-items: center; gap: 28px;
+            padding-right: 100%; animation: tickerSlide 20s linear infinite;
+            font-size: 12px; font-weight: 800;
+        }
+        .top-ticker:hover .top-ticker-track { animation-play-state: paused; }
+        .ticker-pill { background: var(--secondary); color: #fff; padding: 2px 8px; border-radius: 999px; font-size: 10.5px; margin-left: 6px; }
+        .ticker-link { color: #ffd700; text-decoration: underline; cursor: pointer; }
+        @keyframes tickerSlide { 0% { transform: translateX(0); } 100% { transform: translateX(100%); } }
+
         /* Toast */
         #toastContainer {
-            position: fixed; top: 74px; left: 50%; transform: translateX(-50%);
+            position: fixed; top: 96px; left: 50%; transform: translateX(-50%);
             z-index: 1200; display: flex; flex-direction: column; gap: 8px;
             width: calc(100% - 32px); max-width: 380px; pointer-events: none;
         }
@@ -102,133 +123,120 @@
 
         /* شريط البحث الذكي */
         .search-bar {
-            background: var(--primary); padding: 10px 16px 12px;
-            display: flex; gap: 8px; align-items: center;
+            background: var(--primary); padding: 10px 14px 12px;
+            display: flex; gap: 6px; align-items: center;
         }
         .search-bar input {
-            flex: 1; padding: 10px 16px; border-radius: 25px; border: none; outline: none; font-size: 13.5px;
+            flex: 1; min-width: 0; padding: 9px 14px; border-radius: 25px; border: none; outline: none; font-size: 13px;
         }
         .ai-search-btn {
             background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: none;
-            padding: 9px 12px; border-radius: 20px; font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
+            padding: 8px 11px; border-radius: 20px; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
         }
         .clear-search-btn {
             background: rgba(255,255,255,0.2); color: #fff; border: none;
-            padding: 9px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; cursor: pointer;
+            padding: 8px 10px; border-radius: 20px; font-size: 11.5px; font-weight: 800; cursor: pointer;
         }
 
         /* شريط المتاجر */
         .store-tabs {
-            display: flex; gap: 8px; padding: 10px 16px; background: #fff;
+            display: flex; gap: 8px; padding: 10px 14px; background: #fff;
             overflow-x: auto; border-bottom: 1px solid #ececf3; scrollbar-width: none;
         }
         .store-tabs::-webkit-scrollbar { display: none; }
         .store-tab {
-            padding: 7px 14px; border-radius: 20px; border: 1.5px solid #e2e4f0;
+            padding: 7px 13px; border-radius: 20px; border: 1.5px solid #e2e4f0;
             background: #f8f9fc; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
         }
         .store-tab.active-all { background: var(--primary); color: #fff; border-color: var(--primary); }
         .store-tab.active-amazon { background: var(--amazon); color: var(--amazon-accent); border-color: var(--amazon); }
         .store-tab.active-noon { background: var(--noon); color: var(--noon-text); border-color: #d6c800; }
         .store-tab.active-jumia { background: var(--jumia); color: #fff; border-color: var(--jumia); }
+        .store-tab.active-handmade { background: #9d174d; color: #fff; border-color: #9d174d; }
 
         /* شريط الخبرة والإفصاح */
         .xp-progress-wrap {
-            margin: 8px 16px 0; background: var(--card); border-radius: 14px;
-            padding: 10px 14px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 6px;
+            margin: 8px 14px 0; background: var(--card); border-radius: 14px;
+            padding: 9px 13px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; gap: 5px;
         }
         .xp-progress-meta { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 800; color: var(--primary); }
-        .xp-track { width: 100%; height: 8px; background: #ece8f8; border-radius: 999px; overflow: hidden; }
+        .xp-track { width: 100%; height: 7px; background: #ece8f8; border-radius: 999px; overflow: hidden; }
         .xp-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--primary), var(--secondary)); border-radius: 999px; transition: width 0.35s ease; }
 
         .disclosure-box {
-            margin: 12px 16px 4px; padding: 10px 14px; border-radius: 12px;
+            margin: 10px 14px 4px; padding: 9px 13px; border-radius: 12px;
             background: #fffbeb; border: 1px solid #fde68a; color: #92400e;
             font-size: 11.5px; font-weight: 700; line-height: 1.5;
         }
 
         /* شريط الموسيقى */
         .music-bar {
-            margin: 10px 16px 6px;
+            margin: 8px 14px 6px;
             background: linear-gradient(135deg, #1a122b, #3b0764);
-            color: #fff;
-            border: 1.5px solid var(--secondary);
-            border-radius: 16px;
-            padding: 10px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
-            box-shadow: var(--shadow-sm);
+            color: #fff; border: 1.5px solid var(--secondary); border-radius: 16px;
+            padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+            box-shadow: var(--shadow-sm); flex-wrap: wrap;
         }
         .music-info { font-size: 12px; font-weight: 800; line-height: 1.35; }
         .music-info small { display: block; color: #ffe58f; font-size: 10.5px; }
-        .music-controls { display: flex; gap: 6px; align-items: center; }
         .music-btn {
-            border: none; border-radius: 10px; padding: 6px 11px;
+            border: none; border-radius: 10px; padding: 6px 12px;
             font-size: 11.5px; font-weight: 900; cursor: pointer;
-            background: var(--secondary); color: #fff;
+            background: var(--secondary); color: #fff; white-space: nowrap;
         }
-        .music-btn.muted { background: rgba(255,255,255,0.18); color: #ffd700; }
 
-        /* الإعلانات الداخلية */
+        /* إعلانات داخلية */
         .mock-ad-banner {
-            margin: 10px 16px 6px;
+            margin: 8px 14px 6px;
             background: linear-gradient(135deg, #fffbeb, #fef3c7);
-            border: 2px dashed var(--secondary);
-            border-radius: 16px;
-            padding: 12px 14px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 10px;
+            border: 2px dashed var(--secondary); border-radius: 16px;
+            padding: 10px 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
         }
-        .mock-ad-banner h4 { font-size: 13px; font-weight: 900; color: var(--primary); }
+        .mock-ad-banner h4 { font-size: 12.5px; font-weight: 900; color: var(--primary); }
         .mock-ad-banner p { font-size: 11px; color: var(--muted); }
         .mock-ad-cta {
-            border: none; border-radius: 10px; padding: 7px 12px;
-            background: var(--primary); color: #fff; font-size: 11.5px;
-            font-weight: 900; cursor: pointer; white-space: nowrap;
+            border: none; border-radius: 10px; padding: 7px 11px;
+            background: var(--primary); color: #fff; font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
         }
 
         /* لوحة إحصائيات الزوار */
         .stats-grid {
             display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
-            margin: 10px 16px 6px;
+            margin: 8px 14px 6px;
         }
         .stat-box {
-            background: var(--card); border-radius: 14px; padding: 10px 8px;
+            background: var(--card); border-radius: 14px; padding: 9px 6px;
             text-align: center; box-shadow: var(--shadow-sm); border-top: 3px solid var(--primary);
         }
-        .stat-box strong { display: block; font-size: 18px; font-weight: 900; color: var(--primary); }
+        .stat-box strong { display: block; font-size: 17px; font-weight: 900; color: var(--primary); }
         .stat-box span { font-size: 10.5px; font-weight: 700; color: var(--muted); }
 
-        /* صناديق التفاعل */
+        /* صناديق التفاعل مع هامش جانبي يمنع تغطية الأزرار العائمة */
         .play-spot {
-            margin: 12px 16px 8px;
+            margin: 10px 14px 8px;
             background: linear-gradient(135deg, var(--primary-dark), var(--primary), #8b2fc9);
-            border: 2px solid var(--secondary); border-radius: 20px; padding: 14px 16px; color: #fff;
-            display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: var(--shadow-md);
+            border: 2px solid var(--secondary); border-radius: 20px; padding: 13px 15px; color: #fff;
+            display: flex; justify-content: space-between; align-items: center; gap: 10px; box-shadow: var(--shadow-md);
         }
-        .play-spot-text h3 { font-size: 15px; font-weight: 900; color: #ffd700; margin-bottom: 3px; }
-        .play-spot-text p { font-size: 11px; color: #f3e8ff; line-height: 1.4; }
+        .play-spot-text h3 { font-size: 14.5px; font-weight: 900; color: #ffd700; margin-bottom: 2px; }
+        .play-spot-text p { font-size: 11px; color: #f3e8ff; line-height: 1.35; }
         .play-now-btn {
             background: linear-gradient(135deg, var(--secondary), var(--secondary-light));
-            color: #fff; border: none; border-radius: 14px; padding: 9px 14px;
+            color: #fff; border: none; border-radius: 14px; padding: 8px 13px;
             font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
         }
 
         .share-banner-box {
-            margin: 10px 16px 6px; background: var(--card); border: 1.5px solid #e0e7ff;
-            border-radius: 16px; padding: 12px 14px; display: flex; justify-content: space-between;
+            margin: 8px 14px 6px; background: var(--card); border: 1.5px solid #e0e7ff;
+            border-radius: 16px; padding: 11px 13px; display: flex; justify-content: space-between;
             align-items: center; gap: 10px; box-shadow: var(--shadow-sm); flex-wrap: wrap;
         }
-        .share-banner-text { font-size: 12.5px; font-weight: 800; color: var(--primary); line-height: 1.4; }
-        .share-banner-text small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; }
+        .share-banner-text { font-size: 12px; font-weight: 800; color: var(--primary); line-height: 1.4; }
+        .share-banner-text small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
         .btn-share-store {
             background: linear-gradient(135deg, var(--primary), var(--primary-light));
-            color: #fff; border: none; border-radius: 12px; padding: 9px 14px;
-            font-size: 12px; font-weight: 900; cursor: pointer; white-space: nowrap;
+            color: #fff; border: none; border-radius: 12px; padding: 8px 13px;
+            font-size: 11.5px; font-weight: 900; cursor: pointer; white-space: nowrap;
         }
 
         /* الصفحات */
@@ -237,36 +245,34 @@
         @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
         .sub-header {
-            background: var(--card); margin: 14px 16px; padding: 14px 16px; border-radius: 16px;
+            background: var(--card); margin: 12px 14px; padding: 12px 14px; border-radius: 16px;
             border-right: 5px solid var(--secondary); box-shadow: var(--shadow-sm);
             display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
         }
-        .sub-header h2 { font-size: 17px; font-weight: 900; color: var(--primary); }
+        .sub-header h2 { font-size: 16px; font-weight: 900; color: var(--primary); }
         .btn-back {
-            background: var(--primary); color: #fff; border: none; padding: 6px 13px;
+            background: var(--primary); color: #fff; border: none; padding: 6px 12px;
             border-radius: 16px; font-size: 12px; font-weight: 800; cursor: pointer;
         }
         .reset-data-btn {
             background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5;
-            border-radius: 12px; padding: 6px 12px; font-size: 11.5px; font-weight: 800; cursor: pointer;
+            border-radius: 12px; padding: 6px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
         }
 
         .section-head {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 16px 10px; font-size: 16.5px; font-weight: 900; color: var(--primary);
+            padding: 12px 14px 8px; font-size: 15.5px; font-weight: 900; color: var(--primary);
         }
 
         /* لوحة الأكواد */
         .promo-form-card {
-            background: var(--card); margin: 0 16px 12px; padding: 14px; border-radius: 16px;
+            background: var(--card); margin: 0 14px 12px; padding: 13px; border-radius: 16px;
             box-shadow: var(--shadow-sm); border-top: 4px solid var(--success);
         }
-        .promo-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 8px; }
-        .promo-input { width: 100%; padding: 8px 11px; border-radius: 10px; border: 1.5px solid #e2e4f0; font-size: 12.5px; outline: none; }
-        .promo-input:focus { border-color: var(--primary); }
-
-        .noon-coupons-wrap { padding: 0 16px 6px; }
-        .noon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 10px; }
+        .promo-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 8px; margin-top: 8px; }
+        .promo-input { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1.5px solid #e2e4f0; font-size: 12.5px; outline: none; }
+        .noon-coupons-wrap { padding: 0 14px 6px; }
+        .noon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
         .noon-card {
             background: linear-gradient(135deg, #fffdf0, #fff9c4);
             border: 2px dashed #eab308; border-radius: 16px; padding: 12px;
@@ -293,34 +299,34 @@
         }
 
         /* العروض السريعة والمنتجات */
-        .quick-strip-wrap { padding: 10px 16px 4px; }
+        .quick-strip-wrap { padding: 8px 14px 4px; }
         .quick-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: none; }
         .quick-strip::-webkit-scrollbar { display: none; }
         .quick-card {
-            min-width: 132px; background: var(--card); border-radius: 14px; overflow: hidden;
-            box-shadow: var(--shadow-sm); flex-shrink: 0; border: 2px solid transparent; cursor: pointer;
+            min-width: 126px; background: var(--card); border-radius: 14px; overflow: hidden;
+            box-shadow: var(--shadow-sm); flex-shrink: 0; cursor: pointer;
         }
-        .quick-card img { width: 100%; height: 84px; object-fit: cover; display: block; }
+        .quick-card img { width: 100%; height: 80px; object-fit: cover; display: block; }
         .quick-card span {
-            display: block; padding: 7px 6px; font-size: 11.5px; font-weight: 800;
+            display: block; padding: 6px; font-size: 11.5px; font-weight: 800;
             text-align: center; color: var(--primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         }
 
-        .hero-banner { margin: 10px 16px 14px; border-radius: 18px; overflow: hidden; position: relative; box-shadow: var(--shadow-md); }
-        .hero-banner img { width: 100%; height: 185px; object-fit: cover; display: block; }
+        .hero-banner { margin: 8px 14px 12px; border-radius: 18px; overflow: hidden; position: relative; box-shadow: var(--shadow-md); }
+        .hero-banner img { width: 100%; height: 175px; object-fit: cover; display: block; }
         .hero-overlay {
             position: absolute; inset: 0;
             background: linear-gradient(90deg, rgba(19,25,33,0.42), rgba(19,25,33,0.92));
-            display: flex; flex-direction: column; justify-content: center; padding: 12px 20px; color: #fff;
+            display: flex; flex-direction: column; justify-content: center; padding: 12px 18px; color: #fff;
         }
-        .hero-overlay h2 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
-        .hero-overlay p { font-size: 12px; color: #ffe58f; }
+        .hero-overlay h2 { font-size: 17px; font-weight: 900; margin-bottom: 4px; }
+        .hero-overlay p { font-size: 11.5px; color: #ffe58f; }
         .hero-tag {
             align-self: flex-start; background: var(--amazon-accent); color: #111;
-            padding: 3px 12px; border-radius: 20px; font-size: 11px; font-weight: 900; margin-bottom: 6px;
+            padding: 3px 11px; border-radius: 20px; font-size: 10.5px; font-weight: 900; margin-bottom: 6px;
         }
 
-        .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(162px, 1fr)); gap: 12px; padding: 0 16px; }
+        .grid-products { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 11px; padding: 0 14px; }
         .prod-card { background: var(--card); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
         .prod-img-box { position: relative; aspect-ratio: 1 / 1; background: #eceef5; }
         .prod-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -330,39 +336,39 @@
         .store-pill.jumia { background: var(--jumia); color: #fff; }
         .store-pill.handmade { background: #9d174d; color: #fff; }
         .fav-btn {
-            position: absolute; top: 8px; left: 8px; width: 31px; height: 31px;
-            border-radius: 50%; border: none; background: rgba(255,255,255,0.94); font-size: 15px; cursor: pointer;
+            position: absolute; top: 8px; left: 8px; width: 30px; height: 30px;
+            border-radius: 50%; border: none; background: rgba(255,255,255,0.94); font-size: 14px; cursor: pointer;
         }
         .prod-body { padding: 10px; display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
-        .prod-title { font-size: 13px; font-weight: 800; margin-bottom: 4px; color: var(--text); line-height: 1.35; }
-        .prod-desc { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.4; }
-        .prod-price { font-size: 14px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+        .prod-title { font-size: 12.5px; font-weight: 800; margin-bottom: 4px; color: var(--text); line-height: 1.35; }
+        .prod-desc { font-size: 11px; color: var(--muted); margin-bottom: 8px; line-height: 1.35; }
+        .prod-price { font-size: 13.5px; font-weight: 900; color: var(--primary); margin-bottom: 7px; }
         .btn-main { width: 100%; border: none; border-radius: 10px; padding: 8px; font-size: 12px; font-weight: 800; color: #fff; background: var(--primary); cursor: pointer; }
-        .btn-sec { display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px; font-size: 12px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px; border: none; cursor: pointer; }
+        .btn-sec { display: block; text-align: center; width: 100%; border-radius: 10px; padding: 7px; font-size: 11.5px; font-weight: 800; color: #fff; background: var(--secondary); margin-top: 5px; border: none; cursor: pointer; }
         .btn-sec.amazon-btn { background: var(--amazon); color: var(--amazon-accent); }
         .btn-sec.noon-btn { background: var(--noon); color: var(--noon-text); border: 1px solid #d6c800; }
-        .share-store-btn { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 10px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer; margin-top: 5px; width: 100%; }
+        .share-store-btn { background: #eef2ff; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 10px; padding: 6px 8px; font-size: 11px; font-weight: 800; cursor: pointer; margin-top: 5px; width: 100%; }
         .btn-wa-ask { display: block; text-align: center; width: 100%; border-radius: 10px; padding: 6px; font-size: 11px; font-weight: 800; color: #fff; background: var(--wa); margin-top: 5px; }
 
         /* سجل المشتريات */
         .order-card {
             background: var(--card); border-radius: 14px; padding: 12px 14px;
-            margin: 0 16px 10px; box-shadow: var(--shadow-sm); border-right: 4px solid var(--success);
+            margin: 0 14px 10px; box-shadow: var(--shadow-sm); border-right: 4px solid var(--success);
             font-size: 12.5px; line-height: 1.6;
         }
         .order-card small { color: var(--muted); font-weight: 700; display: block; }
 
         /* الحسابات */
-        .accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; padding: 0 16px 12px; }
-        .account-card { background: var(--card); border-radius: 18px; padding: 16px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+        .accounts-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; padding: 0 14px 12px; }
+        .account-card { background: var(--card); border-radius: 18px; padding: 15px; box-shadow: var(--shadow-sm); border-top: 4px solid var(--primary); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
         .account-card.amazon-acc { border-top-color: var(--amazon-accent); }
         .account-card.noon-acc { border-top-color: #eab308; }
         .account-card.jumia-acc { border-top-color: var(--jumia); }
         .account-links { display: flex; flex-direction: column; gap: 6px; }
 
         /* الألعاب */
-        .game-panel { background: var(--card); margin: 14px 16px; padding: 16px; border-radius: 18px; box-shadow: var(--shadow-sm); }
-        .game-panel h3 { font-size: 16px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
+        .game-panel { background: var(--card); margin: 12px 14px; padding: 15px; border-radius: 18px; box-shadow: var(--shadow-sm); }
+        .game-panel h3 { font-size: 15.5px; font-weight: 900; color: var(--primary); margin-bottom: 8px; }
         .snl-board { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; background: #f8f5ff; padding: 10px; border-radius: 14px; border: 2px solid #e2d4ff; margin-bottom: 12px; }
         .snl-cell { aspect-ratio: 1 / 1; border-radius: 10px; background: #fff; border: 1px solid #ddd6fe; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; text-align: center; }
         .snl-cell.ladder { background: #ecfdf5; border-color: #34d399; color: #065f46; }
@@ -376,18 +382,18 @@
         .quiz-opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; }
         .quiz-opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
         .mystery-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-        .mystery-card { background: linear-gradient(135deg, var(--primary), #7e22ce); color: #fff; border-radius: 14px; padding: 18px 8px; text-align: center; font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary); }
+        .mystery-card { background: linear-gradient(135deg, var(--primary), #7e22ce); color: #fff; border-radius: 14px; padding: 16px 8px; text-align: center; font-weight: 900; font-size: 13px; cursor: pointer; border: 2px solid var(--secondary); }
         .mystery-card.opened { background: #f3f4f6; color: var(--primary); border-color: #d1d5db; cursor: default; }
 
         /* المعرض */
-        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; padding: 0 16px; }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; padding: 0 14px; }
         .gallery-item { position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 1 / 1; box-shadow: var(--shadow-sm); display: block; }
         .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(20, 0, 40, 0.88)); color: #fff; font-size: 11px; font-weight: 800; padding: 14px 6px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .gallery-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(20, 0, 40, 0.88)); color: #fff; font-size: 10.5px; font-weight: 800; padding: 14px 6px 6px; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         /* إعلان سفلي ثابت */
         #mockStickyAd {
-            position: fixed; bottom: 72px; left: 8px; right: 8px; max-height: 68px; z-index: 290;
+            position: fixed; bottom: 70px; left: 8px; right: 8px; max-height: 64px; z-index: 290;
             background: linear-gradient(135deg, #1a122b, #4b0082); color: #fff; border-radius: 14px; padding: 8px 12px;
             display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 24px rgba(75,0,130,0.4); border: 2px solid var(--secondary);
         }
@@ -397,20 +403,20 @@
         #mockStickyAd .sticky-ad-btn { background: var(--secondary); color: #fff; border: none; padding: 6px 10px; border-radius: 10px; font-size: 11px; font-weight: 900; cursor: pointer; }
         #mockStickyAd .sticky-ad-close { background: rgba(255,255,255,0.2); border: none; color: #fff; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; }
 
-        /* الأزرار العائمة والشريط السفلي */
-        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; justify-content: space-around; padding: 9px 0; box-shadow: 0 -3px 14px rgba(0,0,0,0.08); z-index: 300; }
-        .bar-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 800; color: var(--muted); cursor: pointer; }
+        /* الشريط السفلي والأزرار العائمة */
+        .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); display: flex; justify-content: space-around; padding: 8px 0; box-shadow: 0 -3px 14px rgba(0,0,0,0.08); z-index: 300; }
+        .bar-item { display: flex; flex-direction: column; align-items: center; font-size: 10.5px; font-weight: 800; color: var(--muted); cursor: pointer; }
         .bar-item.active { color: var(--primary); }
-        .bar-item span:first-child { font-size: 19px; margin-bottom: 2px; }
+        .bar-item span:first-child { font-size: 18px; margin-bottom: 2px; }
 
         .float-btn { position: fixed; z-index: 260; cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: bottom 0.25s ease; }
-        .float-tag { background: var(--primary); color: #fff; font-size: 10px; font-weight: 900; padding: 2px 7px; border-radius: 10px; margin-top: -5px; border: 1px solid var(--secondary); }
-        #wa-float { left: 12px; bottom: 205px; }
-        .wa-circle { width: 46px; height: 46px; border-radius: 50%; background: #25d366; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; color: #fff; }
-        #auction-float { left: 12px; bottom: 148px; }
-        .auc-circle { width: 46px; height: 46px; border-radius: 50%; background: var(--secondary); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 19px; }
-        #wheel-float { right: 12px; bottom: 148px; }
-        .wheel-circle { width: 48px; height: 48px; border-radius: 50%; border: 2px solid #fff; background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg); }
+        .float-tag { background: var(--primary); color: #fff; font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 10px; margin-top: -5px; border: 1px solid var(--secondary); }
+        #wa-float { left: 10px; bottom: 205px; }
+        .wa-circle { width: 42px; height: 42px; border-radius: 50%; background: #25d366; border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; color: #fff; }
+        #auction-float { left: 10px; bottom: 148px; }
+        .auc-circle { width: 42px; height: 42px; border-radius: 50%; background: var(--secondary); border: 2px solid #fff; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+        #wheel-float { right: 10px; bottom: 148px; }
+        .wheel-circle { width: 44px; height: 44px; border-radius: 50%; border: 2px solid #fff; background: conic-gradient(#ef4444 0 60deg, #f68b1e 60deg 120deg, #10b981 120deg 180deg, #3b82f6 180deg 240deg, #4b0082 240deg 300deg, #ec4899 300deg 360deg); }
 
         /* النوافذ المنبثقة */
         .modal { display: none; position: fixed; inset: 0; background: rgba(15, 10, 30, 0.68); z-index: 1000; justify-content: center; align-items: center; padding: 16px; }
@@ -422,11 +428,12 @@
         .cart-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #eee; font-size: 13px; text-align: right; }
         .qty-controls { display: flex; align-items: center; gap: 6px; }
         .qty-btn { width: 24px; height: 24px; border-radius: 6px; border: 1px solid #ddd; background: #f9f9fb; font-weight: 900; cursor: pointer; }
-        .footer-disclosure { margin: 16px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
+        .footer-disclosure { margin: 14px; padding: 14px; border-radius: 14px; background: #fff; border: 1px solid #e5e7eb; text-align: center; font-size: 12px; color: var(--muted); line-height: 1.6; }
 
         @media (max-width: 600px) {
             .grid-products { grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px; }
             .noon-grid { grid-template-columns: 1fr; }
+            .play-spot, .share-banner-box { padding-left: 56px; padding-right: 56px; }
         }
     </style>
 </head>
@@ -438,6 +445,7 @@
         <div class="header-right">
             <button class="dots-btn" onclick="toggleDrawer()" title="القائمة">⋮</button>
             <div class="logo" onclick="goPage('home')">DGN <span>STORE</span></div>
+            <a href="./saladin.html" class="music-link-btn">🎧 موسيقى</a>
         </div>
         <div class="header-left">
             <div class="streak-pill" id="streakBadge">🔥 1 يوم</div>
@@ -446,13 +454,24 @@
         </div>
     </header>
 
+    <!-- شريط إعلان متحرك من فوق -->
+    <div class="top-ticker" id="topMovingAd" aria-label="شريط إعلاني متحرك">
+        <div class="top-ticker-track">
+            <span><span class="ticker-pill">إعلان</span> كود نون <b>FTFTU / WOZXS / OMKJP</b> — <a class="ticker-link" onclick="trackAdClick(); goPage('noon'); rewardUser(5, 8, '📢 فتح الأكواد: +5 🪙')">فعّل الآن (+5 🪙)</a></span>
+            <span><span class="ticker-pill">Amazon.eg</span> صفقات اليوم بـ <code>dgnstore06-21</code> — <a href="https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" class="ticker-link" onclick="trackOfferClick()">تسوق الآن</a></span>
+            <span><span class="ticker-pill">موسيقى</span> استمع لتراكاتك في <a href="./saladin.html" class="ticker-link">مشغل DGN Music</a></span>
+            <span><span class="ticker-pill">هاند ميد</span> مشغولات يدوية وهدايا — <a class="ticker-link" onclick="goPage('handmade')">شاهد الصور</a></span>
+        </div>
+    </div>
+
     <div class="drawer-overlay" id="drawerOverlay" onclick="toggleDrawer()"></div>
     <aside class="side-drawer" id="sideDrawer">
         <div class="drawer-header">
             <h3>أقسام ومتاجر DGN</h3>
             <button class="drawer-close" onclick="toggleDrawer()">×</button>
         </div>
-        <div class="drawer-group">الحساب والإحصائيات</div>
+        <div class="drawer-group">الحساب والموسيقى</div>
+        <a class="drawer-item" href="./saladin.html">🎧 مشغل الموسيقى (DGN Music)</a>
         <div class="drawer-item" data-page="account" onclick="goPage('account', true)">👤 الحساب والمشتريات والإحصائيات</div>
         <div class="drawer-group">المتاجر والمنصات</div>
         <div class="drawer-item active" data-page="home" onclick="goPage('home', true)">🏠 الرئيسية</div>
@@ -498,16 +517,13 @@
         ℹ️ <b>إفصاح الشركاء:</b> بصفتي شريكاً لأمازون ومسوقاً بالعمولة لمنصات التسوق، قد أحصل على عمولة من المشتريات المؤهلة أو استخدام أكواد الخصم دون أي تكلفة إضافية عليك.
     </div>
 
-    <!-- شريط الموسيقى التفاعلية -->
+    <!-- بطاقة مشغل الموسيقى المرتبط بـ saladin.html -->
     <div class="music-bar" id="musicBar">
         <div class="music-info">
-            🎵 موسيقى المتجر التفاعلية
-            <small id="musicTrackLabel">نبض المتجر (هادئ • WebAudio)</small>
+            🎧 DGN Music (مشغل كامل)
+            <small>ارفع <code>music.mp3</code> بجوار <code>saladin.html</code> للتشغيل التلقائي</small>
         </div>
-        <div class="music-controls">
-            <button type="button" class="music-btn" id="musicToggleBtn" onclick="toggleStoreMusic()">▶ تشغيل</button>
-            <button type="button" class="music-btn muted" onclick="nextMusicTrack()">⏭</button>
-        </div>
+        <a href="./saladin.html" class="music-btn">فتح المشغل ▶</a>
     </div>
 
     <!-- إعلان علوي -->
@@ -516,12 +532,11 @@
             <h4>📢 إعلان مميز: قارن عروض أمازون ونون وجوميا</h4>
             <p>فعّل أكواد <b>FTFTU / WOZXS / OMKJP</b> أو افتح صفقات اليوم</p>
         </div>
-        <button type="button" class="mock-ad-cta" onclick="trackAdClick('topPromoAd'); goPage('noon'); rewardUser(5, 8, '📢 فتح إعلان الأكواد: +5 🪙')">عرض (+5 🪙)</button>
+        <button type="button" class="mock-ad-cta" onclick="trackAdClick(); goPage('noon'); rewardUser(5, 8, '📢 فتح إعلان الأكواد: +5 🪙')">عرض (+5 🪙)</button>
     </div>
 
     <!-- الرئيسية -->
     <main id="page-home" class="page active">
-        <!-- لوحة إحصائيات الزيارات والتفاعل -->
         <div class="stats-grid" aria-label="إحصائيات الزوار والنشاط">
             <div class="stat-box"><strong id="statVisitsHome">1</strong><span>زياراتك المسجلة</span></div>
             <div class="stat-box"><strong id="statClicksHome">0</strong><span>نقرات العروض</span></div>
@@ -550,7 +565,7 @@
         </div>
 
         <div class="hero-banner">
-            <a href="https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" onclick="trackOfferClick('أمازون عروض اليوم'); rewardUser(5, 10, '📦 فتح عروض أمازون مصر: +5 🪙')">
+            <a href="https://www.amazon.eg/deals?&linkCode=ll2&tag=dgnstore06-21&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer" onclick="trackOfferClick(); rewardUser(5, 10, '📦 فتح عروض أمازون مصر: +5 🪙')">
                 <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=900&h=420&fit=crop" alt="عروض أمازون مصر">
                 <div class="hero-overlay">
                     <span class="hero-tag">Amazon.eg • عروض اليوم</span>
@@ -635,7 +650,7 @@
         </div>
 
         <div class="disclosure-box">
-            📊 <b>لمعرفة عدد الزوار الحقيقيين من كل الأجهزة على GitHub Pages:</b> العداد أعلاه يحفظ نشاط جهازك فقط (<code>localStorage</code>). لرؤية كل الناس اللي بتخش موقعك، ضيف كود مجاني من <b>Cloudflare Web Analytics</b> أو <b>Google Analytics (GA4)</b> قبل وسم <code>&lt;/head&gt;</code>.
+            📊 <b>لمعرفة عدد الزوار الحقيقيين من كل الأجهزة على GitHub Pages:</b> العداد أعلاه يحفظ نشاط جهازك فقط. لمتابعة كل الزوار لايف أضف كود Cloudflare Web Analytics أو Google Analytics (GA4) داخل <code>&lt;/head&gt;</code>.
         </div>
 
         <div class="section-head">🛍️ سجل المشتريات والطلبات المؤكدة</div>
@@ -718,7 +733,7 @@
             <h4>🔥 عروض سريعة: اكتشف أكواد اليوم</h4>
             <p>اضغط لفتح صفحة الأكواد وكسب +5 عملات</p>
         </div>
-        <button type="button" class="sticky-ad-btn" onclick="trackAdClick('stickyAd'); goPage('noon'); rewardUser(5, 8, '📢 فتح صفحة الأكواد: +5 🪙')">الأكواد</button>
+        <button type="button" class="sticky-ad-btn" onclick="trackAdClick(); goPage('noon'); rewardUser(5, 8, '📢 فتح صفحة الأكواد: +5 🪙')">الأكواد</button>
         <button type="button" class="sticky-ad-close" onclick="dismissStickyAd()">×</button>
     </div>
 
@@ -768,7 +783,7 @@
 
     <script>
         const WHATSAPP_NUMBER = "201158004119";
-        const STORAGE_KEY = "DGN_STORE_UNIFIED_V5";
+        const STORAGE_KEY = "DGN_STORE_UNIFIED_V6";
         const PROMO_KEY = "DGN_PROMO_CODES_V1";
         const NOON_AFFILIATE_LINK = "https://www.noon.com/egypt-ar/?utm_source=dgnstore&utm_medium=affiliate";
         const FALLBACK_IMG = "https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=450&h=450&fit=crop";
@@ -787,18 +802,10 @@
 
         let state = loadState();
         let wheelDeg = 0, isSpinning = false, quizAnswered = false, currentStoreFilter = "all";
-
-        // تسجيل زيارة جديدة في هذا المتصفح
         state.visits = (state.visits || 0) + 1;
 
-        function trackOfferClick() {
-            state.offerClicks = (state.offerClicks || 0) + 1;
-            saveState(); syncHud();
-        }
-        function trackAdClick() {
-            state.adClicks = (state.adClicks || 0) + 1;
-            saveState(); syncHud();
-        }
+        function trackOfferClick() { state.offerClicks = (state.offerClicks || 0) + 1; saveState(); syncHud(); }
+        function trackAdClick() { state.adClicks = (state.adClicks || 0) + 1; saveState(); syncHud(); }
 
         const baseCoupons = [
             { id: "n1", store: "نون", code: "FTFTU", note: "استرداد نقدي / خصم حتى 10% (بحد أقصى 75 ج.م)", link: NOON_AFFILIATE_LINK, isBase: true },
@@ -807,10 +814,8 @@
         ];
 
         function getAllCoupons() {
-            try {
-                const custom = JSON.parse(localStorage.getItem(PROMO_KEY) || "[]");
-                return [...custom, ...baseCoupons];
-            } catch { return [...baseCoupons]; }
+            try { return [...JSON.parse(localStorage.getItem(PROMO_KEY) || "[]"), ...baseCoupons]; }
+            catch { return [...baseCoupons]; }
         }
 
         function handleAddPromo(e) {
@@ -823,16 +828,14 @@
             const list = JSON.parse(localStorage.getItem(PROMO_KEY) || "[]");
             list.unshift({ id: Date.now(), store, code, note, link, addedAt: getTodayKey() });
             localStorage.setItem(PROMO_KEY, JSON.stringify(list));
-            e.target.reset();
-            renderAllGrids();
+            e.target.reset(); renderAllGrids();
             rewardUser(10, 15, `✅ تم إضافة الكود (${code}) لمتجر ${store} (+10 🪙)`);
         }
 
         function deletePromoCode(id) {
             const list = JSON.parse(localStorage.getItem(PROMO_KEY) || "[]").filter(c => String(c.id) !== String(id));
             localStorage.setItem(PROMO_KEY, JSON.stringify(list));
-            renderAllGrids();
-            showToast("تم حذف الكود");
+            renderAllGrids(); showToast("تم حذف الكود");
         }
 
         function loadState() {
@@ -858,8 +861,7 @@
         function showToast(msg) {
             const container = document.getElementById("toastContainer");
             const el = document.createElement("div");
-            el.className = "toast-msg";
-            el.innerText = msg;
+            el.className = "toast-msg"; el.innerText = msg;
             container.appendChild(el);
             setTimeout(() => { el.style.opacity = "0"; setTimeout(() => el.remove(), 250); }, 2600);
         }
@@ -900,45 +902,6 @@
             if (toastText) showToast(toastText);
         }
 
-        /* الموسيقى التفاعلية (WebAudio) */
-        let audioCtx = null, musicTimer = null, isMusicPlaying = false, trackIndex = 0;
-        const musicTracks = [
-            { name: "نبض المتجر (هادئ)", notes: [261.63, 329.63, 392.00, 523.25], tempo: 520 },
-            { name: "ألعاب DGN (سريع)", notes: [349.23, 440.00, 523.25, 659.25], tempo: 340 }
-        ];
-        function playTone(freq, duration = 0.22) {
-            const Ctx = window.AudioContext || window.webkitAudioContext;
-            if (!Ctx) return;
-            if (!audioCtx) audioCtx = new Ctx();
-            if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-            const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-            osc.type = "triangle"; osc.frequency.value = freq;
-            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
-            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
-            osc.connect(gain); gain.connect(audioCtx.destination);
-            osc.start(); osc.stop(audioCtx.currentTime + duration);
-        }
-        function toggleStoreMusic() {
-            const btn = document.getElementById("musicToggleBtn");
-            if (isMusicPlaying) {
-                clearInterval(musicTimer); musicTimer = null; isMusicPlaying = false;
-                if (btn) { btn.innerText = "▶ تشغيل"; btn.classList.remove("muted"); }
-                return showToast("⏸ تم إيقاف الموسيقى");
-            }
-            const track = musicTracks[trackIndex % musicTracks.length];
-            let step = 0; isMusicPlaying = true;
-            if (btn) { btn.innerText = "⏸ إيقاف"; btn.classList.add("muted"); }
-            document.getElementById("musicTrackLabel").innerText = track.name;
-            musicTimer = setInterval(() => { playTone(track.notes[step % track.notes.length]); step++; }, track.tempo);
-            showToast(`🎵 تشغيل: ${track.name}`);
-        }
-        function nextMusicTrack() {
-            trackIndex = (trackIndex + 1) % musicTracks.length;
-            document.getElementById("musicTrackLabel").innerText = musicTracks[trackIndex].name;
-            if (isMusicPlaying) { toggleStoreMusic(); toggleStoreMusic(); }
-            else showToast(`🎶 تم اختيار: ${musicTracks[trackIndex].name}`);
-        }
-
         function shareStoreLink() {
             const base = (window.location.href && window.location.href.startsWith("http"))
                 ? window.location.href.split("?")[0]
@@ -962,7 +925,7 @@
                 { words: ["كود", "كوبون", "كاش باك", "نون", "noon", "ftftu"], target: "noon", label: "الأكواد ونون" },
                 { words: ["أمازون", "امازون", "amazon", "صفقات"], target: "amazon", label: "أمازون مصر" },
                 { words: ["جوميا", "jumia", "جيفورس", "jforce"], target: "jumia", label: "جوميا" },
-                { words: ["مشغولات", "يدوية", "هاند ميد", "فخار", "كروشيه", "ديكور", "هدية"], target: "handmade", label: "المشغولات اليدوية" },
+                { words: ["مشغولات", "يدوية", "هاند ميد", "فخار", "ديكور", "هدية"], target: "handmade", label: "المشغولات اليدوية" },
                 { words: ["موبايل", "ساعة", "سماعة", "باور", "أنكر", "انكر", "سامسونج"], target: "tech", label: "التقنية والموبايلات" },
                 { words: ["لبس", "ملابس", "خاتم", "أزياء", "ازياء", "مجوهرات", "إكسسوار"], target: "fashion", label: "الأزياء والمجوهرات" },
                 { words: ["سيارة", "عربية", "مراوح", "مصابيح"], target: "cars", label: "السيارات" },
@@ -971,13 +934,10 @@
             ];
             for (const hint of storeHints) {
                 if (hint.words.some(w => q.includes(w))) {
-                    goPage(hint.target);
-                    showToast(`🤖 وجّهتك تلقائياً لقسم: ${hint.label}`);
-                    return;
+                    goPage(hint.target); showToast(`🤖 وجّهتك تلقائياً لقسم: ${hint.label}`); return;
                 }
             }
-            applySearch();
-            showToast(`🤖 عرض نتائج البحث عن: "${rawQ}"`);
+            applySearch(); showToast(`🤖 عرض نتائج البحث عن: "${rawQ}"`);
         }
 
         function renderCouponCards() {
@@ -1127,15 +1087,13 @@
                 </a>
             `).join("");
 
-            renderOrdersHistory();
-            setupImageFallbacks();
+            renderOrdersHistory(); setupImageFallbacks();
         }
 
         function toggleDrawer() {
             const d = document.getElementById("sideDrawer"), o = document.getElementById("drawerOverlay");
             const isOpen = d.classList.contains("open");
-            d.classList.toggle("open", !isOpen);
-            o.style.display = isOpen ? "none" : "block";
+            d.classList.toggle("open", !isOpen); o.style.display = isOpen ? "none" : "block";
         }
 
         function goPage(pageId, fromDrawer = false) {
@@ -1147,8 +1105,7 @@
             if (pageId === "games") { renderSnlBoard(); renderQuizQuestion(); }
             if (pageId === "home") syncMysteryCards();
             if (pageId === "account") renderOrdersHistory();
-            syncStickyAdVisibility();
-            window.scrollTo({ top: 0, behavior: "smooth" });
+            syncStickyAdVisibility(); window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         function filterByStore(store) {
@@ -1215,20 +1172,12 @@
             if (!state.cart.length) return showToast("السلة فارغة!");
             const total = state.cart.reduce((s, i) => s + i.price * i.qty, 0);
             const count = state.cart.reduce((s, i) => s + i.qty, 0);
-            state.orders.unshift({
-                id: String(Date.now()).slice(-5),
-                date: getTodayKey(),
-                total,
-                count,
-                items: state.cart.map(i => ({ name: i.name, qty: i.qty }))
-            });
+            state.orders.unshift({ id: String(Date.now()).slice(-5), date: getTodayKey(), total, count, items: state.cart.map(i => ({ name: i.name, qty: i.qty })) });
             state.cart = [];
             rewardUser(25, 40, "🎉 تم تأكيد الطلب وحفظه في سجل مشترياتك! +25 🪙");
-            renderCartModal();
-            renderOrdersHistory();
+            renderCartModal(); renderOrdersHistory();
         }
 
-        /* الألعاب */
         const ladders = { 3: 11, 8: 17, 14: 22 }, snakes = { 12: 5, 19: 9, 24: 13 };
         function renderSnlBoard() {
             let html = "";
@@ -1306,7 +1255,7 @@
             const sticky = document.getElementById("mockStickyAd");
             const hidden = state.stickyAdDismissedDate === getTodayKey() || document.getElementById("page-games")?.classList.contains("active");
             sticky.style.display = hidden ? "none" : "flex";
-            document.body.style.paddingBottom = hidden ? "95px" : "140px";
+            document.body.style.paddingBottom = hidden ? "95px" : "145px";
             document.getElementById("wa-float").style.bottom = hidden ? "140px" : "205px";
             document.getElementById("auction-float").style.bottom = hidden ? "82px" : "148px";
             document.getElementById("wheel-float").style.bottom = hidden ? "82px" : "148px";
