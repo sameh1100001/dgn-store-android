@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رادار أقل سعر | DGN STORE</title>
+  <style>
+    :root {
+      --bg: #0f0a1a;
+      --card: #1a122b;
+      --card-2: #24193d;
+      --gold: #f5b301;
+      --purple: #6b21a8;
+      --green: #16a34a;
+      --text: #f8fafc;
+      --muted: #b8b2c8;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 40px; }
+
+    /* الهيدر */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: linear-gradient(135deg, #2e1065, #581c87);
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+    }
+    .back-btn {
+      background: rgba(255,255,255,0.12); color: #fff; text-decoration: none;
+      padding: 7px 12px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    }
+    header h1 { font-size: 16px; color: var(--gold); }
+
+    /* شريط الفلاتر والبحث */
+    .controls {
+      padding: 12px 14px; background: #140d24; border-bottom: 1px solid var(--border);
+      display: grid; gap: 10px;
+    }
+    .search-box {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--card); color: #fff; font-size: 14px;
+    }
+    .filters { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .chip {
+      white-space: nowrap; padding: 6px 12px; border-radius: 20px; font-size: 12px;
+      background: var(--card-2); color: var(--muted); border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip.active { background: var(--gold); color: #111; font-weight: 700; border-color: var(--gold); }
+
+    /* شريط أكواد نون السريع */
+    .coupon-bar {
+      margin: 12px 14px 4px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(245, 179, 1, 0.12); border: 1px dashed var(--gold);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 12px;
+    }
+    .codes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .code-btn {
+      background: var(--gold); color: #111; border: none; border-radius: 8px;
+      padding: 4px 8px; font-weight: 700; font-size: 11px; cursor: pointer;
+    }
+
+    /* شبكة المنتجات */
+    .grid {
+      padding: 12px 14px;
+      display: grid; grid-template-columns: 1fr; gap: 16px;
+    }
+    @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+
+    /* معرض الصور المتعدد */
+    .gallery { position: relative; background: #090611; }
+    .gallery-track {
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    }
+    .gallery-track::-webkit-scrollbar { display: none; }
+    .gallery-track img {
+      width: 100%; height: 220px; object-fit: cover; flex-shrink: 0; scroll-snap-align: start;
+    }
+    .gallery-badge {
+      position: absolute; top: 10px; right: 10px; background: rgba(0,0,0,0.7);
+      color: var(--gold); padding: 4px 8px; border-radius: 8px; font-size: 11px; font-weight: 700;
+    }
+    .thumbs {
+      display: flex; gap: 6px; padding: 8px 10px; background: #120b20; overflow-x: auto;
+    }
+    .thumbs img {
+      width: 48px; height: 48px; object-fit: cover; border-radius: 8px;
+      border: 2px solid transparent; cursor: pointer; opacity: 0.75;
+    }
+    .thumbs img.active { border-color: var(--gold); opacity: 1; }
+
+    /* تفاصيل المنتج */
+    .body { padding: 12px; display: grid; gap: 10px; }
+    .title { font-size: 16px; font-weight: 700; }
+    .cat { font-size: 11px; color: var(--gold); }
+
+    .box {
+      background: var(--card-2); border-radius: 10px; padding: 9px 10px; font-size: 12px;
+    }
+    .box h4 { font-size: 12px; color: var(--gold); margin-bottom: 6px; }
+    .specs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; color: var(--muted); }
+    .specs b { color: #fff; font-weight: 600; }
+    .features { padding-right: 16px; color: #e2e8f0; display: grid; gap: 4px; }
+
+    /* جدول مقارنة الأسعار */
+    .compare { display: grid; gap: 6px; }
+    .store-row {
+      display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); font-size: 13px;
+    }
+    .store-row.lowest {
+      background: rgba(22, 163, 74, 0.16); border-color: var(--green);
+    }
+    .store-name { font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .lowest-tag {
+      background: var(--green); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 6px;
+    }
+    .price { font-weight: 800; color: #fff; }
+    .go-btn {
+      background: var(--gold); color: #111; text-decoration: none;
+      padding: 5px 10px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    }
+    .toast {
+      position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%);
+      background: var(--green); color: #fff; padding: 8px 16px; border-radius: 20px;
+      font-size: 13px; font-weight: 600; display: none; z-index: 99;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="back-btn" href="index.html">← الرئيسية</a>
+    <h1>رادار أقل سعر | DGN STORE</h1>
+    <span style="font-size:12px;color:#e9d5ff;">مقارنة مباشرة</span>
+  </header>
+
+  <section class="controls">
+    <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن منتج، مواصفة، أو متجر..." />
+    <div class="filters" id="filterBar">
+      <button class="chip active" data-cat="all">الكل</button>
+      <button class="chip" data-cat="سيارات">السيارات</button>
+      <button class="chip" data-cat="منزل">الأجهزة المنزلية</button>
+      <button class="chip" data-cat="صوتيات">أنكر والصوتيات</button>
+    </div>
+  </section>
+
+  <div class="coupon-bar">
+    <span>أكواد نون (انسخ قبل الدفع):</span>
+    <div class="codes">
+      <button class="code-btn" onclick="copyCode('OMKJP')">OMKJP</button>
+      <button class="code-btn" onclick="copyCode('WOZXS')">WOZXS</button>
+      <button class="code-btn" onclick="copyCode('FTFTU')">FTFTU</button>
+    </div>
+  </div>
+
+  <main class="grid" id="productsGrid"></main>
+  <div class="toast" id="toast">تم نسخ الكود بنجاح</div>
+
+  <script>
+    const AMAZON_TAG = "dgnstore06-21";
+
+    // أضف أي عدد من المنتجات والصور والمواصفات هنا
+    const PRODUCTS = [
+      {
+        title: "تجهيزات وإكسسوارات السيارات الأساسية",
+        category: "سيارات",
+        images: [
+          "https://placehold.co/600x400/2e1065/f5b301?text=Car+Access+1",
+          "https://placehold.co/600x400/1e1b4b/f5b301?text=Car+Access+2",
+          "https://placehold.co/600x400/312e81/f5b301?text=Car+Access+3"
+        ],
+        specs: {
+          "الفئة": "سيارات",
+          "التوافق": "معظم الموديلات",
+          "الخامة": "بلاستيك مقوى / معدن",
+          "الأولوية": "الأعلى تفاعلاً"
+        },
+        features: [
+          "تشكيلة واسعة لتنظيم وحماية السيارة",
+          "سهلة التركيب دون أدوات معقدة",
+          "متاحة بعروض مقارنة بين أكثر من متجر"
+        ],
+        stores: [
+          { name: "جوميا (JForce)", price: "حسب العرض", lowest: true, url: "https://jmia.io/zf8TPL4" },
+          { name: "جوميا - إكسسوارات", price: "قارن السعر", lowest: false, url: "https://jmia.io/5RpMKps" },
+          { name: "أمازون مصر", price: "قارن السعر", lowest: false, url: `https://www.amazon.eg/s?k=car+accessories&tag=${AMAZON_TAG}` },
+          { name: "نون", price: "بكود خصم", lowest: false, url: "https://www.noon.com/egypt-ar/search/?q=car+accessories" }
+        ]
+      },
+      {
+        title: "مثبتات ومصابيح وإضاءة تحديد للسيارات",
+        category: "سيارات",
+        images: [
+          "https://placehold.co/600x400/0f172a/f5b301?text=Car+Lights+1",
+          "https://placehold.co/600x400/1e293b/f5b301?text=Car+Lights+2",
+          "https://placehold.co/600x400/334155/f5b301?text=Car+Lights+3"
+        ],
+        specs: {
+          "النوع": "مثبتات وأضواء LED",
+          "الاستخدام": "أمامي / تحديد مواقع",
+          "المقاومة": "مناسبة للحرارة والاهتزاز",
+          "التركيب": "مباشر"
+        },
+        features: [
+          "رؤية أوضح وثبات أعلى أثناء القيادة الليلية",
+          "استهلاك طاقة منخفض مع عمر افتراضي أطول",
+          "مقارنة سريعة بين روابط جوميا الرسمية والمتاجر الأخرى"
+        ],
+        stores: [
+          { name: "جوميا - مثبتات مصابيح", price: "حسب العرض", lowest: true, url: "https://jmia.io/oXxXPoD" },
+          { name: "جوميا - أضواء تحديد", price: "قارن السعر", lowest: false, url: "https://jmia.io/v9WUavR" },
+          { name: "أمازون مصر", price: "قارن السعر", lowest: false, url: `https://www.amazon.eg/s?k=car+led+lights&tag=${AMAZON_TAG}` },
+          { name: "علي بابا", price: "سعر جملة", lowest: false, url: "https://www.alibaba.com/trade/search?SearchText=car+led+lights" }
+        ]
+      },
+      {
+        title: "الأجهزة المنزلية (المتجر الرسمي)",
+        category: "منزل",
+        images: [
+          "https://placehold.co/600x400/3b0764/f5b301?text=Home+Appliance+1",
+          "https://placehold.co/600x400/4c1d95/f5b301?text=Home+Appliance+2",
+          "https://placehold.co/600x400/581c87/f5b301?text=Home+Appliance+3"
+        ],
+        specs: {
+          "التصنيف": "أجهزة صغيرة وكبيرة",
+          "المصدر": "المتجر الرسمي",
+          "الضمان": "حسب الماركة",
+          "التقييم": "مرتفع الطلب"
+        },
+        features: [
+          "تغطية للأجهزة المنزلية الأساسية واليومية",
+          "خيارات خصم متجددة تصل لنسب مرتفعة",
+          "مقارنة فورية قبل اتخاذ قرار الشراء"
+        ],
+        stores: [
+          { name: "جوميا - المتجر الرسمي", price: "حسب العرض", lowest: true, url: "https://jmia.io/dLWHs16" },
+          { name: "جوميا - خصومات حتى 40%", price: "قارن السعر", lowest: false, url: "https://jmia.io/chdaAT4" },
+          { name: "أمازون مصر", price: "قارن السعر", lowest: false, url: `https://www.amazon.eg/s?k=home+appliances&tag=${AMAZON_TAG}` },
+          { name: "نون", price: "بكود خصم", lowest: false, url: "https://www.noon.com/egypt-ar/search/?q=home+appliances" }
+        ]
+      },
+      {
+        title: "سماعات أنكر اللاسلكية (Bluetooth)",
+        category: "صوتيات",
+        images: [
+          "https://placehold.co/600x400/172554/f5b301?text=Anker+Audio+1",
+          "https://placehold.co/600x400/1e3a8a/f5b301?text=Anker+Audio+2",
+          "https://placehold.co/600x400/1d4ed8/f5b301?text=Anker+Audio+3"
+        ],
+        specs: {
+          "العلامة": "Anker (المتجر الرسمي)",
+          "الاتصال": "بلوتوث لاسلكي",
+          "الاستخدام": "مكالمات / موسيقى / ألعاب",
+          "الشحن": "سريع"
+        },
+        features: [
+          "جودة صوت نقية واتصال مستقر مع الموبايل",
+          "بطارية طويلة مناسبة للاستخدام اليومي",
+          "قارن السعر مع نون بعد تفعيل كود الخصم"
+        ],
+        stores: [
+          { name: "جوميا - أنكر الرسمي", price: "حسب العرض", lowest: true, url: "https://jmia.io/qTbwxCT" },
+          { name: "أمازون مصر", price: "قارن السعر", lowest: false, url: `https://www.amazon.eg/s?k=anker+earbuds&tag=${AMAZON_TAG}` },
+          { name: "نون", price: "بكود خصم", lowest: false, url: "https://www.noon.com/egypt-ar/search/?q=anker+earbuds" }
+        ]
+      }
+    ];
+
+    const grid = document.getElementById("productsGrid");
+    const searchInput = document.getElementById("searchInput");
+    let currentCat = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = currentCat === "all" || p.category === currentCat;
+        const text = (p.title + " " + p.category + " " + Object.values(p.specs).join(" ") + " " + p.features.join(" ")).toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+
+      grid.innerHTML = filtered.map((p, idx) => `
+        <article class="card">
+          <div class="gallery">
+            <span class="gallery-badge">${p.images.length} صور</span>
+            <div class="gallery-track" id="track-${idx}">
+              ${p.images.map(src => `<img src="${src}" alt="${p.title}" loading="lazy">`).join("")}
+            </div>
+            <div class="thumbs">
+              ${p.images.map((src, i) => `
+                <img src="${src}" class="${i === 0 ? 'active' : ''}" onclick="jumpImg(${idx}, ${i}, this)" alt="">
+              `).join("")}
+            </div>
+          </div>
+
+          <div class="body">
+            <div>
+              <div class="cat"># ${p.category}</div>
+              <h2 class="title">${p.title}</h2>
+            </div>
+
+            <div class="box">
+              <h4>المواصفات السريعة</h4>
+              <div class="specs">
+                ${Object.entries(p.specs).map(([k, v]) => `<div>${k}: <b>${v}</b></div>`).join("")}
+              </div>
+            </div>
+
+            <div class="box">
+              <h4>أهم المميزات</h4>
+              <ul class="features">
+                ${p.features.map(f => `<li>${f}</li>`).join("")}
+              </ul>
+            </div>
+
+            <div class="compare">
+              ${p.stores.map(s => `
+                <div class="store-row ${s.lowest ? 'lowest' : ''}">
+                  <div class="store-name">
+                    ${s.name}
+                    ${s.lowest ? '<span class="lowest-tag">الأقل</span>' : ''}
+                  </div>
+                  <div class="price">${s.price}</div>
+                  <a class="go-btn" href="${s.url}" target="_blank" rel="noopener">اذهب ←</a>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function jumpImg(cardIdx, imgIdx, thumbEl) {
+      const track = document.getElementById(`track-${cardIdx}`);
+      const img = track.children[imgIdx];
+      if (img) track.scrollTo({ left: img.offsetLeft, behavior: "smooth" });
+      thumbEl.parentElement.querySelectorAll("img").forEach(el => el.classList.remove("active"));
+      thumbEl.classList.add("active");
+    }
+
+    function copyCode(code) {
+      navigator.clipboard.writeText(code);
+      const t = document.getElementById("toast");
+      t.textContent = `تم نسخ كود نون: ${code}`;
+      t.style.display = "block";
+      setTimeout(() => t.style.display = "none", 1800);
+    }
+
+    document.querySelectorAll(".chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
