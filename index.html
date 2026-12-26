@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DGN STORE V44 | منصة تسوق وألعاب</title>
+  <title>DGN STORE V44 | منصة تسوق وألعاب كاملة</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -18,28 +18,32 @@
       --ok: #10b981;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; overflow-x: hidden; }
 
-    .ticker { background: linear-gradient(90deg, #ff3d7f, #7c3aed, #00e5ff); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 12px; display: flex; gap: 18px; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; }
+    .ticker { background: linear-gradient(90deg, #ff3d7f, #7c3aed, #00e5ff); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 12px; display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; }
     .ticker button { background: rgba(0,0,0,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    header { background: rgba(18, 26, 45, 0.95); backdrop-filter: blur(10px); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 8px; flex-wrap: wrap; }
+    header { background: rgba(18, 26, 45, 0.96); backdrop-filter: blur(10px); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 8px; flex-wrap: wrap; }
     .logo { font-size: 19px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
     .hdr-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     .chip { background: var(--card-2); border: 1px solid rgba(255,255,255,0.12); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    .wrap { max-width: 980px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 14px; }
     .sec { display: none; animation: fade .25s ease; }
     .sec.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .box { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .title { font-size: 16px; font-weight: 900; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+    .title { font-size: 16px; font-weight: 900; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .hunter-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .hunter-row input { flex: 1; min-width: 190px; background: var(--bg); border: 1px solid rgba(0,229,255,0.35); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 14px; }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+    .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; }
+    .cat-btn { background: var(--card-2); color: var(--muted); border: 1px solid rgba(255,255,255,0.09); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .cat-btn.active { background: var(--accent); color: #07101d; border-color: var(--accent); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
     .card { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .tag { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; width: fit-content; }
     .t-jumia { background: #f68b1e; color: #fff; }
@@ -61,10 +65,10 @@
 
     .cup-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     #cupCanvas { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #243252, #090d16 72%); border: 2px solid rgba(255,209,102,0.45); cursor: pointer; box-shadow: 0 0 28px rgba(0,229,255,0.16); }
-    .spirit-box { background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,209,102,0.12)); border: 1px solid rgba(255,209,102,0.4); border-radius: 14px; padding: 14px; line-height: 1.8; }
+    .spirit-box { background: linear-gradient(135deg, rgba(0,229,255,0.12), rgba(255,209,102,0.12)); border: 1px solid rgba(255,209,102,0.4); border-radius: 14px; padding: 14px; line-height: 1.85; }
 
     .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    #wheelSvg { width: 240px; height: 240px; transition: transform 3.2s cubic-bezier(.15,.85,.2,1); }
+    #wheelSvg { width: 230px; height: 230px; transition: transform 3.2s cubic-bezier(.15,.85,.2,1); }
 
     .horror-panel { background: radial-gradient(circle at top, #2a0712, #0b060a); border: 1px solid rgba(255,61,127,0.45); border-radius: 16px; padding: 16px; }
     .horror-log { font-size: 12px; color: #fda4af; margin-top: 8px; min-height: 18px; }
@@ -82,7 +86,7 @@
     <button onclick="copyCode('FTFTU')">نون: FTFTU</button>
     <button onclick="copyCode('WOZXS')">نون: WOZXS</button>
     <button onclick="copyCode('OMKJP')">نون: OMKJP</button>
-    <span>⚡ صياد الأسعار + الفنجان الروحي + موسيقى رعب حقيقية</span>
+    <span>⚡ DGN STORE V44 الكامل — جوميا + أمازون + نون + الفنجان + موسيقى رعب</span>
   </div>
 
   <header>
@@ -95,15 +99,15 @@
   </header>
 
   <div class="wrap">
-    <!-- الرئيسية + صياد الأسعار + آخر فرصة -->
     <section id="home" class="sec active">
       <div class="box">
-        <div class="title">🎯 صياد الأسعار (جوميا / أمازون / نون)</div>
+        <div class="title">🎯 صياد الأسعار والأقسام</div>
         <div class="hunter-row">
-          <input id="searchInput" type="text" placeholder="ابحث عن منتج (مثال: سماعة، سامسونج، شاحن، قهوة)..." oninput="renderCatalog()" />
+          <input id="searchInput" type="text" placeholder="ابحث عن منتج (سامسونج، أنكر، قهوة، سيارات، شاشة...)" oninput="renderCatalog()" />
           <button class="btn btn-buy" onclick="openMultiSearch()">بحث في الـ 3 متاجر</button>
         </div>
         <div id="multiSearchBox" style="margin-top:10px; display:none; gap:8px; flex-wrap:wrap;"></div>
+        <div class="cats" id="catsBar"></div>
       </div>
 
       <div class="box">
@@ -115,17 +119,16 @@
       </div>
 
       <div class="box">
-        <div class="title">🛍️ كتالوج العروض والمنتجات</div>
+        <div class="title">🛍️ كتالوج العروض والمنتجات (<span id="prodCount">0</span>)</div>
         <div id="catalogGrid" class="grid"></div>
       </div>
     </section>
 
-    <!-- الفنجان الروحي + عجلة الحظ + موسيقى الرعب -->
     <section id="vibe" class="sec">
       <div class="box">
         <div class="title">☕ الفنجان الروحي والتفاؤل</div>
         <div class="cup-stage">
-          <canvas id="cupCanvas" width="220" height="220" onclick="spinCup()" title="اضغط لتحريك الفنجان"></canvas>
+          <canvas id="cupCanvas" width="220" height="220" onclick="spinCup()"></canvas>
           <button class="btn btn-gold" onclick="spinCup()">حرّك الفنجان واقرأ رسالتك</button>
         </div>
         <div id="cupReading" class="spirit-box" style="margin-top:12px;">
@@ -155,7 +158,7 @@
       <div class="horror-panel">
         <div class="title">👻 موسيقى رعب حقيقية (Web Audio Synth)</div>
         <p style="font-size:12px; color:#fecdd3; margin-bottom:10px;">
-          توليد صوتي مرعب حقيقي بدون ملفات ناقصة: طبقة Sub-Bass ثقيلة + نبضات + رنين معدني متقطع.
+          توليد صوتي مرعب حقيقي: طبقة Sub-Bass ثقيلة + نبضات + رنين معدني متقطع.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-pink" onclick="startHorrorAudio()">▶ تشغيل موسيقى الرعب</button>
@@ -165,7 +168,6 @@
       </div>
     </section>
 
-    <!-- السلة + كوبون تلقائي -->
     <section id="cart" class="sec">
       <div class="box">
         <div class="title">🛒 السلة والكوبون التلقائي</div>
@@ -174,7 +176,6 @@
       </div>
     </section>
 
-    <!-- راقب السعر -->
     <section id="watch" class="sec">
       <div class="box">
         <div class="title">👁️ راقب السعر (تنبيهات الانخفاض)</div>
@@ -193,33 +194,80 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // بيانات حقيقية من صور جوميا + أمازون + نون
+    const CATS = ['الكل', 'موبايلات وإكسسوارات', 'منزل ومطبخ', 'سيارات', 'أزياء ومجوهرات', 'جيمنج وألعاب', 'عروض المنصات'];
+
     const PRODUCTS = [
-      { id: 'p1', title: 'تخفيضات اليوم السريعة - جوميا', store: 'jumia', price: 399, oldPrice: 550, url: 'https://jmia.io/rVhHsRf', flash: true },
-      { id: 'p2', title: 'الأجهزة المنزلية الصغيرة والكبيرة', store: 'jumia', price: 1850, oldPrice: 2300, url: 'https://jmia.io/dLWHs16', flash: true },
-      { id: 'p3', title: 'إكسسوارات وعروض السيارات', store: 'jumia', price: 620, oldPrice: 790, url: 'https://jmia.io/zf8TPL4', flash: false },
-      { id: 'p4', title: 'هواتف سامسونج - المتجر الرسمي', store: 'jumia', price: 6999, oldPrice: 7800, url: 'https://jmia.io/YOOSxKN', flash: false },
-      { id: 'p5', title: 'ماكينة صنع القهوة', store: 'jumia', price: 2450, oldPrice: 2950, url: 'https://jmia.io/1kAVRa5', flash: true },
-      { id: 'p6', title: 'سماعات أنكر اللاسلكية بلوتوث', store: 'jumia', price: 950, oldPrice: 1250, url: 'https://jmia.io/qTbwxcT', flash: false },
-      { id: 'p7', title: 'بنك طاقة 10000 مللي أمبير', store: 'jumia', price: 890, oldPrice: 1050, url: 'https://jmia.io/2LS85bN', flash: false },
-      { id: 'p8', title: 'شاشة سامسونج منحنية 32 بوصة', store: 'jumia', price: 8400, oldPrice: 9200, url: 'https://jmia.io/XqxWmz1', flash: false },
-      { id: 'p9', title: 'عرض أرما 250ج + 50ج مجانًا', store: 'jumia', price: 250, oldPrice: 300, url: 'https://jmia.io/hAxTPVM', flash: false },
-      { id: 'p10', title: 'عروض أمازون مصر المختارة', store: 'amazon', price: 1190, oldPrice: 1490, url: 'https://www.amazon.eg/?tag=dgnstore06-21', flash: false },
-      { id: 'p11', title: 'عروض نون مصر (استخدم FTFTU)', store: 'noon', price: 799, oldPrice: 999, url: 'https://www.noon.com/egypt-ar/', flash: false }
+      { id: 'j1', title: 'تخفيضات اليوم السريعة', cat: 'عروض المنصات', store: 'jumia', price: 399, oldPrice: 550, url: 'https://jmia.io/rVhHsRf', flash: true },
+      { id: 'j2', title: 'الأجهزة المنزلية الصغيرة والكبيرة', cat: 'منزل ومطبخ', store: 'jumia', price: 1850, oldPrice: 2300, url: 'https://jmia.io/dLWHs16', flash: true },
+      { id: 'j3', title: 'ألعاب سفن وغواصات تحكم عن بعد', cat: 'جيمنج وألعاب', store: 'jumia', price: 540, oldPrice: 690, url: 'https://jmia.io/ZTHNmYF', flash: false },
+      { id: 'j4', title: 'منظمات الإكسسوارات', cat: 'منزل ومطبخ', store: 'jumia', price: 290, oldPrice: 360, url: 'https://jmia.io/BU5ZEpR', flash: false },
+      { id: 'j5', title: 'عروض وإكسسوارات السيارات', cat: 'سيارات', store: 'jumia', price: 620, oldPrice: 790, url: 'https://jmia.io/zf8TPL4', flash: false },
+      { id: 'j6', title: 'مستودعات المجوهرات', cat: 'أزياء ومجوهرات', store: 'jumia', price: 450, oldPrice: 580, url: 'https://jmia.io/cljC7rf', flash: false },
+      { id: 'j7', title: 'هواتف سامسونج - المتجر الرسمي', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 6999, oldPrice: 7800, url: 'https://jmia.io/YOOSxKN', flash: false },
+      { id: 'j8', title: 'ملابس أنيقة - المتجر الرسمي', cat: 'أزياء ومجوهرات', store: 'jumia', price: 590, oldPrice: 750, url: 'https://jmia.io/Wjn1LxP', flash: false },
+      { id: 'j9', title: 'مجموعات مراوح التبريد للسيارات', cat: 'سيارات', store: 'jumia', price: 780, oldPrice: 950, url: 'https://jmia.io/i514mdp', flash: false },
+      { id: 'j10', title: 'مثبتات مصابيح أمامية للسيارات', cat: 'سيارات', store: 'jumia', price: 340, oldPrice: 440, url: 'https://jmia.io/oXxXPoD', flash: false },
+      { id: 'j11', title: 'عروض أطفال وعلاقات ملابس', cat: 'أزياء ومجوهرات', store: 'jumia', price: 260, oldPrice: 330, url: 'https://jmia.io/uTpT0NW', flash: false },
+      { id: 'j12', title: 'أدوات الشواء (شوك ومخالب)', cat: 'منزل ومطبخ', store: 'jumia', price: 410, oldPrice: 520, url: 'https://jmia.io/bT1lctC', flash: false },
+      { id: 'j13', title: 'ماكينة صنع القهوة', cat: 'منزل ومطبخ', store: 'jumia', price: 2450, oldPrice: 2950, url: 'https://jmia.io/1kAVRa5', flash: true },
+      { id: 'j14', title: 'ملابس داخلية للأطفال الرضع', cat: 'أزياء ومجوهرات', store: 'jumia', price: 320, oldPrice: 400, url: 'https://jmia.io/j4AT6eL', flash: false },
+      { id: 'j15', title: 'أحواض المطاعم التجارية', cat: 'منزل ومطبخ', store: 'jumia', price: 3100, oldPrice: 3700, url: 'https://jmia.io/kvi4K62', flash: false },
+      { id: 'j16', title: 'مجموعات أضواء تحديد المواقع للسيارات', cat: 'سيارات', store: 'jumia', price: 480, oldPrice: 600, url: 'https://jmia.io/v9WUavR', flash: false },
+      { id: 'j17', title: 'خصومات الأجهزة المنزلية حتى 40%', cat: 'منزل ومطبخ', store: 'jumia', price: 1590, oldPrice: 2100, url: 'https://jmia.io/chdaAT4', flash: false },
+      { id: 'j18', title: 'براند هب للأزياء ابتداءً من 125ج', cat: 'أزياء ومجوهرات', store: 'jumia', price: 125, oldPrice: 200, url: 'https://jmia.io/kbNFs8Y', flash: false },
+      { id: 'j19', title: 'مهرجان العلامات التجارية للموبايل', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 890, oldPrice: 1150, url: 'https://jmia.io/jCQkTzN', flash: false },
+      { id: 'j20', title: 'خاتم أحبك بـ 100 لغة', cat: 'أزياء ومجوهرات', store: 'jumia', price: 210, oldPrice: 290, url: 'https://jmia.io/sJCDYI4', flash: false },
+      { id: 'j21', title: 'بنك طاقة 10000 مللي أمبير', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 890, oldPrice: 1050, url: 'https://jmia.io/2LS85bN', flash: false },
+      { id: 'j22', title: 'خصم حتى 150ج على منتجات أنكر', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 750, oldPrice: 900, url: 'https://jmia.io/NK7C3eG', flash: false },
+      { id: 'j23', title: 'سماعات أنكر اللاسلكية بلوتوث', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 950, oldPrice: 1250, url: 'https://jmia.io/qTbwxcT', flash: false },
+      { id: 'j24', title: 'أفضل عروض إكسسوارات أنكر', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 520, oldPrice: 680, url: 'https://jmia.io/1sSMhTj', flash: false },
+      { id: 'j25', title: 'عروض بقيمة 12 جنيهًا مصريًا', cat: 'عروض المنصات', store: 'jumia', price: 12, oldPrice: 30, url: 'https://jmia.io/YQOY1IW', flash: false },
+      { id: 'j26', title: 'سماعات رأس وميكروفونات للتخييم', cat: 'جيمنج وألعاب', store: 'jumia', price: 670, oldPrice: 840, url: 'https://jmia.io/Aa0ba2g', flash: false },
+      { id: 'j27', title: 'ساعات رقمية رجالية', cat: 'أزياء ومجوهرات', store: 'jumia', price: 490, oldPrice: 630, url: 'https://jmia.io/LSlU0Yr', flash: false },
+      { id: 'j28', title: 'ملابس رياضية رجالية', cat: 'أزياء ومجوهرات', store: 'jumia', price: 430, oldPrice: 560, url: 'https://jmia.io/aBlkJk5', flash: false },
+      { id: 'j29', title: 'ساعات رجالية كاجوال', cat: 'أزياء ومجوهرات', store: 'jumia', price: 550, oldPrice: 700, url: 'https://jmia.io/ntAluij', flash: false },
+      { id: 'j30', title: 'سوني بلاي ستيشن - ماركة', cat: 'جيمنج وألعاب', store: 'jumia', price: 16500, oldPrice: 18500, url: 'https://jmia.io/YLKi0Nh', flash: false },
+      { id: 'j31', title: 'مجموعات ألعاب شخصيات الأطفال', cat: 'جيمنج وألعاب', store: 'jumia', price: 380, oldPrice: 490, url: 'https://jmia.io/27iGfNH', flash: false },
+      { id: 'j32', title: 'خلاطات وموزعات حليب الأطفال', cat: 'منزل ومطبخ', store: 'jumia', price: 1250, oldPrice: 1500, url: 'https://jmia.io/g6YePkH', flash: false },
+      { id: 'j33', title: 'إكسسوارات الحمام وستائر الدش', cat: 'منزل ومطبخ', store: 'jumia', price: 310, oldPrice: 410, url: 'https://jmia.io/Eczov4U', flash: false },
+      { id: 'j34', title: 'مستلزمات الاستحمام', cat: 'منزل ومطبخ', store: 'jumia', price: 240, oldPrice: 310, url: 'https://jmia.io/k6tWX5B', flash: false },
+      { id: 'j35', title: 'عروض أيو للرجال والنساء', cat: 'أزياء ومجوهرات', store: 'jumia', price: 640, oldPrice: 820, url: 'https://jmia.io/Slv9IVa', flash: false },
+      { id: 'j36', title: 'عروض 12.12 المتجر الرسمي', cat: 'عروض المنصات', store: 'jumia', price: 499, oldPrice: 700, url: 'https://jmia.io/oHECuln', flash: false },
+      { id: 'j37', title: 'منتجات أزياء بسعر 299 جنيهًا', cat: 'أزياء ومجوهرات', store: 'jumia', price: 299, oldPrice: 450, url: 'https://jmia.io/0OgeH3b', flash: false },
+      { id: 'j38', title: 'أحدث فساتين الموضة', cat: 'أزياء ومجوهرات', store: 'jumia', price: 780, oldPrice: 990, url: 'https://jmia.io/Zad2mqE', flash: false },
+      { id: 'j39', title: 'شاشة سامسونج منحنية 32 بوصة', cat: 'جيمنج وألعاب', store: 'jumia', price: 8400, oldPrice: 9200, url: 'https://jmia.io/XqxWmz1', flash: false },
+      { id: 'j40', title: 'أحدث تقنيات سامسونج المتطورة', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 5900, oldPrice: 6600, url: 'https://jmia.io/4zrmzU5', flash: false },
+      { id: 'j41', title: 'أحدث هواتف سامسونج الرسمية', cat: 'موبايلات وإكسسوارات', store: 'jumia', price: 7499, oldPrice: 8300, url: 'https://jmia.io/usBKhpf', flash: false },
+      { id: 'j42', title: 'أحدث ساعات الرجال', cat: 'أزياء ومجوهرات', store: 'jumia', price: 690, oldPrice: 890, url: 'https://jmia.io/IPKsXXL', flash: false },
+      { id: 'j43', title: 'أحدث صيحات الموضة للنساء', cat: 'أزياء ومجوهرات', store: 'jumia', price: 560, oldPrice: 740, url: 'https://jmia.io/DRAb6fh', flash: false },
+      { id: 'j44', title: 'تصاميم خواتم الفضة الرجالية', cat: 'أزياء ومجوهرات', store: 'jumia', price: 470, oldPrice: 620, url: 'https://jmia.io/pz8RSDS', flash: false },
+      { id: 'j45', title: 'اشترِ أرما بـ 250ج + 50ج مجانًا', cat: 'منزل ومطبخ', store: 'jumia', price: 250, oldPrice: 300, url: 'https://jmia.io/hAxTPVM', flash: false },
+      { id: 'a1', title: 'متجر أمازون مصر الرسمي', cat: 'عروض المنصات', store: 'amazon', price: 999, oldPrice: 1299, url: 'https://www.amazon.eg/?tag=dgnstore06-21', flash: false },
+      { id: 'n1', title: 'متجر نون مصر (أكواد FTFTU / WOZXS / OMKJP)', cat: 'عروض المنصات', store: 'noon', price: 799, oldPrice: 999, url: 'https://www.noon.com/egypt-ar/', flash: false }
     ];
 
-    // تاريخ انتهاء حقيقي لصفقات آخر فرصة (بعد 6 ساعات من الآن)
     const LAST_CHANCE_END = Date.now() + 6 * 60 * 60 * 1000;
+    let activeCat = 'الكل';
 
-    let state = JSON.parse(localStorage.getItem('dgn_v44_state') || 'null') || {
-      coins: 50,
-      cart: {},
-      watch: {}, // { id: savedPrice }
-      lastWheel: null
-    };
+    function loadInitialState() {
+      const fallback = { coins: 50, cart: {}, watch: {}, lastWheel: null };
+      try {
+        const raw = localStorage.getItem('dgn_v44_state');
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      try {
+        const backup = sessionStorage.getItem('dgn_v44_backup');
+        if (backup) return JSON.parse(backup);
+      } catch (_) {}
+      return fallback;
+    }
+
+    let state = loadInitialState();
 
     function saveState() {
-      localStorage.setItem('dgn_v44_state', JSON.stringify(state));
+      const serialized = JSON.stringify(state);
+      try { localStorage.setItem('dgn_v44_state', serialized); } catch (_) {}
+      try { sessionStorage.setItem('dgn_v44_backup', serialized); } catch (_) {}
       updateBadges();
     }
 
@@ -247,9 +295,20 @@
 
     function updateBadges() {
       document.getElementById('coins').textContent = state.coins;
-      const cCount = Object.values(state.cart).reduce((a, b) => a + b, 0);
-      document.getElementById('cartCount').textContent = cCount;
+      document.getElementById('cartCount').textContent = Object.values(state.cart).reduce((a, b) => a + b, 0);
       document.getElementById('watchCount').textContent = Object.keys(state.watch).length;
+    }
+
+    function renderCats() {
+      document.getElementById('catsBar').innerHTML = CATS.map(c =>
+        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderCats();
+      renderCatalog();
     }
 
     function storeTag(store) {
@@ -269,7 +328,8 @@
               ${storeTag(p.store)}
               ${dropped ? `<span class="drop-badge">نزل ${watchedPrice - p.price} ج</span>` : ''}
             </div>
-            <div style="font-size:13px; font-weight:800; margin-bottom:6px;">${p.title}</div>
+            <div style="font-size:13px; font-weight:800; margin-bottom:4px;">${p.title}</div>
+            <div style="font-size:10px; color:var(--muted); margin-bottom:6px;">${p.cat}</div>
             <div class="price">${p.price} ج <span class="old-price">${p.oldPrice} ج</span></div>
           </div>
           <div>
@@ -288,14 +348,19 @@
 
     function renderCatalog() {
       const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => !q || p.title.toLowerCase().includes(q) || p.store.includes(q));
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCat === 'الكل' || p.cat === activeCat;
+        const matchQ = !q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.store.includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('prodCount').textContent = filtered.length;
       document.getElementById('catalogGrid').innerHTML = filtered.map(cardHTML).join('') || '<p>لا توجد نتائج مطابقة.</p>';
 
       const activeFlash = Date.now() < LAST_CHANCE_END;
       const flashList = activeFlash ? PRODUCTS.filter(p => p.flash) : [];
       document.getElementById('lastChanceGrid').innerHTML = activeFlash
         ? flashList.map(cardHTML).join('')
-        : '<div style="color:var(--muted);font-size:13px;">انتهى وقت صفقات آخر فرصة — جرّب الكتالوج الرئيسي.</div>';
+        : '<div style="color:var(--muted);font-size:13px;">انتهى وقت صفقات آخر فرصة.</div>';
     }
 
     function openMultiSearch() {
@@ -383,7 +448,6 @@
       }).join('');
     }
 
-    // الفنجان: حركة Canvas + رسالة تفاؤل وروحانية
     const READINGS = [
       'نور هادئ في فنجانك اليوم: الطريق اللي كنت قلقان منه بيفتح باب رزق واطمئنان. خُد نفس عميق، وافتكر إن السعي الجميل عمره ما بيروح هدر.',
       'خطوط صاعدة في فنجانك: فترة تصفية ذهن وبداية جديدة مليانة أمل. متستعجلش النتائج؛ في تفاصيل حلوة بتترتب ليك في الخفاء.',
@@ -432,7 +496,6 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // عجلة الحظ بشروط حقيقية
     let wheelAngle = 0;
     function spinWheel() {
       const today = new Date().toISOString().slice(0, 10);
@@ -455,7 +518,6 @@
       document.getElementById('wheelTerms').textContent = `مبروك! كود ${pick.code} — ${pick.terms}`;
     }
 
-    // موسيقى رعب حقيقية بـ Web Audio API
     let audioCtx = null, horrorTimer = null, masterGain = null;
     function startHorrorAudio() {
       try {
@@ -471,8 +533,8 @@
         const filter = audioCtx.createBiquadFilter();
         drone1.type = 'sawtooth';
         drone2.type = 'triangle';
-        drone1.frequency.value = 41.2; // E1 ثقيل
-        drone2.frequency.value = 43.7; // Detune مرعب
+        drone1.frequency.value = 41.2;
+        drone2.frequency.value = 43.7;
         filter.type = 'lowpass';
         filter.frequency.value = 140;
         drone1.connect(filter);
@@ -499,8 +561,8 @@
         }, 1600);
 
         document.getElementById('horrorLog').textContent = 'جاري تشغيل موسيقى الرعب (Drone + نبضات)...';
-      } catch (e) {
-        document.getElementById('horrorLog').textContent = 'تعذر تشغيل الصوت تلقائيًا — تأكد من السماح بالصوت في المتصفح.';
+      } catch (_) {
+        document.getElementById('horrorLog').textContent = 'تعذر تشغيل الصوت تلقائيًا — اسمح بالصوت في المتصفح.';
       }
     }
     function stopHorrorAudio() {
@@ -513,7 +575,6 @@
       document.getElementById('horrorLog').textContent = 'تم إيقاف الصوت.';
     }
 
-    // مؤقت آخر فرصة الحقيقي
     setInterval(() => {
       const rem = Math.max(0, LAST_CHANCE_END - Date.now());
       const h = String(Math.floor(rem / 3600000)).padStart(2, '0');
@@ -523,6 +584,7 @@
     }, 1000);
 
     drawCup(0, 0);
+    renderCats();
     updateBadges();
     renderCatalog();
   </script>
