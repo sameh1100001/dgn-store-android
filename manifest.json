@@ -1,24 +1,40 @@
 {
-  "name": "DGN STORE - متجر دي جي إن",
-  "short_name": "DGN STORE",
-  "description": "منصة التسوق الذكية",
-  "start_url": "./index.html",
+  "name": "DGN Store — All-in-One",
+  "short_name": "DGN Store",
+  "description": "تسوق بذكاء وادفع أقل — عروض أمازون، جوميا، ونون",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#4b0082",
-  "theme_color": "#4b0082",
   "orientation": "portrait",
+  "background_color": "#0b0618",
+  "theme_color": "#2e026d",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["shopping", "lifestyle", "entertainment"],
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any maskable"
     },
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/3081/3081559.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الريلز",
+      "url": "./#reels",
+      "icons": [{"src": "./icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "السلة",
+      "url": "./#cart",
+      "icons": [{"src": "./icon-192.png", "sizes": "192x192"}]
     }
   ]
 }
