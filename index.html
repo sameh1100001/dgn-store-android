@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b0082'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23ffd700'%3ED%3C/text%3E%3C/svg%3E" />
-  <title>DGN STORE V21 — المسرح والروبوت المتحرك</title>
+  <title>DGN STORE V23 — الرياضة والأطفال والروتين الصباحي والمسائي</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
@@ -19,7 +19,6 @@
     a { text-decoration: none; color: inherit; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 
-    /* Motion & Artistic Tech */
     @keyframes kenBurns {
       0% { transform: scale(1) translate(0, 0); }
       50% { transform: scale(1.09) translate(-1.5%, -1%); }
@@ -37,18 +36,26 @@
       0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
       100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
     }
+    @keyframes dgnMarquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(50%); }
+    }
+    body.no-motion .motion-img, body.no-motion .bot-anim, body.no-motion .confetti-piece, body.no-motion .dgn-ticker-track { animation: none !important; }
     @media (prefers-reduced-motion: reduce) {
-      .motion-img, .bot-anim, .confetti-piece { animation: none !important; }
+      .motion-img, .bot-anim, .confetti-piece, .dgn-ticker-track { animation: none !important; }
     }
     .motion-img { animation: kenBurns 11s ease-in-out infinite; will-change: transform; }
     .bot-anim { animation: botFloat 3.2s ease-in-out infinite; }
 
-    .ticker { background: linear-gradient(90deg, #16042b, #3d0b73, #16042b); color: var(--gold); font-size: 12px; font-weight: 800; padding: 7px 12px; white-space: nowrap; overflow: hidden; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .mini-ico { width: 17px; height: 17px; border-radius: 5px; background: var(--secondary); color: #1b0033; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+    .dgn-ticker { background: linear-gradient(90deg, #16042b, #4b0082, #16042b); border-bottom: 1px solid var(--border); overflow: hidden; position: relative; user-select: none; }
+    .dgn-ticker-track { display: flex; width: max-content; animation: dgnMarquee 26s linear infinite; }
+    .dgn-ticker:hover .dgn-ticker-track, .dgn-ticker:active .dgn-ticker-track { animation-play-state: paused; }
+    .dgn-ticker-group { display: flex; align-items: center; gap: 14px; padding: 7px 14px; white-space: nowrap; font-size: 12px; font-weight: 800; color: var(--gold); }
+    .dgn-chip-btn { background: rgba(246,139,30,0.2); border: 1px solid var(--secondary); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
     header { background: linear-gradient(180deg, rgba(79,13,166,0.96), rgba(40,6,92,0.96)); backdrop-filter: blur(10px); color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 300; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
     .head-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .head-stats { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .head-stats { display: flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
     .logo { font-size: 16px; font-weight: 900; cursor: pointer; background: none; border: none; color: #fff; }
     .logo span { color: var(--secondary); }
 
@@ -58,7 +65,10 @@
     .btn-green { background: var(--success); color: #fff; border-color: var(--success); }
     .btn-purple { background: #6418c9; color: #fff; border-color: #8b5cf6; }
     .btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
-    .pill { background: #2b134d; color: #ffe58f; border: 1px solid #5a2b9e; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+    .pill { background: #2b134d; color: #ffe58f; border: 1px solid #5a2b9e; border-radius: 999px; padding: 4px 11px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
+
+    .progress-wrap { height: 5px; background: rgba(255,255,255,0.12); border-radius: 999px; overflow: hidden; }
+    .progress-bar { height: 100%; width: 20%; background: linear-gradient(90deg, var(--secondary), var(--gold)); transition: width .35s ease; }
 
     .search-shell { background: linear-gradient(180deg, #4b0082, #250449); padding: 12px; }
     .search-bar { display: flex; gap: 6px; background: #241044; border: 1px solid #6b38bd; padding: 6px; border-radius: 24px; align-items: center; }
@@ -72,11 +82,15 @@
     .page.active { display: block; }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-md); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
+    .grid.compact { grid-template-columns: 1fr; }
+    .grid.compact .prod-card { flex-direction: row; align-items: center; }
+    .grid.compact .img-wrap { width: 104px; height: 98px; flex-shrink: 0; }
+
     .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
     .trend-card { position: relative; border-radius: 16px; overflow: hidden; height: 158px; border: 1px solid var(--border); cursor: pointer; }
     .trend-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .trend-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(14,6,31,0.92)); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; }
-    .trend-badge { position: absolute; top: 8px; right: 8px; background: var(--secondary); color: #fff; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; z-index: 2; }
+    .trend-badge { position: absolute; top: 8px; right: 8px; background: var(--secondary); color: #1b0033; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; z-index: 2; }
 
     .stage-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #2d0c59, #15092b); border: 1px solid #6d35c9; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
     .stage-act { background: var(--card-2); border-right: 4px solid var(--secondary); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; }
@@ -85,7 +99,10 @@
     .kpi-num { font-size: 20px; font-weight: 900; color: var(--gold); }
 
     .radar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .prod-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,215,0,0.12) 50%, transparent 65%); transform: translateX(-120%); transition: transform .7s ease; pointer-events: none; }
+    .prod-card:hover::after { transform: translateX(120%); }
+    .ribbon { position: absolute; top: 8px; left: 8px; z-index: 2; background: var(--gold); color: #1b0033; font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px; }
     .img-wrap { width: 100%; height: 150px; overflow: hidden; background: #140a29; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
@@ -99,6 +116,12 @@
     .cats { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0; }
     .cat { white-space: nowrap; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .cat.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
+    .recent-bar { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; }
+    .recent-chip { white-space: nowrap; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+
+    .timer-box { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: linear-gradient(135deg, #3b0764, #1b0e36); border: 1px solid var(--secondary); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .timer-num { font-size: 24px; font-weight: 900; color: var(--gold); }
 
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 950; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-bg.open { display: flex; }
@@ -115,31 +138,50 @@
 
     #confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1400; overflow: hidden; }
     .confetti-piece { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall 2.4s linear forwards; }
-    #toast { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); background: #1a122b; color: #ffd700; border-right: 4px solid var(--secondary); padding: 9px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 800; display: none; z-index: 1200; }
+    #toast { position: fixed; top: 104px; left: 50%; transform: translateX(-50%); background: #1a122b; color: #ffd700; border-right: 4px solid var(--secondary); padding: 9px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 800; display: none; z-index: 1200; }
   </style>
 </head>
 <body>
   <div id="confettiLayer"></div>
   <div id="toast"></div>
 
-  <div class="ticker" onclick="copyCode('FTFTU, WOZXS, OMKJP')">
-    <span class="mini-ico">D</span>
-    <span>DGN V21 MOTION & THEATER — أمازون <span class="ltr">dgnstore06-21</span> • نون: <span class="ltr">FTFTU, WOZXS, OMKJP</span> • احتفال بالنجاح والتميز المؤسسي</span>
+  <!-- الشريط الإعلاني المتحرك -->
+  <div class="dgn-ticker" aria-label="شريط عروض وكوبونات DGN STORE">
+    <div class="dgn-ticker-track">
+      <div class="dgn-ticker-group">
+        <span>🔥 قارن قبل الشراء: أمازون • نون • جوميا • علي بابا</span>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
+      </div>
+      <div class="dgn-ticker-group" aria-hidden="true">
+        <span>🔥 قارن قبل الشراء: أمازون • نون • جوميا • علي بابا</span>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
+      </div>
+    </div>
   </div>
 
   <header>
     <div class="head-top">
-      <button class="logo" onclick="goPage('home')">DGN <span>V21</span></button>
+      <button class="logo" onclick="goPage('home')">DGN <span>V23</span></button>
+      <button class="btn btn-purple" onclick="openAccount()">👤 حسابي</button>
       <button class="btn btn-green" onclick="quickQuran()">📖 القرآن</button>
       <button class="btn btn-orange" onclick="celebrate()">🎉 احتفال</button>
-      <button class="btn btn-purple" onclick="openRobot()">🤖 الروبوت</button>
-      <button class="btn" style="margin-right:auto" onclick="toggleDarkMode()">🌓</button>
+      <button class="btn" id="themeBtn" style="margin-right:auto" onclick="toggleDarkMode()">🌓</button>
     </div>
     <div class="head-stats">
+      <span class="pill" id="streakPill">🔥 1 يوم</span>
       <span class="pill" id="countPill">0 رابط</span>
       <span class="pill" id="xpPill">50 XP</span>
       <span class="pill" id="coinsPill">130 🪙</span>
       <span class="pill" id="wishPill" onclick="goPage('wishlist')">❤️ 0</span>
+    </div>
+    <div class="progress-wrap" title="تقدم جولة التوفير">
+      <div class="progress-bar" id="tourBar"></div>
     </div>
   </header>
 
@@ -151,11 +193,13 @@
   </div>
 
   <nav class="nav-tabs">
-    <button class="nav-tab active" data-p="home" onclick="goPage('home')">🔥 الترند المتحرك (<span id="tabCount">0</span>)</button>
-    <button class="nav-tab" data-p="theater" onclick="goPage('theater')">🎭 المسرح والتميز</button>
-    <button class="nav-tab" data-p="roadmap" onclick="goPage('roadmap')">🚀 تنمية التطبيق</button>
-    <button class="nav-tab" data-p="tools" onclick="goPage('tools')">🧮 حاسبة التوفير</button>
-    <button class="nav-tab" data-p="studio" onclick="goPage('studio')">📢 صانع البوستات</button>
+    <button class="nav-tab active" data-p="home" onclick="goPage('home')">🔥 الترند (<span id="tabCount">0</span>)</button>
+    <button class="nav-tab" data-p="sport" onclick="goPage('sport')">💪 تعلم الرياضة</button>
+    <button class="nav-tab" data-p="kids" onclick="goPage('kids')">🧸 تعلم الأطفال</button>
+    <button class="nav-tab" data-p="routine" onclick="goPage('routine')">🌅 صباح ومساء</button>
+    <button class="nav-tab" data-p="theater" onclick="goPage('theater')">🎭 المسرح</button>
+    <button class="nav-tab" data-p="tools" onclick="goPage('tools')">🧮 الحاسبة</button>
+    <button class="nav-tab" data-p="studio" onclick="goPage('studio')">📢 البوستات</button>
     <button class="nav-tab" data-p="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
@@ -171,10 +215,11 @@
         <rect x="23" y="40" width="18" height="4" rx="2" fill="#f68b1e"/>
       </svg>
       <div style="flex:1;min-width:220px;">
-        <strong>أهلًا بك في مسرح DGN STORE المتحرك</strong>
-        <p class="prod-meta">حركة صور سينمائية + روبوت تفاعلي + احتفال بالنجاح والتميز المؤسسي.</p>
+        <strong>أهلًا بك يا سامح في DGN STORE V23</strong>
+        <p class="prod-meta">عروض + تعلم الرياضة + تعلم الأطفال + روتين الصباح والمساء بالصور.</p>
       </div>
       <button class="btn btn-orange" onclick="spinDeal()">🎲 صفقة اليوم</button>
+      <button class="btn" onclick="toggleCompactGrid()">📐 تبديل العرض</button>
     </div>
 
     <div class="panel">
@@ -185,70 +230,84 @@
           <img class="motion-img" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop" alt="WHOOP 5.0" onerror="this.onerror=null;this.src=makeThumb('WHOOP 5.0');" />
           <div class="trend-overlay"><strong>WHOOP 5.0 وإكسسواراته</strong><span style="font-size:11.5px;color:#ffe58f;">تبدأ من 159 ج حتى 19,864 ج</span></div>
         </div>
-        <div class="trend-card" onclick="openDetail('amz-coupons')">
-          <span class="trend-badge">🎟️ خصم فوري</span>
-          <img class="motion-img" src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=600&h=400&fit=crop" alt="كوبونات أمازون" onerror="this.onerror=null;this.src=makeThumb('كوبونات أمازون');" />
-          <div class="trend-overlay"><strong>كوبونات أمازون مصر</strong><span style="font-size:11.5px;color:#ffe58f;">صفحة القسائم المباشرة</span></div>
+        <div class="trend-card" onclick="goPage('sport')">
+          <span class="trend-badge">💪 رياضة</span>
+          <img class="motion-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop" alt="تعلم الرياضة" onerror="this.onerror=null;this.src=makeThumb('تعلم الرياضة');" />
+          <div class="trend-overlay"><strong>دليل تعلم الرياضة</strong><span style="font-size:11.5px;color:#ffe58f;">تمارين + مؤقت + معدات</span></div>
         </div>
-        <div class="trend-card" onclick="openDetail('amz-essentials')">
-          <span class="trend-badge">🛒 الأكثر طلبًا</span>
-          <img class="motion-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&h=400&fit=crop" alt="الأساسيات اليومية" onerror="this.onerror=null;this.src=makeThumb('الأساسيات اليومية');" />
-          <div class="trend-overlay"><strong>الأساسيات اليومية</strong><span style="font-size:11.5px;color:#ffe58f;">عروض متكررة للبيت</span></div>
+        <div class="trend-card" onclick="goPage('kids')">
+          <span class="trend-badge">🧸 أطفال</span>
+          <img class="motion-img" src="https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&h=400&fit=crop" alt="تعلم الأطفال" onerror="this.onerror=null;this.src=makeThumb('تعلم الأطفال');" />
+          <div class="trend-overlay"><strong>تعلم الأطفال بالصور</strong><span style="font-size:11.5px;color:#ffe58f;">حروف، ألوان، وألعاب ذكاء</span></div>
         </div>
-        <div class="trend-card" onclick="openDetail('r5')">
-          <span class="trend-badge">🚗 28 نقرة</span>
-          <img class="motion-img" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop" alt="عروض السيارات" onerror="this.onerror=null;this.src=makeThumb('عروض السيارات');" />
-          <div class="trend-overlay"><strong>عروض السيارات والإضاءة</strong><span style="font-size:11.5px;color:#ffe58f;">الأعلى تفاعلًا في JForce</span></div>
+        <div class="trend-card" onclick="goPage('routine')">
+          <span class="trend-badge">🌅 مساء</span>
+          <img class="motion-img" src="https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&h=400&fit=crop" alt="الترتيب الصباحي والمسائي" onerror="this.onerror=null;this.src=makeThumb('صباح ومساء');" />
+          <div class="trend-overlay"><strong>الترتيب الصباحي والمسائي</strong><span style="font-size:11.5px;color:#ffe58f;">خطوات سريعة بالصور</span></div>
         </div>
       </div>
     </div>
 
-    <div class="panel radar-row">
-      <a class="btn btn-purple" href="https://www.amazon.eg/deals?bubble-id=deals-collection-coupons&linkCode=ll2&tag=dgnstore06-21&linkId=d97c87e1e2fd9f39d940594dd68222e0&ref_=as_li_ss_tl" target="_blank" rel="noopener noreferrer">🎟️ كوبونات أمازون</a>
-      <button class="btn btn-purple" onclick="copyCode('dgnstore06-21')">نسخ تاج أمازون</button>
-      <button class="btn btn-orange" onclick="copyCode('FTFTU')">نون FTFTU</button>
-      <button class="btn btn-orange" onclick="copyCode('WOZXS')">نون WOZXS</button>
-      <button class="btn btn-orange" onclick="copyCode('OMKJP')">نون OMKJP</button>
-    </div>
-
+    <div class="recent-bar" id="recentBar"></div>
     <div class="cats" id="catBar"></div>
     <div class="grid" id="productsGrid"></div>
   </main>
 
-  <!-- THEATER & INSTITUTIONAL EXCELLENCE -->
+  <!-- SPORT LEARNING -->
+  <section id="page-sport" class="page">
+    <div class="timer-box">
+      <div><strong>⏱️ مؤقت التمرين الذكي</strong><div class="prod-meta">ابدأ جولة 30 ثانية واكسب +5 XP</div></div>
+      <div class="timer-num" id="sportTimer">30s</div>
+      <button class="btn btn-green" onclick="startTimer('sportTimer', 30)">ابدأ الجولة</button>
+    </div>
+    <div class="panel">
+      <h3 style="margin-bottom:8px;">💪 تعلم الرياضة بالصور (للمبتدئين في البيت)</h3>
+      <div class="grid" id="sportGrid"></div>
+    </div>
+  </section>
+
+  <!-- KIDS LEARNING -->
+  <section id="page-kids" class="page">
+    <div class="panel">
+      <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
+        <h3>🧸 تعلم الأطفال التفاعلي بالصور</h3>
+        <button class="btn btn-orange" onclick="quizKid()">🎯 اختبار سريع (+10 XP)</button>
+      </div>
+      <div class="grid" id="kidsGrid"></div>
+    </div>
+  </section>
+
+  <!-- MORNING & EVENING ROUTINE -->
+  <section id="page-routine" class="page">
+    <div class="panel">
+      <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
+        <h3>🌅 الترتيب الصباحي والمسائي بالصور</h3>
+        <div class="radar-row">
+          <button class="btn btn-orange" onclick="renderRoutine('morning')">☀️ الصباح</button>
+          <button class="btn btn-purple" onclick="renderRoutine('evening')">🌙 المساء</button>
+        </div>
+      </div>
+      <div class="grid" id="routineGrid"></div>
+    </div>
+  </section>
+
+  <!-- THEATER -->
   <section id="page-theater" class="page">
     <div class="panel">
       <div class="radar-row" style="justify-content:space-between;">
         <h3>🎭 العرض المسرحي: احتفال نجاح DGN STORE</h3>
         <button class="btn btn-orange" onclick="celebrate()">🎉 أطلق الاحتفال</button>
       </div>
-      <div class="stage-act"><strong>المشهد 1 — الافتتاح:</strong> «من فكرة عربية طموحة إلى منصة تجمع أمازون ونون وجوميا وعلي بابا في مكان واحد.»</div>
-      <div class="stage-act"><strong>المشهد 2 — ذكاء المقارنة:</strong> «العميل لا يختار عشوائيًا؛ يرى المواصفات، المميزات، العيوب، والمدلول قبل الضغط.»</div>
-      <div class="stage-act"><strong>المشهد 3 — التتويج:</strong> «تكريم الشركاء والمستخدمين النشطين بنقاط XP والعملات والكوبونات الحصرية.»</div>
+      <div class="stage-act"><strong>المشهد 1:</strong> منصة تجمع أمازون ونون وجوميا وعلي بابا + محتوى يومي مفيد.</div>
+      <div class="stage-act"><strong>المشهد 2:</strong> الرياضة، الأطفال، والروتين الصباحي والمسائي يرفعون العودة اليومية.</div>
     </div>
-
     <div class="panel">
-      <h3 style="margin-bottom:8px;">🏛️ الإبداع والتميز المؤسسي</h3>
       <div class="kpi-grid">
-        <div class="kpi-box"><div class="kpi-num">56+</div><div class="prod-meta">روابط وعروض مدمجة</div></div>
-        <div class="kpi-box"><div class="kpi-num">4</div><div class="prod-meta">منصات مقارنة نشطة</div></div>
-        <div class="kpi-box"><div class="kpi-num">100%</div><div class="prod-meta">وضوح الكوبونات والتاج</div></div>
-        <div class="kpi-box"><div class="kpi-num">PWA</div><div class="prod-meta">تجربة موبايل سريعة</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="theaterLinksNum">44</div><div class="prod-meta">روابط وعروض</div></div>
+        <div class="kpi-box"><div class="kpi-num">3</div><div class="prod-meta">مسارات تعليمية</div></div>
+        <div class="kpi-box"><div class="kpi-num">100%</div><div class="prod-meta">وضوح الكوبونات</div></div>
+        <div class="kpi-box"><div class="kpi-num">PWA</div><div class="prod-meta">تجربة موبايل</div></div>
       </div>
-      <div class="detail-block"><strong>معيار الشفافية:</strong> عرض الكوبونات (`FTFTU` / `WOZXS` / `OMKJP`) وتاج الشراكة (`dgnstore06-21`) بوضوح دون تضليل.</div>
-      <div class="detail-block"><strong>معيار الابتكار:</strong> دمج الحركة الفنية، حاسبة التوفير، وصانع البوستات في واجهة واحدة خفيفة.</div>
-    </div>
-  </section>
-
-  <!-- ROADMAP -->
-  <section id="page-roadmap" class="page">
-    <div class="panel">
-      <h3 style="margin-bottom:8px;">🚀 خطة تنمية التطبيق بالتفصيل (V21 → V25)</h3>
-      <div class="stage-act"><strong>المرحلة 1 (V21 - الحالية):</strong> تثبيت الحركة السينمائية، الروبوت المتحرك، ومسرح الاحتفال بالنجاح.</div>
-      <div class="stage-act"><strong>المرحلة 2 (V22 - المحتوى):</strong> إضافة صور حقيقية مخصصة لأعلى 15 منتجًا مبيعًا وتحديث الأسعار أسبوعيًا.</div>
-      <div class="stage-act"><strong>المرحلة 3 (V23 - التحويل):</strong> تتبع أكثر الفئات ضغطًا وترتيبها تلقائيًا في أعلى الصفحة.</div>
-      <div class="stage-act"><strong>المرحلة 4 (V24 - المجتمع):</strong> قوائم مشاركة جاهزة لواتساب وفيسبوك حسب المناسبات (المدارس، الشتاء، الأعياد).</div>
-      <div class="stage-act"><strong>المرحلة 5 (V25 - المؤسسية):</strong> صفحة هوية المتجر، سياسة الخصوصية، ولوحة تقارير شهرية للأداء.</div>
     </div>
   </section>
 
@@ -273,11 +332,16 @@
   <!-- STUDIO -->
   <section id="page-studio" class="page">
     <div class="panel">
-      <h3 style="margin-bottom:8px;">📢 صانع بوستات واتساب وفيسبوك</h3>
+      <h3 style="margin-bottom:8px;">📢 صانع البوستات</h3>
+      <div class="radar-row" style="margin-bottom:8px;">
+        <button class="btn" onclick="setTemplate('direct')">عرض مباشر</button>
+        <button class="btn" onclick="setTemplate('question')">سؤال ومقارنة</button>
+        <button class="btn" onclick="setTemplate('bundle')">حزمة اليوم</button>
+      </div>
       <input id="stTitle" class="btn" style="width:100%;margin-bottom:8px;text-align:right;cursor:text;" placeholder="عنوان العرض..." />
       <input id="stUrl" class="btn ltr" style="width:100%;margin-bottom:8px;text-align:left;cursor:text;" placeholder="https://..." />
       <button class="btn btn-purple" onclick="buildStudioPost()">توليد البوست</button>
-      <textarea id="stOut" class="btn" rows="5" style="width:100%;margin:8px 0;text-align:right;cursor:text;"></textarea>
+      <textarea id="stOut" class="btn" rows="5" style="width:100%;margin:8px 0;text-align:right;cursor:text;" oninput="syncStudioWa()"></textarea>
       <div class="radar-row">
         <button class="btn btn-orange" onclick="copyCode(document.getElementById('stOut').value)">نسخ البوست</button>
         <a class="btn btn-wa" id="stWa" target="_blank" rel="noopener noreferrer" href="https://wa.me/">إرسال واتساب</a>
@@ -295,6 +359,37 @@
       <div class="grid" id="wishGrid"></div>
     </div>
   </section>
+
+  <!-- ACCOUNT MODAL -->
+  <div class="modal-bg" id="accountModal" onclick="if(event.target===this)closeModal('accountModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+        <strong>👤 بطاقة حسابي — سامح</strong>
+        <button class="btn" onclick="closeModal('accountModal')">✕</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-num" id="accCoins">130</div><div class="prod-meta">عملات 🪙</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="accXp">50</div><div class="prod-meta">نقاط XP</div></div>
+        <div class="kpi-box"><div class="kpi-num" id="accWish">0</div><div class="prod-meta">المفضلة ❤️</div></div>
+      </div>
+      <div class="detail-block">
+        <strong>أكواد الشراكة السريعة:</strong>
+        <div class="radar-row" style="margin-top:6px;">
+          <button class="btn btn-purple" onclick="copyCode('dgnstore06-21')">dgnstore06-21</button>
+          <button class="btn btn-orange" onclick="copyCode('FTFTU')">FTFTU</button>
+          <button class="btn btn-orange" onclick="copyCode('WOZXS')">WOZXS</button>
+          <button class="btn btn-orange" onclick="copyCode('OMKJP')">OMKJP</button>
+        </div>
+      </div>
+      <div class="detail-block">
+        <strong>إعدادات الحركة:</strong>
+        <div class="radar-row" style="margin-top:6px;">
+          <button class="btn btn-green" id="motionBtn" onclick="toggleMotion()">إيقاف الحركة</button>
+          <button class="btn" onclick="resetProgress()">تصفير التقدم</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- DETAIL MODAL -->
   <div class="modal-bg" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
@@ -314,55 +409,79 @@
   <div class="modal-bg" id="robotModal" onclick="if(event.target===this)closeModal('robotModal')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>🤖 روبوت DGN المتحرك</strong><button class="btn" onclick="closeModal('robotModal')">✕</button></div>
-      <div style="display:flex;justify-content:center;margin:6px 0;">
-        <svg class="bot-anim" width="76" height="76" viewBox="0 0 64 64">
-          <rect x="14" y="16" width="36" height="32" rx="12" fill="#4b0082" stroke="#ffd700" stroke-width="2.5"/>
-          <line x1="32" y1="6" x2="32" y2="16" stroke="#f68b1e" stroke-width="3"/>
-          <circle cx="32" cy="6" r="4" fill="#ffd700"/>
-          <circle cx="24" cy="31" r="4.5" fill="#4ade80"/>
-          <circle cx="40" cy="31" r="4.5" fill="#4ade80"/>
-          <rect x="23" y="40" width="18" height="4" rx="2" fill="#f68b1e"/>
-        </svg>
-      </div>
-      <div class="radar-row"><input id="robotInp" class="btn" style="flex:1;text-align:right;cursor:text;" placeholder="ابحث في كل روابطك أو اكتب: مسرح / خطة..." /><button class="btn btn-purple" onclick="askRobot()">تشغيل</button></div>
-      <div id="robotOut" class="detail-block">جاهز! اكتب اسم منتج للفلترة، أو "مسرح" لفتح العرض، أو "خطة" للتنمية.</div>
+      <div class="radar-row"><input id="robotInp" class="btn" style="flex:1;text-align:right;cursor:text;" placeholder="اكتب: رياضة / أطفال / صباح / مساء..." /><button class="btn btn-purple" onclick="askRobot()">تشغيل</button></div>
+      <div id="robotOut" class="detail-block">جاهز! اكتب اسم قسم أو منتج للفلترة.</div>
     </div>
   </div>
 
   <nav class="bottom-bar">
     <button class="bar-item active" data-b="home" onclick="goPage('home')">🔥 الترند</button>
-    <button class="bar-item" data-b="theater" onclick="goPage('theater')">🎭 المسرح</button>
+    <button class="bar-item" data-b="sport" onclick="goPage('sport')">💪 رياضة</button>
     <button class="bar-item bar-bot" onclick="openRobot()">🤖 الروبوت</button>
-    <button class="bar-item" data-b="roadmap" onclick="goPage('roadmap')">🚀 الخطة</button>
-    <button class="bar-item" data-b="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
+    <button class="bar-item" data-b="routine" onclick="goPage('routine')">🌅 روتين</button>
+    <button class="bar-item" onclick="openAccount()">👤 حسابي</button>
   </nav>
 
   <script>
-    let state = JSON.parse(localStorage.getItem("DGN_V21") || '{"coins":130,"xp":50,"wishlist":[],"light":false}');
-    function save() { localStorage.setItem("DGN_V21", JSON.stringify(state)); updateHud(); }
-    function updateHud() { document.getElementById("xpPill").textContent=`${state.xp} XP`; document.getElementById("coinsPill").textContent=`${state.coins} 🪙`; document.getElementById("wishPill").textContent=`❤️ ${state.wishlist.length}`; }
+    let state = JSON.parse(localStorage.getItem("DGN_V23") || '{"coins":130,"xp":50,"streak":1,"wishlist":[],"recent":[],"light":false,"noMotion":false,"tour":20}');
+    let postTemplate = "direct";
+    let timerInterval = null;
+
+    function save() { localStorage.setItem("DGN_V23", JSON.stringify(state)); updateHud(); }
+    function updateHud() {
+      document.getElementById("xpPill").textContent=`${state.xp} XP`;
+      document.getElementById("coinsPill").textContent=`${state.coins} 🪙`;
+      document.getElementById("streakPill").textContent=`🔥 ${state.streak} يوم`;
+      document.getElementById("wishPill").textContent=`❤️ ${state.wishlist.length}`;
+      document.getElementById("themeBtn").textContent = state.light ? "☀️" : "🌓";
+      document.getElementById("tourBar").style.width = Math.min(100, state.tour) + "%";
+      document.body.classList.toggle("light-mode", Boolean(state.light));
+      document.body.classList.toggle("no-motion", Boolean(state.noMotion));
+      document.getElementById("motionBtn").textContent = state.noMotion ? "تشغيل الحركة" : "إيقاف الحركة";
+      document.getElementById("accCoins").textContent = state.coins;
+      document.getElementById("accXp").textContent = state.xp;
+      document.getElementById("accWish").textContent = state.wishlist.length;
+    }
     function toast(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",2400); }
-    async function copyCode(txt) { try{await navigator.clipboard.writeText(txt);}catch{} state.coins+=5; save(); toast("تم النسخ (+5 🪙)"); }
-    function toggleDarkMode() { state.light=!state.light; document.body.classList.toggle("light-mode",state.light); save(); }
+    async function copyCode(txt) { try{await navigator.clipboard.writeText(txt);}catch{} state.coins+=5; state.tour=Math.min(100,state.tour+10); save(); toast("تم النسخ (+5 🪙)"); }
+    function toggleDarkMode() { state.light=!state.light; save(); }
+    function toggleMotion() { state.noMotion=!state.noMotion; save(); toast(state.noMotion?"تم إيقاف الحركة":"تم تشغيل الحركة"); }
+    function resetProgress() { state.coins=130; state.xp=50; state.wishlist=[]; state.recent=[]; state.tour=20; save(); renderProducts(); renderWish(); renderRecentBar(); toast("تم تصفير التقدم"); }
     function goPage(p) { document.querySelectorAll(".page").forEach(x=>x.classList.remove("active")); document.getElementById("page-"+p).classList.add("active"); document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active",x.dataset.p===p)); document.querySelectorAll(".bar-item").forEach(x=>x.classList.toggle("active",x.dataset.b===p)); if(p==="wishlist")renderWish(); window.scrollTo({top:0,behavior:"smooth"}); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openAccount() { updateHud(); document.getElementById("accountModal").classList.add("open"); }
     function openRobot() { document.getElementById("robotModal").classList.add("open"); }
-    function quickQuran() { window.open("https://mp3quran.net/ar/afs","_blank"); }
-    function makeThumb(label) { const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><rect width="480" height="300" fill="#260044"/><text x="240" y="160" fill="#ffe58f" font-size="22" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${label.slice(0,22)}</text></svg>`; return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg); }
+    function quickQuran() { window.open("https://mp3quran.net/ar/afs","_blank","noopener,noreferrer"); }
+    function escapeSvg(s) { return String(s).replace(/[<>&"']/g, c => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
+    function makeThumb(label) { const safe=escapeSvg(String(label).slice(0,22)); const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><rect width="480" height="300" fill="#260044"/><text x="240" y="160" fill="#ffe58f" font-size="22" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${safe}</text></svg>`; return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg); }
+    function toggleCompactGrid() { document.getElementById("productsGrid").classList.toggle("compact"); }
+
+    function startTimer(elId, secs) {
+      clearInterval(timerInterval);
+      let left = secs;
+      const el = document.getElementById(elId);
+      el.textContent = left + "s";
+      timerInterval = setInterval(() => {
+        left--;
+        el.textContent = left + "s";
+        if (left <= 0) {
+          clearInterval(timerInterval);
+          state.xp += 5; save();
+          toast("🎉 ممتاز! أنهيت الجولة (+5 XP)");
+        }
+      }, 1000);
+    }
 
     function celebrate() {
       const layer = document.getElementById("confettiLayer");
       const colors = ["#ffd700","#f68b1e","#4ade80","#a855f7","#38bdf8"];
       for(let i=0;i<36;i++){
-        const el = document.createElement("div");
-        el.className = "confetti-piece";
-        el.style.left = Math.random()*100 + "vw";
-        el.style.background = colors[i%colors.length];
-        el.style.animationDelay = (Math.random()*0.5)+"s";
-        layer.appendChild(el);
-        setTimeout(()=>el.remove(), 3000);
+        const el=document.createElement("div"); el.className="confetti-piece";
+        el.style.left=Math.random()*100+"vw"; el.style.background=colors[i%colors.length];
+        el.style.animationDelay=(Math.random()*0.5)+"s"; layer.appendChild(el);
+        setTimeout(()=>el.remove(),3000);
       }
-      state.xp += 10; save();
+      state.xp+=10; state.tour=Math.min(100,state.tour+15); save();
       toast("🎉 مبروك نجاح DGN STORE! (+10 XP)");
     }
 
@@ -373,7 +492,34 @@
       kids:"https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&h=400&fit=crop",
       fashion:"https://images.unsplash.com/photo-1445205170230-053b83016050?w=600&h=400&fit=crop",
       deals:"https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=600&h=400&fit=crop",
-      sport:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop"
+      sport:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop",
+      morning:"https://images.unsplash.com/photo-1506784983877-45594efa4cbe?w=600&h=400&fit=crop",
+      evening:"https://images.unsplash.com/photo-1513694203232-719a280e022f?w=600&h=400&fit=crop"
+    };
+
+    const SPORT_ACTS = [
+      {title:"الإحماء الديناميكي (3 دقائق)",desc:"تحريك الكتفين والرقبة والمفاصل قبل أي مجهود.",link:"whoop-search",img:IMG.sport},
+      {title:"تمرين القرفصاء Squat",desc:"تقوية الرجلين والقلب — 3 مجموعات × 12 عدة.",link:"whoop-strap",img:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&h=400&fit=crop"},
+      {title:"تمرين البلانك Plank",desc:"شد عضلات البطن والظهر — 30 ثانية متواصلة.",link:"whoop-pack",img:"https://images.unsplash.com/photo-1599058917212-d750089bc07e?w=600&h=400&fit=crop"}
+    ];
+
+    const KIDS_ACTS = [
+      {title:"الألوان والأشكال",desc:"أحمر، أزرق، أصفر — ربط اللون بالصورة.",link:"r30",img:IMG.kids},
+      {title:"الحساب والعد",desc:"عدّ الألعاب من 1 إلى 10 بصوت واضح.",link:"r3",img:"https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=600&h=400&fit=crop"},
+      {title:"العناية والروتين",desc:"ترتيب الألعاب والملابس بعد اللعب.",link:"r11",img:"https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=600&h=400&fit=crop"}
+    ];
+
+    const ROUTINES = {
+      morning: [
+        {title:"1. كوب ماء + تهوية الغرفة",desc:"تنشيط الدورة الدموية أول 5 دقائق.",link:"amz-essentials",img:IMG.morning},
+        {title:"2. ترتيب السرير والمكتب",desc:"بداية منظمة تقلل تشتت اليوم.",link:"amz-home",img:IMG.home},
+        {title:"3. قهوة الصباح أو الفطور",desc:"تجهيز سريع قبل الخروج.",link:"amz1",img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop"}
+      ],
+      evening: [
+        {title:"1. مراجعة مهام اليوم",desc:"تحديد 3 أولويات لغدٍ بدون ضغط.",link:"amz-coupons",img:IMG.evening},
+        {title:"2. تصفية حقيبة/السيارة",desc:"إخراج الفواتير والأغراض الزائدة.",link:"r5",img:IMG.cars},
+        {title:"3. تهدئة الإضاءة والنوم",desc:"إبعاد الشاشات قبل النوم بـ 30 دقيقة.",link:"amz4",img:"https://images.unsplash.com/photo-1511295742362-92c96b1cf484?w=600&h=400&fit=crop"}
+      ]
     };
 
     const RAW = [
@@ -385,86 +531,66 @@
       ["whoop-pack","https://www.amazon.eg/s?k=whoop+5.0+battery+pack&tag=dgnstore06-21","باور بانك لاسلكي لـ WHOOP 5.0 - 3,700 ج","الرياضة والصحة",0,IMG.sport],
       ["amz-gaming","https://www.amazon.eg/s?k=gaming+week&tag=dgnstore06-21","🎮 أسبوع الجيمنج على أمازون (خصم حتى 30%)","الألعاب",0,IMG.tech],
       ["amz1","https://www.amazon.eg/s?k=Philips+Turkish+coffee+maker&tag=dgnstore06-21","ماكينة قهوة فيليبس التركية - 2,825 ج","المنزل",0,IMG.home],
-      ["amz2","https://www.amazon.eg/s?k=espresso+coffee+machine&tag=dgnstore06-21","ماكينة تحضير اسبريسو - 11,995 ج","المنزل",0,IMG.home],
-      ["amz3","https://www.amazon.eg/s?k=Hollyland+Lark+M2&tag=dgnstore06-21","ميكروفون لاسلكي لارك M2 - 4,740 ج بالقسيمة","الموبايلات",0,IMG.tech],
       ["amz4","https://www.amazon.eg/s?k=universal+remote+control&tag=dgnstore06-21","جهاز تحكم عن بعد - 400 ج بالقسيمة","المنزل",0,IMG.home],
-      ["amz5","https://www.amazon.eg/s?k=4x10ml+perfume+set&tag=dgnstore06-21","مجموعة عطور 4×10 مل - 289.57 ج بالقسيمة","الأزياء",0,IMG.fashion],
-      ["r1","https://jmia.io/rVhHsRf","تخفيضات اليوم السريعة","عروض جوميا",12,IMG.deals],
-      ["r2","https://jmia.io/dLWHs16","الأجهزة المنزلية الصغيرة والكبيرة","المنزل",12,IMG.home],
       ["r3","https://jmia.io/ZTHNmYF","ألعاب سفن وغواصات تحكم عن بعد","الأطفال",5,IMG.kids],
-      ["r4","https://jmia.io/BU5ZEpR","منظمات الإكسسوارات","الأزياء",5,IMG.fashion],
       ["r5","https://jmia.io/zf8TPL4","عروض السيارات","السيارات",28,IMG.cars],
-      ["r6","https://jmia.io/cljC7rf","مستودعات المجوهرات","الأزياء",4,IMG.fashion],
-      ["r7","https://jmia.io/YOOSxKN","هواتف سامسونج جيدة","الموبايلات",6,IMG.tech],
-      ["r8","https://jmia.io/Wjn1LxP","ملابس أنيقة","الأزياء",2,IMG.fashion],
-      ["r9","https://jmia.io/i514mdp","مراوح تبريد وتكييف السيارات","السيارات",1,IMG.cars],
-      ["r10","https://jmia.io/oXxXPoD","مثبتات مصابيح السيارات الأمامية","السيارات",7,IMG.cars],
       ["r11","https://jmia.io/uTpTONW","علاقات ملابس الأطفال","الأطفال",0,IMG.kids],
-      ["r12","https://jmia.io/bT1lctC","أدوات الشواء: شوك ومخالب","المنزل",2,IMG.home],
-      ["r13","https://jmia.io/1kAVRa5","ماكينة صنع القهوة","المنزل",2,IMG.home],
-      ["r14","https://jmia.io/j4AT6eL","ملابس داخلية للأطفال الرضع","الأطفال",3,IMG.kids],
-      ["r15","https://jmia.io/kvi4K62","أحواض المطاعم التجارية","المنزل",6,IMG.home],
-      ["r16","https://jmia.io/v9WUavR","مجموعات أضواء تحديد المواقع للسيارات","السيارات",5,IMG.cars],
-      ["r17","https://jmia.io/chdaAT4","خصومات حتى 40% على الأجهزة المنزلية","المنزل",2,IMG.home],
-      ["r18","https://jmia.io/kbNFs8Y","براند هب للأزياء ابتداءً من 125 ج","الأزياء",0,IMG.fashion],
-      ["r19","https://jmia.io/jCQkTzN","مهرجان العلامات التجارية - ملحقات الهواتف","الموبايلات",0,IMG.tech],
-      ["r20","https://jmia.io/sJCDYI4","خاتم أحبك بـ 100 لغة","الأزياء",0,IMG.fashion],
-      ["r21","https://jmia.io/2LS85bN","بنك طاقة 10000 مللي أمبير","الموبايلات",1,IMG.tech],
-      ["r22","https://jmia.io/NK7C3eG","خصم يصل إلى 150 ج على منتجات أنكر","الموبايلات",0,IMG.tech],
-      ["r23","https://jmia.io/qTbwxcT","سماعات أنكر اللاسلكية بلوتوث","الموبايلات",7,IMG.tech],
-      ["r24","https://jmia.io/1sSMhTj","أفضل عروض إكسسوارات أنكر","الموبايلات",0,IMG.tech],
-      ["r25","https://jmia.io/YQOY1IW","عروض بقيمة 12 جنيهًا","عروض جوميا",0,IMG.deals],
-      ["r26","https://jmia.io/Aa0ba2g","سماعات رأس وميكروفونات للتخييم والمشي","الموبايلات",0,IMG.tech],
-      ["r27","https://jmia.io/LSlU0Yr","ساعات رقمية رجالية","الأزياء",0,IMG.fashion],
-      ["r28","https://jmia.io/aBlkJk5","ملابس رياضية رجالية وقمصان","الأزياء",0,IMG.fashion],
-      ["r29","https://jmia.io/YLKi0Nh","سوني بلاي ستيشن","الألعاب",0,IMG.tech],
-      ["r30","https://jmia.io/27iGfNH","مجموعات ألعاب شخصيات الأطفال","الأطفال",3,IMG.kids],
-      ["r31","https://jmia.io/g6YePkH","خلاطات وموزعات حليب الأطفال","الأطفال",2,IMG.kids],
-      ["r32","https://jmia.io/Eczov4U","إكسسوارات الحمام وستائر الدش","المنزل",3,IMG.home],
-      ["r33","https://jmia.io/k6tWX5B","مستلزمات الاستحمام","المنزل",1,IMG.home],
-      ["r34","https://jmia.io/4zrmzU5","أحدث تقنيات سامسونج","الموبايلات",0,IMG.tech],
-      ["r35","https://jmia.io/usBKhpf","أحدث هواتف سامسونج","الموبايلات",0,IMG.tech],
-      ["r36","https://jmia.io/IPKsXXL","أحدث ساعات الرجال","الأزياء",0,IMG.fashion],
-      ["r37","https://jmia.io/DRAb6fh","أحدث صيحات الموضة للنساء","الأزياء",0,IMG.fashion],
-      ["r38","https://jmia.io/pz8RSDS","أحدث تصاميم خواتم الفضة الرجالية","الأزياء",0,IMG.fashion],
-      ["r39","https://jmia.io/hAxTPVM","عرض أرما: اشترِ بـ 250 ج وخذ 50 ج","عروض جوميا",2,IMG.deals],
-      ["r40","https://jmia.io/Slv9IVa","عروض أيو للرجال والنساء","الأزياء",0,IMG.fashion],
-      ["r41","https://jmia.io/oHECuln","عروض 12.12","عروض جوميا",0,IMG.deals],
-      ["r42","https://jmia.io/0OgeH3b","منتجات أزياء بسعر 299 ج","الأزياء",0,IMG.fashion],
-      ["r43","https://jmia.io/Zad2mqE","أحدث فساتين الموضة","الأزياء",0,IMG.fashion],
-      ["r44","https://jmia.io/XqxWmz1","شاشة سامسونج منحنية 32 بوصة","الموبايلات",0,IMG.tech]
+      ["r30","https://jmia.io/27iGfNH","مجموعات ألعاب شخصيات الأطفال","الأطفال",3,IMG.kids]
     ];
     const ITEMS = RAW.map(([id,url,title,cat,clicks,img])=>({id,url,title,cat,clicks,img}));
     document.getElementById("countPill").textContent = `${ITEMS.length} رابط`;
     document.getElementById("tabCount").textContent = ITEMS.length;
+    document.getElementById("theaterLinksNum").textContent = ITEMS.length;
 
     let activeCat = "الكل";
     function renderCats() {
       const cats = ["الكل", ...new Set(ITEMS.map(x=>x.cat))];
       document.getElementById("catBar").innerHTML = cats.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="activeCat='${c}';renderCats();renderProducts();">${c}</button>`).join("");
     }
+    function renderRecentBar() {
+      const el = document.getElementById("recentBar");
+      const items = (state.recent||[]).map(id=>ITEMS.find(x=>x.id===id)).filter(Boolean);
+      el.innerHTML = items.map(p=>`<button type="button" class="recent-chip" onclick="openDetail('${p.id}')">🕒 ${escapeSvg(p.title.slice(0,26))}</button>`).join("");
+    }
     function renderProducts() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const list = ITEMS.filter(x=>(activeCat==="الكل"||x.cat===activeCat)&&(!q||x.title.toLowerCase().includes(q)||x.url.toLowerCase().includes(q)));
       document.getElementById("productsGrid").innerHTML = list.map(p=>{
         const enc = encodeURIComponent(p.title);
-        return `<article class="prod-card"><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=makeThumb('${p.cat}');" /></div><div class="prod-body"><div class="prod-meta"><span>${p.cat}</span><span>نقرات: ${p.clicks}</span></div><div class="prod-title">${p.title}</div><div class="prod-url ltr">${p.url}</div><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><button class="btn btn-purple" onclick="openDetail('${p.id}')">📋 التفاصيل والمدلول</button><div class="radar-row"><a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a><button class="btn" onclick="toggleWish('${p.id}')">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button><button class="btn" onclick="sendStudio('${p.title.replace(/'/g,"")}','${p.url}')">بوست</button></div></div></article>`;
+        const ribbon = p.clicks >= 10 ? "أعلى نقرات" : "مقارنة ذكية";
+        return `<article class="prod-card"><span class="ribbon">${ribbon}</span><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${escapeSvg(p.title)}" loading="lazy" onerror="this.onerror=null;this.src=makeThumb('${p.cat}');" /></div><div class="prod-body"><div class="prod-meta"><span>${p.cat}</span><span>نقرات: ${p.clicks}</span></div><div class="prod-title">${escapeSvg(p.title)}</div><div class="prod-url ltr">${p.url}</div><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><button class="btn btn-purple" onclick="openDetail('${p.id}')">📋 التفاصيل والمدلول</button><div class="radar-row"><a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a><button class="btn" onclick="toggleWish('${p.id}')">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button><button class="btn" onclick="sendStudioById('${p.id}')">بوست</button></div></div></article>`;
       }).join("");
     }
+    function renderEduGrid(elId, arr) {
+      document.getElementById(elId).innerHTML = arr.map(a => `
+        <article class="prod-card">
+          <div class="img-wrap"><img class="motion-img" src="${a.img}" alt="${escapeSvg(a.title)}" loading="lazy" onerror="this.onerror=null;this.src=makeThumb('${a.title}');" /></div>
+          <div class="prod-body">
+            <div class="prod-title">${escapeSvg(a.title)}</div>
+            <div class="prod-meta"><span>${escapeSvg(a.desc)}</span></div>
+            <button class="btn btn-orange" onclick="openDetail('${a.link}')">المنتج المناسب للخطوة</button>
+          </div>
+        </article>
+      `).join("");
+    }
+    function renderRoutine(mode) { renderEduGrid("routineGrid", ROUTINES[mode] || ROUTINES.morning); }
+    function quizKid() { state.xp+=10; save(); toast("🎯 أحسنت! أضفنا +10 XP لتعلم الطفل"); }
+
     function openDetail(id) {
       const p = ITEMS.find(x=>x.id===id); if(!p)return;
+      state.recent = [id, ...(state.recent||[]).filter(x=>x!==id)].slice(0,4);
+      state.xp+=2; state.tour=Math.min(100,state.tour+5); save(); renderRecentBar();
       document.getElementById("mTitle").textContent = p.title;
       document.getElementById("mImg").src = p.img;
       document.getElementById("mCat").textContent = p.cat;
       document.getElementById("mClicks").textContent = `نقرات: ${p.clicks}`;
       document.getElementById("mSpecs").textContent = `رابط أفلييت مفعل ضمن قسم ${p.cat}.`;
-      document.getElementById("mPros").textContent = "وصول مباشر للعرض مع إمكانية المقارنة الفورية بين أمازون ونون وجوميا وعلي بابا.";
-      document.getElementById("mCons").textContent = "السعر والتوافر يتغيران حسب المتجر وتاريخ الشراء.";
-      document.getElementById("mMeaning").textContent = "قارن السعر النهائي مع كوبونات نون (FTFTU / WOZXS / OMKJP) قبل الدفع.";
+      document.getElementById("mPros").textContent = "وصول مباشر للعرض مع مقارنة فورية بين المنصات.";
+      document.getElementById("mCons").textContent = "السعر والتوافر يتغيران حسب المتجر وقت الدفع.";
+      document.getElementById("mMeaning").textContent = "راجع كوبونات نون (FTFTU / WOZXS / OMKJP) قبل إتمام الطلب.";
       document.getElementById("mBuy").href = p.url;
       document.getElementById("mWa").href = "https://wa.me/?text=" + encodeURIComponent(`${p.title}\n${p.url}\nنون: FTFTU, WOZXS, OMKJP | أمازون: dgnstore06-21`);
       document.getElementById("detailModal").classList.add("open");
-      state.xp+=2; save();
     }
     function spinDeal() { const p = ITEMS[Math.floor(Math.random()*ITEMS.length)]; openDetail(p.id); toast(`🎲 صفقة اليوم: ${p.title}`); }
     function calcSavings() {
@@ -476,19 +602,38 @@
       document.getElementById("calcOut").innerHTML = `💰 هتوفر: <strong style="color:#4ade80">${saved} جنيه</strong><br/>✅ السعر بعد الخصم: <strong style="color:#fde047">${finalP} جنيه</strong>`;
     }
     function toggleWish(id) { const i=state.wishlist.indexOf(id); if(i>-1)state.wishlist.splice(i,1); else state.wishlist.push(id); save(); renderProducts(); renderWish(); }
-    function renderWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); document.getElementById("wishGrid").innerHTML=list.length?list.map(p=>`<article class="prod-card"><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${p.title}"/></div><div class="prod-body"><strong>${p.title}</strong><button class="btn btn-purple" onclick="openDetail('${p.id}')">التفاصيل</button></div></article>`).join(""):`<p class="prod-meta">المفضلة فاضية.</p>`; }
-    function shareWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); if(!list.length){toast("المفضلة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(list.map(p=>`- ${p.title}: ${p.url}`).join("\n")),"_blank"); }
-    function sendStudio(t,u) { document.getElementById("stTitle").value=t; document.getElementById("stUrl").value=u; buildStudioPost(); goPage("studio"); }
-    function buildStudioPost() { const t=document.getElementById("stTitle").value.trim()||"عرض مميز من DGN STORE"; const u=document.getElementById("stUrl").value.trim()||"https://sameh1100001.github.io/dgn-store-android/"; const txt=`🔥 ${t}\n${u}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`; document.getElementById("stOut").value=txt; document.getElementById("stWa").href="https://wa.me/?text="+encodeURIComponent(txt); }
+    function renderWish() {
+      const list=ITEMS.filter(x=>state.wishlist.includes(x.id));
+      document.getElementById("wishGrid").innerHTML=list.length
+        ? list.map(p=>`<article class="prod-card"><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${escapeSvg(p.title)}"/></div><div class="prod-body"><strong>${escapeSvg(p.title)}</strong><div class="radar-row"><a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a><button class="btn" onclick="toggleWish('${p.id}')">إزالة</button></div><button class="btn btn-purple" onclick="openDetail('${p.id}')">التفاصيل</button></div></article>`).join("")
+        : `<p class="prod-meta">المفضلة فاضية.</p>`;
+    }
+    function shareWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); if(!list.length){toast("المفضلة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(list.map(p=>`- ${p.title}: ${p.url}`).join("\n")),"_blank","noopener,noreferrer"); }
+    function sendStudioById(id) { const p=ITEMS.find(x=>x.id===id); if(!p)return; document.getElementById("stTitle").value=p.title; document.getElementById("stUrl").value=p.url; buildStudioPost(); goPage("studio"); }
+    function setTemplate(tpl) { postTemplate=tpl; buildStudioPost(); }
+    function syncStudioWa() { document.getElementById("stWa").href = "https://wa.me/?text=" + encodeURIComponent(document.getElementById("stOut").value); }
+    function buildStudioPost() {
+      const t = document.getElementById("stTitle").value.trim() || "عرض مميز من DGN STORE";
+      const u = document.getElementById("stUrl").value.trim() || "https://sameh1100001.github.io/dgn-store-android/";
+      let txt = `🔥 ${t}\n${u}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`;
+      if (postTemplate === "question") txt = `🤔 رأيكم في العرض ده؟\n${t}\nقارن السعر هنا: ${u}\nكوبونات نون: FTFTU, WOZXS, OMKJP`;
+      if (postTemplate === "bundle") txt = `📦 حزمة اليوم من DGN STORE:\n• ${t}\n• الرابط: ${u}\n• تاج أمازون: dgnstore06-21`;
+      document.getElementById("stOut").value = txt;
+      syncStudioWa();
+    }
     function askRobot() {
       const q = document.getElementById("robotInp").value.trim();
       if(!q)return;
+      if(q.includes("رياضة")){ closeModal("robotModal"); goPage("sport"); return; }
+      if(q.includes("أطفال")||q.includes("اطفال")){ closeModal("robotModal"); goPage("kids"); return; }
+      if(q.includes("صباح")||q.includes("مساء")||q.includes("روتين")){ closeModal("robotModal"); goPage("routine"); return; }
       if(q.includes("مسرح")||q.includes("احتفال")){ closeModal("robotModal"); goPage("theater"); celebrate(); return; }
-      if(q.includes("خطة")||q.includes("تنمية")){ closeModal("robotModal"); goPage("roadmap"); return; }
       document.getElementById("searchInput").value=q; renderProducts(); closeModal("robotModal"); goPage("home"); toast(`تمت الفلترة على: ${q}`);
     }
-    document.body.classList.toggle("light-mode", Boolean(state.light));
-    updateHud(); renderCats(); renderProducts(); buildStudioPost();
+
+    updateHud(); renderCats(); renderRecentBar(); renderProducts();
+    renderEduGrid("sportGrid", SPORT_ACTS); renderEduGrid("kidsGrid", KIDS_ACTS); renderRoutine("morning");
+    buildStudioPost();
   </script>
 </body>
 </html>
