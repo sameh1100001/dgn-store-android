@@ -5,13 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b0082'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23ffd700'%3ED%3C/text%3E%3C/svg%3E" />
-  <title>DGN STORE — النسخة المتكاملة V12</title>
+  <title>DGN STORE — النسخة المتكاملة V13</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
       --primary: #4b0082;
-      --primary-light: #6d18b8;
-      --primary-dark: #240046;
       --secondary: #f68b1e;
       --bg: #120826;
       --card: #1d1038;
@@ -36,7 +34,6 @@
     a { text-decoration: none; color: inherit; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 
-    /* Top ticker matching screenshot */
     .ticker {
       background: linear-gradient(90deg, #16042b, #32095e, #16042b);
       color: #ffe58f; font-size: 12px; font-weight: 800; padding: 6px 12px;
@@ -44,7 +41,6 @@
     }
     .mini-ico { width: 16px; height: 16px; border-radius: 5px; background: var(--secondary); color: #1b0033; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex: 0 0 auto; }
 
-    /* Purple header */
     header {
       background: linear-gradient(180deg, #4f0da6, #32076b);
       color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 300;
@@ -71,7 +67,6 @@
       border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 900; cursor: pointer;
     }
 
-    /* Drawer */
     .drawer-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; z-index: 800; }
     .drawer-bg.open { display: block; }
     .drawer {
@@ -86,13 +81,11 @@
       font-size: 13px; font-weight: 800; cursor: pointer; display: flex; justify-content: space-between;
     }
 
-    /* Account strip */
-    .account-strip {
+    .health-strip {
       margin: 10px 12px 0; padding: 10px 12px; border-radius: 16px;
       background: var(--card); border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; cursor: pointer;
     }
-
     .last-viewed {
       display: none; margin: 8px 12px 0; padding: 9px 12px; border-radius: 14px;
       background: var(--card-2); border: 1px solid var(--secondary);
@@ -100,7 +93,6 @@
     }
     .last-viewed.show { display: flex; }
 
-    /* Hero cards matching screenshot */
     .hero-wrap { padding: 10px 12px 4px; }
     .hero-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
     @media (min-width: 760px) { .hero-grid { grid-template-columns: 1fr 1fr; } }
@@ -118,7 +110,6 @@
     .hero-overlay h2 { font-size: 17px; font-weight: 900; color: #fff; }
     .hero-overlay p { font-size: 12.5px; color: #dcd6f7; }
 
-    /* Search bar */
     .search-shell { background: linear-gradient(180deg, #4b0082, #2b0552); padding: 12px; margin-top: 8px; }
     .search-bar {
       display: flex; gap: 6px; background: #261247; border: 1px solid #5a2ca0;
@@ -126,7 +117,6 @@
     }
     .search-bar input { flex: 1; border: none; outline: none; padding: 6px 10px; background: transparent; color: #fff; font-size: 13px; }
 
-    /* Tabs */
     .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); }
     .nav-tab { white-space: nowrap; padding: 7px 13px; border-radius: 18px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .nav-tab.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
@@ -142,7 +132,7 @@
     .prod-card img { width: 100%; height: 145px; object-fit: cover; display: block; background: #140a29; }
     .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .prod-title { font-size: 13px; font-weight: 800; }
-    .prod-meta { font-size: 11px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
+    .prod-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
     .prod-url { font-family: ui-monospace, monospace; font-size: 10.5px; color: #93c5fd; background: var(--card-2); padding: 4px 7px; border-radius: 8px; word-break: break-all; }
     body.light-mode .prod-url { color: #1d4ed8; }
     .compare-strip { display: flex; gap: 4px; flex-wrap: wrap; }
@@ -169,14 +159,14 @@
     .snl-cell { background: var(--card-2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 4px; text-align: center; font-size: 11px; font-weight: 800; }
     .snl-cell.here { background: var(--secondary); color: #fff; }
 
-    /* Floating Robot + Bottom bar matching screenshot */
     .robot-fab {
-      position: fixed; bottom: calc(64px + env(safe-area-inset-bottom)); left: 12px; z-index: 400;
+      position: fixed; bottom: calc(128px + env(safe-area-inset-bottom)); left: 12px; z-index: 400;
       background: #2f125e; color: #ffe58f; border: 2px solid var(--secondary);
-      border-radius: 999px; padding: 9px 16px; font-weight: 900; cursor: pointer;
+      border-radius: 999px; padding: 8px 14px; font-weight: 900; cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.35);
     }
     .robot-box {
-      position: fixed; bottom: calc(116px + env(safe-area-inset-bottom)); left: 12px;
+      position: fixed; bottom: calc(176px + env(safe-area-inset-bottom)); left: 12px;
       width: min(335px, calc(100vw - 24px)); background: var(--card); border: 2px solid var(--secondary);
       border-radius: 16px; padding: 12px; z-index: 420; display: none; box-shadow: var(--shadow-md);
     }
@@ -201,7 +191,6 @@
 <body>
   <div id="toast"></div>
 
-  <!-- Top ticker with tiny icon -->
   <div class="ticker" onclick="copyCode('FTFTU, WOZXS, OMKJP')">
     <span class="mini-ico">D</span>
     <span>DGN STORE — أمازون <span class="ltr">dgnstore06-21</span> • كوبونات نون: <span class="ltr">FTFTU</span>, <span class="ltr">WOZXS</span>, <span class="ltr">OMKJP</span></span>
@@ -216,7 +205,7 @@
     </div>
     <div class="head-stats">
       <button class="pill" id="streakPill" onclick="goPage('account')">🔥 1 يوم</button>
-      <button class="pill" id="xpPill" onclick="goPage('account')">0 XP</button>
+      <button class="pill" id="xpPill" onclick="goPage('account')">50 XP</button>
       <button class="pill" id="coinsPill" onclick="goPage('account')">130 🪙</button>
       <button class="pill" onclick="goPage('account')">👤 حسابي</button>
     </div>
@@ -229,7 +218,8 @@
       <button class="btn" onclick="toggleDrawer(false)">✕</button>
     </div>
     <button class="drawer-item" onclick="goPage('home');toggleDrawer(false)"><span>🏠 الرئيسية والعروض</span><span id="drawerCount">0</span></button>
-    <button class="drawer-item" onclick="goPage('kids');toggleDrawer(false)"><span>🧒 الأطفال (رياضة • أكل • سيارة)</span><span>NEW</span></button>
+    <button class="drawer-item" onclick="goPage('health');toggleDrawer(false)"><span>💪 الرياضة والصحة</span><span>NEW</span></button>
+    <button class="drawer-item" onclick="goPage('kids');toggleDrawer(false)"><span>🧒 الأطفال (أكل • سيارة • ألعاب)</span><span>→</span></button>
     <button class="drawer-item" onclick="goPage('account');toggleDrawer(false)"><span>👤 حسابي والرصيد</span><span>→</span></button>
     <button class="drawer-item" onclick="goPage('zodiac');toggleDrawer(false)"><span>♈ الأبراج اليومية</span><span>12</span></button>
     <button class="drawer-item" onclick="goPage('games');toggleDrawer(false)"><span>🎮 الألعاب والفنجان</span><span>→</span></button>
@@ -238,13 +228,16 @@
     <button class="drawer-item" onclick="goPage('wishlist');toggleDrawer(false)"><span>❤️ المفضلة</span><span id="drawerWish">0</span></button>
   </aside>
 
-  <!-- Direct Account Strip -->
-  <div class="account-strip">
-    <div>
-      <strong id="accHeaderName">حساب: سامح</strong>
-      <div class="prod-meta">تاج أمازون: <span class="ltr">dgnstore06-21</span> • نون: <span class="ltr">FTFTU</span></div>
+  <!-- Health & Sports Strip (replaces duplicate account card) -->
+  <div class="health-strip" onclick="goPage('health')">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span style="font-size:24px;">💪</span>
+      <div>
+        <strong>تعليم الرياضة والصحة بالصور</strong>
+        <div class="prod-meta">كيف تستفيد بصحتك • تمارين يومية • تحدي المياه (<span id="stripWater">0</span>/8)</div>
+      </div>
     </div>
-    <button class="btn btn-purple" onclick="goPage('account')">إدارة الحساب</button>
+    <button class="btn btn-green">افتح القسم ↗</button>
   </div>
 
   <!-- Last Viewed Bar -->
@@ -285,8 +278,8 @@
   <!-- Tabs -->
   <nav class="nav-tabs">
     <button class="nav-tab active" data-p="home" onclick="goPage('home')">🏠 الرئيسية (<span id="prodCount">0</span>)</button>
+    <button class="nav-tab" data-p="health" onclick="goPage('health')">💪 الرياضة والصحة</button>
     <button class="nav-tab" data-p="kids" onclick="goPage('kids')">🧒 الأطفال</button>
-    <button class="nav-tab" data-p="account" onclick="goPage('account')">👤 حسابي</button>
     <button class="nav-tab" data-p="zodiac" onclick="goPage('zodiac')">♈ الأبراج</button>
     <button class="nav-tab" data-p="games" onclick="goPage('games')">🎮 الألعاب</button>
     <button class="nav-tab" data-p="media" onclick="goPage('media')">🎧 الصوتيات</button>
@@ -330,9 +323,9 @@
           <button class="btn btn-purple" onclick="quickFilter('أنكر')">عرض الباقة</button>
         </div>
         <div class="bundle-card">
-          <strong>🧒 باقة الأطفال</strong>
-          <span class="prod-meta">ألعاب، ملابس، وتدريب يومي</span>
-          <button class="btn btn-green" onclick="goPage('kids')">ركن الأطفال</button>
+          <strong>💪 باقة الصحة واللياقة</strong>
+          <span class="prod-meta">تمارين مصورة + تحدي المياه + عروض</span>
+          <button class="btn btn-green" onclick="goPage('health')">افتح القسم</button>
         </div>
       </div>
     </div>
@@ -351,46 +344,79 @@
     <div class="grid" id="productsGrid"></div>
   </main>
 
-  <!-- KIDS SECTION -->
-  <section id="page-kids" class="page">
+  <!-- HEALTH & SPORTS SECTION -->
+  <section id="page-health" class="page">
     <div class="panel">
-      <h3 style="margin-bottom:8px;">🏃 تعليم الرياضة للأطفال</h3>
-      <ul class="kid-list">
-        <li><strong>القفز على قدمين (30 ثانية):</strong> يقوّي التوازن والعضلات.</li>
-        <li><strong>المشي كالبطة أو الدب (خطوات بسيطة):</strong> ممتع جدًا في الصالة أو الحديقة.</li>
-        <li><strong>تمديد الذراعين للأعلى ولمس الأطراف:</strong> تهدئة الجسم بعد اللعب.</li>
-      </ul>
-      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;">
-        <button class="btn btn-green" onclick="startSportTimer()">⏱️ ابدأ مؤقت تمرين (30 ث)</button>
-        <span id="sportTimerTxt" style="font-weight:900;color:#ffe58f;">جاهز</span>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+        <h3>🏋️ تعليم الرياضة بالصور والكتابة</h3>
+        <span class="pill" id="fitDaysPill">أسبوع اللياقة: 1/7 أيام</span>
+      </div>
+      <div class="grid">
+        <article class="prod-card">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop" alt="القفز الخفيف" onerror="this.onerror=null;this.src=makeThumb('القفز الخفيف');" />
+          <div class="prod-body">
+            <div class="prod-title">1. القفز الخفيف</div>
+            <div class="prod-meta">افتح رجليك وارفع ذراعيك معًا ثم ارجع لوضع البداية لمدة 30 ثانية لتنشيط الدورة الدموية.</div>
+            <button class="btn btn-green" onclick="startSportTimer()">⏱️ ابدأ 30 ثانية</button>
+            <span id="sportTimerTxt" style="font-size:12px;font-weight:900;color:#ffe58f;">جاهز</span>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=600&h=400&fit=crop" alt="السكوات" onerror="this.onerror=null;this.src=makeThumb('السكوات');" />
+          <div class="prod-body">
+            <div class="prod-title">2. تمرين السكوات</div>
+            <div class="prod-meta">قف باستقامة، انزل بظهر مفرود كأنك بتقعد على كرسي، ثم اصعد ببطء (10 عدّات × 3 مجموعات).</div>
+            <button class="btn btn-orange" onclick="logWorkout('مجموعة سكوات')">✅ أتممت المجموعة</button>
+          </div>
+        </article>
+        <article class="prod-card">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600&h=400&fit=crop" alt="الإطالة والتنفس" onerror="this.onerror=null;this.src=makeThumb('الإطالة');" />
+          <div class="prod-body">
+            <div class="prod-title">3. الإطالة والتنفس العميق</div>
+            <div class="prod-meta">مدّ الذراعين والظهر مع نفس عميق (شهيق 4 ثواني وزفير 4 ثواني) لتخفيف التوتر.</div>
+            <button class="btn btn-purple" onclick="logWorkout('إطالة واسترخاء')">🧘 سجّل الاسترخاء</button>
+          </div>
+        </article>
       </div>
     </div>
 
     <div class="panel">
+      <h3 style="margin-bottom:8px;">💧 كيف تستفيد بصحتك يوميًا (أفكار تشد العميل)</h3>
+      <ul class="kid-list" style="margin-bottom:10px;">
+        <li><strong>تحدي المياه اليومي:</strong> كوب ماء أول ما تصحى وقبل كل وجبة — إتمام 8 أكواب يفتح لك مكافأة.</li>
+        <li><strong>قاعدة الـ 20 دقيقة:</strong> لو قاعد على الموبايل أو الشغل، اتحرك دقيقتين كل نص ساعة.</li>
+        <li><strong>نوم منتظم:</strong> إبعاد الشاشات قبل النوم بـ 30 دقيقة بيرفع التركيز والنشاط الصبح.</li>
+      </ul>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="addWaterCup()">💧 شربت كوب ماء (<span id="waterCount">0</span>/8)</button>
+        <a class="btn btn-orange" href="https://www.amazon.eg/s?k=رياضة+وليقة&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">مستلزمات رياضية (أمازون) ↗</a>
+        <a class="btn btn-wa" id="healthWaLink" target="_blank" rel="noopener noreferrer" href="https://wa.me/">شارك إنجازك واتساب</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- KIDS SECTION -->
+  <section id="page-kids" class="page">
+    <div class="panel">
       <h3 style="margin-bottom:8px;">💡 أفكار وأنشطة للأطفال</h3>
       <ul class="kid-list">
-        <li><strong>لعبة فرز الألوان:</strong> جمع مكعبات أو ألعاب حسب اللون في 3 دقائق.</li>
+        <li><strong>فرز الألوان:</strong> جمع مكعبات أو ألعاب حسب اللون في 3 دقائق.</li>
         <li><strong>صندوق الكنز اليومي:</strong> إخفاء لعبة صغيرة وإعطاء الطفل 3 تلميحات.</li>
-        <li><strong>قصة قبل النوم بدور للطفل:</strong> يختار اسم البطل ونهاية الموقف.</li>
       </ul>
       <button class="btn btn-orange" style="margin-top:8px;" onclick="openCategory('الأطفال والألعاب')">تصفح منتجات الأطفال ↗</button>
     </div>
-
     <div class="panel">
       <h3 style="margin-bottom:8px;">🍽️ تعليم تناول الطعام</h3>
       <ul class="kid-list">
         <li><strong>الجلوس في مكان ثابت بدون شاشات:</strong> يساعد الطفل يركّز في الشبع.</li>
         <li><strong>حصص صغيرة جدًا:</strong> معلقة صغيرة أو قطعتان أفضل من طبق مليان.</li>
-        <li><strong>المشاركة في التقديم:</strong> يضع المنديل أو يختار الفاكهة.</li>
       </ul>
     </div>
-
     <div class="panel">
       <h3 style="margin-bottom:8px;">🚗 تعليم ركوب السيارات والسلامة</h3>
       <ul class="kid-list">
         <li><strong>الركوب والنزول من جهة الرصيف:</strong> بعيدًا عن حركة المرور.</li>
         <li><strong>حزام الأمان / المقعد المخصص أولًا:</strong> لا تتحرك السيارة قبل التثبيت.</li>
-        <li><strong>إبعاد اليدين عن الأبواب والنوافذ:</strong> قاعدة ثابتة قبل كل مشوار.</li>
       </ul>
     </div>
   </section>
@@ -423,6 +449,15 @@
 
   <!-- GAMES -->
   <section id="page-games" class="page">
+    <div class="panel">
+      <h3>🧠 كويز سريع: خمّن الفئة</h3>
+      <p id="quizQ" style="margin:6px 0;font-weight:800;">سماعات أنكر اللاسلكية بلوتوث تتبع أي قسم؟</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-green" onclick="answerQuiz(true)">الموبايلات (+15 🪙)</button>
+        <button class="btn" onclick="answerQuiz(false)">السيارات</button>
+        <button class="btn" onclick="answerQuiz(false)">الأزياء</button>
+      </div>
+    </div>
     <div class="panel">
       <h3>☕ لعبة قراءة الفنجان</h3>
       <div style="display:flex;gap:8px;margin:8px 0;flex-wrap:wrap;">
@@ -506,34 +541,32 @@
     </div>
   </section>
 
-  <!-- Floating Robot -->
   <button class="robot-fab" onclick="toggleRobot()">🤖 الروبوت</button>
   <div class="robot-box" id="robotBox">
     <div style="display:flex;justify-content:space-between;align-items:center;">
       <strong>روبوت DGN</strong>
       <button class="btn" onclick="toggleRobot(false)">✕</button>
     </div>
-    <div class="chat-log" id="chatLog"><div class="msg">اسألني عن: نون، أمازون، سيارات، أطفال، قرآن، أو فنجان.</div></div>
+    <div class="chat-log" id="chatLog"><div class="msg">اسألني عن: نون، أمازون، سيارات، رياضة، أطفال، أو قرآن.</div></div>
     <div style="display:flex;gap:6px;">
       <input id="robotInput" class="filter-inp" style="flex:1" placeholder="اكتب سؤالك..." />
       <button class="btn btn-purple" onclick="sendRobot()">إرسال</button>
     </div>
   </div>
 
-  <!-- Bottom Bar -->
   <nav class="bottom-bar">
     <button class="bar-item active" data-b="home" onclick="goPage('home')">🏠 الرئيسية</button>
+    <button class="bar-item" data-b="health" onclick="goPage('health')">💪 الصحة</button>
     <button class="bar-item" data-b="kids" onclick="goPage('kids')">🧒 الأطفال</button>
-    <button class="bar-item" data-b="account" onclick="goPage('account')">👤 حسابي</button>
     <button class="bar-item" data-b="generator" onclick="goPage('generator')">🔗 الروابط</button>
     <button class="bar-item" data-b="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
   <script>
-    const STORAGE_KEY = "DGN_STORE_FULL_V12";
+    const STORAGE_KEY = "DGN_STORE_FULL_V13";
     function getTodayKey() { return new Date().toISOString().slice(0, 10); }
     const defaultState = {
-      coins: 130, xp: 50, streak: 1, lastBoostDate: "", lastViewed: null,
+      coins: 130, xp: 50, streak: 1, fitDays: 1, waterCups: 0, lastBoostDate: "", lastViewed: null,
       quest: { copy: false, open: false, wish: false, claimed: false },
       wishlist: [], light: false, surahUrl: "https://server8.mp3quran.net/afs/001.mp3",
       clicks: {}, userName: "سامح"
@@ -625,7 +658,10 @@
       document.getElementById("streakPill").textContent = `🔥 ${state.streak} يوم`;
       document.getElementById("xpPill").textContent = `${state.xp} XP`;
       document.getElementById("coinsPill").textContent = `${state.coins} 🪙`;
-      document.getElementById("accHeaderName").textContent = `حساب: ${state.userName}`;
+      document.getElementById("waterCount").textContent = state.waterCups;
+      document.getElementById("stripWater").textContent = state.waterCups;
+      document.getElementById("fitDaysPill").textContent = `أسبوع اللياقة: ${Math.min(7, state.fitDays)}/7 أيام`;
+      document.getElementById("healthWaLink").href = "https://wa.me/?text=" + encodeURIComponent(`إنجازي في DGN STORE: ${state.waterCups}/8 أكواب مياه و${state.xp} XP 💪`);
       document.getElementById("wishCount").textContent = state.wishlist.length;
       document.getElementById("drawerWish").textContent = state.wishlist.length;
       document.getElementById("prodCount").textContent = PRODUCTS.length;
@@ -647,8 +683,22 @@
       sportInterval = setInterval(() => {
         left--;
         el.textContent = `${left} ث`;
-        if (left <= 0) { clearInterval(sportInterval); el.textContent = "ممتاز! ✅"; reward(10, 15, "تمرين رياضة مكتمل (+15 XP)"); }
+        if (left <= 0) { clearInterval(sportInterval); el.textContent = "ممتاز! ✅"; logWorkout("القفز الخفيف 30 ث"); }
       }, 1000);
+    }
+    function logWorkout(name) {
+      state.fitDays = Math.min(7, state.fitDays + 1);
+      reward(10, 15, `تم تسجيل ${name} (+10 🪙)`);
+    }
+    function addWaterCup() {
+      state.waterCups = state.waterCups < 8 ? state.waterCups + 1 : 0;
+      if (state.waterCups === 8) reward(20, 30, "🎉 أتممت 8 أكواب مياه! +20 🪙");
+      else reward(2, 5, `💧 كوب ${state.waterCups} من 8 (+2 🪙)`);
+    }
+
+    function answerQuiz(ok) {
+      if (ok) reward(15, 25, "إجابة صح! +15 🪙");
+      else toast("جرّب تاني — سماعات أنكر في الموبايلات");
     }
 
     function toggleDrawer(open) { document.getElementById("drawer").classList.toggle("open", open); document.getElementById("drawerBg").classList.toggle("open", open); }
@@ -715,7 +765,7 @@
     function claimDailyBoost() { const today = getTodayKey(); if (state.lastBoostDate===today){toast("أخذت مكافأة اليوم");return;} state.lastBoostDate=today; reward(25,30,"+25 🪙"); }
     function saveAccount() { state.userName = document.getElementById("accName").value.trim() || "سامح"; saveState(); toast("تم حفظ الحساب"); }
     function toggleRobot(force) { const box = document.getElementById("robotBox"); box.classList.toggle("open", typeof force==="boolean"?force:!box.classList.contains("open")); }
-    function sendRobot() { const inp=document.getElementById("robotInput"),q=inp.value.trim(); if(!q)return; const log=document.getElementById("chatLog"); log.innerHTML+=`<div class="msg">أنت: ${q}</div>`; let r="نون: FTFTU, WOZXS, OMKJP — أمازون: dgnstore06-21."; if(q.includes("أطفال")||q.includes("رياض")) {goPage("kids");r="فتحتلك ركن الأطفال.";} else if(q.includes("حساب")) {goPage("account");r="فتحتلك حسابك.";} else if(q.includes("سيار")) {openCategory("السيارات");r="فتحتلك السيارات.";} log.innerHTML+=`<div class="msg">🤖 ${r}</div>`; inp.value=""; }
+    function sendRobot() { const inp=document.getElementById("robotInput"),q=inp.value.trim(); if(!q)return; const log=document.getElementById("chatLog"); log.innerHTML+=`<div class="msg">أنت: ${q}</div>`; let r="نون: FTFTU, WOZXS, OMKJP — أمازون: dgnstore06-21."; if(q.includes("رياض")||q.includes("صح")) {goPage("health");r="فتحتلك الرياضة والصحة.";} else if(q.includes("أطفال")) {goPage("kids");r="فتحتلك ركن الأطفال.";} else if(q.includes("حساب")) {goPage("account");r="فتحتلك حسابك.";} else if(q.includes("سيار")) {openCategory("السيارات");r="فتحتلك السيارات.";} log.innerHTML+=`<div class="msg">🤖 ${r}</div>`; inp.value=""; }
 
     document.body.classList.toggle("light-mode", Boolean(state.light));
     document.getElementById("quranSelect").value = state.surahUrl;
