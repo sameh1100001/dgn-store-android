@@ -5,50 +5,89 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b0082'/%3E%3Ctext x='32' y='43' font-size='32' text-anchor='middle' fill='%23ffd700'%3ED%3C/text%3E%3C/svg%3E" />
-  <title>DGN STORE V20 — النسخة الكاملة</title>
+  <title>DGN STORE V21 — المسرح والروبوت المتحرك</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
-      --primary: #4b0082; --secondary: #f68b1e; --bg: #120826; --card: #1d1038;
-      --card-2: #27164b; --text: #f5f3ff; --muted: #b8add6; --border: #3b236b;
-      --success: #16a34a; --wa: #25d366; --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.35);
+      --primary: #4b0082; --secondary: #f68b1e; --bg: #0e061f; --card: #1b0e36;
+      --card-2: #26144a; --text: #f5f3ff; --muted: #c4b8e6; --border: #43277a;
+      --success: #16a34a; --wa: #25d366; --gold: #ffd700; --shadow-md: 0 14px 34px rgba(0,0,0,0.45);
     }
     body.light-mode { --bg: #f3f4f9; --card: #ffffff; --card-2: #f8f9fc; --text: #1e1e2d; --muted: #6e7191; --border: #e5e7f0; }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: calc(88px + env(safe-area-inset-bottom)); line-height: 1.55; }
+    body { background: radial-gradient(circle at top, #290b52 0%, var(--bg) 55%); color: var(--text); padding-bottom: calc(96px + env(safe-area-inset-bottom)); line-height: 1.6; overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
-    .ticker { background: linear-gradient(90deg, #16042b, #32095e, #16042b); color: #ffe58f; font-size: 12px; font-weight: 800; padding: 6px 12px; white-space: nowrap; overflow: hidden; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .mini-ico { width: 16px; height: 16px; border-radius: 5px; background: var(--secondary); color: #1b0033; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex: 0 0 auto; }
-    header { background: linear-gradient(180deg, #4f0da6, #32076b); color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 300; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 6px 18px rgba(0,0,0,0.35); }
+
+    /* Motion & Artistic Tech */
+    @keyframes kenBurns {
+      0% { transform: scale(1) translate(0, 0); }
+      50% { transform: scale(1.09) translate(-1.5%, -1%); }
+      100% { transform: scale(1) translate(0, 0); }
+    }
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(246,139,30,0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(246,139,30,0); }
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(540deg); opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .motion-img, .bot-anim, .confetti-piece { animation: none !important; }
+    }
+    .motion-img { animation: kenBurns 11s ease-in-out infinite; will-change: transform; }
+    .bot-anim { animation: botFloat 3.2s ease-in-out infinite; }
+
+    .ticker { background: linear-gradient(90deg, #16042b, #3d0b73, #16042b); color: var(--gold); font-size: 12px; font-weight: 800; padding: 7px 12px; white-space: nowrap; overflow: hidden; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .mini-ico { width: 17px; height: 17px; border-radius: 5px; background: var(--secondary); color: #1b0033; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; }
+
+    header { background: linear-gradient(180deg, rgba(79,13,166,0.96), rgba(40,6,92,0.96)); backdrop-filter: blur(10px); color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 300; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
     .head-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .head-stats { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
     .logo { font-size: 16px; font-weight: 900; cursor: pointer; background: none; border: none; color: #fff; }
     .logo span { color: var(--secondary); }
-    .btn { border: 1px solid var(--border); border-radius: 14px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--card-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+
+    .btn { border: 1px solid var(--border); border-radius: 14px; padding: 7px 11px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--card-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 5px; transition: transform .15s ease; }
+    .btn:active { transform: scale(0.97); }
     .btn-orange { background: var(--secondary); color: #fff; border-color: var(--secondary); }
     .btn-green { background: var(--success); color: #fff; border-color: var(--success); }
-    .btn-purple { background: #5b14b8; color: #fff; border-color: #7c3aed; }
+    .btn-purple { background: #6418c9; color: #fff; border-color: #8b5cf6; }
     .btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
-    .pill { background: #2b134d; color: #ffe58f; border: 1px solid #552894; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
-    .search-shell { background: linear-gradient(180deg, #4b0082, #2b0552); padding: 12px; }
-    .search-bar { display: flex; gap: 6px; background: #261247; border: 1px solid #5a2ca0; padding: 6px; border-radius: 24px; align-items: center; }
+    .pill { background: #2b134d; color: #ffe58f; border: 1px solid #5a2b9e; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 900; cursor: pointer; }
+
+    .search-shell { background: linear-gradient(180deg, #4b0082, #250449); padding: 12px; }
+    .search-bar { display: flex; gap: 6px; background: #241044; border: 1px solid #6b38bd; padding: 6px; border-radius: 24px; align-items: center; }
     .search-bar input { flex: 1; border: none; outline: none; padding: 6px 10px; background: transparent; color: #fff; font-size: 13px; }
+
     .nav-tabs { display: flex; gap: 7px; overflow-x: auto; padding: 10px 12px; background: var(--card); border-bottom: 1px solid var(--border); }
     .nav-tab { white-space: nowrap; padding: 7px 13px; border-radius: 18px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .nav-tab.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+
     .page { display: none; padding: 12px; }
     .page.active { display: block; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow-md); }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 12px; }
-    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-    .trend-card { position: relative; border-radius: 16px; overflow: hidden; height: 150px; border: 1px solid var(--border); cursor: pointer; }
+    .trend-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 10px; }
+    .trend-card { position: relative; border-radius: 16px; overflow: hidden; height: 158px; border: 1px solid var(--border); cursor: pointer; }
     .trend-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .trend-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.1), rgba(18,8,38,0.92)); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; }
-    .trend-badge { position: absolute; top: 8px; right: 8px; background: var(--secondary); color: #fff; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; }
+    .trend-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(14,6,31,0.92)); display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; color: #fff; }
+    .trend-badge { position: absolute; top: 8px; right: 8px; background: var(--secondary); color: #fff; font-size: 10.5px; font-weight: 900; padding: 3px 8px; border-radius: 999px; z-index: 2; }
+
+    .stage-banner { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; background: linear-gradient(135deg, #2d0c59, #15092b); border: 1px solid #6d35c9; border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .stage-act { background: var(--card-2); border-right: 4px solid var(--secondary); border-radius: 12px; padding: 10px 12px; margin-top: 8px; font-size: 12.5px; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+    .kpi-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+    .kpi-num { font-size: 20px; font-weight: 900; color: var(--gold); }
+
     .radar-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 15px; overflow: hidden; display: flex; flex-direction: column; }
-    .prod-card img { width: 100%; height: 150px; object-fit: cover; display: block; background: #140a29; }
+    .prod-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; }
+    .img-wrap { width: 100%; height: 150px; overflow: hidden; background: #140a29; }
+    .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .prod-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
     .prod-title { font-size: 13px; font-weight: 800; }
     .prod-meta { font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 4px; }
@@ -56,33 +95,43 @@
     body.light-mode .prod-url { color: #1d4ed8; }
     .compare-strip { display: flex; gap: 4px; flex-wrap: wrap; }
     .compare-chip { font-size: 10.5px; font-weight: 800; padding: 4px 7px; border-radius: 8px; background: var(--card-2); border: 1px solid var(--border); }
+
     .cats { display: flex; gap: 7px; overflow-x: auto; padding: 8px 0; }
     .cat { white-space: nowrap; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .cat.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); z-index: 950; display: none; align-items: center; justify-content: center; padding: 14px; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); z-index: 950; display: none; align-items: center; justify-content: center; padding: 14px; }
     .modal-bg.open { display: flex; }
     .modal-box { width: min(470px, 100%); max-height: 90vh; overflow-y: auto; background: var(--card); border: 2px solid var(--secondary); border-radius: 18px; padding: 14px; box-shadow: var(--shadow-md); }
     .modal-box img { width: 100%; height: 180px; object-fit: cover; border-radius: 12px; margin-bottom: 10px; }
     .detail-block { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-top: 8px; font-size: 12.5px; }
     .pro-txt { color: #4ade80; } .con-txt { color: #f87171; } .mean-txt { color: #fde047; }
-    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #190d30; border-top: 1px solid var(--border); display: flex; justify-content: space-around; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 320; }
+
+    .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #160a2b; border-top: 1px solid var(--border); display: flex; justify-content: space-around; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 320; }
     body.light-mode .bottom-bar { background: #ffffff; }
     .bar-item { flex: 1; background: var(--card-2); border: 1px solid var(--border); border-radius: 999px; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 7px 6px; font-size: 11px; font-weight: 900; color: var(--text); cursor: pointer; white-space: nowrap; }
     .bar-item.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
+    .bar-bot { animation: pulseGlow 2.4s infinite; }
+
+    #confettiLayer { position: fixed; inset: 0; pointer-events: none; z-index: 1400; overflow: hidden; }
+    .confetti-piece { position: absolute; top: -20px; width: 10px; height: 14px; border-radius: 2px; animation: confettiFall 2.4s linear forwards; }
     #toast { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); background: #1a122b; color: #ffd700; border-right: 4px solid var(--secondary); padding: 9px 16px; border-radius: 12px; font-size: 12.5px; font-weight: 800; display: none; z-index: 1200; }
   </style>
 </head>
 <body>
+  <div id="confettiLayer"></div>
   <div id="toast"></div>
+
   <div class="ticker" onclick="copyCode('FTFTU, WOZXS, OMKJP')">
     <span class="mini-ico">D</span>
-    <span>DGN V20 — أمازون <span class="ltr">dgnstore06-21</span> • نون: <span class="ltr">FTFTU, WOZXS, OMKJP</span> • 56 رابط مفعل</span>
+    <span>DGN V21 MOTION & THEATER — أمازون <span class="ltr">dgnstore06-21</span> • نون: <span class="ltr">FTFTU, WOZXS, OMKJP</span> • احتفال بالنجاح والتميز المؤسسي</span>
   </div>
+
   <header>
     <div class="head-top">
-      <button class="logo" onclick="goPage('home')">DGN <span>V20</span></button>
+      <button class="logo" onclick="goPage('home')">DGN <span>V21</span></button>
       <button class="btn btn-green" onclick="quickQuran()">📖 القرآن</button>
-      <button class="btn btn-orange" onclick="spinDeal()">🎲 صفقة اليوم</button>
+      <button class="btn btn-orange" onclick="celebrate()">🎉 احتفال</button>
       <button class="btn btn-purple" onclick="openRobot()">🤖 الروبوت</button>
       <button class="btn" style="margin-right:auto" onclick="toggleDarkMode()">🌓</button>
     </div>
@@ -93,41 +142,62 @@
       <span class="pill" id="wishPill" onclick="goPage('wishlist')">❤️ 0</span>
     </div>
   </header>
+
   <div class="search-shell">
     <div class="search-bar">
-      <input type="search" id="searchInput" placeholder="ابحث في الترند وكل الروابط (WHOOP، سيارات، سامسونج، أنكر، أطفال)..." oninput="renderProducts()" />
+      <input type="search" id="searchInput" placeholder="ابحث في الترند والروابط (WHOOP، سيارات، سامسونج، أنكر، أطفال)..." oninput="renderProducts()" />
       <button class="btn" onclick="document.getElementById('searchInput').value='';renderProducts();">مسح</button>
     </div>
   </div>
+
   <nav class="nav-tabs">
-    <button class="nav-tab active" data-p="home" onclick="goPage('home')">🔥 الترند والكل (<span id="tabCount">0</span>)</button>
-    <button class="nav-tab" data-p="tools" onclick="goPage('tools')">💡 حاسبة التوفير</button>
+    <button class="nav-tab active" data-p="home" onclick="goPage('home')">🔥 الترند المتحرك (<span id="tabCount">0</span>)</button>
+    <button class="nav-tab" data-p="theater" onclick="goPage('theater')">🎭 المسرح والتميز</button>
+    <button class="nav-tab" data-p="roadmap" onclick="goPage('roadmap')">🚀 تنمية التطبيق</button>
+    <button class="nav-tab" data-p="tools" onclick="goPage('tools')">🧮 حاسبة التوفير</button>
     <button class="nav-tab" data-p="studio" onclick="goPage('studio')">📢 صانع البوستات</button>
     <button class="nav-tab" data-p="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
+  <!-- HOME -->
   <main id="page-home" class="page active">
+    <div class="stage-banner">
+      <svg class="bot-anim" width="58" height="58" viewBox="0 0 64 64" aria-label="روبوت DGN المتحرك">
+        <rect x="14" y="16" width="36" height="32" rx="12" fill="#4b0082" stroke="#ffd700" stroke-width="2.5"/>
+        <line x1="32" y1="6" x2="32" y2="16" stroke="#f68b1e" stroke-width="3"/>
+        <circle cx="32" cy="6" r="4" fill="#ffd700"/>
+        <circle cx="24" cy="31" r="4.5" fill="#4ade80"/>
+        <circle cx="40" cy="31" r="4.5" fill="#4ade80"/>
+        <rect x="23" y="40" width="18" height="4" rx="2" fill="#f68b1e"/>
+      </svg>
+      <div style="flex:1;min-width:220px;">
+        <strong>أهلًا بك في مسرح DGN STORE المتحرك</strong>
+        <p class="prod-meta">حركة صور سينمائية + روبوت تفاعلي + احتفال بالنجاح والتميز المؤسسي.</p>
+      </div>
+      <button class="btn btn-orange" onclick="spinDeal()">🎲 صفقة اليوم</button>
+    </div>
+
     <div class="panel">
-      <h3 style="margin-bottom:8px;">🔥 الترند الآن بالصور</h3>
+      <h3 style="margin-bottom:8px;">🔥 الترند الآن بالصور المتحركة</h3>
       <div class="trend-grid">
         <div class="trend-card" onclick="openDetail('whoop-search')">
           <span class="trend-badge">🔥 ترند 1</span>
-          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop" alt="WHOOP 5.0" onerror="this.onerror=null;this.src=makeThumb('WHOOP 5.0');" />
+          <img class="motion-img" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=600&h=400&fit=crop" alt="WHOOP 5.0" onerror="this.onerror=null;this.src=makeThumb('WHOOP 5.0');" />
           <div class="trend-overlay"><strong>WHOOP 5.0 وإكسسواراته</strong><span style="font-size:11.5px;color:#ffe58f;">تبدأ من 159 ج حتى 19,864 ج</span></div>
         </div>
         <div class="trend-card" onclick="openDetail('amz-coupons')">
           <span class="trend-badge">🎟️ خصم فوري</span>
-          <img src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=600&h=400&fit=crop" alt="كوبونات أمازون" onerror="this.onerror=null;this.src=makeThumb('كوبونات أمازون');" />
+          <img class="motion-img" src="https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=600&h=400&fit=crop" alt="كوبونات أمازون" onerror="this.onerror=null;this.src=makeThumb('كوبونات أمازون');" />
           <div class="trend-overlay"><strong>كوبونات أمازون مصر</strong><span style="font-size:11.5px;color:#ffe58f;">صفحة القسائم المباشرة</span></div>
         </div>
         <div class="trend-card" onclick="openDetail('amz-essentials')">
           <span class="trend-badge">🛒 الأكثر طلبًا</span>
-          <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&h=400&fit=crop" alt="الأساسيات اليومية" onerror="this.onerror=null;this.src=makeThumb('الأساسيات اليومية');" />
+          <img class="motion-img" src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=600&h=400&fit=crop" alt="الأساسيات اليومية" onerror="this.onerror=null;this.src=makeThumb('الأساسيات اليومية');" />
           <div class="trend-overlay"><strong>الأساسيات اليومية</strong><span style="font-size:11.5px;color:#ffe58f;">عروض متكررة للبيت</span></div>
         </div>
         <div class="trend-card" onclick="openDetail('r5')">
           <span class="trend-badge">🚗 28 نقرة</span>
-          <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop" alt="عروض السيارات" onerror="this.onerror=null;this.src=makeThumb('عروض السيارات');" />
+          <img class="motion-img" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop" alt="عروض السيارات" onerror="this.onerror=null;this.src=makeThumb('عروض السيارات');" />
           <div class="trend-overlay"><strong>عروض السيارات والإضاءة</strong><span style="font-size:11.5px;color:#ffe58f;">الأعلى تفاعلًا في JForce</span></div>
         </div>
       </div>
@@ -145,6 +215,44 @@
     <div class="grid" id="productsGrid"></div>
   </main>
 
+  <!-- THEATER & INSTITUTIONAL EXCELLENCE -->
+  <section id="page-theater" class="page">
+    <div class="panel">
+      <div class="radar-row" style="justify-content:space-between;">
+        <h3>🎭 العرض المسرحي: احتفال نجاح DGN STORE</h3>
+        <button class="btn btn-orange" onclick="celebrate()">🎉 أطلق الاحتفال</button>
+      </div>
+      <div class="stage-act"><strong>المشهد 1 — الافتتاح:</strong> «من فكرة عربية طموحة إلى منصة تجمع أمازون ونون وجوميا وعلي بابا في مكان واحد.»</div>
+      <div class="stage-act"><strong>المشهد 2 — ذكاء المقارنة:</strong> «العميل لا يختار عشوائيًا؛ يرى المواصفات، المميزات، العيوب، والمدلول قبل الضغط.»</div>
+      <div class="stage-act"><strong>المشهد 3 — التتويج:</strong> «تكريم الشركاء والمستخدمين النشطين بنقاط XP والعملات والكوبونات الحصرية.»</div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-bottom:8px;">🏛️ الإبداع والتميز المؤسسي</h3>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-num">56+</div><div class="prod-meta">روابط وعروض مدمجة</div></div>
+        <div class="kpi-box"><div class="kpi-num">4</div><div class="prod-meta">منصات مقارنة نشطة</div></div>
+        <div class="kpi-box"><div class="kpi-num">100%</div><div class="prod-meta">وضوح الكوبونات والتاج</div></div>
+        <div class="kpi-box"><div class="kpi-num">PWA</div><div class="prod-meta">تجربة موبايل سريعة</div></div>
+      </div>
+      <div class="detail-block"><strong>معيار الشفافية:</strong> عرض الكوبونات (`FTFTU` / `WOZXS` / `OMKJP`) وتاج الشراكة (`dgnstore06-21`) بوضوح دون تضليل.</div>
+      <div class="detail-block"><strong>معيار الابتكار:</strong> دمج الحركة الفنية، حاسبة التوفير، وصانع البوستات في واجهة واحدة خفيفة.</div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="page-roadmap" class="page">
+    <div class="panel">
+      <h3 style="margin-bottom:8px;">🚀 خطة تنمية التطبيق بالتفصيل (V21 → V25)</h3>
+      <div class="stage-act"><strong>المرحلة 1 (V21 - الحالية):</strong> تثبيت الحركة السينمائية، الروبوت المتحرك، ومسرح الاحتفال بالنجاح.</div>
+      <div class="stage-act"><strong>المرحلة 2 (V22 - المحتوى):</strong> إضافة صور حقيقية مخصصة لأعلى 15 منتجًا مبيعًا وتحديث الأسعار أسبوعيًا.</div>
+      <div class="stage-act"><strong>المرحلة 3 (V23 - التحويل):</strong> تتبع أكثر الفئات ضغطًا وترتيبها تلقائيًا في أعلى الصفحة.</div>
+      <div class="stage-act"><strong>المرحلة 4 (V24 - المجتمع):</strong> قوائم مشاركة جاهزة لواتساب وفيسبوك حسب المناسبات (المدارس، الشتاء، الأعياد).</div>
+      <div class="stage-act"><strong>المرحلة 5 (V25 - المؤسسية):</strong> صفحة هوية المتجر، سياسة الخصوصية، ولوحة تقارير شهرية للأداء.</div>
+    </div>
+  </section>
+
+  <!-- TOOLS -->
   <section id="page-tools" class="page">
     <div class="panel">
       <h3 style="margin-bottom:8px;">🧮 حاسبة التوفير الفوري</h3>
@@ -162,6 +270,7 @@
     </div>
   </section>
 
+  <!-- STUDIO -->
   <section id="page-studio" class="page">
     <div class="panel">
       <h3 style="margin-bottom:8px;">📢 صانع بوستات واتساب وفيسبوك</h3>
@@ -176,6 +285,7 @@
     </div>
   </section>
 
+  <!-- WISHLIST -->
   <section id="page-wishlist" class="page">
     <div class="panel">
       <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
@@ -186,10 +296,11 @@
     </div>
   </section>
 
+  <!-- DETAIL MODAL -->
   <div class="modal-bg" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong id="mTitle">التفاصيل</strong><button class="btn" onclick="closeModal('detailModal')">✕</button></div>
-      <img id="mImg" src="" alt="" />
+      <img class="motion-img" id="mImg" src="" alt="" />
       <div class="prod-meta"><span id="mCat"></span><span id="mClicks"></span></div>
       <div class="detail-block"><strong>📌 المواصفات:</strong><span id="mSpecs"></span></div>
       <div class="detail-block"><strong class="pro-txt">✅ المميزات:</strong><span id="mPros"></span></div>
@@ -199,27 +310,38 @@
     </div>
   </div>
 
+  <!-- ROBOT MODAL -->
   <div class="modal-bg" id="robotModal" onclick="if(event.target===this)closeModal('robotModal')">
     <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>🤖 روبوت DGN</strong><button class="btn" onclick="closeModal('robotModal')">✕</button></div>
-      <div class="radar-row"><input id="robotInp" class="btn" style="flex:1;text-align:right;cursor:text;" placeholder="ابحث في كل روابطك..." /><button class="btn btn-purple" onclick="askRobot()">بحث</button></div>
-      <div id="robotOut" class="detail-block">مدمج 56 رابط (أمازون مصر + JForce) مع الترند وحاسبة التوفير.</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><strong>🤖 روبوت DGN المتحرك</strong><button class="btn" onclick="closeModal('robotModal')">✕</button></div>
+      <div style="display:flex;justify-content:center;margin:6px 0;">
+        <svg class="bot-anim" width="76" height="76" viewBox="0 0 64 64">
+          <rect x="14" y="16" width="36" height="32" rx="12" fill="#4b0082" stroke="#ffd700" stroke-width="2.5"/>
+          <line x1="32" y1="6" x2="32" y2="16" stroke="#f68b1e" stroke-width="3"/>
+          <circle cx="32" cy="6" r="4" fill="#ffd700"/>
+          <circle cx="24" cy="31" r="4.5" fill="#4ade80"/>
+          <circle cx="40" cy="31" r="4.5" fill="#4ade80"/>
+          <rect x="23" y="40" width="18" height="4" rx="2" fill="#f68b1e"/>
+        </svg>
+      </div>
+      <div class="radar-row"><input id="robotInp" class="btn" style="flex:1;text-align:right;cursor:text;" placeholder="ابحث في كل روابطك أو اكتب: مسرح / خطة..." /><button class="btn btn-purple" onclick="askRobot()">تشغيل</button></div>
+      <div id="robotOut" class="detail-block">جاهز! اكتب اسم منتج للفلترة، أو "مسرح" لفتح العرض، أو "خطة" للتنمية.</div>
     </div>
   </div>
 
   <nav class="bottom-bar">
     <button class="bar-item active" data-b="home" onclick="goPage('home')">🔥 الترند</button>
-    <button class="bar-item" data-b="tools" onclick="goPage('tools')">💡 الحاسبة</button>
-    <button class="bar-item" data-b="studio" onclick="goPage('studio')">📢 البوستات</button>
-    <button class="bar-item" onclick="openRobot()">🤖 الروبوت</button>
+    <button class="bar-item" data-b="theater" onclick="goPage('theater')">🎭 المسرح</button>
+    <button class="bar-item bar-bot" onclick="openRobot()">🤖 الروبوت</button>
+    <button class="bar-item" data-b="roadmap" onclick="goPage('roadmap')">🚀 الخطة</button>
     <button class="bar-item" data-b="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
   <script>
-    let state = JSON.parse(localStorage.getItem("DGN_V20") || '{"coins":130,"xp":50,"wishlist":[],"light":false}');
-    function save() { localStorage.setItem("DGN_V20", JSON.stringify(state)); updateHud(); }
+    let state = JSON.parse(localStorage.getItem("DGN_V21") || '{"coins":130,"xp":50,"wishlist":[],"light":false}');
+    function save() { localStorage.setItem("DGN_V21", JSON.stringify(state)); updateHud(); }
     function updateHud() { document.getElementById("xpPill").textContent=`${state.xp} XP`; document.getElementById("coinsPill").textContent=`${state.coins} 🪙`; document.getElementById("wishPill").textContent=`❤️ ${state.wishlist.length}`; }
-    function toast(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",2200); }
+    function toast(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",2400); }
     async function copyCode(txt) { try{await navigator.clipboard.writeText(txt);}catch{} state.coins+=5; save(); toast("تم النسخ (+5 🪙)"); }
     function toggleDarkMode() { state.light=!state.light; document.body.classList.toggle("light-mode",state.light); save(); }
     function goPage(p) { document.querySelectorAll(".page").forEach(x=>x.classList.remove("active")); document.getElementById("page-"+p).classList.add("active"); document.querySelectorAll(".nav-tab").forEach(x=>x.classList.toggle("active",x.dataset.p===p)); document.querySelectorAll(".bar-item").forEach(x=>x.classList.toggle("active",x.dataset.b===p)); if(p==="wishlist")renderWish(); window.scrollTo({top:0,behavior:"smooth"}); }
@@ -227,6 +349,22 @@
     function openRobot() { document.getElementById("robotModal").classList.add("open"); }
     function quickQuran() { window.open("https://mp3quran.net/ar/afs","_blank"); }
     function makeThumb(label) { const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300"><rect width="480" height="300" fill="#260044"/><text x="240" y="160" fill="#ffe58f" font-size="22" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${label.slice(0,22)}</text></svg>`; return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg); }
+
+    function celebrate() {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#ffd700","#f68b1e","#4ade80","#a855f7","#38bdf8"];
+      for(let i=0;i<36;i++){
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random()*100 + "vw";
+        el.style.background = colors[i%colors.length];
+        el.style.animationDelay = (Math.random()*0.5)+"s";
+        layer.appendChild(el);
+        setTimeout(()=>el.remove(), 3000);
+      }
+      state.xp += 10; save();
+      toast("🎉 مبروك نجاح DGN STORE! (+10 XP)");
+    }
 
     const IMG = {
       cars:"https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=600&h=400&fit=crop",
@@ -310,7 +448,7 @@
       const list = ITEMS.filter(x=>(activeCat==="الكل"||x.cat===activeCat)&&(!q||x.title.toLowerCase().includes(q)||x.url.toLowerCase().includes(q)));
       document.getElementById("productsGrid").innerHTML = list.map(p=>{
         const enc = encodeURIComponent(p.title);
-        return `<article class="prod-card"><img src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=makeThumb('${p.cat}');" /><div class="prod-body"><div class="prod-meta"><span>${p.cat}</span><span>نقرات: ${p.clicks}</span></div><div class="prod-title">${p.title}</div><div class="prod-url ltr">${p.url}</div><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><button class="btn btn-purple" onclick="openDetail('${p.id}')">📋 التفاصيل والمدلول</button><div class="radar-row"><a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a><button class="btn" onclick="toggleWish('${p.id}')">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button><button class="btn" onclick="sendStudio('${p.title.replace(/'/g,"")}','${p.url}')">بوست</button></div></div></article>`;
+        return `<article class="prod-card"><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${p.title}" loading="lazy" onerror="this.onerror=null;this.src=makeThumb('${p.cat}');" /></div><div class="prod-body"><div class="prod-meta"><span>${p.cat}</span><span>نقرات: ${p.clicks}</span></div><div class="prod-title">${p.title}</div><div class="prod-url ltr">${p.url}</div><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><button class="btn btn-purple" onclick="openDetail('${p.id}')">📋 التفاصيل والمدلول</button><div class="radar-row"><a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a><button class="btn" onclick="toggleWish('${p.id}')">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button><button class="btn" onclick="sendStudio('${p.title.replace(/'/g,"")}','${p.url}')">بوست</button></div></div></article>`;
       }).join("");
     }
     function openDetail(id) {
@@ -338,11 +476,17 @@
       document.getElementById("calcOut").innerHTML = `💰 هتوفر: <strong style="color:#4ade80">${saved} جنيه</strong><br/>✅ السعر بعد الخصم: <strong style="color:#fde047">${finalP} جنيه</strong>`;
     }
     function toggleWish(id) { const i=state.wishlist.indexOf(id); if(i>-1)state.wishlist.splice(i,1); else state.wishlist.push(id); save(); renderProducts(); renderWish(); }
-    function renderWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); document.getElementById("wishGrid").innerHTML=list.length?list.map(p=>`<article class="prod-card"><img src="${p.img}" alt="${p.title}"/><div class="prod-body"><strong>${p.title}</strong><button class="btn btn-purple" onclick="openDetail('${p.id}')">التفاصيل</button></div></article>`).join(""):`<p class="prod-meta">المفضلة فاضية.</p>`; }
+    function renderWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); document.getElementById("wishGrid").innerHTML=list.length?list.map(p=>`<article class="prod-card"><div class="img-wrap"><img class="motion-img" src="${p.img}" alt="${p.title}"/></div><div class="prod-body"><strong>${p.title}</strong><button class="btn btn-purple" onclick="openDetail('${p.id}')">التفاصيل</button></div></article>`).join(""):`<p class="prod-meta">المفضلة فاضية.</p>`; }
     function shareWish() { const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); if(!list.length){toast("المفضلة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(list.map(p=>`- ${p.title}: ${p.url}`).join("\n")),"_blank"); }
     function sendStudio(t,u) { document.getElementById("stTitle").value=t; document.getElementById("stUrl").value=u; buildStudioPost(); goPage("studio"); }
     function buildStudioPost() { const t=document.getElementById("stTitle").value.trim()||"عرض مميز من DGN STORE"; const u=document.getElementById("stUrl").value.trim()||"https://sameh1100001.github.io/dgn-store-android/"; const txt=`🔥 ${t}\n${u}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`; document.getElementById("stOut").value=txt; document.getElementById("stWa").href="https://wa.me/?text="+encodeURIComponent(txt); }
-    function askRobot() { const q=document.getElementById("robotInp").value.trim(); if(!q)return; document.getElementById("searchInput").value=q; renderProducts(); closeModal("robotModal"); goPage("home"); toast(`تمت الفلترة على: ${q}`); }
+    function askRobot() {
+      const q = document.getElementById("robotInp").value.trim();
+      if(!q)return;
+      if(q.includes("مسرح")||q.includes("احتفال")){ closeModal("robotModal"); goPage("theater"); celebrate(); return; }
+      if(q.includes("خطة")||q.includes("تنمية")){ closeModal("robotModal"); goPage("roadmap"); return; }
+      document.getElementById("searchInput").value=q; renderProducts(); closeModal("robotModal"); goPage("home"); toast(`تمت الفلترة على: ${q}`);
+    }
     document.body.classList.toggle("light-mode", Boolean(state.light));
     updateHud(); renderCats(); renderProducts(); buildStudioPost();
   </script>
