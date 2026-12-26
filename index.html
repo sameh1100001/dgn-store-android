@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#2e026d" />
-  <title>DGN Store V42 — النسخة الكاملة المتكاملة</title>
+  <title>DGN Store V43 — النسخة الكاملة المتكاملة</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
@@ -79,6 +79,10 @@
     .section-head h2 { font-size: 16px; font-weight: 900; }
     .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
 
+    .tools-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .budget-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .spin-banner { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; background: var(--surface-2); border: 1px dashed var(--gold); border-radius: 12px; padding: 8px 10px; font-size: 12px; font-weight: 800; }
+
     .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(240px,1fr)); gap: 12px; }
     .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; position: relative; box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
     .disc-badge { position: absolute; top: 8px; right: 8px; z-index: 2; background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; padding: 2px 8px; border-radius: 8px; }
@@ -134,14 +138,14 @@
   <div class="ticker">
     <div class="ticker-track">
       <div class="ticker-group">
-        <span>⚡ DGN Store V42 — تسوّق بذكاء وادفع أقل</span>
+        <span>⚡ DGN Store V43 — تسوّق بذكاء وادفع أقل</span>
         <button class="chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button class="chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button class="chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
         <button class="chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
       </div>
       <div class="ticker-group" aria-hidden="true">
-        <span>⚡ DGN Store V42 — تسوّق بذكاء وادفع أقل</span>
+        <span>⚡ DGN Store V43 — تسوّق بذكاء وادفع أقل</span>
         <button class="chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button class="chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button class="chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
@@ -185,7 +189,7 @@
     <div>
       <span class="hero-badge">خصومات حتى 70%</span>
       <h1>كل اللي تحتاجه في مكان واحد</h1>
-      <p>صور متنوعة بدون تكرار، والضغط على أي صورة يفتح رابطك المباشر مع مقارنة أمازون ونون وعلي بابا ومشغل القرآن.</p>
+      <p>أكثر من 140 عرض بدون تكرار، مع ميزانية سريعة، عجلة حظ الكوبونات، ومقارنة أمازون ونون وعلي بابا.</p>
     </div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;">
       <button class="btn btn-primary" onclick="goPage('links')">🔗 روابطك (22)</button>
@@ -194,7 +198,7 @@
   </section>
 
   <div class="sub-tabs">
-    <button class="sub-tab active" onclick="goPage('home')">🏠 الرئيسية (+120)</button>
+    <button class="sub-tab active" onclick="goPage('home')">🏠 الرئيسية (+140)</button>
     <button class="sub-tab" onclick="goPage('links')">🔗 روابطك (22)</button>
     <button class="sub-tab" onclick="goPage('women')">👗 نسائي</button>
     <button class="sub-tab" onclick="goPage('games')">☕ الفنجان والأبراج</button>
@@ -206,7 +210,7 @@
   <div class="cats" id="catBar"></div>
 
   <div class="stats-strip">
-    <div class="stat-box"><div class="stat-val" id="sProducts">120</div><div class="stat-lbl">عدد المنتجات</div></div>
+    <div class="stat-box"><div class="stat-val" id="sProducts">142</div><div class="stat-lbl">عدد العروض</div></div>
     <div class="stat-box"><div class="stat-val" id="sClicks">0</div><div class="stat-lbl">نقرات الروابط</div></div>
     <div class="stat-box"><div class="stat-val" id="sCart">0</div><div class="stat-lbl">سلة المشتريات</div></div>
     <div class="stat-box"><div class="stat-val" id="sWish">0</div><div class="stat-lbl">المفضلة</div></div>
@@ -214,7 +218,17 @@
 
   <main id="page-home" class="page active">
     <div class="panel">
-      <strong>🧮 حاسبة التوفير والكوبونات</strong>
+      <div class="tools-row">
+        <div class="budget-pills">
+          <button class="cat-pill active" data-b="0" onclick="setBudget(0,this)">كل الأسعار</button>
+          <button class="cat-pill" data-b="500" onclick="setBudget(500,this)">تحت 500 ج</button>
+          <button class="cat-pill" data-b="1500" onclick="setBudget(1500,this)">تحت 1500 ج</button>
+        </div>
+        <div class="spin-banner">
+          <span id="luckyCouponText">🎡 كود اليوم: FTFTU</span>
+          <button class="btn btn-accent" style="padding:3px 9px;" onclick="spinCouponWheel()">لف الكوبون</button>
+        </div>
+      </div>
       <div class="calc-grid">
         <div class="calc-box"><label style="font-size:11.5px;font-weight:800;">سعر المنتج (ج.م)</label><input type="number" id="calcPrice" value="1500" min="0" oninput="calcSavings()" /></div>
         <div class="calc-box"><label style="font-size:11.5px;font-weight:800;">نسبة الخصم / الكوبون (%)</label><input type="number" id="calcDisc" value="20" min="0" max="90" oninput="calcSavings()" /></div>
@@ -343,7 +357,7 @@
       ["l22","منزل ومطبخ","علاقات ملابس الأطفال",189,299,"https://jmia.io/uTpTONW","منزل ومطبخ"]
     ].map(([id,cat,title,price,old,url,photoCat],i)=>{
       const g = CAT_GALLERY[photoCat] || CAT_GALLERY["إكسسوارات"];
-      return {id,cat,title,note:NOTES[i%NOTES.length],price,old,disc:Math.max(15,Math.round((1-price/old)*100)),url,img:g[i%g.length],clicks:42-(i*2)};
+      return {id,cat,title,note:"رابط مباشر • "+NOTES[i%NOTES.length],price,old,disc:Math.max(15,Math.round((1-price/old)*100)),url,img:g[i%g.length],clicks:45-(i*2)};
     });
     const TEMPLATES = [
       ["موبايلات","موبايل سامسونج جالاكسي A56",6999,9999],
@@ -365,10 +379,9 @@
       return {id:"p"+(i+1),cat,title:`${name} #${i+1}`,note:NOTES[i%NOTES.length],price,old,disc:Math.min(70,Math.max(20,Math.round((1-price/old)*100))),url:linkRef.url,img:g[i%g.length],clicks:15+((i*13)%45)};
     });
     const ALL_ITEMS = [...REAL_LINKS,...CATALOG];
-    let state = JSON.parse(localStorage.getItem("DGN_V42_STATE")||'{"cat":"الكل","cart":[],"wishlist":[],"clicks":{},"p1":0,"p2":0,"light":false}');
-    let activeCat="الكل", sortMode="trend", page=1; const PER_PAGE=24;
+    let state = JSON.parse(localStorage.getItem("DGN_V43_STATE")||'{"cat":"الكل","cart":[],"wishlist":[],"clicks":{},"p1":0,"p2":0,"light":false}');
+    let activeCat="الكل", budgetMax=0, sortMode="trend", page=1, extraShown=0; const PER_PAGE=48;
 
-    /* قائمة سور فريدة بدون تكرار */
     const SURAHS_UNIQUE = Array.from(new Map([
       ["001","سورة الفاتحة"],["002","سورة البقرة"],["018","سورة الكهف"],
       ["036","سورة يس"],["067","سورة الملك"],["112","سورة الإخلاص"]
@@ -400,17 +413,29 @@
     function changeSurah(){ const code=document.getElementById("surahSelect").value; quranEl.src=getSurahUrl(code); if(quranPlaying) quranEl.play().catch(()=>{}); updateQuranUI(); }
     quranEl.addEventListener("ended", ()=>{ quranPlaying=false; updateQuranUI(); });
 
+    const COUPON_WHEEL = ["FTFTU","WOZXS","OMKJP","dgnstore06-21"];
+    function spinCouponWheel(){
+      const code = COUPON_WHEEL[Math.floor(Math.random()*COUPON_WHEEL.length)];
+      document.getElementById("luckyCouponText").textContent = `🎡 كود اليوم: ${code}`;
+      copyCode(code);
+    }
+    function setBudget(val,el){
+      budgetMax=val; extraShown=0; page=1;
+      document.querySelectorAll(".budget-pills .cat-pill").forEach(b=>b.classList.remove("active"));
+      if(el) el.classList.add("active");
+      renderAll();
+    }
     function calcSavings(){
       const p=Math.max(0,Number(document.getElementById("calcPrice").value)||0);
       const d=Math.min(90,Math.max(0,Number(document.getElementById("calcDisc").value)||0));
       document.getElementById("calcFinal").textContent = Math.round(p*(1-d/100)).toLocaleString("en-US")+" ج.م";
     }
-    function save(){ localStorage.setItem("DGN_V42_STATE",JSON.stringify(state)); updateStats(); }
+    function save(){ localStorage.setItem("DGN_V43_STATE",JSON.stringify(state)); updateStats(); }
     function getClicks(item){ return state.clicks[item.id]??item.clicks; }
     function trackClick(id,base){ state.clicks[id]=(state.clicks[id]??base)+1; save(); }
     function updateStats(){
       const totalClicks=Object.values(state.clicks).reduce((a,b)=>a+b,0)+REAL_LINKS.reduce((a,x)=>a+x.clicks,0);
-      document.getElementById("sProducts").textContent=CATALOG.length;
+      document.getElementById("sProducts").textContent=ALL_ITEMS.length;
       document.getElementById("sClicks").textContent=totalClicks;
       document.getElementById("sCart").textContent=state.cart.length;
       document.getElementById("sWish").textContent=state.wishlist.length;
@@ -424,7 +449,7 @@
     function toggleDots(e){ e.stopPropagation(); document.getElementById("dotsMenu").classList.toggle("open"); }
     function closeDots(){ document.getElementById("dotsMenu").classList.remove("open"); }
     document.addEventListener("click",closeDots);
-    function sortByTrend(){ sortMode="trend"; activeCat="الكل"; page=1; goPage("home"); renderCats(); renderAll(); }
+    function sortByTrend(){ sortMode="trend"; activeCat="الكل"; page=1; extraShown=0; goPage("home"); renderCats(); renderAll(); }
 
     let audioCtx=null, horrorTimer=null, audioOn=false;
     function playHorrorPulse(){ if(!audioCtx) audioCtx=new (window.AudioContext||window.webkitAudioContext)(); const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain(); osc.type="sawtooth"; osc.frequency.setValueAtTime(58,now); osc.frequency.exponentialRampToValueAtTime(34,now+0.55); gain.gain.setValueAtTime(0.001,now); gain.gain.linearRampToValueAtTime(0.05,now+0.08); gain.gain.exponentialRampToValueAtTime(0.0008,now+0.72); osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now+0.75); }
@@ -448,7 +473,7 @@
     }
     function esc(s){ return String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
     function fallbackImg(label){ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3b0764"/><stop offset="100%" stop-color="#150c2b"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><text x="300" y="210" fill="#ffd700" font-size="26" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${esc(String(label).slice(0,22))}</text></svg>`; return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg); }
-    function renderCats(){ const cats=["الكل",...new Set(CATALOG.map(x=>x.cat))]; document.getElementById("catBar").innerHTML=cats.map(c=>`<button class="cat-pill ${c===activeCat?'active':''}" onclick="activeCat='${c}';page=1;renderCats();renderAll();">${c}</button>`).join(""); }
+    function renderCats(){ const cats=["الكل",...new Set(ALL_ITEMS.map(x=>x.cat))]; document.getElementById("catBar").innerHTML=cats.map(c=>`<button class="cat-pill ${c===activeCat?'active':''}" onclick="activeCat='${c}';page=1;extraShown=0;renderCats();renderAll();">${c}</button>`).join(""); }
 
     function cardHtml(item){
       const clicks=getClicks(item), inCart=state.cart.includes(item.id), inWish=state.wishlist.includes(item.id);
@@ -466,25 +491,27 @@
 
     function renderAll(){
       const q=document.getElementById("searchInput").value.trim().toLowerCase();
-      let list=CATALOG.filter(x=>(activeCat==="الكل"||x.cat===activeCat)&&(!q||x.title.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));
+      let list=ALL_ITEMS.filter(x=>(activeCat==="الكل"||x.cat===activeCat)&&(!budgetMax||x.price<=budgetMax)&&(!q||x.title.toLowerCase().includes(q)||x.cat.toLowerCase().includes(q)));
       if(sortMode==="trend") list=[...list].sort((a,b)=>getClicks(b)-getClicks(a));
       if(sortMode==="priceAsc") list=[...list].sort((a,b)=>a.price-b.price);
-      const total=Math.max(1,Math.ceil(list.length/PER_PAGE)); page=Math.min(page,total);
-      document.getElementById("homeTitle").textContent=sortMode==="trend"?"🔥 الترند والعروض الأكثر نقرًا":"💸 الأقل سعرًا";
-      document.getElementById("homeGrid").innerHTML=list.slice((page-1)*PER_PAGE,page*PER_PAGE).map(cardHtml).join("");
-      document.getElementById("pagerBar").innerHTML=`<button class="btn" ${page<=1?'disabled':''} onclick="page--;renderAll();">السابق</button><span class="btn">صفحة ${page} / ${total}</span><button class="btn" ${page>=total?'disabled':''} onclick="page++;renderAll();">التالي</button>`;
+      const limit=Math.min(list.length, page*PER_PAGE + extraShown);
+      const total=Math.max(1,Math.ceil(list.length/PER_PAGE));
+      document.getElementById("homeTitle").textContent=sortMode==="trend"?`🔥 الترند والعروض (${list.length} عرض)`:`💸 الأقل سعرًا (${list.length} عرض)`;
+      document.getElementById("homeGrid").innerHTML=list.slice(0,limit).map(cardHtml).join("");
+      const moreBtn = limit<list.length ? `<button class="btn btn-accent" onclick="extraShown+=36;renderAll();">+ عرض المزيد (${list.length-limit} متبقي)</button>` : "";
+      document.getElementById("pagerBar").innerHTML=`${moreBtn}<button class="btn" ${page<=1?'disabled':''} onclick="page--;extraShown=0;renderAll();">السابق</button><span class="btn">صفحة ${page} / ${total}</span><button class="btn" ${page>=total?'disabled':''} onclick="page++;extraShown=0;renderAll();">التالي</button>`;
       document.getElementById("linksGrid").innerHTML=REAL_LINKS.map(cardHtml).join("");
-      document.getElementById("womenGrid").innerHTML=CATALOG.filter(x=>x.cat==="ملابس نسائية").slice(0,16).map(cardHtml).join("");
+      document.getElementById("womenGrid").innerHTML=ALL_ITEMS.filter(x=>x.cat==="ملابس نسائية").map(cardHtml).join("");
     }
     function toggleList(key,id){ const i=state[key].indexOf(id); if(i>-1)state[key].splice(i,1); else state[key].push(id); save(); renderAll(); if(key==="cart")renderCart(); if(key==="wishlist")renderWish(); }
     function renderCart(){ const items=ALL_ITEMS.filter(x=>state.cart.includes(x.id)); document.getElementById("cartTotal").textContent=items.reduce((a,b)=>a+b.price,0).toLocaleString("en-US")+" ج"; document.getElementById("cartGrid").innerHTML=items.length?items.map(cardHtml).join(""):`<p style="color:var(--muted)">السلة فارغة.</p>`; }
     function openAllCartLinks(){ const items=ALL_ITEMS.filter(x=>state.cart.includes(x.id)); if(!items.length){toast("السلة فارغة");return;} items.slice(0,5).forEach(x=>window.open(x.url,"_blank","noopener,noreferrer")); }
     function renderWish(){ const items=ALL_ITEMS.filter(x=>state.wishlist.includes(x.id)); document.getElementById("wishGrid").innerHTML=items.length?items.map(cardHtml).join(""):`<p style="color:var(--muted)">المفضلة فارغة.</p>`; }
     function shareList(ids,label){ const items=ALL_ITEMS.filter(x=>ids.includes(x.id)); if(!items.length){toast("القائمة فارغة");return;} window.open("https://wa.me/?text="+encodeURIComponent(`${label}:\n`+items.map(x=>`- ${x.title} (${x.price} ج): ${x.url}`).join("\n")),"_blank","noopener,noreferrer"); }
-    async function shareStore(){ const txt="DGN Store V42 — تسوّق بذكاء وادفع أقل (أمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN Store V42",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
+    async function shareStore(){ const txt="DGN Store V43 — تسوّق بذكاء وادفع أقل (أمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN Store V43",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
     function addScore(p){ if(p===1)state.p1++; else state.p2++; save(); }
     function resetDuel(){ state.p1=0; state.p2=0; save(); }
-    function shareDuel(){ window.open("https://wa.me/?text="+encodeURIComponent(`⚔️ تحدي DGN Store V42: أنا ${state.p1} - صديقي ${state.p2}`),"_blank","noopener,noreferrer"); }
+    function shareDuel(){ window.open("https://wa.me/?text="+encodeURIComponent(`⚔️ تحدي DGN Store V43: أنا ${state.p1} - صديقي ${state.p2}`),"_blank","noopener,noreferrer"); }
 
     initSurahs(); calcSavings(); updateStats(); updateQuranUI(); renderCats(); renderAll(); renderZodiac(); spinCupReading();
   </script>
