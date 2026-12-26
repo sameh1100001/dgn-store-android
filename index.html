@@ -3,48 +3,50 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DGN STORE V44 | منصة تسوق وألعاب كاملة</title>
+  <title>DGN STORE V44 | المنصة الكاملة</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #090d16;
-      --card: #121a2d;
-      --card-2: #19243d;
-      --accent: #00e5ff;
-      --accent-2: #ff3d7f;
-      --gold: #ffd166;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --ok: #10b981;
+      --bg: #090d16; --card: #121a2d; --card-2: #19243d;
+      --accent: #00e5ff; --accent-2: #ff3d7f; --gold: #ffd166;
+      --text: #f1f5f9; --muted: #94a3b8; --ok: #10b981;
+      --border: rgba(255,255,255,0.09);
+    }
+    body.light {
+      --bg: #f1f5f9; --card: #ffffff; --card-2: #e2e8f0;
+      --text: #0f172a; --muted: #475569; --border: rgba(15,23,42,0.12);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 92px; overflow-x: hidden; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 92px; overflow-x: hidden; transition: background .25s, color .25s; }
 
-    .ticker { background: linear-gradient(90deg, #ff3d7f, #7c3aed, #00e5ff); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 12px; display: flex; gap: 14px; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; }
+    .ticker { background: linear-gradient(90deg, #ff3d7f, #7c3aed, #00e5ff); color: #fff; font-size: 12px; font-weight: 800; padding: 7px 12px; display: flex; gap: 12px; overflow-x: auto; white-space: nowrap; position: sticky; top: 0; z-index: 1000; }
     .ticker button { background: rgba(0,0,0,0.28); color: #fff; border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 2px 10px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    header { background: rgba(18, 26, 45, 0.96); backdrop-filter: blur(10px); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); gap: 8px; flex-wrap: wrap; }
+    header { background: var(--card); padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); gap: 8px; flex-wrap: wrap; }
     .logo { font-size: 19px; font-weight: 900; background: linear-gradient(90deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; cursor: pointer; }
     .hdr-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .chip { background: var(--card-2); border: 1px solid rgba(255,255,255,0.12); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
+    .chip { background: var(--card-2); border: 1px solid var(--border); color: var(--gold); padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 14px; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 14px; }
     .sec { display: none; animation: fade .25s ease; }
     .sec.active { display: block; }
     @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .box { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
-    .title { font-size: 16px; font-weight: 900; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .title { font-size: 15px; font-weight: 900; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .hunter-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .hunter-row input { flex: 1; min-width: 190px; background: var(--bg); border: 1px solid rgba(0,229,255,0.35); color: var(--text); padding: 10px 12px; border-radius: 12px; font-size: 14px; }
+    .hunter-row input, .hunter-row select { flex: 1; min-width: 160px; background: var(--bg); border: 1px solid rgba(0,229,255,0.35); color: var(--text); padding: 9px 12px; border-radius: 12px; font-size: 13px; }
 
     .cats { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-top: 10px; }
-    .cat-btn { background: var(--card-2); color: var(--muted); border: 1px solid rgba(255,255,255,0.09); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
+    .cat-btn { background: var(--card-2); color: var(--muted); border: 1px solid var(--border); padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap; }
     .cat-btn.active { background: var(--accent); color: #07101d; border-color: var(--accent); }
 
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 12px; }
-    .card { background: var(--card-2); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+    .recent-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .recent-pill { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; font-size: 11px; white-space: nowrap; cursor: pointer; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .card { background: var(--card-2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
     .tag { font-size: 10px; font-weight: 800; padding: 2px 8px; border-radius: 6px; width: fit-content; }
     .t-jumia { background: #f68b1e; color: #fff; }
     .t-amazon { background: #ff9900; color: #000; }
@@ -53,15 +55,15 @@
     .old-price { font-size: 11px; color: var(--muted); text-decoration: line-through; margin-right: 6px; }
     .drop-badge { background: rgba(16,185,129,0.18); color: #34d399; border: 1px solid rgba(16,185,129,0.4); padding: 2px 7px; border-radius: 8px; font-size: 10px; font-weight: 800; }
 
-    .btn { border: none; border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    .btn { border: none; border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
     .btn-buy { background: linear-gradient(90deg, var(--accent), #3b82f6); color: #07101d; }
-    .btn-soft { background: rgba(255,255,255,0.08); color: var(--text); }
+    .btn-soft { background: rgba(148,163,184,0.16); color: var(--text); }
     .btn-pink { background: linear-gradient(90deg, var(--accent-2), #7c3aed); color: #fff; }
     .btn-gold { background: var(--gold); color: #111; }
 
-    .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .qty-bar { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 10px; padding: 4px 8px; }
-    .qty-bar button { width: 26px; height: 26px; border-radius: 7px; border: none; background: var(--accent); color: #07101d; font-weight: 900; cursor: pointer; }
+    .row-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .qty-bar { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-radius: 10px; padding: 3px 6px; }
+    .qty-bar button { width: 24px; height: 24px; border-radius: 6px; border: none; background: var(--accent); color: #07101d; font-weight: 900; cursor: pointer; }
 
     .cup-stage { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     #cupCanvas { width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #243252, #090d16 72%); border: 2px solid rgba(255,209,102,0.45); cursor: pointer; box-shadow: 0 0 28px rgba(0,229,255,0.16); }
@@ -69,14 +71,14 @@
 
     .wheel-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     #wheelSvg { width: 230px; height: 230px; transition: transform 3.2s cubic-bezier(.15,.85,.2,1); }
+    .horror-panel { background: radial-gradient(circle at top, #2a0712, #0b060a); color: #f8fafc; border: 1px solid rgba(255,61,127,0.45); border-radius: 16px; padding: 16px; }
 
-    .horror-panel { background: radial-gradient(circle at top, #2a0712, #0b060a); border: 1px solid rgba(255,61,127,0.45); border-radius: 16px; padding: 16px; }
-    .horror-log { font-size: 12px; color: #fda4af; margin-top: 8px; min-height: 18px; }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 12px; }
+    table.cmp th, table.cmp td { border: 1px solid var(--border); padding: 8px; text-align: center; }
 
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(18,26,45,0.97); border-top: 1px solid rgba(255,255,255,0.09); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 999; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 999; }
     .nav button { background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 800; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav button.active { color: var(--accent); }
-
     .toast { position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%); background: var(--ok); color: #fff; padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 800; display: none; z-index: 2000; }
   </style>
 </head>
@@ -86,28 +88,41 @@
     <button onclick="copyCode('FTFTU')">نون: FTFTU</button>
     <button onclick="copyCode('WOZXS')">نون: WOZXS</button>
     <button onclick="copyCode('OMKJP')">نون: OMKJP</button>
-    <span>⚡ DGN STORE V44 الكامل — جوميا + أمازون + نون + الفنجان + موسيقى رعب</span>
+    <span>⚡ DGN STORE V44 الكامل — صياد الأسعار + بحث ذكي + مقارنة + مشاركة صورة + الفنجان + الرعب</span>
   </div>
 
   <header>
     <div class="logo" onclick="go('home')">DGN STORE V44</div>
     <div class="hdr-actions">
+      <button class="chip" onclick="toggleTheme()" aria-label="تبديل الوضع">🌓</button>
       <span class="chip">🪙 <span id="coins">0</span></span>
       <button class="chip" onclick="go('cart')">🛒 السلة (<span id="cartCount">0</span>)</button>
-      <button class="chip" onclick="go('watch')">👁️ المراقبة (<span id="watchCount">0</span>)</button>
+      <button class="chip" onclick="go('watch')">👁️ (<span id="watchCount">0</span>)</button>
     </div>
   </header>
 
   <div class="wrap">
+    <!-- الرئيسية -->
     <section id="home" class="sec active">
       <div class="box">
-        <div class="title">🎯 صياد الأسعار والأقسام</div>
+        <div class="title">🎯 صياد الأسعار والبحث الذكي</div>
         <div class="hunter-row">
-          <input id="searchInput" type="text" placeholder="ابحث عن منتج (سامسونج، أنكر، قهوة، سيارات، شاشة...)" oninput="renderCatalog()" />
+          <input id="searchInput" type="text" placeholder="اكتب: تحت 1000 أو سامسونج أو أنكر أو قهوة..." oninput="renderCatalog()" />
+          <select id="sortSelect" onchange="renderCatalog()">
+            <option value="default">الترتيب: الافتراضي</option>
+            <option value="price_asc">الأقل سعرًا</option>
+            <option value="price_desc">الأعلى سعرًا</option>
+            <option value="discount_desc">الأكثر خصمًا</option>
+          </select>
           <button class="btn btn-buy" onclick="openMultiSearch()">بحث في الـ 3 متاجر</button>
         </div>
         <div id="multiSearchBox" style="margin-top:10px; display:none; gap:8px; flex-wrap:wrap;"></div>
         <div class="cats" id="catsBar"></div>
+      </div>
+
+      <div class="box" id="recentBox" style="display:none;">
+        <div class="title">🕘 آخر ما تصفحته</div>
+        <div class="recent-row" id="recentRow"></div>
       </div>
 
       <div class="box">
@@ -119,11 +134,15 @@
       </div>
 
       <div class="box">
-        <div class="title">🛍️ كتالوج العروض والمنتجات (<span id="prodCount">0</span>)</div>
+        <div class="title">
+          <span>🛍️ كتالوج العروض والمنتجات (<span id="prodCount">0</span>)</span>
+          <button class="btn btn-soft" onclick="go('compare')">مقارنة (<span id="cmpCount">0</span>/3)</button>
+        </div>
         <div id="catalogGrid" class="grid"></div>
       </div>
     </section>
 
+    <!-- الفنجان والعجلة والرعب -->
     <section id="vibe" class="sec">
       <div class="box">
         <div class="title">☕ الفنجان الروحي والتفاؤل</div>
@@ -134,7 +153,7 @@
         <div id="cupReading" class="spirit-box" style="margin-top:12px;">
           اضغط على الفنجان ليلف وتظهر لك رسالة تفاؤل وتفاصيل روحانية لليوم.
         </div>
-        <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="margin-top:10px;">
           <button class="btn btn-soft" onclick="shareReading()">مشاركة الرسالة واتساب</button>
         </div>
       </div>
@@ -158,28 +177,50 @@
       <div class="horror-panel">
         <div class="title">👻 موسيقى رعب حقيقية (Web Audio Synth)</div>
         <p style="font-size:12px; color:#fecdd3; margin-bottom:10px;">
-          توليد صوتي مرعب حقيقي: طبقة Sub-Bass ثقيلة + نبضات + رنين معدني متقطع.
+          طبقة Sub-Bass ثقيلة + نبضات قلب + رنين معدني متقطع بدون ملفات خارجية.
         </p>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-pink" onclick="startHorrorAudio()">▶ تشغيل موسيقى الرعب</button>
           <button class="btn btn-soft" onclick="stopHorrorAudio()">⏹ إيقاف</button>
         </div>
-        <div id="horrorLog" class="horror-log"></div>
+        <div id="horrorLog" style="font-size:12px; color:#fda4af; margin-top:8px;"></div>
       </div>
     </section>
 
+    <!-- السلة -->
     <section id="cart" class="sec">
       <div class="box">
-        <div class="title">🛒 السلة والكوبون التلقائي</div>
+        <div class="title">
+          <span>🛒 السلة والكوبون التلقائي</span>
+          <button class="btn btn-gold" onclick="shareCartLink()">مشاركة السلة كرابط</button>
+        </div>
         <div id="cartItems"></div>
         <div id="cartSummary" style="margin-top:12px; font-weight:800;"></div>
       </div>
     </section>
 
+    <!-- راقب السعر -->
     <section id="watch" class="sec">
       <div class="box">
         <div class="title">👁️ راقب السعر (تنبيهات الانخفاض)</div>
         <div id="watchItems"></div>
+      </div>
+    </section>
+
+    <!-- المقارنة + الإحصائيات والنسخ الاحتياطي -->
+    <section id="compare" class="sec">
+      <div class="box">
+        <div class="title">⚖️ مقارنة المنتجات (حتى 3 منتجات)</div>
+        <div id="compareTableWrap" style="overflow-x:auto;"></div>
+      </div>
+      <div class="box">
+        <div class="title">📊 إحصائياتي المحلية والنسخ الاحتياطي</div>
+        <div id="statsBox" style="font-size:13px; line-height:1.9; margin-bottom:10px;"></div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-buy" onclick="exportData()">تصدير JSON</button>
+          <label class="btn btn-soft" style="cursor:pointer;">استيراد JSON <input type="file" accept=".json" style="display:none" onchange="importData(event)" /></label>
+          <button class="btn btn-pink" onclick="shareStats()">شارك إحصائياتك واتساب</button>
+        </div>
       </div>
     </section>
   </div>
@@ -188,7 +229,8 @@
     <button class="active" data-tab="home" onclick="go('home')">🏠<span>الرئيسية</span></button>
     <button data-tab="vibe" onclick="go('vibe')">☕<span>الفنجان والرعب</span></button>
     <button data-tab="cart" onclick="go('cart')">🛒<span>السلة</span></button>
-    <button data-tab="watch" onclick="go('watch')">👁️<span>راقب السعر</span></button>
+    <button data-tab="watch" onclick="go('watch')">👁️<span>المراقبة</span></button>
+    <button data-tab="compare" onclick="go('compare')">📊<span>مقارنة وإحصاء</span></button>
   </nav>
 
   <div class="toast" id="toast"></div>
@@ -249,26 +291,42 @@
     const LAST_CHANCE_END = Date.now() + 6 * 60 * 60 * 1000;
     let activeCat = 'الكل';
 
-    function loadInitialState() {
-      const fallback = { coins: 50, cart: {}, watch: {}, lastWheel: null };
+    function loadState() {
+      const def = { coins: 50, cart: {}, watch: {}, recent: [], compare: [], clicks: {}, lastWheel: null, theme: 'dark' };
       try {
-        const raw = localStorage.getItem('dgn_v44_state');
-        if (raw) return JSON.parse(raw);
+        const raw = localStorage.getItem('dgn_v44_full');
+        if (raw) return { ...def, ...JSON.parse(raw) };
       } catch (_) {}
       try {
-        const backup = sessionStorage.getItem('dgn_v44_backup');
-        if (backup) return JSON.parse(backup);
+        const bak = sessionStorage.getItem('dgn_v44_full_bak');
+        if (bak) return { ...def, ...JSON.parse(bak) };
       } catch (_) {}
-      return fallback;
+      return def;
     }
 
-    let state = loadInitialState();
+    let state = loadState();
+    if (state.theme === 'light') document.body.classList.add('light');
+
+    // استيراد سلة مشاركة من الرابط (Base64)
+    try {
+      const cParam = new URLSearchParams(location.search).get('cart');
+      if (cParam) {
+        const parsed = JSON.parse(atob(cParam));
+        if (parsed && typeof parsed === 'object') { state.cart = parsed; }
+      }
+    } catch (_) {}
 
     function saveState() {
-      const serialized = JSON.stringify(state);
-      try { localStorage.setItem('dgn_v44_state', serialized); } catch (_) {}
-      try { sessionStorage.setItem('dgn_v44_backup', serialized); } catch (_) {}
+      const s = JSON.stringify(state);
+      try { localStorage.setItem('dgn_v44_full', s); } catch (_) {}
+      try { sessionStorage.setItem('dgn_v44_full_bak', s); } catch (_) {}
       updateBadges();
+    }
+
+    function toggleTheme() {
+      document.body.classList.toggle('light');
+      state.theme = document.body.classList.contains('light') ? 'light' : 'dark';
+      saveState();
     }
 
     function toast(msg) {
@@ -290,6 +348,7 @@
       document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
       if (tab === 'cart') renderCart();
       if (tab === 'watch') renderWatch();
+      if (tab === 'compare') { renderCompare(); renderStats(); }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -297,6 +356,7 @@
       document.getElementById('coins').textContent = state.coins;
       document.getElementById('cartCount').textContent = Object.values(state.cart).reduce((a, b) => a + b, 0);
       document.getElementById('watchCount').textContent = Object.keys(state.watch).length;
+      document.getElementById('cmpCount').textContent = state.compare.length;
     }
 
     function renderCats() {
@@ -304,11 +364,24 @@
         `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
       ).join('');
     }
+    function setCat(c) { activeCat = c; renderCats(); renderCatalog(); }
 
-    function setCat(c) {
-      activeCat = c;
-      renderCats();
-      renderCatalog();
+    function trackClick(id) {
+      state.coins += 2;
+      state.clicks[id] = (state.clicks[id] || 0) + 1;
+      state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 10);
+      saveState();
+      renderRecent();
+    }
+
+    function renderRecent() {
+      const box = document.getElementById('recentBox');
+      if (!state.recent.length) { box.style.display = 'none'; return; }
+      box.style.display = 'block';
+      document.getElementById('recentRow').innerHTML = state.recent.map(id => {
+        const p = PRODUCTS.find(x => x.id === id);
+        return p ? `<div class="recent-pill" onclick="document.getElementById('searchInput').value='${p.title}';renderCatalog();">${p.title} (${p.price}ج)</div>` : '';
+      }).join('');
     }
 
     function storeTag(store) {
@@ -317,15 +390,19 @@
       return '<span class="tag t-noon">نون</span>';
     }
 
+    function discountPct(p) { return Math.round(((p.oldPrice - p.price) / p.oldPrice) * 100); }
+
     function cardHTML(p) {
       const watchedPrice = state.watch[p.id];
       const dropped = watchedPrice !== undefined && p.price < watchedPrice;
       const qty = state.cart[p.id] || 0;
+      const inCmp = state.compare.includes(p.id);
       return `
         <div class="card">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; gap:4px; margin-bottom:6px;">
               ${storeTag(p.store)}
+              <span class="drop-badge">-${discountPct(p)}%</span>
               ${dropped ? `<span class="drop-badge">نزل ${watchedPrice - p.price} ج</span>` : ''}
             </div>
             <div style="font-size:13px; font-weight:800; margin-bottom:4px;">${p.title}</div>
@@ -333,7 +410,7 @@
             <div class="price">${p.price} ج <span class="old-price">${p.oldPrice} ج</span></div>
           </div>
           <div>
-            <a class="btn btn-buy" style="width:100%; margin-bottom:6px;" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" onclick="state.coins+=2;saveState();">شراء الآن</a>
+            <a class="btn btn-buy" style="width:100%;" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick('${p.id}')">شراء الآن</a>
             <div class="row-btns">
               ${qty === 0
                 ? `<button class="btn btn-soft" onclick="addCart('${p.id}', 1)">+ سلة</button>`
@@ -341,25 +418,39 @@
               }
               <button class="btn btn-soft" onclick="toggleWatch('${p.id}')">${watchedPrice ? 'مراقَب ✓' : 'راقب السعر'}</button>
             </div>
+            <div class="row-btns">
+              <button class="btn btn-soft" onclick="toggleCompare('${p.id}')">${inCmp ? 'بالمقارنة ✓' : 'قارن'}</button>
+              <button class="btn btn-soft" onclick="shareProductImage('${p.id}')">شارك صورة</button>
+            </div>
           </div>
         </div>
       `;
     }
 
     function renderCatalog() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
+      const raw = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const maxMatch = raw.match(/(?:تحت|اقل من|أقل من)\s*(\d+)/);
+      const maxPrice = maxMatch ? parseInt(maxMatch[1], 10) : null;
+      const cleanQ = raw.replace(/(?:تحت|اقل من|أقل من)\s*\d+/g, '').trim();
+
+      let list = PRODUCTS.filter(p => {
         const matchCat = activeCat === 'الكل' || p.cat === activeCat;
-        const matchQ = !q || p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.store.includes(q);
-        return matchCat && matchQ;
+        const matchMax = !maxPrice || p.price <= maxPrice;
+        const matchQ = !cleanQ || p.title.toLowerCase().includes(cleanQ) || p.cat.toLowerCase().includes(cleanQ) || p.store.includes(cleanQ) || String(p.price).includes(cleanQ);
+        return matchCat && matchMax && matchQ;
       });
-      document.getElementById('prodCount').textContent = filtered.length;
-      document.getElementById('catalogGrid').innerHTML = filtered.map(cardHTML).join('') || '<p>لا توجد نتائج مطابقة.</p>';
+
+      const sort = document.getElementById('sortSelect').value;
+      if (sort === 'price_asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price_desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'discount_desc') list.sort((a, b) => discountPct(b) - discountPct(a));
+
+      document.getElementById('prodCount').textContent = list.length;
+      document.getElementById('catalogGrid').innerHTML = list.map(cardHTML).join('') || '<p>لا توجد نتائج مطابقة.</p>';
 
       const activeFlash = Date.now() < LAST_CHANCE_END;
-      const flashList = activeFlash ? PRODUCTS.filter(p => p.flash) : [];
       document.getElementById('lastChanceGrid').innerHTML = activeFlash
-        ? flashList.map(cardHTML).join('')
+        ? PRODUCTS.filter(p => p.flash).map(cardHTML).join('')
         : '<div style="color:var(--muted);font-size:13px;">انتهى وقت صفقات آخر فرصة.</div>';
     }
 
@@ -396,7 +487,7 @@
         if (!p) return '';
         total += p.price * qty;
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07);gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px;">
             <div><b>${p.title}</b><div style="font-size:12px;color:var(--accent);">${p.price} ج × ${qty}</div></div>
             <div class="qty-bar"><button onclick="addCart('${id}',-1)">-</button><span style="margin:0 8px;">${qty}</span><button onclick="addCart('${id}',1)">+</button></div>
           </div>
@@ -411,6 +502,13 @@
       `;
     }
 
+    function shareCartLink() {
+      const encoded = btoa(JSON.stringify(state.cart));
+      const link = `${location.origin}${location.pathname}?cart=${encodeURIComponent(encoded)}`;
+      navigator.clipboard?.writeText(link);
+      toast('تم نسخ رابط السلة لمشاركته');
+    }
+
     function toggleWatch(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
@@ -418,7 +516,7 @@
       else state.watch[id] = p.price;
       saveState();
       renderCatalog();
-      toast(state.watch[id] ? 'تمت إضافة المنتج للمراقبة' : 'تمت إزالة المراقبة');
+      toast(state.watch[id] ? 'تمت الإضافة للمراقبة' : 'تمت الإزالة من المراقبة');
     }
 
     function renderWatch() {
@@ -433,7 +531,7 @@
         const saved = state.watch[id];
         const diff = saved - p.price;
         return `
-          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.07);gap:8px;flex-wrap:wrap;">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--border);gap:8px;flex-wrap:wrap;">
             <div>
               <b>${p.title}</b>
               <div style="font-size:12px;color:var(--muted);">سعر الحفظ: ${saved} ج | الحالي: ${p.price} ج</div>
@@ -448,6 +546,103 @@
       }).join('');
     }
 
+    function toggleCompare(id) {
+      if (state.compare.includes(id)) state.compare = state.compare.filter(x => x !== id);
+      else if (state.compare.length < 3) state.compare.push(id);
+      else { toast('الحد الأقصى للمقارنة 3 منتجات'); return; }
+      saveState();
+      renderCatalog();
+    }
+
+    function renderCompare() {
+      const items = state.compare.map(id => PRODUCTS.find(x => x.id === id)).filter(Boolean);
+      if (!items.length) {
+        document.getElementById('compareTableWrap').innerHTML = '<p style="color:var(--muted);">اختر حتى 3 منتجات بزر "قارن".</p>';
+        return;
+      }
+      document.getElementById('compareTableWrap').innerHTML = `
+        <table class="cmp">
+          <tr><th>المنتج</th>${items.map(p => `<td><b>${p.title}</b></td>`).join('')}</tr>
+          <tr><th>السعر</th>${items.map(p => `<td>${p.price} ج</td>`).join('')}</tr>
+          <tr><th>الخصم</th>${items.map(p => `<td>${discountPct(p)}%</td>`).join('')}</tr>
+          <tr><th>النقرات</th>${items.map(p => `<td>${state.clicks[p.id] || 0}</td>`).join('')}</tr>
+          <tr><th>شراء</th>${items.map(p => `<td><a class="btn btn-buy" href="${p.url}" target="_blank" rel="noopener noreferrer sponsored">اذهب</a></td>`).join('')}</tr>
+        </table>
+      `;
+    }
+
+    function renderStats() {
+      const totalClicks = Object.values(state.clicks).reduce((a, b) => a + b, 0);
+      const estCommission = Math.round(totalClicks * 1.8);
+      document.getElementById('statsBox').innerHTML = `
+        • إجمالي المنتجات: <b>${PRODUCTS.length}</b><br>
+        • إجمالي النقرات المسجلة: <b>${totalClicks}</b><br>
+        • عدد المنتجات في السلة: <b>${Object.values(state.cart).reduce((a, b) => a + b, 0)}</b><br>
+        • تقدير عمولة تقريبي: <b>${estCommission} ج</b>
+      `;
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dgn-store-backup.json';
+      a.click();
+    }
+
+    function importData(ev) {
+      const f = ev.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          state = { ...state, ...JSON.parse(r.result) };
+          saveState();
+          renderCatalog();
+          renderStats();
+          toast('تم استيراد البيانات بنجاح');
+        } catch (_) { toast('ملف غير صالح'); }
+      };
+      r.readAsText(f);
+    }
+
+    function shareStats() {
+      const totalClicks = Object.values(state.clicks).reduce((a, b) => a + b, 0);
+      const txt = `إحصائياتي في DGN STORE: ${PRODUCTS.length} عرض متاح | ${totalClicks} نقرة | عملاتي: ${state.coins}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+    }
+
+    // مشاركة صورة العرض عبر Canvas
+    function shareProductImage(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const c = document.createElement('canvas');
+      c.width = 640; c.height = 360;
+      const ctx = c.getContext('2d');
+      ctx.fillStyle = '#0b0f19'; ctx.fillRect(0, 0, 640, 360);
+      ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 604, 324);
+      ctx.fillStyle = '#ffd166'; ctx.font = 'bold 28px Cairo, sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText('DGN STORE V44', 595, 70);
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Cairo, sans-serif';
+      ctx.fillText(p.title.slice(0, 32), 595, 145);
+      ctx.fillStyle = '#00e5ff'; ctx.font = 'bold 34px Cairo, sans-serif';
+      ctx.fillText(`السعر: ${p.price} ج (خصم ${discountPct(p)}%)`, 595, 220);
+      ctx.fillStyle = '#94a3b8'; ctx.font = '20px Cairo, sans-serif';
+      ctx.fillText('أكواد نون: FTFTU / WOZXS / OMKJP', 595, 290);
+      c.toBlob(async blob => {
+        const file = new File([blob], 'dgn-offer.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: p.title, text: p.url }); return; } catch (_) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `dgn-${p.id}.png`;
+        a.click();
+        toast('تم تحميل صورة العرض');
+      });
+    }
+
+    // الفنجان الروحي
     const READINGS = [
       'نور هادئ في فنجانك اليوم: الطريق اللي كنت قلقان منه بيفتح باب رزق واطمئنان. خُد نفس عميق، وافتكر إن السعي الجميل عمره ما بيروح هدر.',
       'خطوط صاعدة في فنجانك: فترة تصفية ذهن وبداية جديدة مليانة أمل. متستعجلش النتائج؛ في تفاصيل حلوة بتترتب ليك في الخفاء.',
@@ -459,15 +654,11 @@
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
       ctx.save();
-      ctx.translate(110, 110);
-      ctx.rotate(angle);
-      ctx.strokeStyle = `rgba(255, 209, 102, ${0.55 + glow * 0.45})`;
-      ctx.lineWidth = 4;
+      ctx.translate(110, 110); ctx.rotate(angle);
+      ctx.strokeStyle = `rgba(255, 209, 102, ${0.55 + glow * 0.45})`; ctx.lineWidth = 4;
       ctx.beginPath(); ctx.arc(0, 0, 74, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#1b1412';
-      ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#00e5ff';
-      ctx.lineWidth = 2;
+      ctx.fillStyle = '#1b1412'; ctx.beginPath(); ctx.arc(0, 0, 62, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.moveTo(-36, 18); ctx.quadraticCurveTo(-8, -28, 34, -10);
       ctx.moveTo(-20, -34); ctx.quadraticCurveTo(18, 8, 28, 36);
@@ -475,49 +666,42 @@
       ctx.restore();
     }
     function spinCup() {
-      const start = performance.now();
-      const dur = 1200;
+      const start = performance.now(), dur = 1200;
       function frame(now) {
         const t = Math.min((now - start) / dur, 1);
-        const ease = 1 - Math.pow(1 - t, 3);
-        drawCup(ease * Math.PI * 6, Math.sin(t * Math.PI));
+        drawCup((1 - Math.pow(1 - t, 3)) * Math.PI * 6, Math.sin(t * Math.PI));
         if (t < 1) requestAnimationFrame(frame);
         else {
           lastReading = READINGS[Math.floor(Math.random() * READINGS.length)];
           document.getElementById('cupReading').innerHTML = `<b>✨ قراءة الفنجان:</b><br>${lastReading}`;
-          state.coins += 10;
-          saveState();
+          state.coins += 10; saveState();
         }
       }
       requestAnimationFrame(frame);
     }
     function shareReading() {
-      const txt = lastReading || 'جرّب فنجان DGN STORE لرسالة تفاؤل وروحانية.';
-      window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
+      window.open(`https://wa.me/?text=${encodeURIComponent(lastReading || 'جرّب فنجان DGN STORE')}`, '_blank');
     }
 
+    // عجلة الحظ
     let wheelAngle = 0;
     function spinWheel() {
       const today = new Date().toISOString().slice(0, 10);
-      if (state.lastWheel === today) {
-        toast('استخدمت لفة اليوم — ارجع بكرة');
-        return;
-      }
+      if (state.lastWheel === today) { toast('استخدمت لفة اليوم — ارجع بكرة'); return; }
       const prizes = [
-        { code: 'FTFTU', terms: 'شرط الكوبون: يطبق على طلبات نون المؤهلة حسب سياسة المتجر وقت الدفع.' },
-        { code: 'WOZXS', terms: 'شرط الكوبون: صالح لمرة واحدة على الحساب المؤهل في نون مصر.' },
+        { code: 'FTFTU', terms: 'شرط الكوبون: يطبق على طلبات نون المؤهلة وقت الدفع.' },
+        { code: 'WOZXS', terms: 'شرط الكوبون: صالح لمرة واحدة للحساب المؤهل في نون مصر.' },
         { code: 'OMKJP', terms: 'شرط الكوبون: يخضع للحد الأدنى والمنتجات المشمولة في نون.' }
       ];
       const pick = prizes[Math.floor(Math.random() * prizes.length)];
       wheelAngle += 720 + Math.floor(Math.random() * 300);
       document.getElementById('wheelSvg').style.transform = `rotate(${wheelAngle}deg)`;
-      state.lastWheel = today;
-      state.coins += 15;
-      saveState();
+      state.lastWheel = today; state.coins += 15; saveState();
       copyCode(pick.code);
       document.getElementById('wheelTerms').textContent = `مبروك! كود ${pick.code} — ${pick.terms}`;
     }
 
+    // موسيقى رعب حقيقية بـ Web Audio API
     let audioCtx = null, horrorTimer = null, masterGain = null;
     function startHorrorAudio() {
       try {
@@ -527,51 +711,33 @@
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.22;
         masterGain.connect(audioCtx.destination);
-
-        const drone1 = audioCtx.createOscillator();
-        const drone2 = audioCtx.createOscillator();
-        const filter = audioCtx.createBiquadFilter();
-        drone1.type = 'sawtooth';
-        drone2.type = 'triangle';
-        drone1.frequency.value = 41.2;
-        drone2.frequency.value = 43.7;
-        filter.type = 'lowpass';
-        filter.frequency.value = 140;
-        drone1.connect(filter);
-        drone2.connect(filter);
-        filter.connect(masterGain);
-        drone1.start();
-        drone2.start();
-
+        const d1 = audioCtx.createOscillator(), d2 = audioCtx.createOscillator(), flt = audioCtx.createBiquadFilter();
+        d1.type = 'sawtooth'; d2.type = 'triangle';
+        d1.frequency.value = 41.2; d2.frequency.value = 43.7;
+        flt.type = 'lowpass'; flt.frequency.value = 140;
+        d1.connect(flt); d2.connect(flt); flt.connect(masterGain);
+        d1.start(); d2.start();
         horrorTimer = setInterval(() => {
           if (!audioCtx) return;
           const now = audioCtx.currentTime;
-          const pulse = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
+          const pulse = audioCtx.createOscillator(), g = audioCtx.createGain();
           pulse.type = 'sine';
           pulse.frequency.setValueAtTime(95, now);
           pulse.frequency.exponentialRampToValueAtTime(34, now + 0.35);
           g.gain.setValueAtTime(0.001, now);
           g.gain.linearRampToValueAtTime(0.65, now + 0.04);
           g.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
-          pulse.connect(g);
-          g.connect(masterGain);
-          pulse.start(now);
-          pulse.stop(now + 0.5);
+          pulse.connect(g); g.connect(masterGain);
+          pulse.start(now); pulse.stop(now + 0.5);
         }, 1600);
-
-        document.getElementById('horrorLog').textContent = 'جاري تشغيل موسيقى الرعب (Drone + نبضات)...';
+        document.getElementById('horrorLog').textContent = 'جاري تشغيل موسيقى الرعب...';
       } catch (_) {
         document.getElementById('horrorLog').textContent = 'تعذر تشغيل الصوت تلقائيًا — اسمح بالصوت في المتصفح.';
       }
     }
     function stopHorrorAudio() {
-      clearInterval(horrorTimer);
-      horrorTimer = null;
-      if (audioCtx) {
-        audioCtx.close().catch(() => {});
-        audioCtx = null;
-      }
+      clearInterval(horrorTimer); horrorTimer = null;
+      if (audioCtx) { audioCtx.close().catch(() => {}); audioCtx = null; }
       document.getElementById('horrorLog').textContent = 'تم إيقاف الصوت.';
     }
 
@@ -585,6 +751,7 @@
 
     drawCup(0, 0);
     renderCats();
+    renderRecent();
     updateBadges();
     renderCatalog();
   </script>
