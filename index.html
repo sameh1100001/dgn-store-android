@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DGN STORE V44 | المنصة الكاملة</title>
+  <title>DGN STORE V45 | المنصة الكاملة</title>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -88,11 +88,11 @@
     <button onclick="copyCode('FTFTU')">نون: FTFTU</button>
     <button onclick="copyCode('WOZXS')">نون: WOZXS</button>
     <button onclick="copyCode('OMKJP')">نون: OMKJP</button>
-    <span>⚡ DGN STORE V44 الكامل — صياد الأسعار + بحث ذكي + مقارنة + مشاركة صورة + الفنجان + الرعب</span>
+    <span>⚡ DGN STORE V45 الكامل — صياد الأسعار + اقتراح الميزانية + باركود + الفنجان + الرعب</span>
   </div>
 
   <header>
-    <div class="logo" onclick="go('home')">DGN STORE V44</div>
+    <div class="logo" onclick="go('home')">DGN STORE V45</div>
     <div class="hdr-actions">
       <button class="chip" onclick="toggleTheme()" aria-label="تبديل الوضع">🌓</button>
       <span class="chip">🪙 <span id="coins">0</span></span>
@@ -118,6 +118,22 @@
         </div>
         <div id="multiSearchBox" style="margin-top:10px; display:none; gap:8px; flex-wrap:wrap;"></div>
         <div class="cats" id="catsBar"></div>
+      </div>
+
+      <!-- إضافات V45: اقتراح ذكي + باركود + نسخ سريع -->
+      <div class="box" id="v45-addons">
+        <div class="title">✨ إضافات ذكية سريعة</div>
+        <div class="hunter-row" style="margin-bottom:10px;">
+          <input id="budgetInput" type="number" placeholder="ميزانيتك بالجنيه (مثال: 800)" />
+          <button class="btn btn-gold" onclick="suggestByBudget()">اقترح لي منتج</button>
+          <button class="btn btn-soft" onclick="scanBarcodeFallback()">📷 مسح باركود</button>
+        </div>
+        <div id="budgetResult" style="font-size:13px; color:var(--accent); margin-bottom:10px;"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="chip" onclick="copyCode('https://jmia.io/rVhHsRf')">نسخ رابط التخفيضات</button>
+          <button class="chip" onclick="copyCode('https://jmia.io/YOOSxKN')">نسخ رابط سامسونج</button>
+          <button class="chip" onclick="copyCode('https://jmia.io/qTbwxcT')">نسخ رابط أنكر</button>
+        </div>
       </div>
 
       <div class="box" id="recentBox" style="display:none;">
@@ -216,6 +232,11 @@
       <div class="box">
         <div class="title">📊 إحصائياتي المحلية والنسخ الاحتياطي</div>
         <div id="statsBox" style="font-size:13px; line-height:1.9; margin-bottom:10px;"></div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px;">
+          <button class="btn btn-soft" onclick="quickShareLink('https://jmia.io/rVhHsRf', 'تخفيضات جوميا')">مشاركة رابط التخفيضات</button>
+          <button class="btn btn-soft" onclick="quickShareLink('https://jmia.io/YOOSxKN', 'هواتف سامسونج')">مشاركة رابط سامسونج</button>
+          <button class="btn btn-soft" onclick="quickShareLink('https://jmia.io/qTbwxcT', 'سماعات أنكر')">مشاركة رابط أنكر</button>
+        </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-buy" onclick="exportData()">تصدير JSON</button>
           <label class="btn btn-soft" style="cursor:pointer;">استيراد JSON <input type="file" accept=".json" style="display:none" onchange="importData(event)" /></label>
@@ -294,11 +315,11 @@
     function loadState() {
       const def = { coins: 50, cart: {}, watch: {}, recent: [], compare: [], clicks: {}, lastWheel: null, theme: 'dark' };
       try {
-        const raw = localStorage.getItem('dgn_v44_full');
+        const raw = localStorage.getItem('dgn_v45_full');
         if (raw) return { ...def, ...JSON.parse(raw) };
       } catch (_) {}
       try {
-        const bak = sessionStorage.getItem('dgn_v44_full_bak');
+        const bak = sessionStorage.getItem('dgn_v45_full_bak');
         if (bak) return { ...def, ...JSON.parse(bak) };
       } catch (_) {}
       return def;
@@ -307,7 +328,6 @@
     let state = loadState();
     if (state.theme === 'light') document.body.classList.add('light');
 
-    // استيراد سلة مشاركة من الرابط (Base64)
     try {
       const cParam = new URLSearchParams(location.search).get('cart');
       if (cParam) {
@@ -318,8 +338,8 @@
 
     function saveState() {
       const s = JSON.stringify(state);
-      try { localStorage.setItem('dgn_v44_full', s); } catch (_) {}
-      try { sessionStorage.setItem('dgn_v44_full_bak', s); } catch (_) {}
+      try { localStorage.setItem('dgn_v45_full', s); } catch (_) {}
+      try { sessionStorage.setItem('dgn_v45_full_bak', s); } catch (_) {}
       updateBadges();
     }
 
@@ -339,7 +359,7 @@
 
     function copyCode(code) {
       navigator.clipboard?.writeText(code);
-      toast(`تم نسخ الكود: ${code}`);
+      toast(`تم النسخ: ${code}`);
     }
 
     function go(tab) {
@@ -465,6 +485,41 @@
       `;
     }
 
+    function suggestByBudget() {
+      const max = Number(document.getElementById('budgetInput').value || 0);
+      const out = document.getElementById('budgetResult');
+      if (!max || max <= 0) { out.textContent = 'اكتب ميزانية صحيحة أولاً.'; return; }
+      const matches = PRODUCTS.filter(p => p.price <= max).sort((a, b) => b.price - a.price);
+      if (!matches.length) {
+        out.textContent = 'لا يوجد منتج تحت هذا السعر في الكتالوج، جرّب البحث في أمازون أو نون.';
+        return;
+      }
+      const top = matches[0];
+      out.innerHTML = `أفضل ترشيح: <b>${top.title}</b> (${top.price} ج) — <a href="${top.url}" target="_blank" rel="noopener noreferrer sponsored" style="color:var(--gold);">افتح العرض</a>`;
+    }
+
+    function scanBarcodeFallback() {
+      if ('BarcodeDetector' in window) {
+        toast('ماسح الباركود مدعوم؛ استخدم البحث المباشر أو أدخل الكود.');
+      }
+      const code = prompt('أدخل رقم الباركود أو اسم المنتج للمقارنة:');
+      if (code) {
+        document.getElementById('searchInput').value = code;
+        renderCatalog();
+        openMultiSearch();
+      }
+    }
+
+    function checkPriceDrops() {
+      const drops = Object.entries(state.watch)
+        .map(([id, saved]) => {
+          const p = PRODUCTS.find(x => x.id === id);
+          return p && p.price < saved ? { title: p.title, diff: saved - p.price } : null;
+        })
+        .filter(Boolean);
+      if (drops.length) toast(`🔥 انخفض سعر ${drops.length} منتج تحت المراقبة!`);
+    }
+
     function addCart(id, delta) {
       const next = (state.cart[id] || 0) + delta;
       if (next <= 0) delete state.cart[id];
@@ -582,11 +637,18 @@
       `;
     }
 
+    async function quickShareLink(url, label) {
+      if (navigator.share) {
+        try { await navigator.share({ title: label, url }); return; } catch (_) {}
+      }
+      copyCode(url);
+    }
+
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'dgn-store-backup.json';
+      a.download = 'dgn-store-v45-backup.json';
       a.click();
     }
 
@@ -597,9 +659,7 @@
       r.onload = () => {
         try {
           state = { ...state, ...JSON.parse(r.result) };
-          saveState();
-          renderCatalog();
-          renderStats();
+          saveState(); renderCatalog(); renderStats();
           toast('تم استيراد البيانات بنجاح');
         } catch (_) { toast('ملف غير صالح'); }
       };
@@ -608,11 +668,10 @@
 
     function shareStats() {
       const totalClicks = Object.values(state.clicks).reduce((a, b) => a + b, 0);
-      const txt = `إحصائياتي في DGN STORE: ${PRODUCTS.length} عرض متاح | ${totalClicks} نقرة | عملاتي: ${state.coins}`;
+      const txt = `إحصائياتي في DGN STORE V45: ${PRODUCTS.length} عرض | ${totalClicks} نقرة | عملاتي: ${state.coins}`;
       window.open(`https://wa.me/?text=${encodeURIComponent(txt)}`, '_blank');
     }
 
-    // مشاركة صورة العرض عبر Canvas
     function shareProductImage(id) {
       const p = PRODUCTS.find(x => x.id === id);
       if (!p) return;
@@ -622,7 +681,7 @@
       ctx.fillStyle = '#0b0f19'; ctx.fillRect(0, 0, 640, 360);
       ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 6; ctx.strokeRect(18, 18, 604, 324);
       ctx.fillStyle = '#ffd166'; ctx.font = 'bold 28px Cairo, sans-serif'; ctx.textAlign = 'right';
-      ctx.fillText('DGN STORE V44', 595, 70);
+      ctx.fillText('DGN STORE V45', 595, 70);
       ctx.fillStyle = '#ffffff'; ctx.font = 'bold 26px Cairo, sans-serif';
       ctx.fillText(p.title.slice(0, 32), 595, 145);
       ctx.fillStyle = '#00e5ff'; ctx.font = 'bold 34px Cairo, sans-serif';
@@ -642,7 +701,6 @@
       });
     }
 
-    // الفنجان الروحي
     const READINGS = [
       'نور هادئ في فنجانك اليوم: الطريق اللي كنت قلقان منه بيفتح باب رزق واطمئنان. خُد نفس عميق، وافتكر إن السعي الجميل عمره ما بيروح هدر.',
       'خطوط صاعدة في فنجانك: فترة تصفية ذهن وبداية جديدة مليانة أمل. متستعجلش النتائج؛ في تفاصيل حلوة بتترتب ليك في الخفاء.',
@@ -683,7 +741,6 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(lastReading || 'جرّب فنجان DGN STORE')}`, '_blank');
     }
 
-    // عجلة الحظ
     let wheelAngle = 0;
     function spinWheel() {
       const today = new Date().toISOString().slice(0, 10);
@@ -701,7 +758,6 @@
       document.getElementById('wheelTerms').textContent = `مبروك! كود ${pick.code} — ${pick.terms}`;
     }
 
-    // موسيقى رعب حقيقية بـ Web Audio API
     let audioCtx = null, horrorTimer = null, masterGain = null;
     function startHorrorAudio() {
       try {
@@ -754,6 +810,7 @@
     renderRecent();
     updateBadges();
     renderCatalog();
+    setTimeout(checkPriceDrops, 900);
   </script>
 </body>
 </html>
