@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
-  <title>DGN STORE V35 — +120 صورة وسعر والترند</title>
+  <title>DGN STORE V36 — النسخة الكاملة المتكاملة</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
@@ -24,6 +24,7 @@
 
     .dgn-ticker { background: linear-gradient(90deg,#16042b,#4b0082,#16042b); border-bottom: 1px solid var(--border); overflow: hidden; user-select: none; }
     .dgn-ticker-track { display: flex; width: max-content; animation: dgnMarquee 26s linear infinite; }
+    .dgn-ticker:hover .dgn-ticker-track { animation-play-state: paused; }
     .dgn-ticker-group { display: flex; align-items: center; gap: 12px; padding: 6px 14px; white-space: nowrap; font-size: 12px; font-weight: 800; color: var(--gold); }
     .dgn-chip-btn { background: rgba(246,139,30,0.22); border: 1px solid var(--secondary); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
@@ -81,14 +82,14 @@
   <div class="dgn-ticker">
     <div class="dgn-ticker-track">
       <div class="dgn-ticker-group">
-        <span>🔥 DGN STORE V35 — +120 صورة وسعر</span>
+        <span>🔥 DGN STORE V36 — +120 صورة وسعر</span>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
       </div>
       <div class="dgn-ticker-group" aria-hidden="true">
-        <span>🔥 DGN STORE V35 — +120 صورة وسعر</span>
+        <span>🔥 DGN STORE V36 — +120 صورة وسعر</span>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
@@ -99,7 +100,7 @@
 
   <header>
     <div class="head-top">
-      <button class="logo" onclick="goPage('catalog')">DGN <span>V35</span></button>
+      <button class="logo" onclick="goPage('catalog')">DGN <span>V36</span></button>
       <button class="btn btn-orange" onclick="sortMode='trend';renderCatalog();">🔥 الترند</button>
       <button class="btn btn-rose" onclick="goPage('women')">💄 نسائي</button>
       <button class="btn btn-green" onclick="shareAll()">🔗 شير</button>
@@ -143,8 +144,8 @@
 
   <section id="page-links" class="page"><div class="panel"><h3>🔗 روابطك الـ 22</h3><div class="grid" id="linksGrid"></div></div></section>
   <section id="page-women" class="page"><div class="panel"><h3>💄 ركن الأزياء والنساء</h3><div class="grid" id="womenGrid"></div></div></section>
-  <section id="page-cart" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>🛒 سلة المقارنة</h3><button class="btn btn-wa" onclick="shareList(state.cart,'سلة DGN STORE V35')">📤 واتساب</button></div><div class="grid" id="cartGrid"></div></div></section>
-  <section id="page-wishlist" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>❤️ المفضلة</h3><button class="btn btn-wa" onclick="shareList(state.wishlist,'مفضلة DGN STORE V35')">📤 واتساب</button></div><div class="grid" id="wishGrid"></div></div></section>
+  <section id="page-cart" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>🛒 سلة المقارنة</h3><button class="btn btn-wa" onclick="shareList(state.cart,'سلة DGN STORE V36')">📤 واتساب</button></div><div class="grid" id="cartGrid"></div></div></section>
+  <section id="page-wishlist" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>❤️ المفضلة</h3><button class="btn btn-wa" onclick="shareList(state.wishlist,'مفضلة DGN STORE V36')">📤 واتساب</button></div><div class="grid" id="wishGrid"></div></div></section>
 
   <nav class="bottom-bar">
     <button class="bar-item active" data-b="catalog" onclick="goPage('catalog')">📦 +120</button>
@@ -191,18 +192,34 @@
     });
     const JMIA_LINKS = [
       ["عروض عامة","اشتري أرك بـ 250 جنيه واحصل على 50 جنيه","250 ج","https://jmia.io/hAxTPVM"],
+      ["عروض عامة","اشتري قطعة واحصل على الثانية مجاناً","عرض اليوم","https://jmia.io/vbjBnIK"],
       ["عروض عامة","عروض بـ 12 جنيه فقط","12 ج","https://jmia.io/YQOY1IW"],
+      ["عروض عامة","تخفيضات اليوم","عرض اليوم","https://jmia.io/rVhHsRf"],
       ["التقنية","باور بانك 10000 مللي أمبير","عرض اليوم","https://jmia.io/2LS85bN"],
+      ["التقنية","خصم يصل إلى 150 جنيه على أنكر","خصم 150 ج","https://jmia.io/NK7C3eG"],
+      ["التقنية","سماعات أنكر اللاسلكية","عرض اليوم","https://jmia.io/qTbwxcT"],
+      ["التقنية","أفضل عروض إكسسوارات أنكر","عرض اليوم","https://jmia.io/1sSMhTj"],
+      ["التقنية","هواتف سامسونج","عرض اليوم","https://jmia.io/YOOSxKN"],
       ["السيارات","عروض السيارات","عرض اليوم","https://jmia.io/zf8TPL4"],
+      ["السيارات","إكسسوارات السيارات","عرض اليوم","https://jmia.io/5RpMKps"],
+      ["السيارات","مثبتات مصابيح السيارات","عرض اليوم","https://jmia.io/oXxXPoD"],
+      ["السيارات","مراوح السيارات","عرض اليوم","https://jmia.io/i514mdp"],
       ["الأزياء والنساء","براند هب للأزياء","من 125 ج","https://jmia.io/kbNFs8Y"],
-      ["الأزياء والنساء","خاتم أحبك","100 ج","https://jmia.io/sJCDYI4"]
+      ["الأزياء والنساء","ملابس أنيقة","عرض اليوم","https://jmia.io/Wjn1LxP"],
+      ["الأزياء والنساء","ملابس الكبار","عرض اليوم","https://jmia.io/yE7BwtA"],
+      ["الأزياء والنساء","منظمات الإكسسوارات","عرض اليوم","https://jmia.io/BU5ZEpR"],
+      ["الأزياء والنساء","خاتم أحبك","100 ج","https://jmia.io/sJCDYI4"],
+      ["الأطفال والمنزل","الأجهزة المنزلية","عرض اليوم","https://jmia.io/dLWHs16"],
+      ["الأطفال والمنزل","ألعاب وشخصيات","عرض اليوم","https://jmia.io/ZTHNmYF"],
+      ["الأطفال والمنزل","ألعاب الأطفال","عرض اليوم","https://jmia.io/27iGfNH"],
+      ["الأطفال والمنزل","علاقات ملابس الأطفال","عرض اليوم","https://jmia.io/uTpTONW"]
     ];
 
-    let state = JSON.parse(localStorage.getItem("DGN_V35_STATE") || '{"cat":"الكل","wishlist":[],"cart":[],"clicks":{},"light":false}');
+    let state = JSON.parse(localStorage.getItem("DGN_V36_STATE") || '{"cat":"الكل","wishlist":[],"cart":[],"clicks":{},"light":false}');
     let activeCat="الكل", sortMode="trend", pageIdx=1;
     const PER_PAGE=24;
 
-    function save(){ localStorage.setItem("DGN_V35_STATE", JSON.stringify(state)); updateHud(); }
+    function save(){ localStorage.setItem("DGN_V36_STATE", JSON.stringify(state)); updateHud(); }
     function getClicks(p){ return state.clicks[p.id] ?? p.clicks; }
     function updateHud(){
       document.getElementById("countPill").textContent=`${CATALOG.length} عرض`;
@@ -237,7 +254,7 @@
     function cardHtml(p){
       const enc=encodeURIComponent(p.title);
       const inCart=state.cart.includes(p.id), inWish=state.wishlist.includes(p.id);
-      const wa=encodeURIComponent(`${p.title} (${p.price})\n${p.url}\nنون: FTFTU, WOZXS, OMKJP`);
+      const wa=encodeURIComponent(`${p.title} (${p.price})\n${p.url}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`);
       return `<article class="card"><span class="price-badge">${esc(p.price)}</span><div class="img-wrap"><img class="motion-a" src="${p.img}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src=fallbackPic('${esc(p.cat)}');"/></div><div class="card-body"><span style="font-size:11px;color:var(--muted);font-weight:800;">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><div class="radar-row"><button class="btn btn-orange" style="flex:1" onclick="toggleArr('cart','${p.id}')">${inCart?"✓ في السلة":"+ سلة"}</button><a class="btn btn-wa" href="https://wa.me/?text=${wa}" target="_blank" rel="noopener noreferrer">واتساب</a><button class="btn" onclick="toggleArr('wishlist','${p.id}')">${inWish?"❤️":"🤍"}</button></div></div></article>`;
     }
     function renderCatalog(){
@@ -252,12 +269,13 @@
       document.getElementById("linksGrid").innerHTML=JMIA_LINKS.map(([cat,title,price,url],i)=>cardHtml({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20})).join("");
     }
     function renderSubset(elId, ids){
-      const list=CATALOG.filter(x=>ids.includes(x.id));
+      const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url],i)=>({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20}))];
+      const list=all.filter(x=>ids.includes(x.id));
       document.getElementById(elId).innerHTML=list.length?list.map(cardHtml).join(""):`<p style="color:var(--muted)">القائمة فاضية.</p>`;
     }
     function toggleArr(key,id){ const i=state[key].indexOf(id); if(i>-1)state[key].splice(i,1); else state[key].push(id); save(); renderCatalog(); if(key==="cart")renderSubset("cartGrid",state.cart); if(key==="wishlist")renderSubset("wishGrid",state.wishlist); }
-    function shareList(ids,label){ const list=CATALOG.filter(x=>ids.includes(x.id)); if(!list.length){toast("القائمة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(`${label}:\n`+list.map(x=>`- ${x.title} (${x.price})`).join("\n")),"_blank","noopener,noreferrer"); }
-    async function shareAll(){ const txt="DGN STORE V35 — +120 عرض بصورة وسعر (نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN STORE V35",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
+    function shareList(ids,label){ const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url],i)=>({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20}))]; const list=all.filter(x=>ids.includes(x.id)); if(!list.length){toast("القائمة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(`${label}:\n`+list.map(x=>`- ${x.title} (${x.price})`).join("\n")),"_blank","noopener,noreferrer"); }
+    async function shareAll(){ const txt="DGN STORE V36 — +120 عرض بصورة وسعر (نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN STORE V36",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
 
     updateHud(); renderCats(); renderCatalog();
   </script>
