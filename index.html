@@ -2,136 +2,1313 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>توليد أيقونات DGN Store V50</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#2e026d">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="DGN Store">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+  <title>DGN Store V50 Mobile — All-in-One</title>
   <style>
-    *{box-sizing:border-box;font-family:'Cairo','Segoe UI',Tahoma,sans-serif}
-    body{margin:0;min-height:100vh;background:#0b0618;color:#f8fafc;display:flex;align-items:center;justify-content:center;padding:20px}
-    .card{background:#150c2b;border:1px solid #3b2373;border-radius:18px;padding:24px;max-width:480px;width:100%;text-align:center}
-    h1{font-size:20px;margin:0 0 8px;color:#ffd700}
-    p{font-size:13px;color:#c4b5fd;margin:0 0 18px;line-height:1.6}
-    .previews{display:flex;gap:16px;justify-content:center;align-items:center;margin:0 0 18px;flex-wrap:wrap}
-    .preview-box{display:flex;flex-direction:column;align-items:center;gap:6px}
-    .preview-box canvas{width:96px;height:96px;border-radius:22px;border:2px solid #ffd700}
-    .preview-box.small canvas{width:56px;height:56px;border-radius:13px}
-    .preview-box span{font-size:10px;color:#c4b5fd;font-weight:700}
-    .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-    button{background:#f68b1e;color:#fff;border:none;border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;cursor:pointer;transition:transform .15s,background .2s}
-    button:hover{background:#e07a10}
-    button:active{transform:scale(0.96)}
-    button.alt{background:#4c1d95;border:1px solid #ffd700}
-    button.alt:hover{background:#5b21b6}
-    .note{margin-top:16px;font-size:11px;color:#94a3b8;line-height:1.7}
-    .note b{color:#ffd700}
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    :root{--bg:#0b0618;--s:#150c2b;--s2:#221346;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;--r:#ec4899;--h:#b91c1c;--q:#059669;--rad:#0ea5e9;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373}
+    body.light{--bg:#f3f4f8;--s:#fff;--s2:#f8fafc;--t:#1e1b4b;--m:#64748b;--b:#e2e8f0}
+    body[data-cat="موبايلات"]{--p:#1d4ed8;--b:#2563eb}
+    body[data-cat="ملابس نسائية"]{--p:#9d174d;--b:#db2777}
+    body[data-cat="الرياضة"]{--p:#9a3412;--b:#ea580c}
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+    html,body{overflow-x:hidden;min-height:100dvh}
+    body{background:var(--bg);color:var(--t);padding-bottom:calc(126px + env(safe-area-inset-bottom));line-height:1.5;transition:background .25s ease}
+    body.mobile-frame{background:#05020d;display:flex;justify-content:center}
+    body.mobile-frame .app-shell{width:100%;max-width:440px;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 0 1px var(--b),0 24px 60px rgba(0,0,0,.75)}
+    a{text-decoration:none;color:inherit}
+
+    @keyframes tk{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(50%,0,0)}}
+    @keyframes sw{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-18deg) scale(1.06)}50%{transform:rotate(22deg) scale(1.09)}75%{transform:rotate(-12deg) scale(1.04)}}
+    .cswirl{animation:sw 1.1s ease-in-out infinite}
+    @keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.6)}50%{box-shadow:0 0 0 10px rgba(14,165,233,0)}}
+    .rlive{animation:pl 1.6s infinite}
+    @keyframes carDrive{0%{transform:translate3d(100vw,0,0)}100%{transform:translate3d(-120%,0,0)}}
+
+    .install-strip{display:none;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#1b093b,#3b0764);border-bottom:1px solid var(--g);font-size:12px;font-weight:700;color:#fff}
+    .install-strip.show{display:flex}
+
+    .ticker{background:linear-gradient(90deg,#1e063e,#4c1d95,#1e063e);border-bottom:1px solid var(--b);overflow:hidden}
+    .tt{display:flex;width:max-content;animation:tk 28s linear infinite;will-change:transform}
+    .tg{display:flex;align-items:center;gap:10px;padding:6px 14px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--g)}
+    .cb{background:rgba(246,139,30,.2);border:1px solid var(--a);color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer}
+
+    header{position:sticky;top:0;z-index:400;background:linear-gradient(135deg,#2e026d,var(--p));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .tb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .brand{font-size:17px;font-weight:900;background:none;border:none;color:#fff;cursor:pointer}
+    .brand span{color:var(--g)}
+    .sw{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.18);margin-top:8px;align-items:center}
+    .sw input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;padding:4px;min-width:0}
+    .sw input::placeholder{color:rgba(255,255,255,.75)}
+    .mw{position:relative;margin-inline-start:auto;display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+
+    .btn{border:1px solid var(--b);border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;background:var(--s2);color:var(--t);display:inline-flex;align-items:center;gap:4px}
+    .ba{background:var(--a);color:#fff;border-color:var(--a)}
+    .bp{background:var(--p);color:#fff;border-color:#7c3aed}
+    .br{background:var(--r);color:#fff;border-color:var(--r)}
+    .bh{background:var(--h);color:#fff;border-color:#f87171}
+    .bq{background:var(--q);color:#fff;border-color:#6ee7b7}
+    .bd{background:var(--rad);color:#fff;border-color:#38bdf8}
+    .bw{background:var(--w);color:#fff;border-color:var(--w)}
+    .dots{width:34px;height:34px;border-radius:10px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:18px;font-weight:900;cursor:pointer}
+    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:280px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+    .dmenu.open{display:flex}
+    .ditem{text-align:start;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+
+    .qbar{margin:10px 12px 0;padding:10px 12px;border-radius:15px;background:linear-gradient(135deg,#064e3b,#0f172a);border:1px solid #34d399;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .qbar select{background:#062e23;color:#ecfdf5;border:1px solid #34d399;border-radius:10px;padding:5px 8px;font-size:12px;font-weight:700}
+    .qstat{font-size:12px;font-weight:700;color:#a7f3d0;margin-inline-start:auto}
+
+    .hero{margin:12px;padding:14px;border-radius:18px;background:linear-gradient(135deg,#3b0764 0%,var(--p) 55%,#f68b1e 145%);color:#fff;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .hb{background:var(--g);color:#1e063e;font-weight:900;font-size:12px;padding:3px 12px;border-radius:99px;display:inline-block;margin-bottom:4px}
+    .hero h1{font-size:19px;font-weight:900}
+    .hero p{font-size:12.5px;opacity:.95}
+    .stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+    .stat{background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:4px 10px;font-size:11px;font-weight:700}
+    .bar{height:8px;background:rgba(0,0,0,.35);border-radius:99px;overflow:hidden;margin-top:6px}
+    .bar>div{height:100%;background:linear-gradient(90deg,var(--a),var(--g));width:0%;transition:width .4s ease}
+
+    .flash-box{margin:0 12px 10px;padding:10px 12px;border-radius:14px;background:linear-gradient(90deg,#450a0a,#7f1d1d);border:1px solid #fca5a5;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700}
+
+    .cats,.stabs{display:flex;gap:7px;overflow-x:auto;padding:0 12px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+    .cats::-webkit-scrollbar,.stabs::-webkit-scrollbar{display:none}
+    .cpill,.stab{white-space:nowrap;padding:6px 13px;border-radius:99px;background:var(--s);border:1px solid var(--b);color:var(--t);font-size:12px;font-weight:700;cursor:pointer}
+    .cpill.active,.stab.active{background:var(--a);color:#fff;border-color:var(--a)}
+
+    .car-banner{position:relative;overflow:hidden;margin:0 12px 10px;height:80px;border-radius:14px;background:linear-gradient(90deg,#1e063e,#4c1d95,#1e063e);border:1px solid var(--b);display:block;cursor:pointer}
+    .car-banner::before{content:'';position:absolute;bottom:0;left:0;right:0;height:20px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75));z-index:1}
+    .car-track{position:absolute;bottom:8px;left:0;display:flex;align-items:center;gap:40px;width:max-content;animation:carDrive 14s linear infinite;will-change:transform;z-index:2}
+    .car-track img{width:150px;height:55px;object-fit:contain;filter:drop-shadow(0 3px 8px rgba(0,0,0,.55))}
+    .car-tag{position:absolute;top:8px;inset-inline-end:10px;z-index:3;background:rgba(0,0,0,.6);border:1px solid var(--g);color:var(--g);font-size:11px;font-weight:900;padding:2px 9px;border-radius:99px}
+
+    .page{display:none;padding:0 12px}
+    .page.active{display:block}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}
+    .card{background:var(--s);border:1px solid var(--b);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+    .dbadge{position:absolute;top:8px;inset-inline-end:8px;background:var(--h);color:#fff;font-size:10px;font-weight:900;padding:2px 7px;border-radius:99px;z-index:2}
+    .cbadge{position:absolute;top:8px;inset-inline-start:8px;background:rgba(0,0,0,.65);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:99px;z-index:2}
+    .ilink{position:relative;display:block;height:145px;background:#0b0618}
+    .ilink img{width:100%;height:100%;object-fit:cover}
+    .icta{position:absolute;bottom:6px;inset-inline-end:6px;background:var(--a);color:#fff;font-size:10px;font-weight:900;padding:2px 8px;border-radius:8px}
+    .cbody{padding:10px;display:flex;flex-direction:column;gap:5px;flex:1}
+    .ctag{font-size:10px;color:var(--m);font-weight:700}
+    .title{font-size:12.5px;font-weight:900;line-height:1.35}
+    .snote{font-size:10.5px;color:var(--g)}
+    .stars{color:var(--g);font-size:13px;cursor:pointer}
+    .stars span{opacity:.35}
+    .stars span.on{opacity:1}
+    .prow{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+    .pnow{font-size:14px;font-weight:900;color:var(--a)}
+    .pold{font-size:11px;color:var(--m);text-decoration:line-through}
+    .stores{display:flex;gap:4px;flex-wrap:wrap}
+    .schip{background:var(--s2);border:1px solid var(--b);color:var(--t);font-size:10px;font-weight:700;padding:2px 7px;border-radius:7px}
+    .actions{display:flex;gap:4px;align-items:center;margin-top:auto;padding-top:4px;flex-wrap:wrap}
+
+    .panel{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:12px;margin-bottom:12px}
+    .leader-item{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}
+    .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+    .mbox{background:var(--s2);border:1px solid var(--g);border-radius:14px;padding:14px 8px;color:var(--g);font-size:13px;font-weight:900;cursor:pointer}
+
+    .wheel-wrap{position:relative;width:230px;height:230px;margin:10px auto}
+    #wheelCanvas{width:230px;height:230px;border-radius:50%;border:3px solid var(--g)}
+    .wheel-ptr{position:absolute;top:-10px;left:50%;transform:translateX(-50%);font-size:22px;color:var(--g)}
+
+    .reel-card{background:var(--s2);border:1px solid var(--b);border-radius:16px;overflow:hidden;max-width:420px;margin:0 auto}
+    .reel-card img{width:100%;height:220px;object-fit:cover}
+
+    .snl-board{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:10px 0}
+    .snl-cell{background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:8px 4px;text-align:center;font-size:11px;font-weight:900}
+    .snl-cell.ladder{border-color:#34d399;color:#6ee7b7}
+    .snl-cell.snake{border-color:#f87171;color:#fca5a5}
+    .snl-cell.player{background:var(--a);color:#fff;border-color:var(--g)}
+
+    .table-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+    .playing-card,.domino-tile{background:var(--s2);border:2px solid var(--g);border-radius:12px;padding:10px 14px;font-size:18px;font-weight:900;min-width:74px;text-align:center}
+
+    .piano-wrap{display:flex;justify-content:center;gap:4px;margin:10px 0;direction:ltr;flex-wrap:wrap}
+    .pkey{width:38px;height:118px;border:1px solid #0b0618;border-radius:0 0 10px 10px;background:#f8fafc;color:#0b0618;font-weight:900;font-size:11px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px}
+    .pkey.black{width:28px;height:74px;background:#150c2b;color:#ffd700;margin-inline:-14px;z-index:2;border-color:#ffd700}
+    .pkey:active,.pkey.playing{background:var(--a);color:#fff;transform:translateY(2px)}
+
+    .rcard{background:var(--s2);border:1px solid var(--b);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+    .rcard.active{border-color:var(--rad)}
+    .rname{font-size:14px;font-weight:900}
+    .rdesc{font-size:11px;color:var(--m)}
+    .cup-orb{width:110px;height:110px;border-radius:50%;margin:8px auto;background:radial-gradient(circle at 35% 30%,#5b21b6,#0b0618);border:3px solid var(--g);display:flex;align-items:center;justify-content:center;font-size:48px;cursor:pointer}
+    .zgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+    .zbtn{background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:6px;font-size:11px;font-weight:700;cursor:pointer}
+    .zbtn.active{background:var(--p);border-color:var(--g);color:var(--g)}
+
+    .cmp-bar{position:fixed;bottom:64px;left:12px;right:12px;z-index:700;background:var(--s);border:1px solid var(--g);border-radius:14px;padding:8px 12px;display:none;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+    .cmp-bar.show{display:flex}
+    .cmp-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
+    .cmp-table th,.cmp-table td{border:1px solid var(--b);padding:8px;text-align:center}
+
+    .bot-fab{position:fixed;bottom:118px;inset-inline-start:14px;z-index:850;width:48px;height:48px;border-radius:50%;border:2px solid var(--g);background:var(--p);color:#fff;font-size:20px;cursor:pointer;box-shadow:0 10px 25px rgba(0,0,0,.45)}
+    .bot-box{position:fixed;bottom:174px;inset-inline-start:14px;z-index:950;width:min(320px,calc(100vw - 28px));background:var(--s);border:1px solid var(--a);border-radius:16px;padding:12px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.6)}
+    .bot-box.open{display:block}
+    .bot-reply{background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:8px 10px;font-size:12px;margin:8px 0;min-height:48px}
+
+    .pager{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:14px 0}
+    .bnav{position:fixed;bottom:0;left:0;right:0;z-index:500;background:var(--s);border-top:1px solid var(--b);display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+    body.mobile-frame .bnav,body.mobile-frame .cmp-bar,body.mobile-frame .bot-fab,body.mobile-frame .bot-box{max-width:440px;left:50%;right:auto;transform:translateX(-50%);width:100%}
+    body.mobile-frame .bot-fab{left:calc(50% - 206px);transform:none}
+    body.mobile-frame .bot-box{left:calc(50% - 206px);transform:none}
+    .nbtn{background:none;border:none;color:var(--m);font-size:10.5px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+    .nbtn.active{color:var(--g)}
+    .toast{position:fixed;bottom:122px;left:50%;transform:translateX(-50%);background:var(--q);color:#fff;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;z-index:1200}
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>أيقونات DGN Store V50</h1>
-    <p>اضغط الزر لتحميل الأيقونات الجاهزة للرفع على GitHub Pages.</p>
-
-    <div class="previews">
-      <div class="preview-box">
-        <canvas id="preview512" width="512" height="512"></canvas>
-        <span>512×512</span>
-      </div>
-      <div class="preview-box small">
-        <canvas id="preview192" width="192" height="192"></canvas>
-        <span>192×192</span>
+  <div class="app-shell">
+    <div class="install-strip" id="installStrip">
+      <span>📱 ثبّت DGN Store ليفتح على الموبايل مباشرة</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn ba" onclick="triggerInstall()">تثبيت</button>
+        <button class="btn" onclick="dismissInstall()">✕</button>
       </div>
     </div>
 
-    <div class="btns">
-      <button onclick="downloadIcon(192)">⬇️ تحميل icon-192.png</button>
-      <button class="alt" onclick="downloadIcon(512)">⬇️ تحميل icon-512.png</button>
+    <div class="ticker">
+      <div class="tt">
+        <div class="tg">
+          <span>🔥 أكواد نون:</span>
+          <button class="cb" onclick="copyCode('FTFTU')">FTFTU</button>
+          <button class="cb" onclick="copyCode('WOZXS')">WOZXS</button>
+          <button class="cb" onclick="copyCode('OMKJP')">OMKJP</button>
+          <span>⚡ أمازون: dgnstore06-21</span>
+          <span>🛍️ جوميا JForce</span>
+          <span id="liveViewers">👀 14 يشاهدون الآن</span>
+        </div>
+        <div class="tg">
+          <span>🔥 أكواد نون:</span>
+          <button class="cb" onclick="copyCode('FTFTU')">FTFTU</button>
+          <button class="cb" onclick="copyCode('WOZXS')">WOZXS</button>
+          <button class="cb" onclick="copyCode('OMKJP')">OMKJP</button>
+          <span>⚡ أمازون: dgnstore06-21</span>
+          <span>🛍️ جوميا JForce</span>
+          <span id="liveViewers2">👀 14 يشاهدون الآن</span>
+        </div>
+      </div>
     </div>
 
-    <div class="note">
-      <b>ملاحظة:</b> الأيقونات تتحمل تلقائياً في مجلد التنزيلات.<br>
-      ارفعها بجانب <b>index.html</b> + <b>manifest.json</b> + <b>sw.js</b>.
+    <header>
+      <div class="tb">
+        <button class="brand" onclick="gp('home')">DGN <span>Store</span></button>
+        <div class="mw">
+          <button class="btn bq" id="qHBtn" onclick="tq()">📖 تشغيل القرآن</button>
+          <button class="btn br" onclick="gp('women')">نسائي</button>
+          <button class="btn ba" onclick="sTrend()">🔥 الترند</button>
+          <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
+          <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();triggerInstall()">📱 تثبيت على الموبايل</button>
+            <button class="ditem" onclick="closeMoreMenu();toggleMobileFrame()">📐 وضع الموبايل / ملء الشاشة</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('reels')">🎥 ريلز المنتجات</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('radio')">📻 الراديو المباشر</button>
+            <button class="ditem" onclick="closeMoreMenu();tq()">📖 تشغيل/إيقاف القرآن</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('games');startHorror()">👻 موسيقى الرعب</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('games');scr()">☕ الفنجان الروحي</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('calc')">💰 حاسبة التقسيط</button>
+            <button class="ditem" onclick="closeMoreMenu();refreshPrices()">🔄 تحديث الأسعار</button>
+            <button class="ditem" onclick="closeMoreMenu();requestNotifPerm()">🔔 تفعيل إشعارات الأسعار</button>
+            <button class="ditem" onclick="closeMoreMenu();copyRefLink()">🤝 نسخ رابط الدعوة</button>
+            <hr style="border:none;border-top:1px solid var(--b);margin:2px 0">
+            <button class="ditem" onclick="closeMoreMenu();toggleLang()">🌐 عربي / English</button>
+            <button class="ditem" onclick="closeMoreMenu();copyCode('FTFTU')">🎟️ نسخ كود نون FTFTU</button>
+            <button class="ditem" onclick="closeMoreMenu();shSt()">📤 مشاركة المتجر</button>
+            <button class="ditem" onclick="closeMoreMenu();toggleTheme()">🌓 تبديل الوضع</button>
+            <button class="ditem" onclick="closeMoreMenu();clearAllFilters()">🧹 مسح البحث</button>
+          </div>
+        </div>
+      </div>
+      <div class="sw">
+        <input id="searchInput" type="text" placeholder="ابحث عن أي منتج، قسم، أو سعر..." oninput="ds()">
+        <button class="btn bp" onclick="startVoiceSearch()" title="بحث صوتي">🎤</button>
+        <button class="btn ba" onclick="clearAllFilters()">مسح</button>
+      </div>
+    </header>
+
+    <div class="qbar">
+      <button class="btn bq" id="qBBtn" onclick="tq()">▶ تشغيل القرآن</button>
+      <select id="sSel" onchange="cs()"></select>
+      <span class="qstat" id="qStat">متوقف</span>
+      <button class="btn" onclick="toggleMute()" id="muteBtn">🔊</button>
     </div>
+    <audio id="qA" preload="none"></audio>
+    <audio id="rA" preload="none"></audio>
+
+    <div class="hero">
+      <div>
+        <span class="hb">V50 Mobile</span>
+        <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
+        <p>عروض أمازون، جوميا، ونون + مقارنة، بحث صوتي، مشاركة بصورة، وتحدي التوفير.</p>
+        <div class="stats">
+          <span class="stat">العروض: <b id="sP">0</b></span>
+          <span class="stat">النقرات: <b id="sC">0</b></span>
+          <span class="stat">السلة: <b id="sCr">0</b></span>
+          <span class="stat">المفضلة: <b id="sW">0</b></span>
+          <span class="stat">النقاط: <b id="sCoins">0</b></span>
+          <span class="stat">VIP: <b id="sVip">برونزي</b></span>
+        </div>
+        <div style="margin-top:10px">
+          <div style="font-size:11px;color:#fff">💸 ميزانيتك في السلة: <b id="budgetVal">0</b> / 5,000 ج</div>
+          <div class="bar"><div id="budgetBar"></div></div>
+        </div>
+        <div style="margin-top:8px">
+          <div style="font-size:11px;color:var(--g)">🏆 تحدي وفّر 1,000 جنيه: <b id="saveGoalVal">0</b> / 1,000 ج</div>
+          <div class="bar"><div id="saveGoalBar"></div></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <button class="btn bp" id="luckyC" onclick="scw();gp('games')">🎡 عجلة الحظ</button>
+        <button class="btn ba" onclick="claimDailyGift()">🎁 هدية اليوم</button>
+      </div>
+    </div>
+
+    <div class="flash-box">
+      <span>💣 صفقة الساعة (<span id="flashName">تخفيضات اليوم الكبرى</span>): ينتهي خلال <b id="flashTimer">59:59</b></span>
+      <a class="btn ba" id="flashLink" href="https://jmia.io/rVhHsRf" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick('l4')">اقتنص الصفقة ↗</a>
+    </div>
+
+    <div class="stabs">
+      <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
+      <button class="stab" data-p="reels" onclick="gp('reels')">🎥 الريلز</button>
+      <button class="stab" data-p="links" onclick="gp('links')">🔗 روابط جوميا</button>
+      <button class="stab" data-p="women" onclick="gp('women')">👗 نسائي</button>
+      <button class="stab" data-p="radio" onclick="gp('radio')">📻 الراديو</button>
+      <button class="stab" data-p="games" onclick="gp('games')">🎮 الألعاب والعجلة</button>
+      <button class="stab" data-p="calc" onclick="gp('calc')">💰 التقسيط</button>
+    </div>
+
+    <div class="cats" id="catBar"></div>
+
+    <a class="car-banner" href="https://jmia.io/zf8TPL4" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick('l10')">
+      <span class="car-tag">🚗 عروض السيارات والطريق</span>
+      <div class="car-track">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=70" alt="عروض السيارات" loading="lazy" decoding="async" fetchpriority="low">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=70" alt="إكسسوارات الطريق" loading="lazy" decoding="async" fetchpriority="low">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70" alt="معدات السيارة" loading="lazy" decoding="async" fetchpriority="low">
+      </div>
+    </a>
+
+    <section class="page active" id="page-home">
+      <div class="sec-head">
+        <h3 id="hTitle">🔥 الترند والعروض</h3>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn" onclick="sortMode='trend';renderAll()">الأكثر نقرًا</button>
+          <button class="btn" onclick="sortMode='priceAsc';renderAll()">الأقل سعرًا</button>
+          <button class="btn" onclick="sortMode='disc';renderAll()">الأكثر خصمًا</button>
+        </div>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+        <button class="cpill active" data-b="0" onclick="sb(0,this)">كل الأسعار</button>
+        <button class="cpill" data-b="300" onclick="sb(300,this)">تحت 300 ج</button>
+        <button class="cpill" data-b="800" onclick="sb(800,this)">تحت 800 ج</button>
+        <button class="cpill" data-b="1500" onclick="sb(1500,this)">تحت 1500 ج</button>
+      </div>
+      <div class="grid" id="homeGrid"></div>
+      <div class="pager" id="pagerBar"></div>
+
+      <div class="panel" id="recentPanel" style="margin-top:14px">
+        <h3>🕘 شفتها قبل كده (أكمل من حيث توقفت)</h3>
+        <div class="grid" id="recentGrid" style="margin-top:8px"></div>
+      </div>
+
+      <div class="panel" id="comparePanel" style="display:none">
+        <div class="sec-head">
+          <h3>⚖️ جدول مقارنة المنتجات</h3>
+          <button class="btn bh" onclick="clearCompare()">مسح المقارنة</button>
+        </div>
+        <div style="overflow-x:auto" id="compareTableWrap"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🔔 تنبيهات انخفاض السعر (المحلية)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <select id="alertProd" style="flex:1;min-width:160px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)"></select>
+          <input id="alertTarget" type="number" placeholder="السعر المستهدف" style="width:120px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+          <button class="btn ba" onclick="savePriceAlert()">حفظ التنبيه</button>
+        </div>
+        <div id="alertList" style="margin-top:8px;font-size:12px;color:var(--g)"></div>
+      </div>
+
+      <div class="panel">
+        <h3>📊 تحليل السوق وتوقع الأسعار</h3>
+        <div id="marketBox" style="font-size:12px;color:var(--m);margin-top:6px"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🏆 لوحة المتصدرين الأسبوعية</h3>
+        <div id="leaderboardBox"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-reels">
+      <div class="panel" style="text-align:center">
+        <h3>🎥 ريلز المنتجات السريعة</h3>
+        <div id="reelContainer" style="margin-top:10px"></div>
+        <div style="display:flex;gap:8px;justify-content:center;margin-top:10px">
+          <button class="btn" onclick="prevReel()">◀ السابق</button>
+          <button class="btn ba" onclick="nextReel()">التالي ▶</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-links">
+      <div class="sec-head"><h3>🔗 روابط جوميا المباشرة (22 عرض)</h3></div>
+      <div class="grid" id="linksGrid"></div>
+    </section>
+
+    <section class="page" id="page-women">
+      <div class="sec-head"><h3>👗 عروض الملابس النسائية</h3></div>
+      <div class="grid" id="womenGrid"></div>
+    </section>
+
+    <section class="page" id="page-cart">
+      <div class="panel">
+        <div class="sec-head">
+          <h3>🛒 السلة (<span id="cartTotal">0 ج</span>)</h3>
+          <div style="display:flex;gap:6px">
+            <button class="btn bw" onclick="shL(state.cart,'سلة DGN Store')">واتساب</button>
+            <button class="btn ba" onclick="oAll()">نسخ الروابط</button>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px">
+          <input id="cP" type="number" placeholder="السعر" oninput="cS()" style="width:95px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+          <input id="cD" type="number" placeholder="الخصم %" oninput="cS()" style="width:85px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+          <span style="font-size:12px">بعد الخصم: <b id="cF" style="color:var(--g)">0 ج.م</b></span>
+        </div>
+      </div>
+      <div class="grid" id="cartGrid"></div>
+    </section>
+
+    <section class="page" id="page-wishlist">
+      <div class="sec-head">
+        <h3>❤️ المفضلة</h3>
+        <button class="btn bw" onclick="shL(state.wishlist,'مفضلتي في DGN Store')">واتساب</button>
+      </div>
+      <div class="grid" id="wishGrid"></div>
+    </section>
+
+    <section class="page" id="page-radio">
+      <div class="panel">
+        <div class="sec-head">
+          <h3 id="radioNow">اضغط تشغيل على أي إذاعة</h3>
+          <button class="btn bh" onclick="stR()">⏹ إيقاف</button>
+        </div>
+      </div>
+      <div class="grid" id="radioGrid"></div>
+    </section>
+
+    <section class="page" id="page-games">
+      <div class="panel" style="text-align:center">
+        <h3>🎰 عجلة الحظ الكبيرة (Physics)</h3>
+        <div class="wheel-wrap">
+          <div class="wheel-ptr">▼</div>
+          <canvas id="wheelCanvas" width="230" height="230"></canvas>
+        </div>
+        <button class="btn ba" onclick="spinWheel()">🎡 أدر العجلة</button>
+        <div id="wheelResult" style="margin-top:8px;font-size:13px;color:var(--g)"></div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>🎯 لعبة تخمين السعر</h3>
+        <div id="guessProdTitle" style="font-size:13px;font-weight:900;margin:6px 0"></div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+          <input id="guessInput" type="number" placeholder="خمن السعر بالجنيه" style="width:160px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+          <button class="btn ba" onclick="submitPriceGuess()">تأكيد</button>
+          <button class="btn" onclick="newGuessRound()">منتج جديد</button>
+        </div>
+        <div id="guessResult" style="margin-top:8px;font-size:12px;color:var(--g)"></div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>✨ الطاقة الروحية اليومية</h3>
+        <div id="spiritualEnergy" style="font-size:13px;color:var(--g);margin:8px 0"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn bp" onclick="refreshEnergy()">⚡ تجديد الطاقة</button>
+          <button class="btn bw" onclick="shareEnergy()">واتساب</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h3>🎲 لعبة السلم والثعبان</h3>
+          <span style="font-size:12px;color:var(--g)">المربع: <b id="snlPos">1</b>/25 • الرميات: <b id="snlRolls">0</b></span>
+        </div>
+        <div class="snl-board" id="snlBoard"></div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <button class="btn ba" onclick="rollSnl()">🎲 ارمِ النرد</button>
+          <button class="btn" onclick="resetSnl()">إعادة</button>
+          <span id="snlMsg" style="font-size:12px;color:var(--m)"></span>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>🃏 لعبة الكوتشينة (أعلى أم أقل؟)</h3>
+        <div class="table-row">
+          <div class="playing-card" id="cardPrev">7 ♦</div>
+          <div class="playing-card" id="cardNext">?</div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn bq" onclick="guessCard('high')">▲ أعلى</button>
+          <button class="btn br" onclick="guessCard('low')">▼ أقل</button>
+        </div>
+        <div id="cardMsg" style="margin-top:8px;font-size:12px;color:var(--g)"></div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>🁣 لعبة الدومينو</h3>
+        <div class="table-row">
+          <div class="domino-tile" id="domPlayer">[ 3 | 5 ]</div>
+          <div class="domino-tile" id="domBot">[ 2 | 4 ]</div>
+        </div>
+        <button class="btn bd" onclick="playDomino()">▶ اسحب حجر دومينو</button>
+        <div id="domMsg" style="margin-top:8px;font-size:12px;color:var(--g)"></div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>🎹 بيانو DGN التفاعلي</h3>
+        <div class="piano-wrap" id="pianoKeys"></div>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+          <button class="btn ba" onclick="togglePianoRec()" id="pianoRecBtn">⏺ تسجيل لحن</button>
+          <button class="btn bq" onclick="playPianoRec()">▶ تشغيل اللحن</button>
+          <button class="btn" onclick="clearPianoRec()">مسح</button>
+        </div>
+        <div id="pianoStatus" style="margin-top:6px;font-size:12px;color:var(--g)">اعزف بأصابعك أو احفظ لحنك (+2 نقاط لكل عزف)</div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>🎯 لعبة الصناديق اليومية</h3>
+        <div class="boxes">
+          <button class="mbox" onclick="pickMysteryBox(0)">📦 صندوق 1</button>
+          <button class="mbox" onclick="pickMysteryBox(1)">📦 صندوق 2</button>
+          <button class="mbox" onclick="pickMysteryBox(2)">📦 صندوق 3</button>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>☕ الفنجان الروحي والتفاؤل</h3>
+        <div class="cup-orb" id="cupOrb" onclick="scr()">☕</div>
+        <div id="cupReading" style="margin:8px 0;font-size:13px;color:var(--g)">اضغط على الفنجان.</div>
+        <button class="btn ba" onclick="scr()">حرّك الفنجان</button>
+      </div>
+
+      <div class="panel">
+        <h3>🔮 الأبراج</h3>
+        <div class="zgrid" id="zodiacGrid"></div>
+        <div id="zodiacBox" style="font-size:13px;color:var(--m)"></div>
+      </div>
+
+      <div class="panel">
+        <h3>👻 موسيقى الرعب</h3>
+        <button class="btn bh" id="audioBtn" onclick="th()">🔊 موسيقى الرعب</button>
+      </div>
+
+      <div class="panel">
+        <h3>🎮 تحدي «أنا وصديقي»</h3>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bp" onclick="aSc(1)">+1 أنا (<span id="p1S">0</span>)</button>
+          <button class="btn br" onclick="aSc(2)">+1 صديقي (<span id="p2S">0</span>)</button>
+          <button class="btn" onclick="rDu()">تصفير</button>
+          <button class="btn bw" onclick="shDu()">واتساب</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🕹️ المزاد العكسي (تجربة)</h3>
+        <div style="font-size:13px;margin:6px 0">السعر الحالي: <b id="auctionPrice" style="color:var(--g)">999</b> ج.م</div>
+        <button class="btn ba" onclick="claimAuction()">اقتنص المزاد الآن</button>
+      </div>
+
+      <div class="panel">
+        <h3>🗺️ خريطة العروض (مصر)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="cb" onclick="toast('القاهرة والجيزة: شحن سريع + كوبون FTFTU')">القاهرة</button>
+          <button class="cb" onclick="toast('الإسكندرية: عروض إكسسوارات + WOZXS')">الإسكندرية</button>
+          <button class="cb" onclick="toast('الدلتا والصعيد: عروض منزلية + OMKJP')">الدلتا والصعيد</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎂 عيد ميلادك • 🤝 ادعُ صديق • 📸 التقط واربح</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <input id="bdayInput" type="date" style="padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+          <button class="btn bp" onclick="claimBirthday()">كوبون عيد الميلاد</button>
+          <button class="btn bq" onclick="copyRefLink()">نسخ رابط الدعوة (+30)</button>
+          <button class="btn bw" onclick="window.open('https://wa.me/?text='+encodeURIComponent('📸 مشاركتي في مسابقة DGN Store!'),'_blank')">التقط واربح</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-calc">
+      <div class="panel">
+        <h3>💰 حاسبة التقسيط</h3>
+        <label style="font-size:12px;display:block;margin-top:8px">سعر المنتج (ج.م)</label>
+        <input id="instPrice" type="number" value="5000" oninput="calcInst()" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);margin-top:4px">
+        <label style="font-size:12px;display:block;margin-top:8px">عدد الأشهر</label>
+        <select id="instMonths" onchange="calcInst()" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);margin-top:4px">
+          <option value="3">3 أشهر</option><option value="6" selected>6 أشهر</option><option value="9">9 أشهر</option><option value="12">12 شهر</option><option value="18">18 شهر</option>
+        </select>
+        <label style="font-size:12px;display:block;margin-top:8px">نسبة الفائدة الشهرية (%)</label>
+        <input id="instRate" type="number" value="2.5" step="0.1" oninput="calcInst()" style="width:100%;padding:8px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);margin-top:4px">
+        <div id="instResult" style="margin-top:12px;font-size:14px;line-height:1.9;background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:10px"></div>
+      </div>
+
+      <div class="panel">
+        <h3>🧐 حاسبة «هل السعر كويس؟»</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <select id="fairCat" onchange="calcFairPrice()" style="flex:1;min-width:140px;padding:8px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t)"></select>
+          <input id="fairPrice" type="number" value="600" oninput="calcFairPrice()" style="width:130px;padding:8px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+        </div>
+        <div id="fairResult" style="margin-top:10px;font-size:13px;color:var(--g)"></div>
+      </div>
+    </section>
+
+    <div class="cmp-bar" id="cmpBar">
+      <span id="cmpText" style="font-size:12px;font-weight:800">المقارنة: 0 منتجات</span>
+      <div style="display:flex;gap:6px">
+        <button class="btn ba" onclick="gp('home');document.getElementById('comparePanel').scrollIntoView({behavior:'smooth'})">عرض الجدول</button>
+        <button class="btn bh" onclick="clearCompare()">مسح</button>
+      </div>
+    </div>
+
+    <button class="bot-fab" onclick="toggleBot()" aria-label="المساعد الذكي">🤖</button>
+    <div class="bot-box" id="botBox">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <strong style="font-size:13px">🤖 مساعد DGN الذكي</strong>
+        <button class="btn" onclick="toggleBot()" style="padding:2px 7px">✕</button>
+      </div>
+      <div class="bot-reply" id="botReply">أهلاً يا سامح! اكتب سؤالك أو اختار زر سريع.</div>
+      <div style="display:flex;gap:5px;margin-bottom:6px">
+        <input id="botInput" type="text" placeholder="مثال: هدية بـ 500 أو أرخص موبايل" style="flex:1;padding:5px 8px;border-radius:8px;border:1px solid var(--b);background:var(--s2);color:var(--t);font-size:11px">
+        <button class="btn ba" onclick="askBotFree()" style="padding:4px 8px">إرسال</button>
+      </div>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="cb" onclick="askBot('noon')">أكواد نون</button>
+        <button class="cb" onclick="askBot('amazon')">كود أمازون</button>
+        <button class="cb" onclick="askBot('cheap')">أرخص عرض</button>
+        <button class="cb" onclick="askBot('vip')">نادي VIP</button>
+      </div>
+    </div>
+
+    <nav class="bnav">
+      <button class="nbtn active" data-p="home" onclick="gp('home')">🏠<span>الرئيسية</span></button>
+      <button class="nbtn" data-p="reels" onclick="gp('reels')">🎥<span>الريلز</span></button>
+      <button class="nbtn" data-p="links" onclick="gp('links')">🔗<span>الروابط</span></button>
+      <button class="nbtn" data-p="cart" onclick="gp('cart')">🛒<span>السلة</span></button>
+      <button class="nbtn" data-p="wishlist" onclick="gp('wishlist')">❤️<span>المفضلة</span></button>
+    </nav>
+
+    <canvas id="shareCanvas" width="720" height="440" style="display:none"></canvas>
+    <div class="toast" id="toast"></div>
   </div>
 
   <script>
-    // fallback لـ roundRect للمتصفحات القديمة
-    if (!CanvasRenderingContext2D.prototype.roundRect) {
-      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
-        if (w < 2 * r) r = w / 2;
-        if (h < 2 * r) r = h / 2;
-        this.beginPath();
-        this.moveTo(x + r, y);
-        this.arcTo(x + w, y, x + w, y + h, r);
-        this.arcTo(x + w, y + h, x, y + h, r);
-        this.arcTo(x, y + h, x, y, r);
-        this.arcTo(x, y, x + w, y, r);
-        this.closePath();
-        return this;
+    let audioCtx=null, horrorTimer=null, audioOn=false;
+    let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
+
+    let state = JSON.parse(localStorage.getItem('dgn_v50') || localStorage.getItem('dgn_v49') || localStorage.getItem('dgn_v48') || '{}');
+    state = Object.assign({
+      uid: 'u_' + Math.random().toString(36).slice(2, 8),
+      cart:[], wishlist:[], compare:[], recent:[], alerts:{},
+      light:false, lang:'ar', clicks:{}, ratings:{},
+      p1:0, p2:0, coins:0, lastGiftDay:'', boxPlayedDay:'', bdayClaimed:'',
+      snlPos:1, snlRolls:0, cardVal:7, energyIdx:0, reelIdx:0,
+      quranPlaying:false, radioPlaying:false, muted:false, refBonusClaimed:false,
+      mobileFrame:true, installDismissed:false
+    }, state);
+
+    let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
+
+    function save(){try{localStorage.setItem('dgn_v50',JSON.stringify(state));}catch(e){}updateStats();}
+    function toggleMoreMenu(e){e.stopPropagation();const m=document.getElementById('moreMenu');if(m)m.classList.toggle('open');}
+    function closeMoreMenu(){const m=document.getElementById('moreMenu');if(m)m.classList.remove('open');}
+    function toggleTheme(){state.light=!state.light;document.body.classList.toggle('light',state.light);save();}
+    function applyMobileFrame(){
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      const useFrame = !isStandalone && window.innerWidth >= 768 && state.mobileFrame !== false;
+      document.body.classList.toggle('mobile-frame', useFrame);
+    }
+    function toggleMobileFrame(){state.mobileFrame=!state.mobileFrame;save();applyMobileFrame();toast(state.mobileFrame?'وضع الموبايل مفعل':'وضع ملء الشاشة مفعل');}
+    function dismissInstall(){state.installDismissed=true;save();const el=document.getElementById('installStrip');if(el)el.classList.remove('show');}
+    async function triggerInstall(){
+      if(deferredInstallPrompt){
+        deferredInstallPrompt.prompt();
+        const res=await deferredInstallPrompt.userChoice.catch(()=>null);
+        deferredInstallPrompt=null;
+        const el=document.getElementById('installStrip');if(el)el.classList.remove('show');
+        if(res&&res.outcome==='accepted')toast('تم تثبيت DGN Store ✅');
+      }else{
+        const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+        toast(isIOS?'من Safari اضغط مشاركة ثم Add to Home Screen':'من قائمة Chrome اختر Install app أو Add to Home screen');
+      }
+    }
+    window.addEventListener('beforeinstallprompt',(e)=>{
+      e.preventDefault();
+      deferredInstallPrompt=e;
+      if(!state.installDismissed){const el=document.getElementById('installStrip');if(el)el.classList.add('show');}
+    });
+    window.addEventListener('resize',applyMobileFrame);
+
+    function toggleMute(){const a=document.getElementById('qA'),r=document.getElementById('rA');state.muted=!state.muted;a.muted=state.muted;r.muted=state.muted;document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';save();}
+    function toggleLang(){
+      state.lang = state.lang==='ar'?'en':'ar';
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang==='ar'?'rtl':'ltr';
+      document.getElementById('heroTitle').textContent = state.lang==='ar'?'تسوق بذكاء.. وادفع أقل':'Shop Smart, Pay Less';
+      save();
+    }
+
+    function clearAllFilters(){
+      document.getElementById('searchInput').value='';
+      activeCat='الكل'; budgetMax=0; sortMode='trend'; page=1; extraShown=0;
+      document.body.removeAttribute('data-cat');
+      document.querySelectorAll('#page-home .cpill').forEach(b=>b.classList.remove('active'));
+      const first=document.querySelector('#page-home .cpill[data-b="0"]'); if(first) first.classList.add('active');
+      renderCats(); renderAll();
+    }
+
+    let searchTimer;
+    function ds(){clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=1;extraShown=0;renderAll();},250);}
+    function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2400);}
+    function cc(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('تم النسخ: '+txt)).catch(()=>fallbackCopy(txt));}else fallbackCopy(txt);}
+    function copyCode(txt){cc(txt);}
+    function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ: '+txt);}catch(e){toast('تعذر النسخ');}document.body.removeChild(ta);}
+
+    function startVoiceSearch(){
+      const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+      if(!SR){toast('البحث الصوتي غير مدعوم في هذا المتصفح');return;}
+      const rec=new SR(); rec.lang='ar-EG';
+      rec.onresult=(e)=>{
+        const txt=e.results[0][0].transcript||'';
+        const inp=document.getElementById('searchInput');
+        const mPrice=txt.match(/(\d{2,5})/);
+        if(mPrice){budgetMax=parseInt(mPrice[1],10);}
+        if(txt.includes('أرخص'))sortMode='priceAsc';
+        if(txt.includes('نسائي'))activeCat='ملابس نسائية';
+        inp.value=txt; page=1; renderAll(); toast('🎤 بحث: '+txt);
       };
+      rec.start();
     }
 
-    function drawIcon(canvas, size) {
-      const ctx = canvas.getContext('2d');
-      canvas.width = size;
-      canvas.height = size;
-      const r = size * 0.22;
+    const CAT_IMG={
+      'موبايلات':['photo-1511707171634-5f897ff02aa9','photo-1598327105666-5b89351aff97','photo-1580910051074-3eb694886505','photo-1585060544812-6b45742d762f'],
+      'ملابس نسائية':['photo-1483985988355-763728e1935b','photo-1515886657613-9f3515b0c78f','photo-1496747611176-843222e1e57c','photo-1539109136881-3be0616acf4b'],
+      'ملابس رجالية':['photo-1490481651871-ab68de25d43d','photo-1617137968427-85924c800a22','photo-1507679799987-c73779587ccf','photo-1487222477894-8943e31ef7b2'],
+      'أحذية':['photo-1542291026-7eec264c27ff','photo-1606107557195-0e29a4b5b4aa','photo-1549298916-b41d501d3772','photo-1460353581641-37baddab0fa2'],
+      'إكسسوارات':['photo-1523275335684-37898b6baf30','photo-1505740420928-5e560c06d30e','photo-1546868871-7041f2a55e12','photo-1572635196237-14b3f281503f'],
+      'أجهزة منزلية':['photo-1585515320310-259814833e62','photo-1556909114-f6e7ad7d3136','photo-1574269909862-7e1d70bb8078','photo-1584622650111-993a426fbf0a'],
+      'منزل ومطبخ':['photo-1495474472287-4d71bcdd2085','photo-1556911220-bff31c812dba','photo-1513694203232-719a280e022f','photo-1556909212-d5b604d0c90d'],
+      'ألعاب وهوايات':['photo-1587654780291-39c9404d746b','photo-1596461404969-9ae70f2830c1','photo-1612036782180-6f0b6cd846fe','photo-1550745165-9bc0b252726f'],
+      'الرياضة':['photo-1517836357463-d25dfeac3438','photo-1571019614242-c5c5dee9f50b','photo-1534438327276-14e5300c3a48','photo-1540497077202-7c8a3999166f']
+    };
+    function buildImg(cat,idx){const arr=CAT_IMG[cat]||CAT_IMG['إكسسوارات'];return 'https://images.unsplash.com/'+arr[idx%arr.length]+'?w=400&q=70';}
 
-      // خلفية متدرجة
-      const g = ctx.createLinearGradient(0, 0, size, size);
-      g.addColorStop(0, '#2e026d');
-      g.addColorStop(0.6, '#4c1d95');
-      g.addColorStop(1, '#f68b1e');
-      ctx.beginPath();
-      ctx.roundRect(0, 0, size, size, r);
-      ctx.fillStyle = g;
-      ctx.fill();
+    const REAL_LINKS_DATA=[
+      ['l1','عروض عامة','اشتري أرك بـ 250 ج واحصل على 50 ج',250,300,'https://jmia.io/hAxTPVM','إكسسوارات'],
+      ['l2','عروض عامة','اشتري قطعة والثانية مجاناً',399,798,'https://jmia.io/vbjBnIK','منزل ومطبخ'],
+      ['l3','عروض عامة','عروض بـ 12 جنيه فقط',12,45,'https://jmia.io/YQOY1IW','منزل ومطبخ'],
+      ['l4','عروض عامة','تخفيضات اليوم الكبرى',499,999,'https://jmia.io/rVhHsRf','أجهزة منزلية'],
+      ['l5','موبايلات','باور بانك 10000 مللي أمبير',899,1299,'https://jmia.io/2LS85bN','موبايلات'],
+      ['l6','موبايلات','خصم يصل إلى 150 ج على أنكر',1150,1300,'https://jmia.io/NK7C3eG','موبايلات'],
+      ['l7','موبايلات','سماعات أنكر اللاسلكية',1499,1999,'https://jmia.io/qTbwxcT','موبايلات'],
+      ['l8','موبايلات','أفضل عروض إكسسوارات أنكر',749,1099,'https://jmia.io/1sSMhTj','موبايلات'],
+      ['l9','موبايلات','هواتف سامسونج',6999,9999,'https://jmia.io/YOOSxKN','موبايلات'],
+      ['l10','الرياضة','عروض السيارات والطريق',599,899,'https://jmia.io/zf8TPL4','الرياضة'],
+      ['l11','الرياضة','إكسسوارات السيارات',349,549,'https://jmia.io/5RpMKps','الرياضة'],
+      ['l12','الرياضة','مثبتات مصابيح السيارات',299,450,'https://jmia.io/oXxXPoD','الرياضة'],
+      ['l13','الرياضة','مراوح السيارات',449,699,'https://jmia.io/i514mdp','الرياضة'],
+      ['l14','ملابس نسائية','براند هب للأزياء من 125 ج',125,350,'https://jmia.io/kbNFs8Y','ملابس نسائية'],
+      ['l15','ملابس نسائية','ملابس نسائية أنيقة',499,899,'https://jmia.io/Wjn1LxP','ملابس نسائية'],
+      ['l16','ملابس رجالية','ملابس رجالية وعصرية',599,999,'https://jmia.io/yE7BwtA','ملابس رجالية'],
+      ['l17','إكسسوارات','منظمات الإكسسوارات',249,399,'https://jmia.io/BU5ZEpR','إكسسوارات'],
+      ['l18','إكسسوارات','خاتم أحبك بـ 100 ج',100,220,'https://jmia.io/sJCDYI4','إكسسوارات'],
+      ['l19','أجهزة منزلية','الأجهزة المنزلية',2499,3499,'https://jmia.io/dLWHs16','أجهزة منزلية'],
+      ['l20','ألعاب وهوايات','ألعاب وشخصيات',329,499,'https://jmia.io/ZTHNmYF','ألعاب وهوايات'],
+      ['l21','ألعاب وهوايات','ألعاب الأطفال',279,429,'https://jmia.io/27iGfNH','ألعاب وهوايات'],
+      ['l22','منزل ومطبخ','علاقات ملابس الأطفال',189,299,'https://jmia.io/uTpT0NW','منزل ومطبخ']
+    ];
 
-      // دائرة داخلية
-      ctx.beginPath();
-      ctx.arc(size / 2, size / 2, size * 0.34, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(11, 6, 24, 0.35)';
-      ctx.fill();
-      ctx.lineWidth = Math.max(2, size * 0.02);
-      ctx.strokeStyle = '#ffd700';
-      ctx.stroke();
+    const REAL_LINKS=REAL_LINKS_DATA.map((d,i)=>({
+      id:d[0], cat:d[1], title:d[2], price:d[3], old:d[4], url:d[5],
+      img:buildImg(d[6],i), disc:Math.round((1-d[3]/d[4])*100),
+      clicks:15+(i*3), note:'رابط مباشر • شحن سريع',
+      badge:i<3?'🔥 الأكثر مبيعاً':(i===3?'⭐ عرض اليوم':'')
+    }));
 
-      // النصوص
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillStyle = '#ffd700';
-      ctx.font = `900 ${Math.round(size * 0.225)}px Cairo, Arial, sans-serif`;
-      ctx.fillText('DGN', size / 2, size * 0.45);
+    const TEMPLATES=[
+      ['موبايلات','موبايل سامسونج جالاكسي A56',6999,9999],
+      ['إكسسوارات','سماعة بلوتوث جودة عالية',499,999],
+      ['إكسسوارات','ساعة ذكية متعددة المزايا',799,1299],
+      ['أحذية','حذاء رياضي مريح',599,1499],
+      ['ملابس نسائية','فستان كاجوال أنيق',649,1199],
+      ['ملابس رجالية','قميص رجالي كلاسيك',549,950],
+      ['أجهزة منزلية','قلاية هوائية ديجيتال',3299,4599],
+      ['منزل ومطبخ','طقم حلة ستانلس ستيل',1899,2799],
+      ['ألعاب وهوايات','لعبة تعليمية للأطفال',349,599],
+      ['الرياضة','سوار رياضي لتتبع النشاط',1299,1899]
+    ];
 
-      ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${Math.round(size * 0.11)}px Cairo, Arial, sans-serif`;
-      ctx.fillText('STORE', size / 2, size * 0.64);
+    const EXTRA_PRODUCTS=[];
+    for(let i=0;i<120;i++){
+      const t=TEMPLATES[i%TEMPLATES.length], ref=REAL_LINKS[i%REAL_LINKS.length];
+      const price=t[2]+((i*173)%2500), old=t[3]+((i*211)%3000), disc=Math.min(70,Math.round((1-price/old)*100));
+      EXTRA_PRODUCTS.push({
+        id:'p'+(i+1), cat:t[0], title:t[1]+' - إصدار '+(i+1),
+        price, old, disc, url:ref.url, img:buildImg(t[0],i+3),
+        clicks:15+((i*13)%40), note:'منتج مقترح • خصم '+disc+'%',
+        badge:disc>=50?'🔥 خصم قوي':''
+      });
+    }
+    const ALL=REAL_LINKS.concat(EXTRA_PRODUCTS);
+
+    function rate(id,n){state.ratings[id]=n;save();renderAll();toast('تم تقييم المنتج '+n+' نجوم');}
+    function pushRecent(id){state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);}
+    function trackClick(id){state.clicks[id]=(state.clicks[id]||0)+1;state.coins+=2;pushRecent(id);save();renderLeaderboard();renderRecent();}
+
+    function toggleCompare(id){
+      const i=state.compare.indexOf(id);
+      if(i>-1)state.compare.splice(i,1);
+      else{
+        if(state.compare.length>=4){toast('الحد الأقصى 4 منتجات للمقارنة');return;}
+        state.compare.push(id);
+      }
+      save();renderCompare();renderAll();
+    }
+    function clearCompare(){state.compare=[];save();renderCompare();renderAll();}
+    function renderCompare(){
+      const bar=document.getElementById('cmpBar'), panel=document.getElementById('comparePanel'), wrap=document.getElementById('compareTableWrap');
+      const items=ALL.filter(x=>state.compare.includes(x.id));
+      bar.classList.toggle('show',items.length>0);
+      document.getElementById('cmpText').textContent='المقارنة: '+items.length+' منتجات';
+      panel.style.display=items.length>0?'block':'none';
+      if(!items.length)return;
+      wrap.innerHTML='<table class="cmp-table"><tr><th>البند</th>'+items.map(x=>'<th>'+x.title+'</th>').join('')+'</tr>'+
+        '<tr><td>السعر</td>'+items.map(x=>'<td><b>'+x.price+' ج</b></td>').join('')+'</tr>'+
+        '<tr><td>الخصم</td>'+items.map(x=>'<td>-'+x.disc+'%</td>').join('')+'</tr>'+
+        '<tr><td>التقييم</td>'+items.map(x=>'<td>'+(state.ratings[x.id]||4)+' ★</td>').join('')+'</tr>'+
+        '<tr><td>القسم</td>'+items.map(x=>'<td>'+x.cat+'</td>').join('')+'</tr>'+
+        '<tr><td>الرابط</td>'+items.map(x=>'<td><a class="btn ba" href="'+x.url+'" target="_blank" rel="noopener noreferrer sponsored">فتح ↗</a></td>').join('')+'</tr></table>';
     }
 
-    // انتظر تحميل الخط ثم ارسم
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(renderAll);
-    } else {
-      window.addEventListener('load', renderAll);
+    async function shareProductCardImage(id){
+      const item=ALL.find(x=>x.id===id); if(!item)return;
+      if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      const cv=document.getElementById('shareCanvas'), ctx=cv.getContext('2d');
+      ctx.fillStyle='#150c2b'; ctx.fillRect(0,0,720,440);
+      ctx.strokeStyle='#ffd700'; ctx.lineWidth=6; ctx.strokeRect(14,14,692,412);
+      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V50',40,70);
+      ctx.fillStyle='#ffffff'; ctx.font='bold 28px Cairo, sans-serif'; ctx.fillText(item.title.slice(0,36),40,145);
+      ctx.fillStyle='#f68b1e'; ctx.font='bold 42px Cairo, sans-serif'; ctx.fillText(item.price+' ج.م  (-'+item.disc+'%)',40,220);
+      ctx.fillStyle='#c4b5fd'; ctx.font='bold 22px Cairo, sans-serif';
+      ctx.fillText('نون: FTFTU / WOZXS / OMKJP',40,295);
+      ctx.fillText('أمازون: dgnstore06-21',40,335);
+      ctx.fillStyle='#34d399'; ctx.font='bold 20px Cairo, sans-serif'; ctx.fillText(item.url,40,385);
+      cv.toBlob(blob=>{
+        if(!blob)return;
+        const file=new File([blob],'dgn-offer.png',{type:'image/png'});
+        if(navigator.canShare&&navigator.canShare({files:[file]})){
+          navigator.share({title:item.title,files:[file]}).catch(()=>{});
+        }else{
+          const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dgn-offer.png'; a.click();
+          toast('تم تحميل صورة العرض 🖼️');
+        }
+      });
     }
 
-    function renderAll() {
-      drawIcon(document.getElementById('preview512'), 512);
-      drawIcon(document.getElementById('preview192'), 192);
+    function productCard(item){
+      const inCart=state.cart.includes(item.id), inWish=state.wishlist.includes(item.id), inCmp=state.compare.includes(item.id);
+      const q=encodeURIComponent(item.title), clicks=state.clicks[item.id]||item.clicks;
+      const rating=state.ratings[item.id]||0, savedAmt=Math.max(0,item.old-item.price);
+      const starsHTML=[1,2,3,4,5].map(n=>'<span class="'+(n<=rating?'on':'')+'" onclick="rate(\''+item.id+'\','+n+')">★</span>').join('');
+      const badgeHTML=item.badge?'<div style="position:absolute;top:36px;inset-inline-end:8px;background:var(--g);color:#000;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;z-index:2">'+item.badge+'</div>':'';
+      return '<div class="card">' +
+        '<span class="dbadge">-' + item.disc + '%</span>' +
+        '<span class="cbadge">👁 ' + clicks + '</span>' +
+        badgeHTML +
+        '<a class="ilink" href="' + item.url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + item.id + '\')">' +
+          '<img src="' + item.img + '" alt="' + item.title.replace(/"/g,'&quot;') + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=buildImg(\''+item.cat+'\',0)">' +
+          '<span class="icta">افتح الرابط ↗</span>' +
+        '</a>' +
+        '<div class="cbody">' +
+          '<div class="ctag">' + item.cat + '</div>' +
+          '<div class="title">' + item.title + '</div>' +
+          '<div class="snote">' + item.note + ' • وفّرت ' + savedAmt.toLocaleString('en-US') + ' ج</div>' +
+          '<div class="stars">' + starsHTML + '</div>' +
+          '<div class="prow"><span class="pnow">' + item.price.toLocaleString('en-US') + ' ج.م</span><span class="pold">' + item.old.toLocaleString('en-US') + ' ج.م</span></div>' +
+          '<div class="stores">' +
+            '<a class="schip" href="https://www.amazon.eg/s?k=' + q + '&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored">أمازون</a>' +
+            '<a class="schip" href="https://www.noon.com/egypt-ar/search/?q=' + q + '" target="_blank" rel="noopener noreferrer sponsored">نون</a>' +
+            '<a class="schip" href="https://www.jumia.com.eg/catalog/?q=' + q + '" target="_blank" rel="noopener noreferrer sponsored">جوميا</a>' +
+          '</div>' +
+          '<div class="actions">' +
+            '<button class="btn ' + (inCart?'bp':'ba') + '" style="flex:1;justify-content:center" onclick="toggleCart(\'' + item.id + '\')">' + (inCart?'✓ بالسلة':'+ أضف') + '</button>' +
+            '<button class="btn" onclick="shareProductCardImage(\'' + item.id + '\')" style="padding:6px 7px" title="مشاركة كصورة">🖼️</button>' +
+            '<button class="btn '+(inCmp?'bd':'')+'" onclick="toggleCompare(\'' + item.id + '\')" style="padding:6px 7px" title="مقارنة">⚖️</button>' +
+            '<button class="btn" onclick="toggleWish(\'' + item.id + '\')" style="padding:6px 7px">' + (inWish?'❤️':'🤍') + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
     }
 
-    function downloadIcon(size) {
-      const c = document.createElement('canvas');
-      drawIcon(c, size);
-      c.toBlob(blob => {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.download = `icon-${size}.png`;
-        a.href = url;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }, 'image/png');
+    function toggleCart(id){const i=state.cart.indexOf(id);if(i>-1)state.cart.splice(i,1);else state.cart.push(id);save();renderAll();toast(i>-1?'تمت الإزالة':'تمت الإضافة للسلة');}
+    function toggleWish(id){const i=state.wishlist.indexOf(id);if(i>-1)state.wishlist.splice(i,1);else state.wishlist.push(id);save();renderAll();toast(i>-1?'تمت الإزالة':'تمت الإضافة للمفضلة');}
+    function refreshPrices(){ALL.forEach(item=>{if(item.id.startsWith('p')){const delta=Math.round((Math.random()-0.4)*200);item.price=Math.max(50,item.price+delta);if(item.price>=item.old)item.old=item.price+200;item.disc=Math.round((1-item.price/item.old)*100);}});checkAlertsAndNotify();renderAll();toast('تم تحديث الأسعار ✅');}
+
+    function renderCats(){
+      const cats=['الكل'],seen={};
+      ALL.forEach(x=>{if(!seen[x.cat]){seen[x.cat]=1;cats.push(x.cat);}});
+      document.getElementById('catBar').innerHTML=cats.map(c=>'<button class="cpill '+(c===activeCat?'active':'')+'" onclick="selectCat(\''+c+'\')">'+c+'</button>').join('');
+      const fc=document.getElementById('fairCat');
+      if(fc&&!fc.options.length)fc.innerHTML=cats.filter(c=>c!=='الكل').map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+    }
+    function selectCat(c){activeCat=c;page=1;extraShown=0;if(c==='الكل')document.body.removeAttribute('data-cat');else document.body.dataset.cat=c;renderCats();renderAll();}
+    function sb(val,el){budgetMax=val;page=1;extraShown=0;document.querySelectorAll('#page-home .cpill').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');renderAll();}
+    function cS(){const p=parseFloat(document.getElementById('cP').value)||0,d=parseFloat(document.getElementById('cD').value)||0;document.getElementById('cF').textContent=Math.max(0,p-(p*d/100)).toLocaleString('en-US')+' ج.م';}
+    function sTrend(){sortMode='trend';activeCat='الكل';page=1;extraShown=0;document.body.removeAttribute('data-cat');renderCats();renderAll();gp('home');}
+
+    function filterProducts(){
+      const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();
+      let list=ALL.filter(x=>{
+        if(activeCat!=='الكل'&&x.cat!==activeCat)return false;
+        if(budgetMax>0&&x.price>budgetMax)return false;
+        if(q&&!x.title.toLowerCase().includes(q)&&!x.cat.toLowerCase().includes(q))return false;
+        return true;
+      });
+      if(sortMode==='trend')list.sort((a,b)=>((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks)));
+      if(sortMode==='priceAsc')list.sort((a,b)=>a.price-b.price);
+      if(sortMode==='disc')list.sort((a,b)=>b.disc-a.disc);
+      return list;
+    }
+
+    function renderRecent(){
+      const items=ALL.filter(x=>state.recent.includes(x.id)).slice(0,4);
+      const panel=document.getElementById('recentPanel');
+      if(panel)panel.style.display=items.length?'block':'none';
+      const grid=document.getElementById('recentGrid');
+      if(grid)grid.innerHTML=items.map(productCard).join('');
+    }
+
+    function renderAll(){
+      const list=filterProducts(),total=Math.ceil(list.length/PER_PAGE),limit=page*PER_PAGE+extraShown;
+      document.getElementById('homeGrid').innerHTML=list.slice(0,limit).map(productCard).join('');
+      document.getElementById('hTitle').textContent='🔥 الترند والعروض ('+list.length+' عرض)';
+      let pHtml='';
+      if(limit<list.length)pHtml+='<button class="btn ba" onclick="extraShown+=24;renderAll()">+ عرض المزيد ('+(list.length-limit)+')</button>';
+      if(page>1)pHtml+='<button class="btn" onclick="page--;renderAll()">السابق</button>';
+      pHtml+='<span class="btn">'+page+' / '+Math.max(1,total)+'</span>';
+      if(page<total)pHtml+='<button class="btn" onclick="page++;renderAll()">التالي</button>';
+      document.getElementById('pagerBar').innerHTML=pHtml;
+      document.getElementById('linksGrid').innerHTML=REAL_LINKS.map(productCard).join('');
+      document.getElementById('womenGrid').innerHTML=ALL.filter(x=>x.cat==='ملابس نسائية').map(productCard).join('');
+      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();
+    }
+
+    function renderCart(){const items=ALL.filter(x=>state.cart.includes(x.id));document.getElementById('cartGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">السلة فارغة</p>';document.getElementById('cartTotal').textContent=items.reduce((s,x)=>s+x.price,0).toLocaleString('en-US')+' ج';}
+    function renderWishlist(){const items=ALL.filter(x=>state.wishlist.includes(x.id));document.getElementById('wishGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">المفضلة فارغة</p>';}
+
+    function getVipLevel(coins){
+      if(coins>=500)return 'بلاتيني 💎';
+      if(coins>=250)return 'ذهبي 🥇';
+      if(coins>=100)return 'فضي 🥈';
+      return 'برونزي';
+    }
+    function updateStats(){
+      document.getElementById('sP').textContent=ALL.length;
+      document.getElementById('sC').textContent=Object.values(state.clicks).reduce((a,b)=>a+b,0);
+      document.getElementById('sCr').textContent=state.cart.length;
+      document.getElementById('sW').textContent=state.wishlist.length;
+      document.getElementById('sCoins').textContent=state.coins;
+      document.getElementById('sVip').textContent=getVipLevel(state.coins);
+      document.getElementById('p1S').textContent=state.p1;
+      document.getElementById('p2S').textContent=state.p2;
+    }
+    function updateBudgetBar(){
+      const total=state.cart.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?p.price:0);},0);
+      document.getElementById('budgetVal').textContent=total.toLocaleString('en-US');
+      document.getElementById('budgetBar').style.width=Math.min(100,(total/5000)*100)+'%';
+    }
+    function updateSaveGoal(){
+      const ids=Array.from(new Set(state.cart.concat(state.wishlist)));
+      const saved=ids.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?Math.max(0,p.old-p.price):0);},0);
+      document.getElementById('saveGoalVal').textContent=saved.toLocaleString('en-US');
+      document.getElementById('saveGoalBar').style.width=Math.min(100,(saved/1000)*100)+'%';
+    }
+
+    function renderMarket(){
+      const avgDisc=Math.round(ALL.reduce((s,x)=>s+x.disc,0)/ALL.length);
+      const minPrice=Math.min(...ALL.map(x=>x.price));
+      document.getElementById('marketBox').innerHTML='متوسط الخصم: <b style="color:var(--g)">'+avgDisc+'%</b> • أقل سعر: <b style="color:var(--g)">'+minPrice+' ج.م</b> • توقع الأسبوع: احتمالية ارتفاع طفيفة في الموبايلات (5%-8%)';
+    }
+    function getLeaderboardTop3(){return [...ALL].sort((a,b)=>((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks))).slice(0,3);}
+    function renderLeaderboard(){
+      const medals=['🥇','🥈','🥉'];
+      document.getElementById('leaderboardBox').innerHTML=getLeaderboardTop3().map((x,i)=>
+        '<div class="leader-item"><span>'+medals[i]+' '+x.title+'</span><span style="color:var(--g)">'+(state.clicks[x.id]||x.clicks)+' نقرة</span></div>'
+      ).join('');
+    }
+
+    function calcFairPrice(){
+      const catEl=document.getElementById('fairCat');
+      const priceEl=document.getElementById('fairPrice');
+      const resEl=document.getElementById('fairResult');
+      if(!catEl||!priceEl||!resEl)return;
+      const cat=catEl.value||'إكسسوارات';
+      const price=parseFloat(priceEl.value)||0;
+      const list=ALL.filter(x=>x.cat===cat);
+      if(!list.length)return;
+      const avg=list.reduce((s,x)=>s+x.price,0)/list.length;
+      const diff=Math.round(((avg-price)/avg)*100);
+      const verdict=diff>0?'أقل من المتوسط بـ '+diff+'% ✅':'أعلى من المتوسط بـ '+Math.abs(diff)+'% ⚠️';
+      resEl.textContent='متوسط '+cat+': '+Math.round(avg)+' ج — '+verdict;
+    }
+
+    function requestNotifPerm(){
+      if(!('Notification' in window)){toast('الإشعارات غير مدعومة');return;}
+      Notification.requestPermission().then(p=>toast(p==='granted'?'تم تفعيل الإشعارات 🔔':'لم يتم التفعيل'));
+    }
+    function checkAlertsAndNotify(){
+      if(!('Notification' in window)||Notification.permission!=='granted')return;
+      Object.entries(state.alerts).forEach(([id,t])=>{
+        const p=ALL.find(x=>x.id===id);
+        if(p&&p.price<=t)new Notification('DGN Store',{body:p.title+' وصل إلى '+p.price+' ج'});
+      });
+    }
+
+    function initAlertsSelect(){
+      document.getElementById('alertProd').innerHTML=REAL_LINKS.map(x=>'<option value="'+x.id+'">'+x.title+' ('+x.price+' ج)</option>').join('');
+    }
+    function savePriceAlert(){
+      const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;
+      if(!target){toast('أدخل السعر المستهدف');return;}
+      state.alerts[id]=target; save(); renderAlerts(); checkAlertsAndNotify(); toast('تم حفظ تنبيه السعر');
+    }
+    function renderAlerts(){
+      const entries=Object.entries(state.alerts);
+      document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{
+        const p=REAL_LINKS.find(x=>x.id===id); if(!p) return '';
+        const hit=p.price<=t?' ✅ وصل للسعر المستهدف!':'';
+        return '<div>• '+p.title+' — الهدف: '+t+' ج (الحالي: '+p.price+' ج)'+hit+'</div>';
+      }).join(''):'لا توجد تنبيهات محفوظة.';
+    }
+
+    function renderReel(){
+      const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];
+      document.getElementById('reelContainer').innerHTML=
+        '<div class="reel-card"><img src="'+item.img+'" alt="" loading="lazy" decoding="async"><div class="cbody"><div class="title">'+item.title+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+item.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+item.id+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+item.id+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';
+    }
+    function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
+    function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
+
+    const WHEEL_SLICES=[
+      {label:'FTFTU',color:'#4c1d95',code:'FTFTU'},
+      {label:'+30 نقطة',color:'#b91c1c',coins:30},
+      {label:'WOZXS',color:'#059669',code:'WOZXS'},
+      {label:'+50 نقطة',color:'#d97706',coins:50},
+      {label:'OMKJP',color:'#0ea5e9',code:'OMKJP'},
+      {label:'حظ أوفر',color:'#334155'}
+    ];
+    let wheelAngle=0, wheelSpinning=false;
+    function drawWheel(){
+      const c=document.getElementById('wheelCanvas'), ctx=c.getContext('2d');
+      const n=WHEEL_SLICES.length, step=(Math.PI*2)/n;
+      ctx.clearRect(0,0,230,230);
+      for(let i=0;i<n;i++){
+        const a=wheelAngle+i*step;
+        ctx.beginPath(); ctx.moveTo(115,115); ctx.arc(115,115,108,a,a+step);
+        ctx.fillStyle=WHEEL_SLICES[i].color; ctx.fill();
+        ctx.save(); ctx.translate(115,115); ctx.rotate(a+step/2);
+        ctx.fillStyle='#fff'; ctx.font='bold 12px Cairo, sans-serif'; ctx.fillText(WHEEL_SLICES[i].label,36,4);
+        ctx.restore();
+      }
+    }
+    function beepClick(freq){
+      try{
+        const ac=new(window.AudioContext||window.webkitAudioContext)(), o=ac.createOscillator(), g=ac.createGain();
+        o.frequency.value=freq||620; g.gain.value=0.04; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.04);
+      }catch(e){}
+    }
+    function spinWheel(){
+      if(wheelSpinning)return;
+      wheelSpinning=true;
+      const start=performance.now(), dur=2400, extra=Math.PI*7+Math.random()*Math.PI*2, initA=wheelAngle;
+      let lastTick=0;
+      function frame(now){
+        const t=Math.min(1,(now-start)/dur);
+        wheelAngle=initA+(1-Math.pow(1-t,3))*extra;
+        const tick=Math.floor(wheelAngle/(Math.PI/3));
+        if(tick!==lastTick){lastTick=tick;beepClick(520+(tick%6)*55);}
+        drawWheel();
+        if(t<1)requestAnimationFrame(frame);
+        else{
+          wheelSpinning=false;
+          const n=WHEEL_SLICES.length, step=(Math.PI*2)/n;
+          const norm=((Math.PI*1.5-wheelAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+          const win=WHEEL_SLICES[Math.floor(norm/step)%n];
+          if(win.coins)state.coins+=win.coins;
+          if(win.code)cc(win.code);
+          if(navigator.vibrate)navigator.vibrate([100,50,100]);
+          save();
+          document.getElementById('wheelResult').textContent='🎉 النتيجة: '+win.label;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function newGuessRound(){
+      guessTarget=REAL_LINKS[Math.floor(Math.random()*REAL_LINKS.length)];
+      const titleEl=document.getElementById('guessProdTitle');
+      const resEl=document.getElementById('guessResult');
+      const inpEl=document.getElementById('guessInput');
+      if(titleEl)titleEl.textContent=guessTarget.title;
+      if(resEl)resEl.textContent='';
+      if(inpEl)inpEl.value='';
+    }
+    function submitPriceGuess(){
+      if(!guessTarget)newGuessRound();
+      const val=parseFloat(document.getElementById('guessInput').value); if(!val)return;
+      const diff=Math.abs(val-guessTarget.price);
+      const pts=diff<=30?35:(diff<=120?15:5);
+      state.coins+=pts; save();
+      document.getElementById('guessResult').textContent='السعر الحقيقي: '+guessTarget.price+' ج (الفرق '+diff+' ج) • +'+pts+' نقطة';
+    }
+
+    function claimDailyGift(){const today=new Date().toISOString().slice(0,10);if(state.lastGiftDay===today){toast('أخذت هدية اليوم');return;}const codes=['FTFTU','WOZXS','OMKJP'],code=codes[Math.floor(Math.random()*codes.length)];state.lastGiftDay=today;state.coins+=25;save();cc(code);toast('🎁 +25 نقطة وكود '+code);}
+    function pickMysteryBox(index){const today=new Date().toISOString().slice(0,10);if(state.boxPlayedDay===today){toast('فتحت صندوق اليوم');return;}const prizes=[{label:'كوبون FTFTU',code:'FTFTU'},{label:'+40 نقطة',coins:40},{label:'كوبون WOZXS',code:'WOZXS'}],win=prizes[(index+new Date().getDate())%prizes.length];state.boxPlayedDay=today;if(win.coins)state.coins+=win.coins;if(win.code)cc(win.code);save();toast('📦 '+win.label);}
+    function claimBirthday(){const v=document.getElementById('bdayInput').value;if(!v){toast('اختر تاريخ ميلادك');return;}if(state.bdayClaimed===v){toast('تم صرف كوبون عيد الميلاد');return;}state.bdayClaimed=v;state.coins+=60;save();cc('OMKJP');toast('🎂 +60 نقطة وكود OMKJP');}
+    function copyRefLink(){
+      const url=location.origin+location.pathname+'?ref='+state.uid;
+      if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;save();}
+      cc(url);
+    }
+
+    let auctionPrice=999, flashSec=3599, flashIdx=0, viewers=14;
+    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v50'):null;
+    if(bc)bc.onmessage=(e)=>{if(e.data?.type==='ping')updateViewerText();};
+    function updateViewerText(){
+      viewers=Math.max(5,viewers+Math.floor(Math.random()*5)-2);
+      const t='👀 '+viewers+' يشاهدون الآن';
+      const a=document.getElementById('liveViewers'),b=document.getElementById('liveViewers2');
+      if(a)a.textContent=t; if(b)b.textContent=t;
+    }
+    function claimAuction(){state.coins+=20;save();toast('🕹️ حجزت المزاد على '+auctionPrice+' ج (+20 نقطة)');}
+
+    function stopTimers(){
+      clearInterval(auctionTimer); auctionTimer=null;
+      clearInterval(flashTimer); flashTimer=null;
+      clearInterval(viewerTimer); viewerTimer=null;
+    }
+    function startTimers(){
+      stopTimers();
+      auctionTimer=setInterval(()=>{auctionPrice=auctionPrice>399?auctionPrice-15:999;const el=document.getElementById('auctionPrice');if(el)el.textContent=auctionPrice;},4000);
+      flashTimer=setInterval(()=>{
+        flashSec=flashSec>0?flashSec-1:3599;
+        if(flashSec===0){flashIdx=(flashIdx+1)%REAL_LINKS.length;const f=REAL_LINKS[flashIdx];document.getElementById('flashName').textContent=f.title;document.getElementById('flashLink').href=f.url;}
+        const m=String(Math.floor(flashSec/60)).padStart(2,'0'),s=String(flashSec%60).padStart(2,'0');
+        const el=document.getElementById('flashTimer');if(el)el.textContent=m+':'+s;
+      },1000);
+      viewerTimer=setInterval(()=>{updateViewerText();if(bc)bc.postMessage({type:'ping'});},6000);
+    }
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimers();else startTimers();});
+
+    const ENERGY_QUOTES=['طاقة سكينة ووضوح: خطوة هادئة تفتح باب رزق.','طاقة تفاؤل: اختياراتك الذكية بتوفّر وقتك وفلوسك.','طاقة تجديد: شكر على الموجود واستعداد لخبر حلو.'];
+    function renderEnergy(){document.getElementById('spiritualEnergy').textContent=ENERGY_QUOTES[state.energyIdx%ENERGY_QUOTES.length];}
+    function refreshEnergy(){state.energyIdx=(state.energyIdx+1)%ENERGY_QUOTES.length;state.coins+=5;save();renderEnergy();toast('✨ +5 نقاط');}
+    function shareEnergy(){window.open('https://wa.me/?text='+encodeURIComponent(ENERGY_QUOTES[state.energyIdx%ENERGY_QUOTES.length]),'_blank');}
+
+    const SNL_JUMPS={3:8,9:15,14:21,17:11,23:16};
+    function renderSnl(){
+      let h='';
+      for(let i=1;i<=25;i++){
+        const cls=['snl-cell'];if(SNL_JUMPS[i]>i)cls.push('ladder');if(SNL_JUMPS[i]<i)cls.push('snake');if(state.snlPos===i)cls.push('player');
+        const mark=SNL_JUMPS[i]>i?'🪜'+SNL_JUMPS[i]:(SNL_JUMPS[i]<i?'🐍'+SNL_JUMPS[i]:'');
+        h+='<div class="'+cls.join(' ')+'">'+i+(mark?'<div style="font-size:9px">'+mark+'</div>':'')+'</div>';
+      }
+      document.getElementById('snlBoard').innerHTML=h;document.getElementById('snlPos').textContent=state.snlPos;document.getElementById('snlRolls').textContent=state.snlRolls;
+    }
+    function rollSnl(){const dice=Math.floor(Math.random()*6)+1;state.snlRolls++;let next=Math.min(25,state.snlPos+dice),msg='🎲 '+dice;if(SNL_JUMPS[next]){const d=SNL_JUMPS[next];msg+=(d>next?' • سلم '+d:' • ثعبان '+d);next=d;}state.snlPos=next;if(next===25){state.coins+=50;msg+=' • 🏆 +50 نقطة';state.snlPos=1;}save();renderSnl();document.getElementById('snlMsg').textContent=msg;}
+    function resetSnl(){state.snlPos=1;state.snlRolls=0;save();renderSnl();document.getElementById('snlMsg').textContent='';}
+
+    const SUITS=['♠','♥','♦','♣'];
+    function fmtCard(v){return v+' '+SUITS[v%4];}
+    function guessCard(dir){
+      const prev=state.cardVal||7,next=Math.floor(Math.random()*13)+1;
+      document.getElementById('cardPrev').textContent=fmtCard(prev);
+      document.getElementById('cardNext').textContent=fmtCard(next);
+      const win=(dir==='high'&&next>=prev)||(dir==='low'&&next<=prev);
+      state.cardVal=next;
+      if(win){state.coins+=10;document.getElementById('cardMsg').textContent='✅ صحيح! +10 نقاط';}
+      else document.getElementById('cardMsg').textContent='حظ أوفر!';
+      save();
+    }
+    function playDomino(){const a=Math.floor(Math.random()*7),b=Math.floor(Math.random()*7),c=Math.floor(Math.random()*7),d=Math.floor(Math.random()*7);document.getElementById('domPlayer').textContent='[ '+a+' | '+b+' ]';document.getElementById('domBot').textContent='[ '+c+' | '+d+' ]';if(a+b>=c+d){state.coins+=10;document.getElementById('domMsg').textContent='🏆 فوز +10 نقاط';}else document.getElementById('domMsg').textContent='حظ أوفر';save();}
+
+    const PIANO_NOTES=[
+      {n:'C4',f:261.63,b:false},{n:'C#4',f:277.18,b:true},{n:'D4',f:293.66,b:false},{n:'D#4',f:311.13,b:true},
+      {n:'E4',f:329.63,b:false},{n:'F4',f:349.23,b:false},{n:'F#4',f:369.99,b:true},{n:'G4',f:392.00,b:false},
+      {n:'G#4',f:415.30,b:true},{n:'A4',f:440.00,b:false},{n:'A#4',f:466.16,b:true},{n:'B4',f:493.88,b:false},
+      {n:'C5',f:523.25,b:false}
+    ];
+    let pianoCtx=null, pianoRec=false, pianoTrack=[];
+    function playNote(idx,fromPlayback){
+      const note=PIANO_NOTES[idx];if(!note)return;
+      try{
+        pianoCtx=pianoCtx||new(window.AudioContext||window.webkitAudioContext)();
+        const o=pianoCtx.createOscillator(),g=pianoCtx.createGain();
+        o.type='triangle';o.frequency.value=note.f;
+        g.gain.setValueAtTime(0.18,pianoCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001,pianoCtx.currentTime+0.45);
+        o.connect(g);g.connect(pianoCtx.destination);o.start();o.stop(pianoCtx.currentTime+0.46);
+      }catch(e){}
+      const el=document.querySelector('[data-note="'+idx+'"]');
+      if(el){el.classList.add('playing');setTimeout(()=>el.classList.remove('playing'),180);}
+      if(!fromPlayback){if(pianoRec)pianoTrack.push(idx);state.coins+=2;save();}
+    }
+    function renderPiano(){
+      const wrap=document.getElementById('pianoKeys');if(!wrap)return;
+      wrap.innerHTML=PIANO_NOTES.map((n,i)=>
+        '<button class="pkey '+(n.b?'black':'')+'" data-note="'+i+'" onpointerdown="playNote('+i+',false)">'+n.n+'</button>'
+      ).join('');
+    }
+    function togglePianoRec(){pianoRec=!pianoRec;if(pianoRec)pianoTrack=[];document.getElementById('pianoRecBtn').textContent=pianoRec?'⏹ إيقاف التسجيل':'⏺ تسجيل لحن';document.getElementById('pianoStatus').textContent=pianoRec?'جاري التسجيل... اعزف الآن':'تم حفظ اللحن ('+pianoTrack.length+' نغمة)';}
+    function playPianoRec(){if(!pianoTrack.length){toast('سجّل لحنًا أولًا');return;}pianoTrack.forEach((idx,i)=>setTimeout(()=>playNote(idx,true),i*260));}
+    function clearPianoRec(){pianoTrack=[];pianoRec=false;document.getElementById('pianoRecBtn').textContent='⏺ تسجيل لحن';document.getElementById('pianoStatus').textContent='تم مسح اللحن';}
+
+    function toggleBot(){document.getElementById('botBox').classList.toggle('open');}
+    function askBot(k){const r=document.getElementById('botReply');if(k==='noon')r.textContent='أكواد نون: FTFTU, WOZXS, OMKJP.';if(k==='amazon')r.textContent='كود أمازون مصر: dgnstore06-21.';if(k==='cheap')r.textContent='أقل عرض مباشر: عروض بـ 12 جنيه من جوميا.';if(k==='vip')r.textContent='مستواك: '+getVipLevel(state.coins)+' ('+state.coins+' نقطة).';}
+    function askBotFree(){
+      const q=(document.getElementById('botInput').value||'').trim(), r=document.getElementById('botReply');
+      if(!q)return;
+      const m=q.match(/(\d{2,5})/);
+      if(q.includes('نون'))return askBot('noon');
+      if(q.includes('أمازون'))return askBot('amazon');
+      if(q.includes('أرخص'))return askBot('cheap');
+      if(m){
+        const lim=parseInt(m[1],10);
+        const picks=ALL.filter(x=>x.price<=lim).slice(0,2);
+        r.textContent=picks.length?'مناسب لـ '+lim+' ج: '+picks.map(x=>x.title+' ('+x.price+' ج)').join(' • '):'لا يوجد عرض تحت '+lim+' ج.';
+      }else r.textContent='جرّب أكواد نون (FTFTU, WOZXS, OMKJP) أو اكتب «هدية بـ 500».';
+    }
+
+    function gp(name){
+      closeMoreMenu();if(name!=='games'&&typeof audioOn!=='undefined'&&audioOn)stopHorror();
+      document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+      const t=document.getElementById('page-'+name);if(t)t.classList.add('active');
+      document.querySelectorAll('.stab,.nbtn').forEach(b=>b.classList.toggle('active',b.dataset.p===name));
+      if(name==='cart')renderCart();if(name==='wishlist')renderWishlist();if(name==='radio')renderRadio();if(name==='reels')renderReel();if(name==='calc'){calcInst();calcFairPrice();}
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function calcInst(){const p=parseFloat(document.getElementById('instPrice').value)||0,m=parseInt(document.getElementById('instMonths').value)||6,r=parseFloat(document.getElementById('instRate').value)||0;const total=p+(p*r/100*m),monthly=total/m;document.getElementById('instResult').innerHTML='💰 <b>الإجمالي:</b> '+total.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>📅 <b>القسط الشهري:</b> '+monthly.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>💵 <b>الزيادة:</b> '+(total-p).toLocaleString('en-US',{maximumFractionDigits:0})+' ج';}
+    function shL(ids,label){const items=ALL.filter(x=>ids.includes(x.id));if(!items.length){toast('القائمة فارغة');return;}window.open('https://wa.me/?text='+encodeURIComponent(label+':\n'+items.map(x=>'- '+x.title+' ('+x.price+' ج): '+x.url).join('\n')),'_blank');}
+    function shSt(){const txt='DGN Store V50 - أمازون: dgnstore06-21 - نون: FTFTU, WOZXS, OMKJP';if(navigator.share)navigator.share({title:'DGN Store V50',text:txt,url:location.href}).catch(()=>{});else cc(txt+' - '+location.href);}
+    function oAll(){const items=ALL.filter(x=>state.cart.includes(x.id));if(!items.length){toast('السلة فارغة');return;}cc(items.map(x=>x.title+': '+x.url).join('\n'));}
+    const COUPONS=['FTFTU','WOZXS','OMKJP','dgnstore06-21'];
+    function scw(){const c=COUPONS[Math.floor(Math.random()*COUPONS.length)];document.getElementById('luckyC').textContent='🎡 '+c;cc(c);}
+
+    function stopHorror(){clearInterval(horrorTimer);horrorTimer=null;if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}audioOn=false;const b=document.getElementById('audioBtn');if(b)b.textContent='🔊 موسيقى الرعب';}
+    function stopOtherAudio(ex){if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}if(ex!=='radio'){const r=document.getElementById('rA');if(r&&!r.paused){r.pause();r.src='';currentRadio=null;document.getElementById('radioNow').textContent='اضغط تشغيل على أي إذاعة';renderRadio();}}if(ex!=='horror')stopHorror();}
+
+    const SURAHS=[{code:'001',name:'الفاتحة'},{code:'002',name:'البقرة'},{code:'018',name:'الكهف'},{code:'036',name:'يس'},{code:'067',name:'الملك'},{code:'112',name:'الإخلاص'}];
+    function initSurahs(){document.getElementById('sSel').innerHTML=SURAHS.map(s=>'<option value="'+s.code+'">سورة '+s.name+'</option>').join('');}
+    function tq(){const a=document.getElementById('qA');if(!a.paused&&a.currentTime>0){a.pause();document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';state.quranPlaying=false;save();}else{stopOtherAudio('quran');a.src='https://server8.mp3quran.net/afs/'+(document.getElementById('sSel').value||'001')+'.mp3';a.play().then(()=>{document.getElementById('qHBtn').textContent='⏸ إيقاف القرآن';document.getElementById('qBBtn').textContent='⏸ إيقاف القرآن';document.getElementById('qStat').textContent='يعمل الآن';state.quranPlaying=true;save();}).catch(()=>toast('تعذر التشغيل'));}}
+    function cs(){const a=document.getElementById('qA');a.src='https://server8.mp3quran.net/afs/'+document.getElementById('sSel').value+'.mp3';if(state.quranPlaying)a.play().catch(()=>{});}
+
+    const RADIO_STATIONS=[{id:'r1',name:'القرآن الكريم',url:'https://qurango.net/radio/tarateel'},{id:'r2',name:'التراويح',url:'https://qurango.net/radio/taraweeh'},{id:'r3',name:'السنة النبوية',url:'https://qurango.net/radio/sunnah'},{id:'r4',name:'مشاري العفاسي',url:'https://qurango.net/radio/mishary_alafasy'},{id:'r5',name:'أحمد العجمي',url:'https://qurango.net/radio/ahmad_alajmi'}];
+    function renderRadio(){document.getElementById('radioGrid').innerHTML=RADIO_STATIONS.map(s=>'<div class="rcard '+(currentRadio===s.id?'active rlive':'')+'"><div class="rname">📻 '+s.name+'</div><div class="rdesc">بث مباشر 24/7</div><button class="btn bd" style="justify-content:center" onclick="playRadio(\''+s.id+'\')">'+(currentRadio===s.id?'⏸ إيقاف':'▶ تشغيل')+'</button></div>').join('');}
+    function playRadio(id){const a=document.getElementById('rA'),st=RADIO_STATIONS.find(x=>x.id===id);if(currentRadio===id){stR();return;}stopOtherAudio('radio');a.src=st.url;a.play().then(()=>{currentRadio=id;document.getElementById('radioNow').textContent='🔊 يعمل الآن: '+st.name;renderRadio();}).catch(()=>toast('تعذر تشغيل الإذاعة'));}
+    function stR(){const a=document.getElementById('rA');a.pause();a.src='';currentRadio=null;document.getElementById('radioNow').textContent='اضغط تشغيل على أي إذاعة';renderRadio();}
+
+    const CUP_LINES=['نور هادئ في فنجانك اليوم: خطوة كنت مؤجّلها بتفتح باب رزق واطمئنان.','خطوط صاعدة بوضوح: صفاء ذهن وبداية جديدة؛ اطمئن، الخير في طريقه ليك.','سحابة خفيفة وبتعدي: قلبك محتاج سكينة وذكر، واليوم فيه خبر يطمنك.'];
+    function scr(){const orb=document.getElementById('cupOrb');if(orb){orb.classList.remove('cswirl');void orb.offsetWidth;orb.classList.add('cswirl');setTimeout(()=>orb.classList.remove('cswirl'),1200);}document.getElementById('cupReading').innerHTML='<strong>☕ قراءة الفنجان:</strong> '+CUP_LINES[Math.floor(Math.random()*CUP_LINES.length)];}
+
+    const ZODIAC=[['الحمل','اندفاع ناري'],['الثور','ثبات أرضي'],['الجوزاء','تيار هوائي'],['السرطان','مد مائي'],['الأسد','وهج شمسي'],['العذراء','دقة تحليلية'],['الميزان','توازن كوني'],['العقرب','عمق غامض'],['القوس','أفق مفتوح'],['الجدي','قمة صخرية'],['الدلو','ومضة كهربائية'],['الحوت','حلم غامر']];
+    function renderZodiac(){const g=document.getElementById('zodiacGrid');if(!g)return;g.innerHTML=ZODIAC.map((z,i)=>'<button class="zbtn '+(i===0?'active':'')+'" onclick="selectZodiac('+i+',this)">'+z[0]+'</button>').join('');selectZodiac(0,g.querySelector('.zbtn'));}
+    function selectZodiac(i,el){
+      document.querySelectorAll('.zbtn').forEach(b=>b.classList.remove('active'));
+      if(el)el.classList.add('active');
+      const box=document.getElementById('zodiacBox');
+      if(box&&ZODIAC[i])box.innerHTML='<strong>🔮 '+ZODIAC[i][0]+'</strong> — التحرك: '+ZODIAC[i][1];
+    }
+
+    function startHorror(){
+      if(audioOn)return;
+      stopOtherAudio('horror');
+      audioCtx=new(window.AudioContext||window.webkitAudioContext)();
+      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+      osc.type='sawtooth';osc.frequency.value=52;gain.gain.value=0.09;
+      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
+      audioOn=true;
+      const b=document.getElementById('audioBtn');if(b)b.textContent='🔇 كتم الرعب';
+      horrorTimer=setInterval(()=>{
+        if(!audioCtx)return;
+        const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
+        o.type='sine';
+        o.frequency.setValueAtTime(190+Math.random()*180,t);
+        o.frequency.exponentialRampToValueAtTime(65,t+0.4);
+        g.gain.setValueAtTime(0.06,t);
+        g.gain.exponentialRampToValueAtTime(0.001,t+0.5);
+        o.connect(g);g.connect(audioCtx.destination);
+        o.start(t);o.stop(t+0.5);
+      },1200);
+    }
+    function th(){if(audioOn)stopHorror();else startHorror();}
+    function aSc(who){if(who===1)state.p1++;else state.p2++;save();}
+    function rDu(){state.p1=0;state.p2=0;save();}
+    function shDu(){window.open('https://wa.me/?text='+encodeURIComponent('تحدي DGN Store: أنا '+state.p1+' - صديقي '+state.p2),'_blank');}
+
+    document.addEventListener('click',closeMoreMenu);
+
+    const hr=new Date().getHours();
+    if(state.light===undefined)state.light=(hr>=7&&hr<19);
+    document.body.classList.toggle('light',!!state.light);
+
+    if(state.lang==='en'){
+      document.documentElement.lang='en';
+      document.documentElement.dir='ltr';
+      document.getElementById('heroTitle').textContent='Shop Smart, Pay Less';
+    }
+
+    const params=new URLSearchParams(location.search);
+    if(params.get('ref')&&params.get('ref')!==state.uid&&!state.refBonusClaimed){
+      state.coins+=30;
+      state.refBonusClaimed=true;
+      toast('🤝 +30 نقطة دعوة!');
+    }
+
+    applyMobileFrame();
+
+    initSurahs();
+    initAlertsSelect();
+    renderCats();
+    renderAll();
+    renderSnl();
+    renderPiano();
+    renderEnergy();
+    renderZodiac();
+    drawWheel();
+    newGuessRound();
+    updateStats();
+    calcInst();
+    startTimers();
+    save();
+
+    if('serviceWorker' in navigator){
+      window.addEventListener('load',()=>{
+        navigator.serviceWorker.register('./sw.js').catch(err=>{
+          console.warn('SW registration failed:', err);
+        });
+      });
     }
   </script>
 </body>
