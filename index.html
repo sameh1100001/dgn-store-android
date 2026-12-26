@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
-  <title>DGN STORE V36 — النسخة الكاملة المتكاملة</title>
+  <title>DGN STORE V37 — النسخة الكاملة المتكاملة</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
@@ -18,9 +18,11 @@
     a { text-decoration: none; color: inherit; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 
-    @keyframes kenBurnsA { 0% { transform: scale(1) translate(0,0); } 50% { transform: scale(1.09) translate(-1.5%,-1%); } 100% { transform: scale(1) translate(0,0); } }
+    @keyframes kenBurnsA { 0% { transform: scale(1) translate(0,0); } 50% { transform: scale(1.08) translate(-1.5%,-1%); } 100% { transform: scale(1) translate(0,0); } }
     @keyframes dgnMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
+    @keyframes cupSwirl { 0% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-18deg) scale(1.06); } 50% { transform: rotate(22deg) scale(1.09); } 75% { transform: rotate(-12deg) scale(1.04); } 100% { transform: rotate(0deg) scale(1); } }
     .motion-a { animation: kenBurnsA 12s ease-in-out infinite; will-change: transform; }
+    .cup-swirl { animation: cupSwirl 1.1s ease-in-out infinite; }
 
     .dgn-ticker { background: linear-gradient(90deg,#16042b,#4b0082,#16042b); border-bottom: 1px solid var(--border); overflow: hidden; user-select: none; }
     .dgn-ticker-track { display: flex; width: max-content; animation: dgnMarquee 26s linear infinite; }
@@ -36,13 +38,14 @@
     .btn { border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--card-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
     .btn-orange { background: var(--secondary); color: #fff; border-color: var(--secondary); }
     .btn-rose { background: var(--rose); color: #fff; border-color: #f9a8d4; }
+    .btn-horror { background: var(--horror); color: #fff; border-color: #f87171; }
     .btn-green { background: var(--success); color: #fff; border-color: var(--success); }
     .btn-wa { background: var(--wa); color: #fff; border-color: var(--wa); }
     .pill { background: #2b134d; color: #ffe58f; border: 1px solid #5a2b9e; border-radius: 999px; padding: 3px 11px; font-size: 11.5px; font-weight: 900; cursor: pointer; }
 
     .menu-wrap { position: relative; margin-right: auto; }
     .dots-btn { width: 36px; height: 34px; border-radius: 11px; border: 1px solid var(--gold); background: #261047; color: var(--gold); font-size: 18px; font-weight: 900; cursor: pointer; }
-    .dots-menu { position: absolute; left: 0; top: 42px; width: 260px; background: var(--card); border: 1px solid var(--secondary); border-radius: 15px; padding: 8px; display: none; flex-direction: column; gap: 5px; box-shadow: 0 18px 40px rgba(0,0,0,0.65); z-index: 950; }
+    .dots-menu { position: absolute; left: 0; top: 42px; width: 265px; background: var(--card); border: 1px solid var(--secondary); border-radius: 15px; padding: 8px; display: none; flex-direction: column; gap: 5px; box-shadow: 0 18px 40px rgba(0,0,0,0.65); z-index: 950; }
     .dots-menu.open { display: flex; }
     .dots-item { text-align: right; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
@@ -57,6 +60,7 @@
     .page { display: none; padding: 12px; }
     .page.active { display: block; }
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
+    .pick-banner { background: linear-gradient(135deg,#3b0764,#1f0a3d 60%,#831843); border: 1px solid var(--gold); border-radius: 18px; padding: 13px; margin-bottom: 12px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(255px,1fr)); gap: 13px; }
 
     .card { position: relative; background: linear-gradient(180deg,var(--card),var(--card-2)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; border-right: 5px solid var(--secondary); display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
@@ -68,6 +72,13 @@
     .compare-strip { display: flex; gap: 4px; flex-wrap: wrap; }
     .compare-chip { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
     .pager { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+
+    .cup-stage { text-align: center; padding: 16px 12px; border-radius: 16px; background: radial-gradient(circle,#3b0a2a,#12051f 75%); border: 1px solid #991b1b; margin-bottom: 10px; }
+    .cup-orb { width: 115px; height: 115px; margin: 0 auto 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#4a2c18,#1a0c06 70%); border: 3px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 50px; cursor: pointer; user-select: none; }
+    .reading-box { text-align: right; background: rgba(0,0,0,0.38); border-right: 4px solid var(--horror); border-radius: 12px; padding: 10px; margin-top: 8px; font-size: 12.5px; }
+    .zodiac-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(100px,1fr)); gap: 6px; margin-bottom: 8px; }
+    .z-btn { padding: 7px 5px; border-radius: 10px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
+    .z-btn.active { background: var(--horror); color: #fff; }
 
     .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #160a2b; border-top: 1px solid var(--border); display: flex; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 400; }
     body.light-mode .bottom-bar { background: #ffffff; }
@@ -82,14 +93,14 @@
   <div class="dgn-ticker">
     <div class="dgn-ticker-track">
       <div class="dgn-ticker-group">
-        <span>🔥 DGN STORE V36 — +120 صورة وسعر</span>
+        <span>🔥 DGN STORE V37 — صور مطابقة + 120 عرض بسعر</span>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
       </div>
       <div class="dgn-ticker-group" aria-hidden="true">
-        <span>🔥 DGN STORE V36 — +120 صورة وسعر</span>
+        <span>🔥 DGN STORE V37 — صور مطابقة + 120 عرض بسعر</span>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
         <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
@@ -100,8 +111,8 @@
 
   <header>
     <div class="head-top">
-      <button class="logo" onclick="goPage('catalog')">DGN <span>V36</span></button>
-      <button class="btn btn-orange" onclick="sortMode='trend';renderCatalog();">🔥 الترند</button>
+      <button class="logo" onclick="goPage('catalog')">DGN <span>V37</span></button>
+      <button class="btn btn-orange" onclick="sortMode='trend';renderCatalog();goPage('catalog');">🔥 الترند</button>
       <button class="btn btn-rose" onclick="goPage('women')">💄 نسائي</button>
       <button class="btn btn-green" onclick="shareAll()">🔗 شير</button>
       <div class="menu-wrap">
@@ -109,6 +120,7 @@
         <div class="dots-menu" id="dotsMenu">
           <button class="dots-item" onclick="copyCode('dgnstore06-21');closeDotsMenu();">📋 نسخ تاج أمازون (dgnstore06-21)</button>
           <button class="dots-item" onclick="copyCode('FTFTU, WOZXS, OMKJP');closeDotsMenu();">🎟️ نسخ كوبونات نون</button>
+          <button class="dots-item" onclick="goPage('games');closeDotsMenu();">☕ الفنجان والأبراج</button>
           <button class="dots-item" onclick="toggleDarkMode();closeDotsMenu();">🌓 تبديل الليلي / النهاري</button>
         </div>
       </div>
@@ -131,6 +143,7 @@
     <button class="tab active" data-p="catalog" onclick="goPage('catalog')">📦 الكتالوج (+120)</button>
     <button class="tab" data-p="links" onclick="goPage('links')">🔗 روابطك (22)</button>
     <button class="tab" data-p="women" onclick="goPage('women')">💄 نسائي</button>
+    <button class="tab" data-p="games" onclick="goPage('games')">☕ الفنجان والأبراج</button>
     <button class="tab" data-p="cart" onclick="goPage('cart')">🛒 السلة</button>
     <button class="tab" data-p="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
@@ -138,14 +151,33 @@
   <div class="cats" id="catBar"></div>
 
   <main id="page-catalog" class="page active">
+    <div class="pick-banner">
+      <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
+        <strong>✨ بفكر فيك</strong>
+        <button class="btn btn-orange" onclick="refreshPicks()">🔄 تجديد</button>
+      </div>
+      <div class="grid" id="picksGrid"></div>
+    </div>
     <div class="grid" id="catalogGrid"></div>
     <div class="pager" id="pagerBar"></div>
   </main>
 
   <section id="page-links" class="page"><div class="panel"><h3>🔗 روابطك الـ 22</h3><div class="grid" id="linksGrid"></div></div></section>
   <section id="page-women" class="page"><div class="panel"><h3>💄 ركن الأزياء والنساء</h3><div class="grid" id="womenGrid"></div></div></section>
-  <section id="page-cart" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>🛒 سلة المقارنة</h3><button class="btn btn-wa" onclick="shareList(state.cart,'سلة DGN STORE V36')">📤 واتساب</button></div><div class="grid" id="cartGrid"></div></div></section>
-  <section id="page-wishlist" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>❤️ المفضلة</h3><button class="btn btn-wa" onclick="shareList(state.wishlist,'مفضلة DGN STORE V36')">📤 واتساب</button></div><div class="grid" id="wishGrid"></div></div></section>
+  <section id="page-games" class="page">
+    <div class="panel">
+      <h3>☕ قراءة الفنجان والأبراج</h3>
+      <div class="cup-stage">
+        <div class="cup-orb cup-swirl" id="cupOrb" onclick="spinCupReading()">☕</div>
+        <button class="btn btn-orange" onclick="spinCupReading()">🌀 حرّك واقرأ</button>
+        <div class="reading-box" id="cupReading"></div>
+      </div>
+      <div class="zodiac-grid" id="zodiacGrid"></div>
+      <div class="reading-box" id="zodiacBox"></div>
+    </div>
+  </section>
+  <section id="page-cart" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>🛒 سلة المقارنة</h3><button class="btn btn-wa" onclick="shareList(state.cart,'سلة DGN STORE V37')">📤 واتساب</button></div><div class="grid" id="cartGrid"></div></div></section>
+  <section id="page-wishlist" class="page"><div class="panel"><div class="radar-row" style="justify-content:space-between;margin-bottom:8px;"><h3>❤️ المفضلة</h3><button class="btn btn-wa" onclick="shareList(state.wishlist,'مفضلة DGN STORE V37')">📤 واتساب</button></div><div class="grid" id="wishGrid"></div></div></section>
 
   <nav class="bottom-bar">
     <button class="bar-item active" data-b="catalog" onclick="goPage('catalog')">📦 +120</button>
@@ -155,20 +187,16 @@
   </nav>
 
   <script>
-    const PHOTO_POOL = [
-      "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=75",
-      "https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=800&q=75"
-    ];
+    const CAT_PHOTOS = {
+      "الرياضة": "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=75",
+      "المنزل": "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75",
+      "الموبايلات": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=75",
+      "السيارات": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=75",
+      "الأزياء": "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=75",
+      "الألعاب": "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=75",
+      "الأطفال": "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=75",
+      "الإلكترونيات": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=75"
+    };
     const NAMES = [
       ["الرياضة","WHOOP 5.0 سوار رياضي","whoop"],
       ["المنزل","ماكينة قهوة فيليبس","coffee maker"],
@@ -185,41 +213,25 @@
       return {
         id:"c"+(i+1), cat, title:`${title} #${i+1}`,
         priceNum, price:priceNum.toLocaleString("en-US")+" ج",
-        img:PHOTO_POOL[i%PHOTO_POOL.length],
+        img:CAT_PHOTOS[cat],
         url:`https://www.amazon.eg/s?k=${encodeURIComponent(q)}&tag=dgnstore06-21`,
         clicks:10+((i*7)%45)
       };
     });
     const JMIA_LINKS = [
-      ["عروض عامة","اشتري أرك بـ 250 جنيه واحصل على 50 جنيه","250 ج","https://jmia.io/hAxTPVM"],
-      ["عروض عامة","اشتري قطعة واحصل على الثانية مجاناً","عرض اليوم","https://jmia.io/vbjBnIK"],
-      ["عروض عامة","عروض بـ 12 جنيه فقط","12 ج","https://jmia.io/YQOY1IW"],
-      ["عروض عامة","تخفيضات اليوم","عرض اليوم","https://jmia.io/rVhHsRf"],
-      ["التقنية","باور بانك 10000 مللي أمبير","عرض اليوم","https://jmia.io/2LS85bN"],
-      ["التقنية","خصم يصل إلى 150 جنيه على أنكر","خصم 150 ج","https://jmia.io/NK7C3eG"],
-      ["التقنية","سماعات أنكر اللاسلكية","عرض اليوم","https://jmia.io/qTbwxcT"],
-      ["التقنية","أفضل عروض إكسسوارات أنكر","عرض اليوم","https://jmia.io/1sSMhTj"],
-      ["التقنية","هواتف سامسونج","عرض اليوم","https://jmia.io/YOOSxKN"],
-      ["السيارات","عروض السيارات","عرض اليوم","https://jmia.io/zf8TPL4"],
-      ["السيارات","إكسسوارات السيارات","عرض اليوم","https://jmia.io/5RpMKps"],
-      ["السيارات","مثبتات مصابيح السيارات","عرض اليوم","https://jmia.io/oXxXPoD"],
-      ["السيارات","مراوح السيارات","عرض اليوم","https://jmia.io/i514mdp"],
-      ["الأزياء والنساء","براند هب للأزياء","من 125 ج","https://jmia.io/kbNFs8Y"],
-      ["الأزياء والنساء","ملابس أنيقة","عرض اليوم","https://jmia.io/Wjn1LxP"],
-      ["الأزياء والنساء","ملابس الكبار","عرض اليوم","https://jmia.io/yE7BwtA"],
-      ["الأزياء والنساء","منظمات الإكسسوارات","عرض اليوم","https://jmia.io/BU5ZEpR"],
-      ["الأزياء والنساء","خاتم أحبك","100 ج","https://jmia.io/sJCDYI4"],
-      ["الأطفال والمنزل","الأجهزة المنزلية","عرض اليوم","https://jmia.io/dLWHs16"],
-      ["الأطفال والمنزل","ألعاب وشخصيات","عرض اليوم","https://jmia.io/ZTHNmYF"],
-      ["الأطفال والمنزل","ألعاب الأطفال","عرض اليوم","https://jmia.io/27iGfNH"],
-      ["الأطفال والمنزل","علاقات ملابس الأطفال","عرض اليوم","https://jmia.io/uTpTONW"]
+      ["عروض عامة","اشتري أرك بـ 250 جنيه واحصل على 50 جنيه","250 ج","https://jmia.io/hAxTPVM","الإلكترونيات"],
+      ["عروض عامة","عروض بـ 12 جنيه فقط","12 ج","https://jmia.io/YQOY1IW","المنزل"],
+      ["الإلكترونيات","باور بانك 10000 مللي أمبير","عرض اليوم","https://jmia.io/2LS85bN","الإلكترونيات"],
+      ["السيارات","عروض السيارات","عرض اليوم","https://jmia.io/zf8TPL4","السيارات"],
+      ["الأزياء","براند هب للأزياء","من 125 ج","https://jmia.io/kbNFs8Y","الأزياء"],
+      ["الأزياء","خاتم أحبك","100 ج","https://jmia.io/sJCDYI4","الأزياء"]
     ];
 
-    let state = JSON.parse(localStorage.getItem("DGN_V36_STATE") || '{"cat":"الكل","wishlist":[],"cart":[],"clicks":{},"light":false}');
-    let activeCat="الكل", sortMode="trend", pageIdx=1;
+    let state = JSON.parse(localStorage.getItem("DGN_V37_STATE") || '{"cat":"الكل","wishlist":[],"cart":[],"clicks":{},"light":false}');
+    let activeCat="الكل", sortMode="trend", pageIdx=1, pickOffset=0;
     const PER_PAGE=24;
 
-    function save(){ localStorage.setItem("DGN_V36_STATE", JSON.stringify(state)); updateHud(); }
+    function save(){ localStorage.setItem("DGN_V37_STATE", JSON.stringify(state)); updateHud(); }
     function getClicks(p){ return state.clicks[p.id] ?? p.clicks; }
     function updateHud(){
       document.getElementById("countPill").textContent=`${CATALOG.length} عرض`;
@@ -254,8 +266,13 @@
     function cardHtml(p){
       const enc=encodeURIComponent(p.title);
       const inCart=state.cart.includes(p.id), inWish=state.wishlist.includes(p.id);
-      const wa=encodeURIComponent(`${p.title} (${p.price})\n${p.url}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`);
+      const wa=encodeURIComponent(`${p.title} (${p.price})\n${p.url}\nنون: FTFTU, WOZXS, OMKJP`);
       return `<article class="card"><span class="price-badge">${esc(p.price)}</span><div class="img-wrap"><img class="motion-a" src="${p.img}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src=fallbackPic('${esc(p.cat)}');"/></div><div class="card-body"><span style="font-size:11px;color:var(--muted);font-weight:800;">${esc(p.cat)}</span><h3>${esc(p.title)}</h3><div class="compare-strip"><a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a><a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a><a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a></div><div class="radar-row"><button class="btn btn-orange" style="flex:1" onclick="toggleArr('cart','${p.id}')">${inCart?"✓ في السلة":"+ سلة"}</button><a class="btn btn-wa" href="https://wa.me/?text=${wa}" target="_blank" rel="noopener noreferrer">واتساب</a><button class="btn" onclick="toggleArr('wishlist','${p.id}')">${inWish?"❤️":"🤍"}</button></div></div></article>`;
+    }
+    function refreshPicks(){
+      pickOffset=(pickOffset+2)%CATALOG.length;
+      const picks=[CATALOG[pickOffset],CATALOG[(pickOffset+1)%CATALOG.length]];
+      document.getElementById("picksGrid").innerHTML=picks.map(cardHtml).join("");
     }
     function renderCatalog(){
       const q=document.getElementById("searchInput").value.trim().toLowerCase();
@@ -266,18 +283,24 @@
       document.getElementById("catalogGrid").innerHTML=list.slice((pageIdx-1)*PER_PAGE,pageIdx*PER_PAGE).map(cardHtml).join("");
       document.getElementById("pagerBar").innerHTML=`<button class="btn" ${pageIdx<=1?'disabled':''} onclick="pageIdx--;renderCatalog();">السابق</button><span class="pill">صفحة ${pageIdx} / ${total} (${list.length} عرض)</span><button class="btn" ${pageIdx>=total?'disabled':''} onclick="pageIdx++;renderCatalog();">التالي</button>`;
       document.getElementById("womenGrid").innerHTML=CATALOG.filter(x=>x.cat==="الأزياء").slice(0,12).map(cardHtml).join("");
-      document.getElementById("linksGrid").innerHTML=JMIA_LINKS.map(([cat,title,price,url],i)=>cardHtml({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20})).join("");
+      document.getElementById("linksGrid").innerHTML=JMIA_LINKS.map(([cat,title,price,url,photoCat],i)=>cardHtml({id:"j"+i,cat,title,price,img:CAT_PHOTOS[photoCat],url,clicks:20})).join("");
     }
     function renderSubset(elId, ids){
-      const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url],i)=>({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20}))];
+      const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url,photoCat],i)=>({id:"j"+i,cat,title,price,img:CAT_PHOTOS[photoCat],url,clicks:20}))];
       const list=all.filter(x=>ids.includes(x.id));
       document.getElementById(elId).innerHTML=list.length?list.map(cardHtml).join(""):`<p style="color:var(--muted)">القائمة فاضية.</p>`;
     }
-    function toggleArr(key,id){ const i=state[key].indexOf(id); if(i>-1)state[key].splice(i,1); else state[key].push(id); save(); renderCatalog(); if(key==="cart")renderSubset("cartGrid",state.cart); if(key==="wishlist")renderSubset("wishGrid",state.wishlist); }
-    function shareList(ids,label){ const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url],i)=>({id:"j"+i,cat,title,price,img:PHOTO_POOL[i%PHOTO_POOL.length],url,clicks:20}))]; const list=all.filter(x=>ids.includes(x.id)); if(!list.length){toast("القائمة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(`${label}:\n`+list.map(x=>`- ${x.title} (${x.price})`).join("\n")),"_blank","noopener,noreferrer"); }
-    async function shareAll(){ const txt="DGN STORE V36 — +120 عرض بصورة وسعر (نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN STORE V36",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
+    function toggleArr(key,id){ const i=state[key].indexOf(id); if(i>-1)state[key].splice(i,1); else state[key].push(id); save(); renderCatalog(); refreshPicks(); if(key==="cart")renderSubset("cartGrid",state.cart); if(key==="wishlist")renderSubset("wishGrid",state.wishlist); }
+    function shareList(ids,label){ const all=[...CATALOG,...JMIA_LINKS.map(([cat,title,price,url,photoCat],i)=>({id:"j"+i,cat,title,price,img:CAT_PHOTOS[photoCat],url,clicks:20}))]; const list=all.filter(x=>ids.includes(x.id)); if(!list.length){toast("القائمة فاضية");return;} window.open("https://wa.me/?text="+encodeURIComponent(`${label}:\n`+list.map(x=>`- ${x.title} (${x.price})`).join("\n")),"_blank","noopener,noreferrer"); }
+    async function shareAll(){ const txt="DGN STORE V37 (أمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP)"; if(navigator.share){try{await navigator.share({title:"DGN STORE V37",text:txt,url:location.href});return;}catch{}} copyCode(`${txt} - ${location.href}`); }
 
-    updateHud(); renderCats(); renderCatalog();
+    const CUP_LINES=["ظل هلال عند الحافة: قرار سريع وحدس عالٍ.","دوامة القهوة: خبر يفتح بابًا مغلقًا.","نجمة خافتة: دعم من قريب وتقدير لمجهودك."];
+    function spinCupReading(){ const orb=document.getElementById("cupOrb"); orb.classList.remove("cup-swirl"); void orb.offsetWidth; orb.classList.add("cup-swirl"); document.getElementById("cupReading").innerHTML=`<strong>☕ قراءة الفنجان:</strong> ${CUP_LINES[Math.floor(Math.random()*CUP_LINES.length)]}`; }
+    const ZODIAC=[["الحمل","اندفاع ناري"],["الثور","ثبات أرضي"],["الجوزاء","تيار هوائي"],["السرطان","مدّ مائي"],["الأسد","وهج شمسي"],["العذراء","دقة تحليلية"],["الميزان","توازن كوني"],["العقرب","عمق غامض"],["القوس","أفق مفتوح"],["الجدي","قمة صخرية"],["الدلو","ومضة كهربائية"],["الحوت","حلم غامر"]];
+    function renderZodiac(){ const g=document.getElementById("zodiacGrid"); g.innerHTML=ZODIAC.map((z,i)=>`<button class="z-btn ${i===0?'active':''}" onclick="selectZodiac(${i},this)">${z[0]}</button>`).join(""); selectZodiac(0,g.firstElementChild); }
+    function selectZodiac(i,el){ document.querySelectorAll(".z-btn").forEach(x=>x.classList.remove("active")); if(el)el.classList.add("active"); document.getElementById("zodiacBox").innerHTML=`<strong>🔮 ${ZODIAC[i][0]}</strong> — التحرك الروحاني: <strong>${ZODIAC[i][1]}</strong>`; }
+
+    updateHud(); renderCats(); refreshPicks(); renderCatalog(); renderZodiac(); spinCupReading();
   </script>
 </body>
 </html>
