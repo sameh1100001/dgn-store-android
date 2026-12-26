@@ -4,29 +4,36 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#3b0764" />
-  <title>DGN STORE V31 — بفكر فيك، محتوى نسائي، وتحدي الأصدقاء</title>
+  <title>DGN STORE V32 — النسخة الكاملة المتكاملة</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
     :root {
-      --primary: #4b0082; --secondary: #f68b1e; --rose: #ec4899; --bg: #0b0417;
-      --card: #190b33; --card-2: #251249; --text: #fdf4ff; --muted: #d0b7f5;
-      --border: #4d228a; --success: #16a34a; --wa: #25d366; --gold: #ffd700;
+      --primary: #4b0082; --secondary: #f68b1e; --rose: #ec4899; --bg: #0a0314;
+      --card: #180a30; --card-2: #241147; --text: #f5f3ff; --muted: #c7b9ec;
+      --border: #472480; --success: #16a34a; --wa: #25d366; --gold: #ffd700;
     }
-    body.light-mode { --bg: #f6f2fb; --card: #ffffff; --card-2: #f4ecfc; --text: #1f1235; --muted: #6b4c7a; --border: #e3d3f5; }
+    body.light-mode { --bg: #f4f5fa; --card: #ffffff; --card-2: #f0f0f5; --text: #222222; --muted: #666666; --border: #dddddd; }
     * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', system-ui, sans-serif; }
-    body { background: radial-gradient(circle at top,#3b0764 0%,#1a0638 42%,var(--bg) 82%); color: var(--text); padding-bottom: calc(92px + env(safe-area-inset-bottom)); line-height: 1.55; overflow-x: hidden; }
+    body { background: radial-gradient(circle at top,#320963 0%,var(--bg) 62%); color: var(--text); padding-bottom: calc(92px + env(safe-area-inset-bottom)); line-height: 1.55; overflow-x: hidden; }
     a { text-decoration: none; color: inherit; }
     .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; white-space: nowrap; }
 
-    @keyframes kenBurnsA { 0% { transform: scale(1) translate(0,0); } 50% { transform: scale(1.1) translate(-1.8%,-1%); } 100% { transform: scale(1) translate(0,0); } }
+    @keyframes kenBurnsA { 0% { transform: scale(1) translate(0,0); } 50% { transform: scale(1.09) translate(-1.5%,-1%); } 100% { transform: scale(1) translate(0,0); } }
+    @keyframes dgnMarquee { 0% { transform: translateX(0); } 100% { transform: translateX(50%); } }
     .motion-a { animation: kenBurnsA 12s ease-in-out infinite; will-change: transform; }
+
+    .dgn-ticker { background: linear-gradient(90deg,#16042b,#4b0082,#16042b); border-bottom: 1px solid var(--border); overflow: hidden; user-select: none; }
+    .dgn-ticker-track { display: flex; width: max-content; animation: dgnMarquee 26s linear infinite; }
+    .dgn-ticker:hover .dgn-ticker-track { animation-play-state: paused; }
+    .dgn-ticker-group { display: flex; align-items: center; gap: 12px; padding: 6px 14px; white-space: nowrap; font-size: 12px; font-weight: 800; color: var(--gold); }
+    .dgn-chip-btn { background: rgba(246,139,30,0.22); border: 1px solid var(--secondary); color: #fff; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; cursor: pointer; }
 
     header { background: linear-gradient(180deg,rgba(79,13,166,0.97),rgba(28,5,62,0.97)); backdrop-filter: blur(10px); color: #fff; padding: 10px 12px; position: sticky; top: 0; z-index: 400; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--border); }
     .head-top, .head-stats, .radar-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
     .head-stats { justify-content: center; }
     .logo { font-size: 16px; font-weight: 900; background: none; border: none; color: #fff; cursor: pointer; }
     .logo span { color: var(--gold); }
-    .btn { border: 1px solid var(--border); border-radius: 13px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--card-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+    .btn { border: 1px solid var(--border); border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--card-2); color: var(--text); display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
     .btn-orange { background: var(--secondary); color: #fff; border-color: var(--secondary); }
     .btn-rose { background: var(--rose); color: #fff; border-color: #f9a8d4; }
     .btn-green { background: var(--success); color: #fff; border-color: var(--success); }
@@ -39,30 +46,34 @@
     .dots-menu.open { display: flex; }
     .dots-item { text-align: right; background: var(--card-2); border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 8px 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
 
+    .search-shell { background: linear-gradient(180deg,#4b0082,#250449); padding: 10px 12px; }
+    .search-bar { display: flex; gap: 6px; background: #241044; border: 1px solid #6b38bd; padding: 5px; border-radius: 22px; }
+    .search-bar input { flex: 1; border: none; outline: none; background: transparent; color: #fff; padding: 5px 8px; font-size: 13px; }
+
     .nav-tabs, .cats { display: flex; gap: 7px; overflow-x: auto; padding: 9px 12px; background: var(--card); border-bottom: 1px solid var(--border); }
     .tab, .cat { white-space: nowrap; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .tab.active, .cat.active { background: var(--secondary); color: #fff; border-color: var(--secondary); }
 
     .page { display: none; padding: 12px; }
     .page.active { display: block; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 14px; margin-bottom: 12px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px; margin-bottom: 12px; }
     .pick-banner { background: linear-gradient(135deg,#3b0764,#1f0a3d 60%,#831843); border: 1px solid var(--gold); border-radius: 18px; padding: 13px; margin-bottom: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(255px,1fr)); gap: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(265px,1fr)); gap: 13px; }
 
-    .prod-card { background: linear-gradient(180deg,var(--card),var(--card-2)); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 12px 28px rgba(0,0,0,0.35); }
-    .topic-top { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; background: rgba(0,0,0,0.3); font-size: 11px; font-weight: 800; }
-    .price-tag { background: linear-gradient(90deg,var(--secondary),var(--gold)); color: #16042b; padding: 2px 9px; border-radius: 999px; font-weight: 900; }
-    .img-wrap { width: 100%; height: 205px; overflow: hidden; background: #140829; }
+    .card { background: linear-gradient(180deg,var(--card),var(--card-2)); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; border-right: 5px solid var(--secondary); display: flex; flex-direction: column; box-shadow: 0 8px 20px rgba(0,0,0,0.25); }
+    .img-wrap { width: 100%; height: 180px; overflow: hidden; background: #140829; }
     .img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .prod-body { padding: 11px; display: flex; flex-direction: column; gap: 7px; flex: 1; }
-    .spec-box { background: rgba(0,0,0,0.22); border-right: 3px solid var(--secondary); padding: 7px 9px; border-radius: 8px; font-size: 11.5px; }
-    .pro-line { color: #4ade80; font-size: 11.5px; font-weight: 700; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card h3 { font-size: 14px; font-weight: 900; }
+    .link-box { display: block; background: rgba(0,0,0,0.25); color: #93c5fd; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; word-break: break-all; border: 1px solid var(--border); }
+    body.light-mode .link-box { color: #4b0082; background: #f0f0f5; }
     .compare-strip { display: flex; gap: 4px; flex-wrap: wrap; }
     .compare-chip { font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 8px; background: var(--card); border: 1px solid var(--border); }
 
-    .duel-board { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-    .player-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 15px; padding: 12px; text-align: center; }
-    .score-big { font-size: 26px; font-weight: 900; color: var(--gold); }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.78); z-index: 980; display: none; align-items: center; justify-content: center; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal-box { width: min(440px,100%); background: var(--card); border: 2px solid var(--secondary); border-radius: 16px; padding: 14px; }
+    .detail-block { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-top: 8px; font-size: 12.5px; }
 
     .bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; background: #160a2b; border-top: 1px solid var(--border); display: flex; gap: 4px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom)); z-index: 400; }
     body.light-mode .bottom-bar { background: #ffffff; }
@@ -74,189 +85,234 @@
 <body>
   <div id="toast"></div>
 
+  <div class="dgn-ticker">
+    <div class="dgn-ticker-track">
+      <div class="dgn-ticker-group">
+        <span>🔥 DGN STORE V32 — قارن ووفّر</span>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
+      </div>
+      <div class="dgn-ticker-group" aria-hidden="true">
+        <span>🔥 DGN STORE V32 — قارن ووفّر</span>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('dgnstore06-21')">أمازون: <span class="ltr">dgnstore06-21</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('FTFTU')">نون: <span class="ltr">FTFTU</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('WOZXS')">نون: <span class="ltr">WOZXS</span></button>
+        <button type="button" class="dgn-chip-btn" onclick="copyCode('OMKJP')">نون: <span class="ltr">OMKJP</span></button>
+      </div>
+    </div>
+  </div>
+
   <header>
     <div class="head-top">
-      <button class="logo" onclick="goPage('home')">DGN <span>V31</span></button>
+      <button class="logo" onclick="goPage('home')">DGN <span>V32</span></button>
       <button class="btn btn-rose" onclick="goPage('women')">💄 نسائي</button>
-      <button class="btn btn-orange" onclick="goPage('duel')">⚔️ صديقي</button>
-      <button class="btn btn-green" onclick="sharePage()">🔗 شير</button>
+      <button class="btn btn-green" onclick="shareAll()">🔗 شير</button>
       <div class="menu-wrap">
         <button type="button" class="dots-btn" onclick="toggleDotsMenu(event)">⋮</button>
         <div class="dots-menu" id="dotsMenu">
+          <button class="dots-item" onclick="openAccountModal();closeDotsMenu();">👤 حسابي (سامح)</button>
           <button class="dots-item" onclick="copyCode('dgnstore06-21');closeDotsMenu();">📋 نسخ تاج أمازون (dgnstore06-21)</button>
           <button class="dots-item" onclick="copyCode('FTFTU, WOZXS, OMKJP');closeDotsMenu();">🎟️ نسخ كوبونات نون</button>
-          <button class="dots-item" onclick="refreshPicks();closeDotsMenu();">✨ تحديث ترشيحات «بفكر فيك»</button>
           <button class="dots-item" onclick="toggleDarkMode();closeDotsMenu();">🌓 تبديل الليلي / النهاري</button>
         </div>
       </div>
     </div>
     <div class="head-stats">
-      <span class="pill" id="xpPill">50 XP</span>
-      <span class="pill" id="coinsPill">130 🪙</span>
+      <span class="pill" id="countPill">0 رابط</span>
+      <span class="pill" id="cartPill" onclick="goPage('cart')">🛒 السلة: 0</span>
       <span class="pill" id="wishPill" onclick="goPage('wishlist')">❤️ 0</span>
     </div>
   </header>
 
+  <div class="search-shell">
+    <div class="search-bar">
+      <input type="search" id="searchInput" placeholder="ابحث في روابط وعروض DGN STORE..." oninput="renderCards()" />
+      <button class="btn" onclick="document.getElementById('searchInput').value='';renderCards();">مسح</button>
+    </div>
+  </div>
+
   <nav class="nav-tabs">
-    <button class="tab active" data-p="home" onclick="goPage('home')">🔥 العروض وبفكر فيك</button>
-    <button class="tab" data-p="women" onclick="goPage('women')">💄 المحتوى النسائي</button>
-    <button class="tab" data-p="duel" onclick="goPage('duel')">⚔️ أنا وصديقي</button>
+    <button class="tab active" data-p="home" onclick="goPage('home')">🔥 كل الروابط</button>
+    <button class="tab" data-p="women" onclick="goPage('women')">💄 الأزياء والنساء</button>
+    <button class="tab" data-p="cart" onclick="goPage('cart')">🛒 سلة المقارنة</button>
     <button class="tab" data-p="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
-  <!-- الرئيسية + بفكر فيك -->
   <main id="page-home" class="page active">
     <div class="pick-banner">
       <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
-        <div>
-          <strong>✨ بفكر فيك (ترشيحات ذكية ليك يا سامح)</strong>
-          <div style="font-size:12px;color:var(--muted);" id="pickReason">مختارة حسب أعلى مقارنة وتوفير اليوم.</div>
-        </div>
+        <strong>✨ بفكر فيك (ترشيحات سريعة ليك يا سامح)</strong>
         <button class="btn btn-orange" onclick="refreshPicks()">🔄 تجديد</button>
       </div>
       <div class="grid" id="picksGrid"></div>
     </div>
-
     <div class="cats" id="catBar"></div>
-    <div class="grid" id="productsGrid"></div>
+    <div class="grid" id="linksGrid"></div>
   </main>
 
-  <!-- المحتوى النسائي -->
   <section id="page-women" class="page">
-    <div class="panel">
-      <h3 style="margin-bottom:8px;">💄 ركن المحتوى النسائي</h3>
-      <div class="grid" id="womenGrid"></div>
-    </div>
+    <div class="panel"><h3 style="margin-bottom:8px;">💄 ركن الأزياء والنساء</h3><div class="grid" id="womenGrid"></div></div>
   </section>
 
-  <!-- تحدي أنا وصديقي -->
-  <section id="page-duel" class="page">
+  <section id="page-cart" class="page">
     <div class="panel">
-      <h3>⚔️ تحدي «أنا وصديقي»</h3>
-      <div class="duel-board">
-        <div class="player-card">
-          <div>👤 أنا</div>
-          <div class="score-big" id="p1Score">0</div>
-          <button class="btn btn-orange" style="margin-top:8px;width:100%" onclick="addScore(1)">+1 ليا</button>
-        </div>
-        <div class="player-card">
-          <div>🤝 صديقي</div>
-          <div class="score-big" id="p2Score">0</div>
-          <button class="btn btn-rose" style="margin-top:8px;width:100%" onclick="addScore(2)">+1 لصديقي</button>
-        </div>
+      <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
+        <h3>🛒 سلة المقارنة</h3>
+        <button class="btn btn-wa" onclick="shareList(state.cart,'سلة مقارنة DGN STORE V32')">📤 إرسال واتساب</button>
       </div>
-      <div class="radar-row">
-        <button class="btn btn-wa" style="flex:1" onclick="shareDuel()">📤 إرسال النتيجة واتساب</button>
-        <button class="btn" onclick="resetDuel()">تصفير</button>
-      </div>
+      <div class="grid" id="cartGrid"></div>
     </div>
   </section>
 
   <section id="page-wishlist" class="page">
-    <div class="panel"><h3>❤️ المفضلة</h3><div class="grid" id="wishGrid"></div></div>
+    <div class="panel">
+      <div class="radar-row" style="justify-content:space-between;margin-bottom:8px;">
+        <h3>❤️ المفضلة</h3>
+        <button class="btn btn-wa" onclick="shareList(state.wishlist,'مفضلة DGN STORE V32')">📤 إرسال واتساب</button>
+      </div>
+      <div class="grid" id="wishGrid"></div>
+    </div>
   </section>
 
+  <div class="modal-bg" id="accountModal" onclick="if(event.target===this)closeModal('accountModal')">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>👤 حساب سامح</strong><button class="btn" onclick="closeModal('accountModal')">✕</button></div>
+      <div class="detail-block" id="accSummary"></div>
+    </div>
+  </div>
+
   <nav class="bottom-bar">
-    <button class="bar-item active" data-b="home" onclick="goPage('home')">🔥 العروض</button>
+    <button class="bar-item active" data-b="home" onclick="goPage('home')">🔥 الروابط</button>
     <button class="bar-item" data-b="women" onclick="goPage('women')">💄 نسائي</button>
-    <button class="bar-item" data-b="duel" onclick="goPage('duel')">⚔️ صديقي</button>
+    <button class="bar-item" data-b="cart" onclick="goPage('cart')">🛒 السلة</button>
     <button class="bar-item" data-b="wishlist" onclick="goPage('wishlist')">❤️ المفضلة</button>
   </nav>
 
   <script>
-    let state = JSON.parse(localStorage.getItem("DGN_V31") || '{"coins":130,"xp":50,"wishlist":[],"light":false,"p1":0,"p2":0,"lastCat":"الكل"}');
-    function save(){ localStorage.setItem("DGN_V31", JSON.stringify(state)); updateHud(); }
+    const LINKS = [
+      ["l1","عروض عامة وتخفيضات","اشتري أرك بـ 250 جنيه واحصل على 50 جنيه","https://jmia.io/hAxTPVM","https://images.unsplash.com/photo-1607083206968-13611e3d76db?auto=format&fit=crop&w=800&q=75"],
+      ["l2","عروض عامة وتخفيضات","اشتري قطعة واحصل على الثانية مجاناً","https://jmia.io/vbjBnIK","https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?auto=format&fit=crop&w=800&q=75"],
+      ["l3","عروض عامة وتخفيضات","عروض بـ 12 جنيه فقط","https://jmia.io/YQOY1IW","https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=800&q=75"],
+      ["l4","عروض عامة وتخفيضات","تخفيضات اليوم","https://jmia.io/rVhHsRf","https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=75"],
+      ["l5","التقنية والإكسسوارات","باور بانك 10000 مللي أمبير","https://jmia.io/2LS85bN","https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=800&q=75"],
+      ["l6","التقنية والإكسسوارات","خصم يصل إلى 150 جنيه على أنكر","https://jmia.io/NK7C3eG","https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=75"],
+      ["l7","التقنية والإكسسوارات","سماعات أنكر اللاسلكية","https://jmia.io/qTbwxcT","https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=75"],
+      ["l8","التقنية والإكسسوارات","أفضل عروض إكسسوارات أنكر","https://jmia.io/1sSMhTj","https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=800&q=75"],
+      ["l9","التقنية والإكسسوارات","هواتف سامسونج","https://jmia.io/YOOSxKN","https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=75"],
+      ["l10","قسم السيارات","عروض السيارات","https://jmia.io/zf8TPL4","https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=75"],
+      ["l11","قسم السيارات","إكسسوارات السيارات","https://jmia.io/5RpMKps","https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=75"],
+      ["l12","قسم السيارات","مثبتات مصابيح السيارات","https://jmia.io/oXxXPoD","https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=800&q=75"],
+      ["l13","قسم السيارات","مراوح السيارات","https://jmia.io/i514mdp","https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=800&q=75"],
+      ["l14","الأزياء والنساء","براند هب للأزياء (من 125 جنيه)","https://jmia.io/kbNFs8Y","https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=75"],
+      ["l15","الأزياء والنساء","ملابس أنيقة","https://jmia.io/Wjn1LxP","https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=75"],
+      ["l16","الأزياء والنساء","ملابس الكبار","https://jmia.io/yE7BwtA","https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=800&q=75"],
+      ["l17","الأزياء والنساء","منظمات الإكسسوارات","https://jmia.io/BU5ZEpR","https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=75"],
+      ["l18","الأزياء والنساء","خاتم أحبك بـ 100 جنيه","https://jmia.io/sJCDYI4","https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=75"],
+      ["l19","الأطفال والمنزل","الأجهزة المنزلية","https://jmia.io/dLWHs16","https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=75"],
+      ["l20","الأطفال والمنزل","ألعاب وشخصيات","https://jmia.io/ZTHNmYF","https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?auto=format&fit=crop&w=800&q=75"],
+      ["l21","الأطفال والمنزل","ألعاب الأطفال","https://jmia.io/27iGfNH","https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=800&q=75"],
+      ["l22","الأطفال والمنزل","علاقات ملابس الأطفال","https://jmia.io/uTpTONW","https://images.unsplash.com/photo-1545558014-8692077e9b5c?auto=format&fit=crop&w=800&q=75"]
+    ];
+
+    let state = JSON.parse(localStorage.getItem("DGN_V32_STATE") || '{"cat":"الكل","page":"home","wishlist":[],"cart":[],"light":false}');
+    function save(){ localStorage.setItem("DGN_V32_STATE", JSON.stringify(state)); updateHud(); }
     function updateHud(){
-      document.getElementById("xpPill").textContent=`${state.xp} XP`;
-      document.getElementById("coinsPill").textContent=`${state.coins} 🪙`;
-      document.getElementById("wishPill").textContent=`❤️ ${state.wishlist.length}`;
-      document.getElementById("p1Score").textContent=state.p1;
-      document.getElementById("p2Score").textContent=state.p2;
+      document.getElementById("countPill").textContent = `${LINKS.length} رابط`;
+      document.getElementById("cartPill").textContent = `🛒 السلة: ${state.cart.length}`;
+      document.getElementById("wishPill").textContent = `❤️ ${state.wishlist.length}`;
       document.body.classList.toggle("light-mode", Boolean(state.light));
     }
-    function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",2100); }
-    async function copyCode(txt){ try{await navigator.clipboard.writeText(txt);}catch{} state.coins+=5; save(); toast("تم النسخ (+5 🪙)"); }
+    function toast(msg){ const t=document.getElementById("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display="none",2000); }
+    async function copyCode(txt){ try{await navigator.clipboard.writeText(txt);}catch{} toast("تم النسخ"); }
     function toggleDarkMode(){ state.light=!state.light; save(); }
     function toggleDotsMenu(e){ e.stopPropagation(); document.getElementById("dotsMenu").classList.toggle("open"); }
     function closeDotsMenu(){ document.getElementById("dotsMenu").classList.remove("open"); }
     document.addEventListener("click", closeDotsMenu);
+    function closeModal(id){ document.getElementById(id).classList.remove("open"); }
+    function openAccountModal(){ document.getElementById("accSummary").innerHTML=`سلة المقارنة: <strong>${state.cart.length}</strong> | المفضلة: <strong>${state.wishlist.length}</strong><br/>أمازون: <span class="ltr">dgnstore06-21</span> | نون: <span class="ltr">FTFTU, WOZXS, OMKJP</span>`; document.getElementById("accountModal").classList.add("open"); }
     function goPage(p){
+      state.page = p; save();
       document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
       document.getElementById("page-"+p).classList.add("active");
       document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x.dataset.p===p));
       document.querySelectorAll(".bar-item").forEach(x=>x.classList.toggle("active",x.dataset.b===p));
-      if(p==="wishlist") renderWish();
+      if(p==="cart") renderSubset("cartGrid", state.cart);
+      if(p==="wishlist") renderSubset("wishGrid", state.wishlist);
     }
     function esc(s){ return String(s).replace(/[<>&"']/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[c])); }
     function fallbackPic(label){
-      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4b0082"/><stop offset="100%" stop-color="#140829"/></linearGradient></defs><rect width="600" height="400" fill="url(#g)"/><text x="300" y="210" fill="#ffd700" font-size="28" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${esc(String(label).slice(0,22))}</text></svg>`;
+      const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4b0082"/><stop offset="100%" stop-color="#140829"/></linearGradient></defs><rect width="600" height="360" fill="url(#g)"/><text x="300" y="190" fill="#ffd700" font-size="26" font-weight="bold" font-family="Tahoma,Arial" text-anchor="middle">${esc(String(label).slice(0,22))}</text></svg>`;
       return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
     }
 
-    const ITEMS = [
-      {id:"d1",title:"WHOOP 5.0 وإكسسواراته",cat:"الرياضة",price:"من 159 ج",specs:"تتبع النوم والتعافي والمجهود.",pros:"بطارية عملية ودقة عالية.",url:"https://www.amazon.eg/s?k=whoop&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=75"},
-      {id:"d2",title:"ماكينة قهوة فيليبس التركية",cat:"المنزل",price:"2,825 ج",specs:"تحضير سريع بضغطة زر.",pros:"توفير وقت الصباح.",url:"https://www.amazon.eg/s?k=Philips+Turkish+coffee+maker&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=75"},
-      {id:"d3",title:"ميكروفون Hollyland Lark M2",cat:"الموبايلات",price:"4,740 ج",specs:"لاسلكي مع عزل ضوضاء.",pros:"صوت نقي للمحتوى.",url:"https://www.amazon.eg/s?k=Hollyland+Lark+M2&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=75"},
-      {id:"d4",title:"مجموعة عطور 4×10 مل نسائية",cat:"نسائي",price:"289.57 ج",specs:"4 عبوات بحجم الحقيبة.",pros:"مناسبة للهدايا.",url:"https://www.amazon.eg/s?k=4x10ml+perfume+set&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=900&q=75"},
-      {id:"d5",title:"روتين عناية بالبشرة وسيروم",cat:"نسائي",price:"عروض متاحة",specs:"ترطيب وتهدئة يومية.",pros:"قوام خفيف.",url:"https://www.amazon.eg/s?k=skincare+serum&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1556228578-8c89e6adf883?auto=format&fit=crop&w=900&q=75"},
-      {id:"d6",title:"حقيبة يد وإكسسوارات عصرية",cat:"نسائي",price:"عروض متغيرة",specs:"تصميم عملي ومنظم.",pros:"سهل التنسيق.",url:"https://www.amazon.eg/s?k=womens+handbag&tag=dgnstore06-21",img:"https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=75"}
-    ];
-
     let pickOffset = 0;
     function refreshPicks(){
-      pickOffset = (pickOffset + 1) % ITEMS.length;
-      const picks = [ITEMS[pickOffset], ITEMS[(pickOffset+1)%ITEMS.length]];
-      document.getElementById("pickReason").textContent = `مختارة بناءً على اهتمامك الأخير (${state.lastCat || "الكل"}).`;
-      document.getElementById("picksGrid").innerHTML = picks.map(p=>cardHtml(p,true)).join("");
+      pickOffset = (pickOffset + 2) % LINKS.length;
+      const picks = [LINKS[pickOffset], LINKS[(pickOffset+1)%LINKS.length]];
+      document.getElementById("picksGrid").innerHTML = picks.map(cardHtml).join("");
     }
-    function cardHtml(p, isPick=false){
-      const enc = encodeURIComponent(p.title);
-      const post = `🔥 ${p.title} (${p.price})\n${p.url}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`;
+    function renderCats(){
+      const cats = ["الكل", ...new Set(LINKS.map(x=>x[1]))];
+      document.getElementById("catBar").innerHTML = cats.map(c=>`<button class="cat ${c===state.cat?'active':''}" onclick="state.cat='${c}';save();renderCats();renderCards();">${c}</button>`).join("");
+    }
+    function cardHtml([id,cat,title,url,img]){
+      const enc = encodeURIComponent(title);
+      const inCart = state.cart.includes(id);
+      const inWish = state.wishlist.includes(id);
+      const wa = encodeURIComponent(`${title}\n${url}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`);
       return `
-        <article class="prod-card">
-          <div class="topic-top"><span>${isPick?"✨ بفكر فيك":esc(p.cat)}</span><span class="price-tag">${esc(p.price)}</span></div>
-          <div class="img-wrap"><img class="motion-a" src="${p.img}" alt="${esc(p.title)}" loading="lazy" onerror="this.onerror=null;this.src=fallbackPic('${esc(p.cat)}');"/></div>
-          <div class="prod-body">
-            <strong>${esc(p.title)}</strong>
-            <div class="spec-box"><strong>المواصفات:</strong> ${esc(p.specs)}</div>
-            <div class="pro-line">✅ المميزات: ${esc(p.pros)}</div>
+        <article class="card">
+          <div class="img-wrap"><img class="motion-a" src="${img}" alt="${esc(title)}" loading="lazy" onerror="this.onerror=null;this.src=fallbackPic('${esc(cat)}');"/></div>
+          <div class="card-body">
+            <span style="font-size:11px;color:var(--muted);font-weight:800;">${esc(cat)}</span>
+            <h3>${esc(title)}</h3>
+            <a class="link-box ltr" href="${url}" target="_blank" rel="noopener noreferrer">${url.replace("https://","")}</a>
             <div class="compare-strip">
               <a class="compare-chip" href="https://www.amazon.eg/s?k=${enc}&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer">أمازون</a>
               <a class="compare-chip" href="https://www.noon.com/egypt-ar/search/?q=${enc}" target="_blank" rel="noopener noreferrer">نون</a>
               <a class="compare-chip" href="https://www.alibaba.com/trade/search?SearchText=${enc}" target="_blank" rel="noopener noreferrer">علي بابا</a>
             </div>
             <div class="radar-row">
-              <a class="btn btn-orange" style="flex:1" href="${p.url}" target="_blank" rel="noopener noreferrer">افتح ↗</a>
-              <button class="btn" onclick="copyCode(${JSON.stringify(post)})">بوست</button>
-              <button class="btn" onclick="toggleWish('${p.id}')">${state.wishlist.includes(p.id)?"❤️":"🤍"}</button>
+              <button class="btn btn-orange" style="flex:1" onclick="toggleArr('cart','${id}')">${inCart?"✓ في السلة":"+ سلة"}</button>
+              <a class="btn btn-wa" href="https://wa.me/?text=${wa}" target="_blank" rel="noopener noreferrer">واتساب</a>
+              <button class="btn" onclick="toggleArr('wishlist','${id}')">${inWish?"❤️":"🤍"}</button>
             </div>
           </div>
         </article>
       `;
     }
+    function renderCards(){
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const list = LINKS.filter(x=>(state.cat==="الكل"||x[1]===state.cat)&&(!q||x[2].toLowerCase().includes(q)||x[3].toLowerCase().includes(q)));
+      document.getElementById("linksGrid").innerHTML = list.map(cardHtml).join("");
+      document.getElementById("womenGrid").innerHTML = LINKS.filter(x=>x[1]==="الأزياء والنساء").map(cardHtml).join("");
+    }
+    function renderSubset(elId, ids){
+      const list = LINKS.filter(x=>ids.includes(x[0]));
+      document.getElementById(elId).innerHTML = list.length ? list.map(cardHtml).join("") : `<p style="color:var(--muted)">القائمة فاضية.</p>`;
+    }
+    function toggleArr(key, id){
+      const i = state[key].indexOf(id);
+      if(i>-1) state[key].splice(i,1); else state[key].push(id);
+      save(); renderCards(); refreshPicks();
+      if(key==="cart") renderSubset("cartGrid", state.cart);
+      if(key==="wishlist") renderSubset("wishGrid", state.wishlist);
+    }
+    function shareList(ids, label){
+      const list = LINKS.filter(x=>ids.includes(x[0]));
+      if(!list.length){ toast("القائمة فاضية"); return; }
+      const txt = `${label}:\n` + list.map(x=>`- ${x[2]}: ${x[3]}`).join("\n") + "\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP";
+      window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer");
+    }
+    async function shareAll(){
+      const txt = "DGN STORE V32 (أمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP)";
+      if(navigator.share){ try{await navigator.share({title:"DGN STORE V32",text:txt,url:location.href});return;}catch{} }
+      copyCode(`${txt} - ${location.href}`);
+    }
 
-    let activeCat = "الكل";
-    function renderCats(){
-      const cats = ["الكل", ...new Set(ITEMS.map(x=>x.cat))];
-      document.getElementById("catBar").innerHTML = cats.map(c=>`<button class="cat ${c===activeCat?'active':''}" onclick="activeCat='${c}';state.lastCat='${c}';save();renderCats();renderProducts();refreshPicks();">${c}</button>`).join("");
-    }
-    function renderProducts(){
-      const list = ITEMS.filter(x=>activeCat==="الكل"||x.cat===activeCat);
-      document.getElementById("productsGrid").innerHTML = list.map(p=>cardHtml(p,false)).join("");
-      document.getElementById("womenGrid").innerHTML = ITEMS.filter(x=>x.cat==="نسائي").map(p=>cardHtml(p,false)).join("");
-    }
-    function toggleWish(id){ const i=state.wishlist.indexOf(id); if(i>-1)state.wishlist.splice(i,1); else state.wishlist.push(id); save(); renderProducts(); refreshPicks(); renderWish(); }
-    function renderWish(){ const list=ITEMS.filter(x=>state.wishlist.includes(x.id)); document.getElementById("wishGrid").innerHTML=list.length?list.map(p=>cardHtml(p,false)).join(""):`<p style="color:var(--muted)">المفضلة فاضية.</p>`; }
-    function addScore(p){ if(p===1)state.p1++; else state.p2++; state.xp+=2; save(); }
-    function resetDuel(){ state.p1=0; state.p2=0; save(); }
-    function shareDuel(){ const txt=`⚔️ تحدي DGN STORE V31:\nأنا: ${state.p1} | صديقي: ${state.p2}\nأمازون: dgnstore06-21 | نون: FTFTU, WOZXS, OMKJP`; window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank","noopener,noreferrer"); }
-    async function sharePage(){
-      const data={title:"DGN STORE V31",text:"بفكر فيك ومحتوى نسائي وتحدي الأصدقاء (نون: FTFTU, WOZXS, OMKJP)",url:location.href};
-      if(navigator.share){ try{await navigator.share(data);return;}catch{} }
-      copyCode(`${data.text} - ${data.url}`);
-    }
-
-    updateHud(); renderCats(); renderProducts(); refreshPicks();
+    updateHud(); renderCats(); renderCards(); refreshPicks(); goPage(state.page || "home");
   </script>
 </body>
 </html>
