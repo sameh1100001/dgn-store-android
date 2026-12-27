@@ -257,7 +257,7 @@
             <button class="ditem" onclick="closeMoreMenu();gp('reels')">🎥 ريلز المنتجات</button>
             <button class="ditem" onclick="closeMoreMenu();gp('radio')">📻 الراديو المباشر</button>
             <button class="ditem" onclick="closeMoreMenu();tq()">📖 تشغيل/إيقاف القرآن</button>
-            <button class="ditem" onclick="closeMoreMenu();gp('games');startHorror()">👻 موسيقى الرعب</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('games');startHorror()">🎵 أغنية From</button>
             <button class="ditem" onclick="closeMoreMenu();gp('games');scr()">☕ الفنجان الروحي</button>
             <button class="ditem" onclick="closeMoreMenu();gp('calc')">💰 حاسبة التقسيط</button>
             <button class="ditem" onclick="closeMoreMenu();refreshPrices()">🔄 تحديث الأسعار</button>
@@ -308,6 +308,7 @@
     </div>
     <audio id="qA" preload="none"></audio>
     <audio id="rA" preload="none"></audio>
+    <audio id="hA" preload="none" loop></audio>
 
     <div class="hero">
       <div>
@@ -610,7 +611,13 @@
         <button class="btn ba" onclick="scr()">حرّك الفنجان</button>
       </div>
       <div class="panel"><h3>🔮 الأبراج</h3><div class="zgrid" id="zodiacGrid"></div><div id="zodiacBox" style="font-size:13px;color:var(--m)"></div></div>
-      <div class="panel"><h3>👻 موسيقى الرعب</h3><button class="btn bh" id="audioBtn" onclick="th()">🔊 موسيقى الرعب</button></div>
+      <div class="panel">
+        <h3>🎵 أغنية From (موسيقى الرعب)</h3>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bh" id="audioBtn" onclick="th()">🎵 تشغيل أغنية From</button>
+          <a class="btn" href="./from-theme.html">صفحة الأغنية ↗</a>
+        </div>
+      </div>
       <div class="panel">
         <h3>🎮 تحدي «أنا وصديقي»</h3>
         <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
@@ -708,7 +715,11 @@
 
   <script>
     const AMAZON_TAG = 'dgnstore06-21';
-    let audioCtx=null, horrorTimer=null, horrorNodes=[], audioOn=false;
+    const HORROR_SOURCES = [
+      './from-theme.mp3',
+      './اغنية مسلسل فروم From ،اغنية البدايه -كي سيرا سيرا-.mp3'
+    ];
+    let audioOn = false, horrorSourceIdx = 0;
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
 
@@ -808,7 +819,15 @@
       const w=document.getElementById('accWish');if(w)w.textContent=state.wishlist.length;
     }
 
-    function toggleMute(){const a=document.getElementById('qA'),r=document.getElementById('rA');state.muted=!state.muted;a.muted=state.muted;r.muted=state.muted;document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';save();}
+    function toggleMute(){
+      const a=document.getElementById('qA'),r=document.getElementById('rA'),h=document.getElementById('hA');
+      state.muted=!state.muted;
+      if(a)a.muted=state.muted;
+      if(r)r.muted=state.muted;
+      if(h)h.muted=state.muted;
+      document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';
+      save();
+    }
     function toggleLang(){
       state.lang = state.lang==='ar'?'en':'ar';
       document.documentElement.lang = state.lang;
@@ -1337,9 +1356,18 @@
     function renderZodiac(){document.getElementById('zodiacGrid').innerHTML=ZODIAC.map((z,i)=>'<button class="zbtn" onclick="selectZodiac('+i+')">'+z.icon+'<br>'+z.name+'</button>').join('');selectZodiac(0);}
     function selectZodiac(i){const z=ZODIAC[i];document.getElementById('zodiacBox').innerHTML='<b style="color:var(--g)">'+z.icon+' '+z.name+'</b><br>'+z.desc;document.querySelectorAll('.zbtn').forEach((b,idx)=>b.classList.toggle('active',idx===i));}
 
-    function th(){if(audioOn||horrorTimer)stopHorror();else startHorror();}
-    function startHorror(){if(audioOn||horrorTimer)return;stopOtherAudio('horror');try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();audioOn=true;const btn=document.getElementById('audioBtn');if(btn)btn.textContent='⏹ إيقاف الرعب';horrorTimer=setInterval(()=>{if(!audioCtx||!audioOn)return;const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sawtooth';o.frequency.setValueAtTime(80,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(40,audioCtx.currentTime+2);g.gain.setValueAtTime(0.08,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+2);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+2);horrorNodes.push(o,g);},2500);}catch(e){}}
-    function stopHorror(){clearInterval(horrorTimer);horrorTimer=null;audioOn=false;horrorNodes.forEach(n=>{try{if(n.stop)n.stop();}catch(e){}try{if(n.disconnect)n.disconnect();}catch(e){}});horrorNodes=[];if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}const btn=document.getElementById('audioBtn');if(btn)btn.textContent='🔊 موسيقى الرعب';}
+    function syncHorrorBtn(playing){const btn=document.getElementById('audioBtn');if(btn)btn.textContent=playing?'⏹ إيقاف أغنية From':'🎵 تشغيل أغنية From';}
+    function tryPlayHorrorSource(idx){
+      const a=document.getElementById('hA'); if(!a)return;
+      if(idx>=HORROR_SOURCES.length){audioOn=false;syncHorrorBtn(false);toast('ارفع الملف باسم from-theme.mp3 بجانب index.html');return;}
+      horrorSourceIdx=idx;
+      a.muted=!!state.muted;
+      a.src=HORROR_SOURCES[idx];
+      a.play().then(()=>{audioOn=true;syncHorrorBtn(true);toast('🎵 تشغيل أغنية From');}).catch(()=>tryPlayHorrorSource(idx+1));
+    }
+    function th(){const a=document.getElementById('hA');if(audioOn||(a&&!a.paused))stopHorror();else startHorror();}
+    function startHorror(){stopOtherAudio('horror');tryPlayHorrorSource(0);}
+    function stopHorror(){const a=document.getElementById('hA');if(a){a.pause();a.currentTime=0;}audioOn=false;syncHorrorBtn(false);}
     function stopOtherAudio(ex){if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}if(ex!=='radio'){const r=document.getElementById('rA');if(r&&!r.paused){r.pause();r.src='';currentRadio=null;document.getElementById('radioNow').textContent='اضغط تشغيل على أي إذاعة';renderRadio();}}if(ex!=='horror')stopHorror();}
 
     const QURAN_RECITERS=[{id:'ar.alafasy',name:'مشاري العفاسي'},{id:'ar.abdulbasitmurattal',name:'عبد الباسط (مرتل)'},{id:'ar.husary',name:'الحصري'},{id:'ar.minshawi',name:'المنشاوي'},{id:'ar.mahermuaiqly',name:'ماهر المعيقلي'}];
@@ -1375,15 +1403,15 @@
       document.documentElement.lang=state.lang||'ar';
       document.documentElement.dir=(state.lang||'ar')==='ar'?'rtl':'ltr';
       document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';
-      const qA=document.getElementById('qA'),rA=document.getElementById('rA');
-      if(qA)qA.muted=state.muted;if(rA)rA.muted=state.muted;
+      const qA=document.getElementById('qA'),rA=document.getElementById('rA'),hA=document.getElementById('hA');
+      if(qA)qA.muted=state.muted;if(rA)rA.muted=state.muted;if(hA)hA.muted=state.muted;
       const params=new URLSearchParams(location.search);
       if(params.get('ref')&&params.get('ref')!==state.uid&&!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;toast('🤝 +30 نقطة دعوة!');}
       applyMobileFrame();initQuran();initAlertsSelect();renderCats();renderAll();
       renderQuiz();resetStackGame();initMemoryGame();armReflex();
       renderSnl();renderPiano();renderEnergy();renderZodiac();
       drawWheel();newGuessRound();updateStats();calcInst();startTimers();save();
-      if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
+      if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=52').catch(()=>{});});}
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
