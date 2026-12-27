@@ -2,665 +2,761 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DGN STORE | أقوى عروض أمازون مصر</title>
-  <meta name="theme-color" content="#0b0f19" />
-  <meta name="description" content="متجر DGN STORE - قارن واشتري أفضل عروض أمازون مصر بأقل الأسعار وخصومات حتى 70%." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGN STORE | متجر العروض والمقارنات الذكية</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#ff9900" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #131b2e;
-      --card-hover: #19243d;
+      --bg: #0b0f17;
+      --surface: #131a26;
+      --surface-2: #1b2434;
+      --text: #f3f6fb;
+      --muted: #9aa7bd;
+      --accent: #ff9900;
+      --accent-2: #22c55e;
+      --noon: #feee00;
+      --jumia: #f68b1e;
       --border: rgba(255, 255, 255, 0.08);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #f59e0b;
-      --accent-2: #ef4444;
-      --green: #10b981;
-      --blue: #3b82f6;
       --radius: 16px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", Tahoma, sans-serif;
+      margin: 0;
+      font-family: 'Cairo', sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 90px;
-      line-height: 1.5;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* Subnav */
+    .dgn-subnav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .dgn-sublink {
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .dgn-sublink.active, .dgn-sublink:hover {
+      background: var(--accent);
+      color: #0b0f17;
     }
 
     /* Header */
-    .topbar {
+    header {
       position: sticky;
       top: 0;
-      z-index: 100;
-      background: rgba(11, 15, 25, 0.92);
+      z-index: 50;
+      background: rgba(11, 15, 23, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 14px;
     }
-
-    .brand-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 900;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #f59e0b, #fbbf24, #ef4444);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .stats-pill {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-
-    .stats-pill span.coins { color: #fbbf24; }
-    .stats-pill span.xp { color: #38bdf8; }
-
-    .search-box {
-      position: relative;
-      display: flex;
-      gap: 8px;
-    }
-
-    .search-box input {
-      width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .search-box input:focus { border-color: var(--accent); }
-
-    /* Hero Banner */
-    .hero {
-      margin: 12px 14px;
-      padding: 16px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 55%, #451a03 100%);
-      border: 1px solid rgba(245, 158, 11, 0.3);
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
     }
-
-    .hero h1 { font-size: 1.05rem; margin-bottom: 4px; color: #fde68a; }
-    .hero p { font-size: 0.8rem; color: var(--muted); }
-    .hero-btn {
-      background: var(--accent);
-      color: #0b0f19;
-      border: none;
-      padding: 9px 14px;
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.25rem; }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--accent), #ff5e00);
+      color: #0b0f17;
+      padding: 6px 10px;
       border-radius: 10px;
-      font-weight: 800;
-      font-size: 0.82rem;
-      cursor: pointer;
-      white-space: nowrap;
+      font-weight: 900;
     }
-
-    /* Categories */
-    .cats {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 14px 12px;
-      scrollbar-width: none;
-    }
-    .cats::-webkit-scrollbar { display: none; }
-
-    .cat-btn {
-      background: var(--card);
-      color: var(--text);
+    .stats-bar { display: flex; gap: 8px; flex-wrap: wrap; font-size: 0.85rem; align-items: center; }
+    .pill {
+      background: var(--surface-2);
       border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pill strong { color: var(--accent); }
+    .audio-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 24px;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, #172236 0%, #0f1624 60%, #24190c 100%);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.9rem; font-weight: 900; }
+    .hero p { margin: 0 0 14px; color: var(--muted); }
+    .coupons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .coupon-btn {
+      background: var(--surface);
+      border: 1px dashed var(--noon);
+      color: var(--noon);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hero-card {
+      background: rgba(11, 15, 23, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 1200px;
+      margin: 0 auto 16px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .search-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .search-input, .select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .search-input { flex: 1; min-width: 220px; }
+    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+    .cat-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
       padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      white-space: nowrap;
+      font-family: inherit;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      white-space: nowrap;
     }
-    .cat-btn.active {
-      background: var(--accent);
-      color: #0b0f19;
-      border-color: var(--accent);
-      font-weight: 800;
-    }
+    .cat-btn.active { background: var(--accent); color: #0b0f17; border-color: var(--accent); }
 
-    /* Meta bar */
-    .meta-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 0 14px 10px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .sort-select {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 5px 8px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-    }
-
-    /* Products Grid */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      padding: 0 14px;
-    }
-    @media (min-width: 720px) {
-      .grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
-    }
-
+    /* Grid */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 16px 40px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.15s, border-color 0.2s;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover { transform: translateY(-2px); border-color: rgba(245, 158, 11, 0.45); }
-
-    .thumb {
+    .card:hover { transform: translateY(-4px); border-color: rgba(255, 153, 0, 0.45); }
+    .thumb-wrap {
       position: relative;
-      height: 130px;
+      background: #0d121c;
+      height: 195px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.1rem;
-      background: linear-gradient(145deg, #1e293b, #0f172a);
-    }
-
-    .badge-off {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: var(--accent-2);
-      color: #fff;
-      font-size: 0.7rem;
-      font-weight: 800;
-      padding: 3px 7px;
-      border-radius: 8px;
-    }
-
-    .badge-cat {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(11, 15, 25, 0.75);
-      color: #e2e8f0;
-      font-size: 0.65rem;
-      padding: 2px 7px;
-      border-radius: 6px;
-      border: 1px solid rgba(255,255,255,0.1);
-    }
-
-    .card-body {
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 6px;
-    }
-
-    .title {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
       overflow: hidden;
-      min-height: 2.45em;
     }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      margin-top: auto;
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .store-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0b0f17;
     }
-
-    .price {
-      font-size: 1rem;
+    .tag-amazon { background: var(--accent); }
+    .tag-jumia { background: var(--jumia); }
+    .tag-noon { background: var(--noon); }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat-label { font-size: 0.78rem; color: var(--muted); }
+    .title { margin: 0; font-size: 1rem; font-weight: 800; }
+    .desc { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: auto; }
+    .price { font-size: 1.15rem; font-weight: 900; color: var(--accent-2); }
+    .old-price { font-size: 0.85rem; color: var(--muted); text-decoration: line-through; }
+    .actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 6px; }
+    .btn-buy {
+      background: var(--accent);
+      color: #0b0f17;
       font-weight: 900;
-      color: var(--accent);
-    }
-
-    .old-price {
-      font-size: 0.74rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .buy-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: linear-gradient(90deg, #f59e0b, #ea580c);
-      color: #0b0f19;
-      font-weight: 900;
-      font-size: 0.8rem;
-      padding: 8px;
+      padding: 9px 12px;
       border-radius: 10px;
-      margin-top: 4px;
+      text-align: center;
+      font-size: 0.9rem;
     }
-
-    /* Bottom Nav */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: rgba(11, 15, 25, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 9px 6px;
-      z-index: 100;
-    }
-
-    .nav-item {
-      background: none;
-      border: none;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.7rem;
+    .btn-details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-family: inherit;
       font-weight: 700;
       cursor: pointer;
     }
-    .nav-item.active { color: var(--accent); }
-    .nav-item .ico { font-size: 1.2rem; }
 
-    /* Modal (Spin Wheel) */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 200;
-      padding: 16px;
-    }
-    .modal-bg.open { display: flex; }
-
-    .modal {
-      background: var(--card);
+    /* Arcade */
+    .arcade {
+      margin-top: 36px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: var(--radius);
       padding: 20px;
-      width: 100%;
-      max-width: 340px;
+    }
+    .arcade-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0 18px; }
+    .tab-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent-2); color: #0b0f17; border-color: var(--accent-2); }
+    .game-panel { display: none; }
+    .game-panel.active { display: block; }
+    .wheel-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .wheel-result {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
       text-align: center;
     }
-    .modal h2 { margin-bottom: 8px; color: var(--accent); }
-    .wheel-box {
-      width: 150px; height: 150px;
-      margin: 14px auto;
-      border-radius: 50%;
-      border: 6px solid var(--accent);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 2.5rem;
-      background: radial-gradient(circle, #1e293b, #0f172a);
-      transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-    .btn-primary {
+    .action-btn {
       background: var(--accent);
-      color: #0b0f19;
+      color: #0b0f17;
       border: none;
       padding: 10px 18px;
       border-radius: 12px;
+      font-family: inherit;
       font-weight: 900;
       cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
     }
-    .btn-close {
-      background: transparent;
-      color: var(--muted);
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+    .mystery-card {
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 12px;
+      border-radius: 14px;
+      padding: 22px 12px;
+      text-align: center;
+      font-weight: 800;
       cursor: pointer;
-      width: 100%;
-      margin-top: 8px;
     }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 10px; }
 
+    /* Modal & Toast */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+    }
+    .modal-box img { width: 100%; height: 230px; object-fit: cover; border-radius: 12px; margin-bottom: 12px; }
     .toast {
       position: fixed;
-      top: 80px; left: 50%; transform: translateX(-50%);
-      background: var(--green);
-      color: #042f2e;
-      font-weight: 800;
-      font-size: 0.82rem;
-      padding: 8px 16px;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--accent);
+      padding: 10px 18px;
       border-radius: 999px;
-      display: none;
-      z-index: 300;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
     }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 16px 36px;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
+  <nav class="dgn-subnav" aria-label="تنقل الصفحات">
+    <a class="dgn-sublink active" href="./index.html">الرئيسية</a>
+    <a class="dgn-sublink" href="./7d-flip.html">7D Flip</a>
+    <a class="dgn-sublink" href="./saladin.html">صلاح الدين</a>
+    <a class="dgn-sublink" href="./login.html">تسجيل الدخول</a>
+  </nav>
 
-  <header class="topbar">
-    <div class="brand-row">
-      <div class="brand">⚡ DGN STORE</div>
-      <div class="stats-pill">
-        <span class="coins">🪙 <b id="coinsVal">100</b></span>
-        <span class="xp">⭐ <b id="xpVal">50</b> XP</span>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <span class="brand-badge">DGN</span>
+        <span>DGN STORE</span>
       </div>
-    </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="ابحث عن موبايل، لابتوب، ملابس، قهوة..." oninput="renderProducts()" />
+      <div class="stats-bar">
+        <span class="pill">العملات: <strong id="coinsVal">100</strong></span>
+        <span class="pill">الخبرة XP: <strong id="xpVal">0</strong></span>
+        <span class="pill">النقرات: <strong id="clicksVal">0</strong></span>
+        <button id="audioBtn" class="audio-btn" type="button" onclick="toggleFromAudio()">موسيقى مسلسل</button>
+      </div>
     </div>
   </header>
 
   <section class="hero">
     <div>
-      <h1>🔥 عروض نهاية العام — خصم حتى 70%</h1>
-      <p>أكواد البنك الأهلي: <b>NBEDEC500</b> / <b>NBEDEC300</b></p>
+      <h1>قارن العروض واختر الأرخص في مصر</h1>
+      <p>
+        منصة <strong>DGN STORE</strong> تجمع لك أفضل المنتجات من أمازون مصر، جوميا، ونون في مكان واحد مع أكواد خصم وتجربة ألعاب تفاعلية تكسبك عملات وXP.
+      </p>
+      <div class="coupons">
+        <button class="coupon-btn" type="button" onclick="copyCode('FTFTU')">كود نون: FTFTU (نسخ)</button>
+        <button class="coupon-btn" type="button" onclick="copyCode('WOZXS')">كود نون: WOZXS (نسخ)</button>
+        <button class="coupon-btn" type="button" onclick="copyCode('OMKJP')">كود نون: OMKJP (نسخ)</button>
+      </div>
     </div>
-    <button class="hero-btn" onclick="openWheel()">🎡 عجلة الحظ</button>
+    <div class="hero-card">
+      <strong>حالة المتجر والربط</strong>
+      <p style="margin:6px 0 10px; color:var(--muted); font-size:0.9rem;">
+        ربط مباشر بمعرّف أمازون <code>dgnstore06-21</code>، صور حديثة مع حماية احتياطية، ومزامنة بيانات الحساب مع <code>7d-flip.html</code>.
+      </p>
+      <button class="action-btn" type="button" onclick="document.getElementById('arcadeSection').scrollIntoView({behavior:'smooth'})">
+        العب واكسب عملات
+      </button>
+    </div>
   </section>
 
-  <nav class="cats" id="catsBar"></nav>
-
-  <div class="meta-bar">
-    <span id="countLabel">جاري التحميل...</span>
-    <select class="sort-select" id="sortSelect" onchange="renderProducts()">
-      <option value="default">الترتيب الافتراضي</option>
-      <option value="discount">أعلى خصم</option>
-      <option value="low">الأقل سعراً</option>
-      <option value="high">الأعلى سعراً</option>
-    </select>
+  <div class="controls">
+    <div class="search-row">
+      <input id="searchInput" class="search-input" type="search" placeholder="ابحث عن منتج، ماركة، أو متجر..." />
+      <select id="storeFilter" class="select">
+        <option value="all">كل المتاجر</option>
+        <option value="amazon">أمازون مصر</option>
+        <option value="jumia">جوميا</option>
+        <option value="noon">نون</option>
+      </select>
+      <select id="sortFilter" class="select">
+        <option value="featured">الأكثر تميزاً</option>
+        <option value="price-asc">الأقل سعراً</option>
+        <option value="price-desc">الأعلى سعراً</option>
+      </select>
+    </div>
+    <div class="cats" id="categoryButtons"></div>
   </div>
 
-  <main class="grid" id="productsGrid"></main>
+  <main class="container">
+    <div class="grid" id="productsGrid"></div>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="filterCat('الكل', this)"><span class="ico">🏠</span><span>الرئيسية</span></button>
-    <button class="nav-item" onclick="filterCat('عروض عامة', this)"><span class="ico">🔥</span><span>العروض</span></button>
-    <button class="nav-item" onclick="filterCat('موبايلات', this)"><span class="ico">📱</span><span>موبايلات</span></button>
-    <button class="nav-item" onclick="openWheel()"><span class="ico">🎡</span><span>المكافآت</span></button>
-  </nav>
+    <section class="arcade" id="arcadeSection">
+      <h2 style="margin:0 0 6px;">مركز ألعاب DGN التفاعلي</h2>
+      <p style="margin:0; color:var(--muted); font-size:0.92rem;">
+        جرّب عجلة الحظ، الكروت الغامضة، أو اختبار الصفقات الذكية لجمع العملات والـ XP.
+      </p>
 
-  <!-- Wheel Modal -->
-  <div class="modal-bg" id="wheelModal">
-    <div class="modal">
-      <h2>🎡 عجلة حظ DGN</h2>
-      <p style="font-size:0.82rem;color:var(--muted);">لفّ العجلة واكسب كوينز و XP مجاناً!</p>
-      <div class="wheel-box" id="wheelEl">🎁</div>
-      <div id="wheelResult" style="font-size:0.9rem;font-weight:800;min-height:24px;color:var(--green);"></div>
-      <button class="btn-primary" onclick="spinWheel()">لفّ الآن</button>
-      <button class="btn-close" onclick="closeWheel()">إغلاق</button>
+      <div class="arcade-tabs">
+        <button class="tab-btn active" type="button" data-tab="wheel">عجلة الحظ</button>
+        <button class="tab-btn" type="button" data-tab="mystery">الكروت الغامضة</button>
+        <button class="tab-btn" type="button" data-tab="quiz">اختبار الصفقات</button>
+      </div>
+
+      <div class="game-panel active" id="tab-wheel">
+        <div class="wheel-box">
+          <div class="wheel-result" id="wheelOutput">اضغط "لف العجلة" للحصول على مكافأة اليوم</div>
+          <button class="action-btn" id="spinBtn" type="button">لف العجلة (+XP)</button>
+        </div>
+      </div>
+
+      <div class="game-panel" id="tab-mystery">
+        <div class="cards-grid" id="mysteryGrid"></div>
+      </div>
+
+      <div class="game-panel" id="tab-quiz">
+        <div id="quizQuestion" style="font-weight:800; font-size:1.05rem;"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div id="quizFeedback" style="margin-top:10px; color:var(--accent-2); font-weight:700;"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="productModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <img id="modalImg" src="" alt="" />
+      <h3 id="modalTitle" style="margin:0 0 6px;"></h3>
+      <p id="modalDesc" style="margin:0 0 10px; color:var(--muted);"></p>
+      <div id="modalMeta" style="margin-bottom:14px; font-weight:700;"></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn-details" type="button" onclick="closeModal()">إغلاق</button>
+        <a id="modalBuy" class="btn-buy" target="_blank" rel="noopener noreferrer">اذهب للعرض</a>
+      </div>
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
+  <div class="toast" id="toastBox"></div>
+
+  <footer>
+    DGN STORE — تجميع العروض والمقارنات الذكية | كود الشراكة: dgnstore06-21
+  </footer>
 
   <script>
-    // ====== 72 منتج وعرض حقيقي بالتاج dgnstore06-21 ======
-    // الصيغة: [id, القسم, الاسم, السعر الحالي, السعر قبل الخصم, رابط أمازون, تصنيف فرعي]
-    const REAL_LINKS_DATA = [
-      ['amz15','عروض عامة','عرض البنك الأهلي (خصم 20% حتى 500 ج) — NBEDEC500 / NBEDEC300',500,800,'https://www.amazon.eg/l/214178193031?_encoding=UTF8&pd_rd_w=TYNIS&content-id=amzn1.sym.050d2505-47d2-48d9-a9e5-22b97adcc9e7&pf_rd_p=050d2505-47d2-48d9-a9e5-22b97adcc9e7&pf_rd_r=Q1FBHVVKVPZ1430N63SS&pd_rd_wg=24EtV&pd_rd_r=6283a300-6008-42c9-8b12-88bfcc04ef8a&linkCode=ll2&tag=dgnstore06-21&linkId=34007e79d37cf2f7ef4a8fa87a43c105&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz16','عروض عامة','مخزن أمازون (Amazon Resale) — خصم حتى 60%',399,999,'https://www.amazon.eg/b?_encoding=UTF8&node=27972173031&pd_rd_w=D9kN6&content-id=amzn1.sym.1961095a-7c30-4d09-8d18-e8182df88a93&pf_rd_p=1961095a-7c30-4d09-8d18-e8182df88a93&pf_rd_r=P46AWJD1DC1F4VZZHDES&pd_rd_wg=xrOGT&pd_rd_r=ad25e1b2-a78e-4c03-92dc-35a79a2aa4c7&linkCode=ll2&tag=dgnstore06-21&linkId=e4b3afa9ff72a17900b3758a05ede7d6&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz17','منزل ومطبخ','حلة طهي تفلون من تروفال مقاس 16',350,437,'https://www.amazon.eg/l/21863844031?_encoding=UTF8&pd_rd_w=rCLse&content-id=amzn1.sym.3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_p=3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_r=B68JYKKD9P7A8N6VB3S0&pd_rd_wg=y6UWU&pd_rd_r=b5fb6438-1adc-4d06-9b54-78ace74f6315&linkCode=ll2&tag=dgnstore06-21&linkId=0134a45577061cef9d64decfc74843f1&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz18','منزل ومطبخ','طقم طاسات قلي تفلون من تروفال 4 قطع',731,1056,'https://www.amazon.eg/l/21863844031?_encoding=UTF8&pd_rd_w=rCLse&content-id=amzn1.sym.3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_p=3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_r=B68JYKKD9P7A8N6VB3S0&pd_rd_wg=y6UWU&pd_rd_r=b5fb6438-1adc-4d06-9b54-78ace74f6315&linkCode=ll2&tag=dgnstore06-21&linkId=0134a45577061cef9d64decfc74843f1&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz19','منزل ومطبخ','مقلاة من تروفال مقاس 18 سم',183,229,'https://www.amazon.eg/l/21863844031?_encoding=UTF8&pd_rd_w=rCLse&content-id=amzn1.sym.3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_p=3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_r=B68JYKKD9P7A8N6VB3S0&pd_rd_wg=y6UWU&pd_rd_r=b5fb6438-1adc-4d06-9b54-78ace74f6315&linkCode=ll2&tag=dgnstore06-21&linkId=0134a45577061cef9d64decfc74843f1&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz20','منزل ومطبخ','مقلاة من تروفال مقاس 20 سم',198,248,'https://www.amazon.eg/l/21863844031?_encoding=UTF8&pd_rd_w=rCLse&content-id=amzn1.sym.3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_p=3811f12e-4a2c-4aa9-9ac9-655179226b9b&pf_rd_r=B68JYKKD9P7A8N6VB3S0&pd_rd_wg=y6UWU&pd_rd_r=b5fb6438-1adc-4d06-9b54-78ace74f6315&linkCode=ll2&tag=dgnstore06-21&linkId=0134a45577061cef9d64decfc74843f1&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz21','إكسسوارات','جراب موبايل شفاف لآيفون 13 و14 (مدرع بأربع زوايا)',53,59,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz22','إكسسوارات','جراب حماية بطبقتين مقاوم للصدمات (MOBILE MAGIC)',249,280,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz23','إكسسوارات','جراب حماية للكاميرا ثلاثي الأبعاد (MOBILE MAGIC)',134,150,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz24','إكسسوارات','جراب شفاف لموبايل آيفون 13 مضاد للاصفرار',105,135,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz25','إكسسوارات','جراب حماية شفاف لموبايل آيفون 14 مضاد للخدش',48,70,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz26','إكسسوارات','جراب حماية شفاف سيليكون مع واقي كاميرا جوريلا',90,120,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0DQLV6FJ6&ip=false&am=true&pd_rd_w=bhh3b&content-id=amzn1.sym.6f9dc4db-546b-40a4-834c-62162935cfe4%3Aamzn1.symc.bc4e5a95-8a10-4a78-bb25-cb154c16f682&pf_rd_p=6f9dc4db-546b-40a4-834c-62162935cfe4&pf_rd_r=K6Z58ANKJ3R6AA6V511C&pd_rd_wg=HeYId&pd_rd_r=a2897ad6-f33f-4279-aec1-ea63954d5a7b&linkCode=ll2&tag=dgnstore06-21&linkId=d08d66accc00fd7e8b4085738a95991f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz27','أجهزة منزلية','ماكينة تحضير القهوة بالتنقيط فيليبس HD7462',3799,4299,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz28','أجهزة منزلية','ماكينة اسبريسو شبه أوتوماتيك شاومي (20 بار)',7600,8885,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz29','أجهزة منزلية','ماكينة تحضير القهوة أرزوم أوكا (نحاسي/ستانلس)',5049,5600,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz30','أجهزة منزلية','ماكينة تحضير قهوة مفلترة براون (10 أكواب)',3499,3999,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz31','أجهزة منزلية','ماكينة تحضير القهوة المفلترة ديلونجي ICM2.B',3200,3600,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz32','أجهزة منزلية','ماكينة قهوة فيليبس التركية (4 أكواب)',2825,3200,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B00R04CAWA&ip=false&am=true&pd_rd_w=CKjsf&content-id=amzn1.sym.379b6928-792e-49c4-9b8f-243e94f5fc69%3Aamzn1.symc.da24eef4-69db-4d8a-85d4-f2f9a6abf55e&pf_rd_p=379b6928-792e-49c4-9b8f-243e94f5fc69&pf_rd_r=71VT565CAARJN7Q1NRJW&pd_rd_wg=Exse2&pd_rd_r=27887baa-a6bb-4803-a8b2-cb8d41bda7ef&linkCode=ll2&tag=dgnstore06-21&linkId=94516c5064ffb83c064b0e4e697dbeb5&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz33','ملابس','حذاء رياضي زينجر ستريت للأولاد من سكيتشرز',2118,2600,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz34','ملابس','سروال براولر 2.0 للأولاد من أندر أرمور',1834,2200,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz35','ملابس','حذاء رياضي طراز 480 للأطفال من نيو بالانس',4192,4800,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz36','ملابس','حذاء كورت فليكس V3 للأطفال من بوما',6903,7500,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz37','ملابس','أحذية رياضية أكشن للرجال من فيلا',5008,5800,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz38','ملابس','تيشرت تدريب اسنشيالز للنساء من أديداس',604,2399,'https://www.amazon.eg/s?i=fashion&bbn=223819875031&rh=n%3A18018165031%2Cn%3A223819875031&s=review-rank&dc=&ds=v1%3AHb%2BnWS%2BRsaqxa7MTc1ZOsGsM5TzOLsIbMxrkzMYR5AE&_encoding=UTF8&content-id=amzn1.sym.d54dc5ae-110b-4261-8fee-045d8eedf2d3&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&pd_rd_w=va3Bj&pd_rd_wg=5MUfQ&pf_rd_p=d54dc5ae-110b-4261-8fee-045d8eedf2d3&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&qid=1796204537&rnid=21845142031&linkCode=ll2&tag=dgnstore06-21&linkId=11b03796021a627c2302b3bcdffe2a49&ref_=as_li_ss_tl','ملابس'],
-      ['amz39','أجهزة منزلية','عروض نهاية العام على تيفال ومولينكس (خصم حتى 30%)',999,1499,'https://www.amazon.eg/l/21863792031?_encoding=UTF8&pd_rd_w=XCT6Y&content-id=amzn1.sym.e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_p=e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&pd_rd_wg=5MUfQ&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&linkCode=ll2&tag=dgnstore06-21&linkId=0e2c481703f4e389ddf6c737854da33e&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz40','أجهزة منزلية','الأكثر مبيعاً في الأجهزة المنزلية (توشيبا / هوفر / كينوود)',1499,2200,'https://www.amazon.eg/l/21863792031?_encoding=UTF8&pd_rd_w=XCT6Y&content-id=amzn1.sym.e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_p=e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&pd_rd_wg=5MUfQ&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&linkCode=ll2&tag=dgnstore06-21&linkId=0e2c481703f4e389ddf6c737854da33e&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz41','أجهزة منزلية','تكييفات وغسالات وأفران ومكانس (أمازون مصر)',2999,3999,'https://www.amazon.eg/l/21863792031?_encoding=UTF8&pd_rd_w=XCT6Y&content-id=amzn1.sym.e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_p=e86b33c7-6c43-4552-9b86-2270e4fe8988&pf_rd_r=QYBG6WQ1QNGFT3SCC4EJ&pd_rd_wg=5MUfQ&pd_rd_r=90ae2a1b-9165-46b3-b92c-75a0913b4fb8&linkCode=ll2&tag=dgnstore06-21&linkId=0e2c481703f4e389ddf6c737854da33e&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz42','موبايلات','جوال سامسونج جالاكسي A08 LTE',11999,14760,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','موبايلات'],
-      ['amz43','موبايلات','Amazon Kindle Colorsoft Signature Edition',8599,17899,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz44','منزل ومطبخ','أقراص غسالة الأطباق لودفيك بالليمون (عبوة التوفير)',290,399,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz45','عروض عامة','زجاجة ماء إيلانو 600 مل (12 قطعة)',72,77,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz46','ملابس','حذاء لوفر بيني لندن للرجال من إيكو',17735,19500,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','ملابس'],
-      ['amz47','إكسسوارات','ساعة يد كوارتز كرونوغراف للرجال من سيتيزن',10929,12500,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','إكسسوارات'],
-      ['amz48','أجهزة منزلية','ماكينة صنع السندوتشات 3 في 1',1699,2735,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz49','إكسسوارات','كاميرا مراقبة منزلية ذكية CS-TY1',899,1066,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','إكسسوارات'],
-      ['amz50','ملابس','حذاء رن فالكون 6 للرجال من أديداس',4185,4800,'https://www.amazon.eg/deals?_encoding=UTF8&pd_rd_w=JHRqp&content-id=amzn1.sym.203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_p=203f25cc-faa6-4ae1-9aae-a7d9617718b8&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=0aa9ad98d9f9d9e91afc1293823cf9d2&ref_=as_li_ss_tl','ملابس'],
-      ['amz51','ألعاب وهوايات','أسوس روج ستريكس G16 (لابتوب ألعاب)',81999,84999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832872031&pd_rd_w=CCwnQ&content-id=amzn1.sym.c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_p=c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=6f75a3084ede0be31dd4780ec350b0cf&ref_=as_li_ss_tl','ألعاب وهوايات'],
-      ['amz52','ألعاب وهوايات','لاب توب ألعاب لينوفو ليجن 5 15IAX',149999,159999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832872031&pd_rd_w=CCwnQ&content-id=amzn1.sym.c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_p=c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=6f75a3084ede0be31dd4780ec350b0cf&ref_=as_li_ss_tl','ألعاب وهوايات'],
-      ['amz53','موبايلات','لينوفو تابلت ايديا تاب (ZAF)',16249,17999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832872031&pd_rd_w=CCwnQ&content-id=amzn1.sym.c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_p=c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=6f75a3084ede0be31dd4780ec350b0cf&ref_=as_li_ss_tl','موبايلات'],
-      ['amz54','موبايلات','آيباد أبل بشريحة A16',36200,38999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832872031&pd_rd_w=CCwnQ&content-id=amzn1.sym.c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_p=c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=6f75a3084ede0be31dd4780ec350b0cf&ref_=as_li_ss_tl','موبايلات'],
-      ['amz55','موبايلات','جهاز آي باد مع شريحة A16',28200,35500,'https://www.amazon.eg/b?_encoding=UTF8&node=21832872031&pd_rd_w=CCwnQ&content-id=amzn1.sym.c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_p=c66923bc-8162-4370-99ab-dbe09c9dcdf1&pf_rd_r=TT8K1HWZ1359R8GR5SN7&pd_rd_wg=QRIsK&pd_rd_r=448d13ae-aee7-4cee-9485-bdf53f24bb11&linkCode=ll2&tag=dgnstore06-21&linkId=6f75a3084ede0be31dd4780ec350b0cf&ref_=as_li_ss_tl','موبايلات'],
-      ['amz56','أجهزة منزلية','تلفزيون إل جي ذكي 85NU8 (85 بوصة 4K)',65999,69999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832982031&pd_rd_w=C190h&content-id=amzn1.sym.9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_p=9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=df1461426adb859972e87e60d32e6365&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz57','أجهزة منزلية','تلفزيون شاومي طراز A-32 (32 بوصة HD)',7622,7999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832982031&pd_rd_w=C190h&content-id=amzn1.sym.9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_p=9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=df1461426adb859972e87e60d32e6365&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz58','أجهزة منزلية','تلفزيون سامسونج كريستال UHD',25499,28999,'https://www.amazon.eg/b?_encoding=UTF8&node=21832982031&pd_rd_w=C190h&content-id=amzn1.sym.9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_p=9ac3970a-f381-4635-80db-0123cbb61485&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=df1461426adb859972e87e60d32e6365&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz59','أجهزة منزلية','ماكينة اسبريسو ديلونجي ديديكا ستايل',8399,9999,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz60','أجهزة منزلية','ماكينة تحضير القهوة ريتش سبين برو',5049,5999,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','أجهزة منزلية'],
-      ['amz61','إكسسوارات','عطر ريلمان سينت بيور وود من فوج (100 مل)',256,511,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','إكسسوارات'],
-      ['amz62','ألعاب وهوايات','زوج دمبل من سبورت كيو لتمارين القوة واللياقة',364,1000,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','ألعاب وهوايات'],
-      ['amz63','عروض عامة','سيروم تفتيح البشرة من ناتافيس (30 مل)',309,619,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz64','موبايلات','شاحن جي باور USB بقوة 20W',199,419,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','موبايلات'],
-      ['amz65','عروض عامة','مجموعة شامبو وبلسم مرطب من ناتافيس (300 مل)',395,790,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz66','عروض عامة','تونر مقشر بحمض الجليكوليك ناتافيس (200 مل)',237,475,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz67','عروض عامة','شامبو وبلسم ناتافيس مضاد للتجعد (300 مل)',197,395,'https://www.amazon.eg/deals?_encoding=UTF8&discounts-widget=%2522%257B%255C%2522state%255C%2522%253A%257B%255C%2522rangeRefinementFilters%255C%2522%253A%257B%255C%2522percentOff%255C%2522%253A%257B%255C%2522min%255C%2522%253A50%252C%255C%2522max%255C%2522%253A70%257D%257D%257D%252C%255C%2522version%255C%2522%253A1%257D%2522&pd_rd_w=glJAg&content-id=amzn1.sym.100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_p=100f1c4c-aaef-4642-9523-ea4be137d37a&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a4a95b19056f1c44f49b3f19deacc583&ref_=as_li_ss_tl','عروض عامة'],
-      ['amz68','منزل ومطبخ','أكياس حفظ الطعام البلاستيكية القابلة للتمدد (100 قطعة)',18,30,'https://www.amazon.eg/gp/bestsellers/home?ie=UTF8&pd_rd_w=UgtVm&content-id=amzn1.sym.955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_p=955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a2165ee5d9d99aa1163d74b316aaa38d&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz69','منزل ومطبخ','أكياس حفظ الطعام طازجة قابلة لإعادة الاستخدام',20,35,'https://www.amazon.eg/gp/bestsellers/home?ie=UTF8&pd_rd_w=UgtVm&content-id=amzn1.sym.955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_p=955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a2165ee5d9d99aa1163d74b316aaa38d&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz70','منزل ومطبخ','خطاف تخزين لاصق شفاف من بوبياو (12 قطعة)',43,70,'https://www.amazon.eg/gp/bestsellers/home?ie=UTF8&pd_rd_w=UgtVm&content-id=amzn1.sym.955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_p=955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a2165ee5d9d99aa1163d74b316aaa38d&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz71','منزل ومطبخ','أقمشة تنظيف من المايكروفايبر فائقة الامتصاص',63,90,'https://www.amazon.eg/gp/bestsellers/home?ie=UTF8&pd_rd_w=UgtVm&content-id=amzn1.sym.955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_p=955c85da-e85a-4406-b2f1-86ed87d9ec55&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=a2165ee5d9d99aa1163d74b316aaa38d&ref_=as_li_ss_tl','منزل ومطبخ'],
-      ['amz72','إكسسوارات','جراب حماية لطيف 3D لآيفون 13 و14 و15 (رأس قطة)',299,399,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0HP1LRCT9&ip=false&am=true&pd_rd_w=hsNtM&content-id=amzn1.sym.42ebc7c9-7386-45c2-af76-3dda785ced84%3Aamzn1.symc.0b7de5b8-b8ff-4560-92b8-b12808cace2c&pf_rd_p=42ebc7c9-7386-45c2-af76-3dda785ced84&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=8e4a9e0fb6e188a19a2b44d51dab457f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz73','إكسسوارات','جراب سيليكون 3D بتصميم جبنة صفراء لآيفون 13',299,399,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0HP1LRCT9&ip=false&am=true&pd_rd_w=hsNtM&content-id=amzn1.sym.42ebc7c9-7386-45c2-af76-3dda785ced84%3Aamzn1.symc.0b7de5b8-b8ff-4560-92b8-b12808cace2c&pf_rd_p=42ebc7c9-7386-45c2-af76-3dda785ced84&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=8e4a9e0fb6e188a19a2b44d51dab457f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz74','إكسسوارات','جراب سيليكون مع أذني قطة مرصع بحجر الراين لآيفون 13',456,550,'https://www.amazon.eg/mh?_encoding=UTF8&_encoding=UTF8&s=B0HP1LRCT9&ip=false&am=true&pd_rd_w=hsNtM&content-id=amzn1.sym.42ebc7c9-7386-45c2-af76-3dda785ced84%3Aamzn1.symc.0b7de5b8-b8ff-4560-92b8-b12808cace2c&pf_rd_p=42ebc7c9-7386-45c2-af76-3dda785ced84&pf_rd_r=QBBF00B1J4FE6H9XMQVX&pd_rd_wg=Eh3Vd&pd_rd_r=ca5be1e5-8db1-4846-b047-e6ba369901bf&linkCode=ll2&tag=dgnstore06-21&linkId=8e4a9e0fb6e188a19a2b44d51dab457f&ref_=as_li_ss_tl','موبايلات'],
-      ['amz75','ملابس','سترة تدفئة للنساء من كوفنلو (تحكم ذكي 4 في 1)',470,599,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz76','ملابس','شال شتوي مخملي ناعم من الفرو للنساء (أوان)',350,450,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz77','ملابس','سويتر محبوك مكشوف الكتفين مع فرو صناعي للنساء',950,1150,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz78','ملابس','روب حمام فرو ناعم شتوي منقوش من زيكوتكس',1430,1700,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz79','ملابس','بنطلون ليجنز دفاية شتوي أسود حريمي مبطن',240,320,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz80','ملابس','شرابات مبطنة بالفرو للتدفئة للنساء من ميزا',100,117,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A6%D9%8A+%D8%B4%D8%AA%D9%88%D9%8A&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=c8960c59792bbcfbd7f8db3c70ae743f&ref_=as_li_ss_tl','ملابس'],
-      ['amz81','ملابس','لانجيري بنمط بكيني قميص نوم بيبي دول حريمي (Four H)',359,595,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس'],
-      ['amz82','ملابس','لانجيري نسائي من إل في مصنوع من ميش القطن الناعم',219,299,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس'],
-      ['amz83','ملابس','لانجيري شراب شبكي من القطن الناعم (مقاس واحد)',219,299,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس'],
-      ['amz84','ملابس','لانجيري دانتيل أسود قطعة واحدة',299,399,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس'],
-      ['amz85','ملابس','حمالة صدر متقاطعة للنساء بدون أسلاك',299,399,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس'],
-      ['amz86','ملابس','قميص نوم للنساء من إن إف 22 (مزيج القطن)',428,475,'https://www.amazon.eg/s?k=%D9%86%D8%B3%D8%A7%D8%A1+%D9%85%D8%AB%D9%8A%D8%B1%D8%A7%D8%AA+%D8%A8%D8%AF%D9%88%D9%86+%D9%85%D9%84%D8%A7%D8%A8%D8%B3&crid=11INARKE6KJZG&sprefix=%D9%86%D8%B3%D8%A7%2Caps%2C681&linkCode=ll2&tag=dgnstore06-21&linkId=b779c2fba74f1147b88ac1cd4fab265c&ref_=as_li_ss_tl','ملابس']
+    const STORAGE_KEY = 'DGN_STORE_UNIFIED_V100';
+    const AMAZON_TAG = 'dgnstore06-21';
+
+    const PRODUCTS = [
+      {
+        id: 'p1',
+        title: 'سماعة رأس لاسلكية بعزل ضوضاء',
+        category: 'إكسسوارات الموبايل',
+        store: 'amazon',
+        price: 1450,
+        oldPrice: 1890,
+        image: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+        desc: 'بطارية طويلة المدى، صوت نقي، ووسائد مريحة للاستخدام اليومي والسفر.',
+        url: `https://www.amazon.eg/s?k=wireless+headphones&tag=${AMAZON_TAG}`
+      },
+      {
+        id: 'p2',
+        title: 'ساعة ذكية رياضية بشاشة AMOLED',
+        category: 'إكسسوارات الموبايل',
+        store: 'noon',
+        price: 1990,
+        oldPrice: 2499,
+        image: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+        desc: 'متابعة النشاط والنبض والإشعارات مع مقاومة للرذاذ. استخدم كود FTFTU عند الدفع.',
+        url: 'https://www.noon.com/egypt-ar/'
+      },
+      {
+        id: 'p3',
+        title: 'كاميرا داش كام للسيارة Full HD',
+        category: 'إكسسوارات السيارات',
+        store: 'jumia',
+        price: 1620,
+        oldPrice: 2100,
+        image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
+        desc: 'تصوير ليلي واضح وزاوية واسعة لتوثيق الطريق وحماية السيارة أثناء الوقوف.',
+        url: 'https://www.jumia.com.eg/'
+      },
+      {
+        id: 'p4',
+        title: 'ماوس جيمنج RGB عالي الدقة',
+        category: 'معدات الجيمنج',
+        store: 'amazon',
+        price: 890,
+        oldPrice: 1150,
+        image: 'https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=800&q=80',
+        desc: 'استجابة سريعة وأزرار قابلة للتخصيص للألعاب التنافسية والعمل المكتبي.',
+        url: `https://www.amazon.eg/s?k=gaming+mouse&tag=${AMAZON_TAG}`
+      },
+      {
+        id: 'p5',
+        title: 'هودي قطني عصري للجنسين',
+        category: 'الملابس',
+        store: 'noon',
+        price: 740,
+        oldPrice: 980,
+        image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=800&q=80',
+        desc: 'خامة قطنية ناعمة ومناسبة للشتاء. جرّب أكواد WOZXS أو OMKJP في نون.',
+        url: 'https://www.noon.com/egypt-ar/'
+      },
+      {
+        id: 'p6',
+        title: 'قلاية هوائية رقمية للمنزل',
+        category: 'الأجهزة المنزلية',
+        store: 'jumia',
+        price: 3850,
+        oldPrice: 4600,
+        image: 'https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=800&q=80',
+        desc: 'تحضير أسرع بدهون أقل وسعة عائلية مناسبة للوجبات اليومية.',
+        url: 'https://www.jumia.com.eg/'
+      }
     ];
 
-    const CAT_ICONS = {
-      'الكل': '✨',
-      'عروض عامة': '🔥',
-      'موبايلات': '📱',
-      'أجهزة منزلية': '📺',
-      'منزل ومطبخ': '🍳',
-      'إكسسوارات': '🎧',
-      'ملابس': '👟',
-      'ألعاب وهوايات': '🎮'
+    const FALLBACK_SVG = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+        <rect width="600" height="400" fill="#162032"/>
+        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#ff9900" font-family="Arial,sans-serif" font-size="28" font-weight="bold">DGN STORE</text>
+      </svg>`
+    );
+
+    function readUnified() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+      catch { return {}; }
+    }
+
+    function writeUnified(patch) {
+      const current = readUnified();
+      const next = Object.assign({
+        coins: 100,
+        xp: 0,
+        visits: 1,
+        offerClicks: 0,
+        codeCopies: 0,
+        refCode: 'DGN-MAIN'
+      }, current, patch);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch {}
+      return next;
+    }
+
+    const uiState = {
+      category: 'الكل',
+      store: 'all',
+      sort: 'featured',
+      query: ''
     };
 
-    const CAT_BG = {
-      'عروض عامة': 'linear-gradient(145deg,#451a03,#1e293b)',
-      'موبايلات': 'linear-gradient(145deg,#1e3a8a,#0f172a)',
-      'أجهزة منزلية': 'linear-gradient(145deg,#14532d,#0f172a)',
-      'منزل ومطبخ': 'linear-gradient(145deg,#7c2d12,#0f172a)',
-      'إكسسوارات': 'linear-gradient(145deg,#581c87,#0f172a)',
-      'ملابس': 'linear-gradient(145deg,#831843,#0f172a)',
-      'ألعاب وهوايات': 'linear-gradient(145deg,#0c4a6e,#0f172a)'
+    window.showToast = function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
     };
 
-    let activeCat = 'الكل';
-    let coins = Number(localStorage.getItem('dgn_coins') || 100);
-    let xp = Number(localStorage.getItem('dgn_xp') || 50);
-
-    function updateStatsUI() {
-      document.getElementById('coinsVal').textContent = coins;
-      document.getElementById('xpVal').textContent = xp;
-      localStorage.setItem('dgn_coins', coins);
-      localStorage.setItem('dgn_xp', xp);
+    function syncHeaderStats() {
+      const s = writeUnified({});
+      document.getElementById('coinsVal').textContent = s.coins;
+      document.getElementById('xpVal').textContent = s.xp;
+      document.getElementById('clicksVal').textContent = s.offerClicks;
     }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      setTimeout(() => t.style.display = 'none', 2200);
+    function copyCode(code) {
+      navigator.clipboard?.writeText(code).catch(() => {});
+      const s = readUnified();
+      writeUnified({ codeCopies: (s.codeCopies || 0) + 1 });
+      showToast(`تم نسخ كود نون: ${code}`);
     }
 
-    function getProductEmoji(name, cat) {
-      if (name.includes('قهوة') || name.includes('اسبريسو')) return '☕';
-      if (name.includes('تلفزيون')) return '📺';
-      if (name.includes('لابتوب') || name.includes('لاب توب') || name.includes('ستريكس')) return '💻';
-      if (name.includes('آيباد') || name.includes('آي باد') || name.includes('تابلت')) return '📲';
-      if (name.includes('جراب')) return '📱';
-      if (name.includes('حذاء') || name.includes('أحذية')) return '👟';
-      if (name.includes('ساعة')) return '⌚';
-      if (name.includes('عطر')) return '🧴';
-      if (name.includes('شامبو') || name.includes('سيروم') || name.includes('تونر')) return '✨';
-      if (name.includes('دمبل')) return '🏋️';
-      if (name.includes('كاميرا')) return '📷';
-      if (name.includes('شاحن')) return '🔌';
-      if (name.includes('حلة') || name.includes('مقلاة') || name.includes('طاسات')) return '🍳';
-      if (name.includes('البنك الأهلي')) return '💳';
-      return CAT_ICONS[cat] || '🛍️';
+    function storeBadge(store) {
+      if (store === 'amazon') return '<span class="store-tag tag-amazon">أمازون مصر</span>';
+      if (store === 'jumia') return '<span class="store-tag tag-jumia">جوميا</span>';
+      return '<span class="store-tag tag-noon">نون</span>';
     }
 
-    function initCats() {
-      const bar = document.getElementById('catsBar');
-      const cats = Object.keys(CAT_ICONS);
-      bar.innerHTML = cats.map(c =>
-        `<button class="cat-btn ${c === activeCat ? 'active' : ''}" onclick="filterCat('${c}')">${CAT_ICONS[c]} ${c}</button>`
+    function renderCategories() {
+      const cats = ['الكل', ...new Set(PRODUCTS.map(p => p.category))];
+      const wrap = document.getElementById('categoryButtons');
+      wrap.innerHTML = cats.map(c =>
+        `<button class="cat-btn ${uiState.category === c ? 'active' : ''}" type="button" data-cat="${c}">${c}</button>`
       ).join('');
-    }
-
-    function filterCat(cat) {
-      activeCat = cat;
-      initCats();
-      renderProducts();
-    }
-
-    function rewardClick() {
-      coins += 5;
-      xp += 10;
-      updateStatsUI();
-      showToast('+5 كوينز و +10 XP لتصفح العرض! 🎉');
+      wrap.querySelectorAll('.cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          uiState.category = btn.dataset.cat;
+          renderCategories();
+          renderProducts();
+        });
+      });
     }
 
     function renderProducts() {
-      const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const sort = document.getElementById('sortSelect').value;
-
-      let list = REAL_LINKS_DATA.map(r => {
-        const [id, cat, title, price, oldPrice, url] = r;
-        const off = oldPrice > price ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
-        return { id, cat, title, price, oldPrice, url, off };
+      let list = PRODUCTS.filter(p => {
+        const matchCat = uiState.category === 'الكل' || p.category === uiState.category;
+        const matchStore = uiState.store === 'all' || p.store === uiState.store;
+        const q = uiState.query.trim().toLowerCase();
+        const matchQuery = !q || p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+        return matchCat && matchStore && matchQuery;
       });
-
-      if (activeCat !== 'الكل') list = list.filter(p => p.cat === activeCat);
-      if (q) list = list.filter(p => p.title.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q));
-
-      if (sort === 'discount') list.sort((a, b) => b.off - a.off);
-      else if (sort === 'low') list.sort((a, b) => a.price - b.price);
-      else if (sort === 'high') list.sort((a, b) => b.price - a.price);
-
-      document.getElementById('countLabel').textContent = `عرض ${list.length} منتج / عرض`;
+      if (uiState.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      if (uiState.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
 
       const grid = document.getElementById('productsGrid');
       if (!list.length) {
-        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:40px 10px;color:var(--muted);">مفيش منتجات مطابقة لبحثك حالياً 🔍</div>`;
+        grid.innerHTML = '<p style="color:var(--muted)">لا توجد منتجات مطابقة للبحث الحالي.</p>';
         return;
       }
 
       grid.innerHTML = list.map(p => `
         <article class="card">
-          <div class="thumb" style="background:${CAT_BG[p.cat] || 'linear-gradient(145deg,#1e293b,#0f172a)'}">
-            ${p.off > 0 ? `<span class="badge-off">خصم ${p.off}%</span>` : ''}
-            <span>${getProductEmoji(p.title, p.cat)}</span>
-            <span class="badge-cat">${p.cat}</span>
+          <div class="thumb-wrap">
+            <img src="${p.image}" alt="${p.title}" loading="lazy" onerror="this.src='${FALLBACK_SVG}'" />
+            ${storeBadge(p.store)}
           </div>
           <div class="card-body">
-            <div class="title">${p.title}</div>
+            <span class="cat-label">${p.category}</span>
+            <h3 class="title">${p.title}</h3>
+            <p class="desc">${p.desc}</p>
             <div class="price-row">
-              <span class="price">${p.price.toLocaleString('en-US')} ج</span>
-              ${p.oldPrice > p.price ? `<span class="old-price">${p.oldPrice.toLocaleString('en-US')} ج</span>` : ''}
+              <span class="price">${p.price.toLocaleString('ar-EG')} ج.م</span>
+              <span class="old-price">${p.oldPrice.toLocaleString('ar-EG')} ج.م</span>
             </div>
-            <a class="buy-btn" href="${p.url}" target="_blank" rel="noopener sponsored" onclick="rewardClick()">اطلب من أمازون ⬅</a>
+            <div class="actions">
+              <a class="btn-buy" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="rewardClick()">شراء الآن</a>
+              <button class="btn-details" type="button" onclick="openModal('${p.id}')">التفاصيل</button>
+            </div>
           </div>
         </article>
       `).join('');
     }
 
-    // Spin Wheel
-    let deg = 0;
-    function openWheel() { document.getElementById('wheelModal').classList.add('open'); }
-    function closeWheel() { document.getElementById('wheelModal').classList.remove('open'); }
-    function spinWheel() {
-      const wheel = document.getElementById('wheelEl');
-      const res = document.getElementById('wheelResult');
-      const prizes = [
-        { txt: 'كسبت 25 كوينز! 🪙', c: 25, x: 15 },
-        { txt: 'كسبت 50 كوينز! 🎉', c: 50, x: 30 },
-        { txt: 'كسبت 10 كوينز + 20 XP ⭐', c: 10, x: 20 },
-        { txt: 'كسبت 100 كوينز! 🔥', c: 100, x: 50 }
-      ];
-      deg += 1080 + Math.floor(Math.random() * 360);
-      wheel.style.transform = `rotate(${deg}deg)`;
-      res.textContent = '...جاري اللف';
-      setTimeout(() => {
-        const pick = prizes[Math.floor(Math.random() * prizes.length)];
-        coins += pick.c;
-        xp += pick.x;
-        updateStatsUI();
-        res.textContent = pick.txt;
-      }, 1200);
+    function rewardClick() {
+      const s = readUnified();
+      writeUnified({ xp: (s.xp || 0) + 10, offerClicks: (s.offerClicks || 0) + 1 });
+      syncHeaderStats();
     }
 
-    updateStatsUI();
-    initCats();
+    function openModal(id) {
+      const p = PRODUCTS.find(x => x.id === id);
+      if (!p) return;
+      const img = document.getElementById('modalImg');
+      img.src = p.image;
+      img.onerror = () => { img.src = FALLBACK_SVG; };
+      document.getElementById('modalTitle').textContent = p.title;
+      document.getElementById('modalDesc').textContent = p.desc;
+      document.getElementById('modalMeta').textContent = `السعر: ${p.price.toLocaleString('ar-EG')} ج.م | المتجر: ${p.store.toUpperCase()}`;
+      document.getElementById('modalBuy').href = p.url;
+      document.getElementById('productModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('productModal').classList.remove('open');
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.game-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      });
+    });
+
+    const PRIZES = [
+      { label: '+50 عملة DGN', coins: 50, xp: 20 },
+      { label: 'تذكير بكود نون: FTFTU', coins: 20, xp: 15 },
+      { label: '+100 عملة DGN', coins: 100, xp: 35 },
+      { label: 'تذكير بكود نون: WOZXS', coins: 25, xp: 15 }
+    ];
+    document.getElementById('spinBtn').addEventListener('click', () => {
+      const pick = PRIZES[Math.floor(Math.random() * PRIZES.length)];
+      const s = readUnified();
+      writeUnified({ coins: (s.coins || 0) + pick.coins, xp: (s.xp || 0) + pick.xp });
+      syncHeaderStats();
+      document.getElementById('wheelOutput').textContent = `مبروك! ربحت: ${pick.label} (+${pick.xp} XP)`;
+      showToast(`ربحت ${pick.label}!`);
+    });
+
+    const mysteryGrid = document.getElementById('mysteryGrid');
+    for (let i = 0; i < 4; i++) {
+      const card = document.createElement('div');
+      card.className = 'mystery-card';
+      card.textContent = `كارت غامض #${i + 1}`;
+      card.addEventListener('click', () => {
+        if (card.dataset.opened) return;
+        card.dataset.opened = '1';
+        const bonus = (i + 1) * 25;
+        const s = readUnified();
+        writeUnified({ coins: (s.coins || 0) + bonus, xp: (s.xp || 0) + 15 });
+        syncHeaderStats();
+        card.textContent = `+${bonus} عملة`;
+        card.style.borderColor = '#22c55e';
+        showToast(`+${bonus} عملة DGN`);
+      });
+      mysteryGrid.appendChild(card);
+    }
+
+    const QUIZ = {
+      q: 'ما هو معرّف الشراكة المعتمد لأمازون مصر في DGN STORE؟',
+      options: ['dgnstore06-21', 'noon-ftftu-99', 'jumia-egy-01'],
+      answer: 0
+    };
+    document.getElementById('quizQuestion').textContent = QUIZ.q;
+    const quizOpts = document.getElementById('quizOptions');
+    QUIZ.options.forEach((opt, idx) => {
+      const b = document.createElement('button');
+      b.className = 'tab-btn';
+      b.type = 'button';
+      b.textContent = opt;
+      b.addEventListener('click', () => {
+        const fb = document.getElementById('quizFeedback');
+        if (idx === QUIZ.answer) {
+          const s = readUnified();
+          writeUnified({ coins: (s.coins || 0) + 40, xp: (s.xp || 0) + 25 });
+          syncHeaderStats();
+          fb.textContent = 'إجابة صحيحة! أضفنا لك +40 عملة و+25 XP.';
+          showToast('+40 عملة DGN');
+        } else {
+          fb.textContent = 'مش بالظبط، جرّب الاختيار الأول.';
+        }
+      });
+      quizOpts.appendChild(b);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      uiState.query = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('storeFilter').addEventListener('change', e => {
+      uiState.store = e.target.value;
+      renderProducts();
+    });
+    document.getElementById('sortFilter').addEventListener('change', e => {
+      uiState.sort = e.target.value;
+      renderProducts();
+    });
+
+    const initial = readUnified();
+    writeUnified({ visits: (initial.visits || 0) + 1 });
+    syncHeaderStats();
+    renderCategories();
     renderProducts();
   </script>
+  <script src="./script.js"></script>
 </body>
 </html>
