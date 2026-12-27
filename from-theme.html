@@ -30,7 +30,7 @@
     <a class="back" href="./index.html">↩ العودة إلى المتجر</a>
   </div>
 
-  <audio id="songAudio" preload="none" src="./que-sera-sera.mp3"></audio>
+  <audio id="songAudio" preload="none" src="./اغنية مسلسل فروم From ،اغنية البدايه -كي سيرا سيرا-.mp3"></audio>
 
   <script>
     const audio = document.getElementById('songAudio');
@@ -55,7 +55,7 @@
       audio.play().then(() => {
         syncUI(true, 'جاري التشغيل...');
       }).catch(() => {
-        syncUI(false, 'تعذر التشغيل — تأكد من وجود que-sera-sera.mp3');
+        syncUI(false, 'تعذر التشغيل — تأكد من وجود ملف الصوت في المستودع');
       });
     }
 
