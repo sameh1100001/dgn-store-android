@@ -42,19 +42,20 @@
     .tg{display:flex;align-items:center;gap:10px;padding:6px 14px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--g)}
     .cb{background:rgba(246,139,30,.2);border:1px solid var(--a);color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer}
 
-    header{position:sticky;top:0;z-index:400;background:linear-gradient(135deg,#2e026d,var(--p));color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;border-bottom:1px solid rgba(255,255,255,.12)}
-    .tb{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-    .brand{font-size:17px;font-weight:900;background:none;border:none;color:#fff;cursor:pointer}
+    header{position:sticky;top:0;z-index:400;background:linear-gradient(135deg,#2e026d,var(--p));color:#fff;padding:calc(9px + env(safe-area-inset-top)) 10px 9px;border-bottom:1px solid rgba(255,255,255,.12)}
+    .tb{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .tb::-webkit-scrollbar{display:none}
+    .brand{font-size:15px;font-weight:900;background:none;border:none;color:#fff;cursor:pointer;white-space:nowrap;flex-shrink:0}
     .brand span{color:var(--g)}
     .sw{display:flex;gap:6px;background:rgba(255,255,255,.12);padding:4px 8px;border-radius:16px;border:1px solid rgba(255,255,255,.18);margin-top:8px;align-items:center}
     .sw input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;padding:4px;min-width:0}
     .sw input::placeholder{color:rgba(255,255,255,.75)}
-    .mw{position:relative;margin-inline-start:auto;display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+    .mw{position:relative;margin-inline-start:auto;display:inline-flex;gap:4px;align-items:center;flex-wrap:nowrap;flex-shrink:0}
 
-    .acc-chip{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--g);background:rgba(0,0,0,.3);color:#fff;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+    .acc-chip{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--g);background:rgba(0,0,0,.3);color:#fff;font-size:13px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:0;flex-shrink:0}
     .acc-chip img{width:100%;height:100%;object-fit:cover}
 
-    .btn{border:1px solid var(--b);border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;background:var(--s2);color:var(--t);display:inline-flex;align-items:center;gap:4px}
+    .btn{border:1px solid var(--b);border-radius:10px;padding:5px 8px;font-size:11px;font-weight:700;cursor:pointer;background:var(--s2);color:var(--t);display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex-shrink:0}
     .ba{background:var(--a);color:#fff;border-color:var(--a)}
     .bp{background:var(--p);color:#fff;border-color:#7c3aed}
     .br{background:var(--r);color:#fff;border-color:var(--r)}
@@ -62,8 +63,8 @@
     .bq{background:var(--q);color:#fff;border-color:#6ee7b7}
     .bd{background:var(--rad);color:#fff;border-color:#38bdf8}
     .bw{background:var(--w);color:#fff;border-color:var(--w)}
-    .dots{width:34px;height:34px;border-radius:10px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:18px;font-weight:900;cursor:pointer}
-    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:280px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+    .dots{width:30px;height:30px;border-radius:9px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:16px;font-weight:900;cursor:pointer;flex-shrink:0}
+    .dmenu{position:fixed;top:64px;inset-inline-start:10px;width:280px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
     .dmenu.open{display:flex}
     .ditem{text-align:start;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
 
@@ -240,7 +241,7 @@
         <div class="mw">
           <button class="acc-chip" id="topAccountBtn" onclick="openAccountHub()" title="حساباتك في جوميا ونون وأمازون">👤</button>
           <button class="btn ba" id="topInstallBtn" onclick="triggerInstall()" title="تثبيت التطبيق">📲 تثبيت</button>
-          <button class="btn bq" id="qHBtn" onclick="tq()">📖 تشغيل القرآن</button>
+          <button class="btn bq" id="qHBtn" onclick="tq()">📖 القرآن</button>
           <button class="btn br" onclick="gp('women')">نسائي</button>
           <button class="btn ba" onclick="sTrend()">🔥 الترند</button>
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
@@ -750,7 +751,7 @@
   </div>
 
   <script>
-    let audioCtx=null, horrorTimer=null, horrorStepTimer=null, horrorNodes=[], audioOn=false;
+    let audioCtx=null, horrorTimer=null, horrorStepTimer=null, horrorNodes=[], horrorDelayNodes=[], audioOn=false;
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false, lastPianoTouch=0;
 
@@ -1425,53 +1426,92 @@
       document.querySelectorAll('.zbtn').forEach((b,idx)=>b.classList.toggle('active',idx===i));
     }
 
-    // ===== موسيقى مسلسل From (نغمات أمبيانت هادئة بدون أزيز أو تقرات) =====
+    // ===== موسيقى مسلسل From (مقدمة افتتاحية + صدى سينمائي بدون أزيز) =====
     function th(){if(audioOn||horrorStepTimer||horrorTimer)stopHorror();else startHorror();}
     async function startHorror(){
       if(audioOn)return;
       stopOtherAudio('horror');
+      const btn=document.getElementById('audioBtn');
       try{
         const AudioCtx=window.AudioContext||window.webkitAudioContext;
         if(!audioCtx||audioCtx.state==='closed')audioCtx=new AudioCtx();
         if(audioCtx.state==='suspended')await audioCtx.resume();
         audioOn=true;
         horrorNodes=[];
-        const btn=document.getElementById('audioBtn');
+        horrorDelayNodes=[];
         if(btn)btn.textContent='⏹ إيقاف موسيقى From';
         const now=audioCtx.currentTime;
         const master=audioCtx.createGain();
-        master.gain.setValueAtTime(0.001,now);
-        master.gain.exponentialRampToValueAtTime(0.16,now+1.2);
+        master.gain.setValueAtTime(0.22,now);
         master.connect(audioCtx.destination);
-        const notes=[293.66,349.23,440.0,392.0,329.63,293.66];
+        const delay=audioCtx.createDelay(1.0);
+        delay.delayTime.setValueAtTime(0.32,now);
+        const feedback=audioCtx.createGain();
+        feedback.gain.setValueAtTime(0.28,now);
+        const wetGain=audioCtx.createGain();
+        wetGain.gain.setValueAtTime(0.35,now);
+        delay.connect(feedback);
+        feedback.connect(delay);
+        delay.connect(wetGain);
+        wetGain.connect(master);
+        const padOsc=audioCtx.createOscillator();
+        const padGain=audioCtx.createGain();
+        const padFilter=audioCtx.createBiquadFilter();
+        padOsc.type='sine';
+        padOsc.frequency.setValueAtTime(146.83,now);
+        padFilter.type='lowpass';
+        padFilter.frequency.setValueAtTime(360,now);
+        padGain.gain.setValueAtTime(0.06,now);
+        padOsc.connect(padFilter);
+        padFilter.connect(padGain);
+        padGain.connect(master);
+        padOsc.start(now);
+        const intro=[
+          {f:440.0,d:0.0,dur:1.1},
+          {f:392.0,d:0.65,dur:1.0},
+          {f:349.23,d:1.3,dur:1.3},
+          {f:293.66,d:2.1,dur:1.8}
+        ];
+        intro.forEach(n=>{
+          const t=now+n.d;
+          const osc=audioCtx.createOscillator();
+          const env=audioCtx.createGain();
+          osc.type='triangle';
+          osc.frequency.setValueAtTime(n.f,t);
+          env.gain.setValueAtTime(0.001,t);
+          env.gain.linearRampToValueAtTime(0.22,t+0.08);
+          env.gain.exponentialRampToValueAtTime(0.001,t+n.dur);
+          osc.connect(env);
+          env.connect(master);
+          env.connect(delay);
+          osc.start(t);
+          osc.stop(t+n.dur+0.08);
+        });
+        const loopNotes=[293.66,349.23,440.0,392.0,329.63,293.66];
         let step=0;
-        function playSoftNote(){
+        function playStep(){
           if(!audioOn||!audioCtx)return;
           const t=audioCtx.currentTime;
-          const freq=notes[step%notes.length];
+          const freq=loopNotes[step%loopNotes.length];
           step++;
           const osc=audioCtx.createOscillator();
           const env=audioCtx.createGain();
-          const lp=audioCtx.createBiquadFilter();
           osc.type='sine';
           osc.frequency.setValueAtTime(freq,t);
-          lp.type='lowpass';
-          lp.frequency.setValueAtTime(900,t);
-          env.gain.setValueAtTime(0.0001,t);
-          env.gain.linearRampToValueAtTime(0.22,t+0.35);
-          env.gain.exponentialRampToValueAtTime(0.0001,t+2.4);
-          osc.connect(lp);
-          lp.connect(env);
+          env.gain.setValueAtTime(0.001,t);
+          env.gain.linearRampToValueAtTime(0.18,t+0.18);
+          env.gain.exponentialRampToValueAtTime(0.001,t+2.1);
+          osc.connect(env);
           env.connect(master);
+          env.connect(delay);
           osc.start(t);
-          osc.stop(t+2.5);
+          osc.stop(t+2.2);
         }
-        playSoftNote();
-        horrorStepTimer=setInterval(playSoftNote,2600);
-        horrorNodes.push(master);
+        horrorStepTimer=setInterval(playStep,2350);
+        horrorNodes=[padOsc,padFilter,padGain,master];
+        horrorDelayNodes=[delay,feedback,wetGain];
       }catch(e){
         audioOn=false;
-        const btn=document.getElementById('audioBtn');
         if(btn)btn.textContent='🎵 موسيقى مسلسل From';
         toast('تعذر تشغيل الموسيقى');
       }
@@ -1480,29 +1520,33 @@
       audioOn=false;
       if(horrorStepTimer){clearInterval(horrorStepTimer);horrorStepTimer=null;}
       if(horrorTimer){clearInterval(horrorTimer);horrorTimer=null;}
-      const nodes=horrorNodes.slice();
+      const nodes=horrorNodes.concat(horrorDelayNodes);
       horrorNodes=[];
+      horrorDelayNodes=[];
       const btn=document.getElementById('audioBtn');
       if(btn)btn.textContent='🎵 موسيقى مسلسل From';
       if(!audioCtx)return;
       const ctx=audioCtx;
       audioCtx=null;
       try{
-        const master=nodes[0];
-        if(master&&master.gain){
+        const master=nodes.find(n=>n&&n.gain);
+        if(master){
           const now=ctx.currentTime;
           master.gain.cancelScheduledValues(now);
           master.gain.setValueAtTime(Math.max(0.001,master.gain.value),now);
-          master.gain.exponentialRampToValueAtTime(0.0001,now+0.3);
+          master.gain.exponentialRampToValueAtTime(0.0001,now+0.25);
         }
       }catch(e){}
       setTimeout(()=>{
-        nodes.forEach(n=>{try{if(n&&typeof n.disconnect==='function')n.disconnect();}catch(e){}});
+        nodes.forEach(n=>{
+          try{if(n&&typeof n.stop==='function')n.stop();}catch(e){}
+          try{if(n&&typeof n.disconnect==='function')n.disconnect();}catch(e){}
+        });
         ctx.close().catch(()=>{});
-      },350);
+      },300);
     }
     function stopOtherAudio(ex){
-      if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}
+      if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}
       if(ex!=='radio'){const r=document.getElementById('rA');if(r&&!r.paused){r.pause();r.src='';currentRadio=null;document.getElementById('radioNow').textContent='اضغط تشغيل على أي إذاعة';renderRadio();}}
       if(ex!=='horror')stopHorror();
     }
@@ -1516,8 +1560,8 @@
     function tq(){
       const a=document.getElementById('qA'),btn=document.getElementById('qBBtn'),hb=document.getElementById('qHBtn'),stat=document.getElementById('qStat');
       if(!a)return;
-      if(state.quranPlaying){a.pause();state.quranPlaying=false;if(btn)btn.textContent='▶ تشغيل القرآن';if(hb)hb.textContent='📖 تشغيل القرآن';if(stat)stat.textContent='متوقف';save();}
-      else{stopOtherAudio('quran');const sel=document.getElementById('sSel');a.src='https://cdn.islamic.network/quran/audio-surah/128/'+(sel?sel.value:'ar.alafasy')+'/1.mp3';a.play().then(()=>{state.quranPlaying=true;if(btn)btn.textContent='⏹ إيقاف القرآن';if(hb)hb.textContent='📖 إيقاف القرآن';if(stat)stat.textContent='يعمل ▶';save();}).catch(()=>toast('تعذر تشغيل القرآن'));}
+      if(state.quranPlaying){a.pause();state.quranPlaying=false;if(btn)btn.textContent='▶ تشغيل القرآن';if(hb)hb.textContent='📖 القرآن';if(stat)stat.textContent='متوقف';save();}
+      else{stopOtherAudio('quran');const sel=document.getElementById('sSel');a.src='https://cdn.islamic.network/quran/audio-surah/128/'+(sel?sel.value:'ar.alafasy')+'/1.mp3';a.play().then(()=>{state.quranPlaying=true;if(btn)btn.textContent='⏹ إيقاف القرآن';if(hb)hb.textContent='📖 إيقاف';if(stat)stat.textContent='يعمل ▶';save();}).catch(()=>toast('تعذر تشغيل القرآن'));}
     }
     const RADIO_LIST=[
       {name:'القرآن الكريم',url:'https://stream.radiojar.com/8s5u5tpdtwzuv'},{name:'نجوم إف إم',url:'https://stream.radiojar.com/ngoom5tpdtwzuv'},
