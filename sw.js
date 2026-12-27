@@ -1,9 +1,9 @@
-const CACHE_NAME = 'dgn-store-v58';
+const CACHE_NAME = 'dgn-store-v59';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './manifest.json?v=58',
+  './manifest.json?v=59',
   './icon-512.png'
 ];
 
