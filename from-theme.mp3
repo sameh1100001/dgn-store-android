@@ -1,1 +1,100 @@
 
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2e026d">
+  <title>Que Sera, Sera — DGN Store</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:#0b0618;color:#f8fafc}
+    .card{width:100%;max-width:400px;background:linear-gradient(160deg,#1e0b42,#120826);border:1.5px solid #ffd700;border-radius:20px;padding:22px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+    .tag{display:inline-block;background:#f68b1e;color:#fff;font-size:11px;font-weight:900;padding:3px 12px;border-radius:99px;margin-bottom:10px}
+    h1{font-size:20px;font-weight:900;margin-bottom:6px}
+    p{font-size:12.5px;color:#c4b5fd;margin-bottom:16px}
+    .play-btn{width:100%;padding:15px 18px;border:none;border-radius:14px;background:linear-gradient(90deg,#f68b1e,#ffd700);color:#120826;font-size:16px;font-weight:900;cursor:pointer;transition:transform .12s ease}
+    .play-btn:active{transform:scale(.98)}
+    .play-btn.playing{background:linear-gradient(90deg,#b91c1c,#ec4899);color:#fff}
+    .controls{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .sub-btn{background:#150c2b;color:#f8fafc;border:1px solid #3b2373;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
+    .status{margin-top:12px;font-size:12.5px;color:#ffd700;min-height:20px}
+    .back{display:inline-block;margin-top:16px;font-size:12px;color:#c4b5fd;text-decoration:none;border:1px solid #3b2373;padding:7px 14px;border-radius:10px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="tag">DGN Store • نقرة واحدة</span>
+    <h1>🎵 Que Sera, Sera</h1>
+    <p>أغنية البداية — اضغط مرة للتشغيل ومرة للإيقاف</p>
+    <button class="play-btn" id="toggleBtn" onclick="toggleSong()">▶ تشغيل الأغنية</button>
+    <div class="controls">
+      <button class="sub-btn" id="loopBtn" onclick="toggleLoop()">🔁 تكرار: إيقاف</button>
+      <button class="sub-btn" id="muteBtn" onclick="toggleMute()">🔊 الصوت شغال</button>
+    </div>
+    <div class="status" id="statusText">جاهز</div>
+    <a class="back" href="./index.html">↩ العودة إلى المتجر</a>
+  </div>
+
+  <audio id="songAudio" preload="none"></audio>
+
+  <script>
+    const TRACK_SOURCES = [
+      './from-theme.mp3',
+      './اغنية مسلسل فروم From ،اغنية البدايه -كي سيرا سيرا-.mp3'
+    ];
+    const audio = document.getElementById('songAudio');
+    const btn = document.getElementById('toggleBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const muteBtn = document.getElementById('muteBtn');
+    const statusText = document.getElementById('statusText');
+
+    let isPlaying = false;
+
+    function syncUI(playing, msg) {
+      isPlaying = playing;
+      btn.classList.toggle('playing', playing);
+      btn.textContent = playing ? '⏹ إيقاف الأغنية' : '▶ تشغيل الأغنية';
+      if (msg) statusText.textContent = msg;
+    }
+
+    function tryPlayFromIndex(idx) {
+      if (idx >= TRACK_SOURCES.length) {
+        syncUI(false, 'ارفع ملف الصوت باسم from-theme.mp3 بجانب الصفحة');
+        return;
+      }
+      audio.src = TRACK_SOURCES[idx];
+      audio.play().then(() => {
+        syncUI(true, 'جاري التشغيل...');
+      }).catch(() => {
+        tryPlayFromIndex(idx + 1);
+      });
+    }
+
+    function toggleSong() {
+      if (isPlaying || !audio.paused) {
+        audio.pause();
+        audio.currentTime = 0;
+        syncUI(false, 'تم الإيقاف');
+        return;
+      }
+      tryPlayFromIndex(0);
+    }
+
+    function toggleLoop() {
+      audio.loop = !audio.loop;
+      loopBtn.textContent = audio.loop ? '🔁 تكرار: تشغيل' : '🔁 تكرار: إيقاف';
+    }
+
+    function toggleMute() {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? '🔇 مكتوم' : '🔊 الصوت شغال';
+    }
+
+    audio.addEventListener('ended', () => {
+      if (!audio.loop) syncUI(false, 'انتهت الأغنية');
+    });
+  </script>
+</body>
+</html>
