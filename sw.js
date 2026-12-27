@@ -1,8 +1,9 @@
-const CACHE_NAME = 'dgn-store-v53';
+const CACHE_NAME = 'dgn-store-v56';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json?v=53',
+  './manifest.json',
+  './manifest.json?v=56',
   './icon-512.png'
 ];
 
@@ -17,49 +18,63 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) =>
-        Promise.all(
-          keys
-            .filter((key) => key !== CACHE_NAME)
-            .map((key) => caches.delete(key))
-        )
-      )
+      .then((keys) => Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const req = event.request;
+  if (req.method !== 'GET') return;
 
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  const url = new URL(req.url);
 
+  // لا نكاش طلبات الطقس أو البث المباشر أو روابط المتاجر الخارجية
   if (
-    url.pathname.endsWith('/manifest.json') ||
-    url.pathname.endsWith('/index.html') ||
-    url.pathname.endsWith('/icon-512.png')
+    url.hostname.includes('open-meteo.com') ||
+    url.hostname.includes('radiojar.com') ||
+    url.hostname.includes('islamic.network') ||
+    url.hostname.includes('jmia.io') ||
+    url.hostname.includes('amazon.eg') ||
+    url.hostname.includes('noon.com')
   ) {
+    return;
+  }
+
+  // لصفحة HTML الرئيسية: Network First ثم Fallback للكاش
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
-      fetch(event.request)
+      fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
-        .catch(() => caches.match(event.request))
+        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
     );
     return;
   }
 
+  // لباقي الملفات الثابتة: Cache First مع تحديث في الخلفية
   event.respondWith(
-    caches.match(event.request).then(
-      (cached) =>
-        cached ||
-        fetch(event.request).then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+    caches.match(req).then((cached) => {
+      const networkFetch = fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && url.origin === self.location.origin) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
           return res;
         })
-    )
+        .catch(() => cached || Response.error());
+
+      return cached || networkFetch;
+    })
   );
 });
