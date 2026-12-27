@@ -1,7 +1,7 @@
 {
   "name": "DGN STORE - متجر العروض والمقارنات الذكية",
   "short_name": "DGN STORE",
-  "description": "منصة DGN STORE لتجميع ومقارنة عروض أمازون مصر وجوميا ونون مع ألعاب تفاعلية.",
+  "description": "منصة DGN STORE ألعاب تفاعلية",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -12,16 +12,10 @@
   "theme_color": "#ff9900",
   "icons": [
     {
-      "src": "./icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
       "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any"
     }
   ]
 }
