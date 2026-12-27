@@ -16,6 +16,8 @@
     .play-btn{width:100%;padding:15px 18px;border:none;border-radius:14px;background:linear-gradient(90deg,#f68b1e,#ffd700);color:#120826;font-size:16px;font-weight:900;cursor:pointer;transition:transform .12s ease}
     .play-btn:active{transform:scale(.98)}
     .play-btn.playing{background:linear-gradient(90deg,#b91c1c,#ec4899);color:#fff}
+    .controls{display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .sub-btn{background:#150c2b;color:#f8fafc;border:1px solid #3b2373;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer}
     .status{margin-top:12px;font-size:12.5px;color:#ffd700;min-height:20px}
     .back{display:inline-block;margin-top:16px;font-size:12px;color:#c4b5fd;text-decoration:none;border:1px solid #3b2373;padding:7px 14px;border-radius:10px}
   </style>
@@ -26,17 +28,29 @@
     <h1>🎵 Que Sera, Sera</h1>
     <p>أغنية البداية — اضغط مرة للتشغيل ومرة للإيقاف</p>
     <button class="play-btn" id="toggleBtn" onclick="toggleSong()">▶ تشغيل الأغنية</button>
+    <div class="controls">
+      <button class="sub-btn" id="loopBtn" onclick="toggleLoop()">🔁 تكرار: إيقاف</button>
+      <button class="sub-btn" id="muteBtn" onclick="toggleMute()">🔊 الصوت شغال</button>
+    </div>
     <div class="status" id="statusText">جاهز</div>
     <a class="back" href="./index.html">↩ العودة إلى المتجر</a>
   </div>
 
-  <audio id="songAudio" preload="none" src="./اغنية مسلسل فروم From ،اغنية البدايه -كي سيرا سيرا-.mp3"></audio>
+  <audio id="songAudio" preload="none"></audio>
 
   <script>
+    const TRACK_SOURCES = [
+      './from-theme.mp3',
+      './اغنية مسلسل فروم From ،اغنية البدايه -كي سيرا سيرا-.mp3'
+    ];
     const audio = document.getElementById('songAudio');
     const btn = document.getElementById('toggleBtn');
+    const loopBtn = document.getElementById('loopBtn');
+    const muteBtn = document.getElementById('muteBtn');
     const statusText = document.getElementById('statusText');
+
     let isPlaying = false;
+    let sourceIdx = 0;
 
     function syncUI(playing, msg) {
       isPlaying = playing;
@@ -45,21 +59,43 @@
       if (msg) statusText.textContent = msg;
     }
 
+    function tryPlayFromIndex(idx) {
+      if (idx >= TRACK_SOURCES.length) {
+        syncUI(false, 'تعذر التشغيل — ارفع الملف باسم from-theme.mp3 بجانب الصفحة');
+        return;
+      }
+      sourceIdx = idx;
+      audio.src = TRACK_SOURCES[sourceIdx];
+      audio.play().then(() => {
+        syncUI(true, 'جاري التشغيل...');
+      }).catch(() => {
+        tryPlayFromIndex(idx + 1);
+      });
+    }
+
     function toggleSong() {
-      if (isPlaying) {
+      if (isPlaying || !audio.paused) {
         audio.pause();
         audio.currentTime = 0;
         syncUI(false, 'تم الإيقاف');
         return;
       }
-      audio.play().then(() => {
-        syncUI(true, 'جاري التشغيل...');
-      }).catch(() => {
-        syncUI(false, 'تعذر التشغيل — تأكد من وجود ملف الصوت في المستودع');
-      });
+      tryPlayFromIndex(0);
     }
 
-    audio.addEventListener('ended', () => syncUI(false, 'انتهت الأغنية'));
+    function toggleLoop() {
+      audio.loop = !audio.loop;
+      loopBtn.textContent = audio.loop ? '🔁 تكرار: تشغيل' : '🔁 تكرار: إيقاف';
+    }
+
+    function toggleMute() {
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? '🔇 مكتوم' : '🔊 الصوت شغال';
+    }
+
+    audio.addEventListener('ended', () => {
+      if (!audio.loop) syncUI(false, 'انتهت الأغنية');
+    });
   </script>
 </body>
 </html>
