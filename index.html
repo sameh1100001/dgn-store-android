@@ -750,7 +750,7 @@
   </div>
 
   <script>
-    let audioCtx=null, horrorTimer=null, horrorNodes=[], audioOn=false;
+    let audioCtx=null, horrorTimer=null, horrorStepTimer=null, horrorNodes=[], audioOn=false;
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false, lastPianoTouch=0;
 
@@ -1425,74 +1425,81 @@
       document.querySelectorAll('.zbtn').forEach((b,idx)=>b.classList.toggle('active',idx===i));
     }
 
-    // ===== موسيقى مسلسل From (أمبيانت مستمر وناعم بدون أي تقرات) =====
-    function th(){if(audioOn||horrorTimer)stopHorror();else startHorror();}
-    function startHorror(){
+    // ===== موسيقى مسلسل From (نغمات أمبيانت هادئة بدون أزيز أو تقرات) =====
+    function th(){if(audioOn||horrorStepTimer||horrorTimer)stopHorror();else startHorror();}
+    async function startHorror(){
       if(audioOn)return;
       stopOtherAudio('horror');
       try{
-        const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-        audioCtx=new AudioContextClass();
+        const AudioCtx=window.AudioContext||window.webkitAudioContext;
+        if(!audioCtx||audioCtx.state==='closed')audioCtx=new AudioCtx();
+        if(audioCtx.state==='suspended')await audioCtx.resume();
         audioOn=true;
+        horrorNodes=[];
         const btn=document.getElementById('audioBtn');
         if(btn)btn.textContent='⏹ إيقاف موسيقى From';
         const now=audioCtx.currentTime;
-        const masterGain=audioCtx.createGain();
-        masterGain.gain.setValueAtTime(0.0001,now);
-        masterGain.gain.exponentialRampToValueAtTime(0.14,now+2.5);
-        masterGain.connect(audioCtx.destination);
-        const filter=audioCtx.createBiquadFilter();
-        filter.type='lowpass';
-        filter.frequency.setValueAtTime(320,now);
-        filter.connect(masterGain);
-        const lfo=audioCtx.createOscillator();
-        const lfoGain=audioCtx.createGain();
-        lfo.type='sine';
-        lfo.frequency.value=0.08;
-        lfoGain.gain.value=140;
-        lfo.connect(lfoGain);
-        lfoGain.connect(filter.frequency);
-        lfo.start(now);
-        const freqs=[73.42,110.0,146.83,174.61,220.0];
-        freqs.forEach((f,idx)=>{
+        const master=audioCtx.createGain();
+        master.gain.setValueAtTime(0.001,now);
+        master.gain.exponentialRampToValueAtTime(0.16,now+1.2);
+        master.connect(audioCtx.destination);
+        const notes=[293.66,349.23,440.0,392.0,329.63,293.66];
+        let step=0;
+        function playSoftNote(){
+          if(!audioOn||!audioCtx)return;
+          const t=audioCtx.currentTime;
+          const freq=notes[step%notes.length];
+          step++;
           const osc=audioCtx.createOscillator();
-          const g=audioCtx.createGain();
-          osc.type=idx<2?'sine':'triangle';
-          osc.frequency.setValueAtTime(f,now);
-          osc.detune.setValueAtTime((idx%2===0?1:-1)*4,now);
-          g.gain.setValueAtTime(idx<2?0.22:0.09,now);
-          osc.connect(g);
-          g.connect(filter);
-          osc.start(now);
-          horrorNodes.push(osc,g);
-        });
-        horrorNodes.push(lfo,lfoGain,filter,masterGain);
-      }catch(e){toast('تعذر تشغيل الموسيقى');}
+          const env=audioCtx.createGain();
+          const lp=audioCtx.createBiquadFilter();
+          osc.type='sine';
+          osc.frequency.setValueAtTime(freq,t);
+          lp.type='lowpass';
+          lp.frequency.setValueAtTime(900,t);
+          env.gain.setValueAtTime(0.0001,t);
+          env.gain.linearRampToValueAtTime(0.22,t+0.35);
+          env.gain.exponentialRampToValueAtTime(0.0001,t+2.4);
+          osc.connect(lp);
+          lp.connect(env);
+          env.connect(master);
+          osc.start(t);
+          osc.stop(t+2.5);
+        }
+        playSoftNote();
+        horrorStepTimer=setInterval(playSoftNote,2600);
+        horrorNodes.push(master);
+      }catch(e){
+        audioOn=false;
+        const btn=document.getElementById('audioBtn');
+        if(btn)btn.textContent='🎵 موسيقى مسلسل From';
+        toast('تعذر تشغيل الموسيقى');
+      }
     }
     function stopHorror(){
       audioOn=false;
+      if(horrorStepTimer){clearInterval(horrorStepTimer);horrorStepTimer=null;}
       if(horrorTimer){clearInterval(horrorTimer);horrorTimer=null;}
-      const nodes=horrorNodes;
+      const nodes=horrorNodes.slice();
       horrorNodes=[];
-      if(audioCtx){
-        const ctx=audioCtx;
-        audioCtx=null;
-        try{
-          const lastGain=nodes[nodes.length-1];
-          if(lastGain&&lastGain.gain){
-            const now=ctx.currentTime;
-            lastGain.gain.cancelScheduledValues(now);
-            lastGain.gain.setValueAtTime(Math.max(0.0001,lastGain.gain.value),now);
-            lastGain.gain.exponentialRampToValueAtTime(0.0001,now+0.6);
-          }
-        }catch(e){}
-        setTimeout(()=>{
-          nodes.forEach(n=>{try{if(typeof n.stop==='function')n.stop();}catch(e){}try{if(typeof n.disconnect==='function')n.disconnect();}catch(e){}});
-          ctx.close().catch(()=>{});
-        },650);
-      }
       const btn=document.getElementById('audioBtn');
       if(btn)btn.textContent='🎵 موسيقى مسلسل From';
+      if(!audioCtx)return;
+      const ctx=audioCtx;
+      audioCtx=null;
+      try{
+        const master=nodes[0];
+        if(master&&master.gain){
+          const now=ctx.currentTime;
+          master.gain.cancelScheduledValues(now);
+          master.gain.setValueAtTime(Math.max(0.001,master.gain.value),now);
+          master.gain.exponentialRampToValueAtTime(0.0001,now+0.3);
+        }
+      }catch(e){}
+      setTimeout(()=>{
+        nodes.forEach(n=>{try{if(n&&typeof n.disconnect==='function')n.disconnect();}catch(e){}});
+        ctx.close().catch(()=>{});
+      },350);
     }
     function stopOtherAudio(ex){
       if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}
