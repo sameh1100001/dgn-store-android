@@ -1,53 +1,50 @@
-// DGN Store - sw.js (Safe cache with auto-cleanup)
-const CACHE_NAME = 'dgn-store-v2026-12-27-audio';
-const CORE_ASSETS = [
+const CACHE_NAME = 'dgn-store-v53';
+const ASSETS = [
   './',
   './index.html',
-  './from-theme.html',
-  './script.js',
-  './manifest.json'
+  './manifest.json?v=53',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).catch(() => {})
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS).catch(() => {}))
+      .then(() => self.skipWaiting())
   );
-  self.skipWaiting();
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
+    caches.keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
       )
-    )
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-  if (url.origin !== location.origin) return;
+  if (url.origin !== self.location.origin) return;
 
-  // Never cache audio files so MP3 updates/ranges always work properly
-  if (event.request.destination === 'audio' || url.pathname.endsWith('.mp3')) {
-    event.respondWith(fetch(event.request));
-    return;
-  }
-
-  // Network-first for HTML & JS so updates appear immediately on GitHub Pages
-  if (event.request.destination === 'document' || url.pathname.endsWith('.js')) {
+  if (
+    url.pathname.endsWith('/manifest.json') ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname.endsWith('/icon-512.png')
+  ) {
     event.respondWith(
       fetch(event.request)
-        .then((response) => {
-          const copy = response.clone();
+        .then((res) => {
+          const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return response;
+          return res;
         })
         .catch(() => caches.match(event.request))
     );
@@ -55,13 +52,14 @@ self.addEventListener('fetch', (event) => {
   }
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        const copy = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        return response;
-      });
-    })
+    caches.match(event.request).then(
+      (cached) =>
+        cached ||
+        fetch(event.request).then((res) => {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          return res;
+        })
+    )
   );
 });
