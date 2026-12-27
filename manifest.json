@@ -1,16 +1,15 @@
 {
-  "name": "DGN Store — All-in-One",
-  "short_name": "DGN Store",
-  "description": "تسوق بذكاء وادفع أقل — عروض أمازون، جوميا، ونون",
-  "start_url": "./",
+  "name": "DGN STORE - متجر العروض والمقارنات الذكية",
+  "short_name": "DGN STORE",
+  "description": "منصة DGN STORE لتجميع ومقارنة عروض أمازون مصر وجوميا ونون مع ألعاب تفاعلية.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#0b0618",
-  "theme_color": "#2e026d",
   "lang": "ar",
   "dir": "rtl",
-  "categories": ["shopping", "lifestyle", "entertainment"],
+  "background_color": "#0b0f17",
+  "theme_color": "#ff9900",
   "icons": [
     {
       "src": "./icon-192.png",
@@ -23,18 +22,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "الريلز",
-      "url": "./#reels",
-      "icons": [{"src": "./icon-192.png", "sizes": "192x192"}]
-    },
-    {
-      "name": "السلة",
-      "url": "./#cart",
-      "icons": [{"src": "./icon-192.png", "sizes": "192x192"}]
     }
   ]
 }
