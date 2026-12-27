@@ -11,7 +11,7 @@
   <link rel="manifest" href="./manifest.json?v=59">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
-  <title>DGN Store V59 Full — Amazon • Jumia • Noon</title>
+  <title>DGN Store V59 Complete — Amazon • Jumia • Noon</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
     :root{
@@ -26,12 +26,12 @@
     body[data-cat="ملابس نسائية"]{--p:#9d174d;--b:#db2777}
     body[data-cat="الرياضة"]{--p:#9a3412;--b:#ea580c}
     body[data-cat="جملة وكميات"]{--p:#065f46;--b:#10b981}
-    body[data-card-style="glass"] .card{background:rgba(21,12,43,.76);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.16)}
+    body[data-card-style="glass"] .card{background:rgba(21,12,43,.78);backdrop-filter:blur(10px);border-color:rgba(255,255,255,.16)}
     body[data-card-style="origami"] .card{border-radius:4px 18px 4px 18px;border-style:dashed}
     body[data-card-style="neon"] .card{box-shadow:0 0 0 1px rgba(56,189,248,.55),0 0 18px rgba(168,85,247,.28)}
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
     html,body{overflow-x:hidden;min-height:100dvh}
-    body{background:var(--bg);color:var(--t);padding-bottom:calc(126px + env(safe-area-inset-bottom));line-height:1.5;transition:background .25s ease}
+    body{background:var(--bg);color:var(--t);padding-bottom:calc(128px + env(safe-area-inset-bottom));line-height:1.5}
     body.mobile-frame{background:#05020d;display:flex;justify-content:center}
     body.mobile-frame .app-shell{width:100%;max-width:440px;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 0 1px var(--b),0 24px 60px rgba(0,0,0,.75)}
     a{text-decoration:none;color:inherit}
@@ -60,7 +60,7 @@
     .bd{background:var(--rad);color:#fff;border-color:#38bdf8}
     .bn{background:var(--noon);color:#111827;border-color:var(--noon)}
     .dots{width:34px;height:34px;border-radius:10px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:18px;font-weight:900;cursor:pointer}
-    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:280px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:285px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
     .dmenu.open{display:flex}
     .ditem{text-align:start;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
     .quick-strip{display:flex;gap:6px;overflow-x:auto;padding:8px 12px;scrollbar-width:none;background:var(--s);border-bottom:1px solid var(--b)}
@@ -116,15 +116,21 @@
     .kpi span{font-size:11px;color:var(--m)}
     .cmp-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
     .cmp-table th,.cmp-table td{border:1px solid var(--b);padding:7px;text-align:center}
+    .cups-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+    .cup-btn{padding:14px 8px;border-radius:14px;border:1.5px solid var(--g);background:var(--s2);color:#fff;font-size:20px;font-weight:900;cursor:pointer}
     .quiz-opts{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
     .qopt{background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:start}
     .qopt.ok{background:#064e3b;border-color:#34d399;color:#ecfdf5}
     .qopt.bad{background:#450a0a;border-color:#f87171;color:#fee2e2}
-    #stackCanvas{width:100%;max-width:340px;height:240px;display:block;margin:8px auto;border-radius:14px;border:1.5px solid var(--g);background:#090414;touch-action:manipulation}
+    .snake-board{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;max-width:280px;margin:8px auto;background:#090414;padding:4px;border-radius:12px;border:1px solid var(--g)}
+    .scell{aspect-ratio:1;border-radius:3px;background:#1a0f33;font-size:9px;display:flex;align-items:center;justify-content:center}
+    .scell.snake{background:#22c55e}
+    .scell.food{background:#f59e0b}
+    #stackCanvas{width:100%;max-width:340px;height:220px;display:block;margin:8px auto;border-radius:14px;border:1.5px solid var(--g);background:#090414;touch-action:manipulation}
     .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
     .mcard{aspect-ratio:1;border-radius:11px;border:1px solid var(--b);background:var(--s2);color:var(--g);font-size:16px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
     .mcard.open{background:var(--p);border-color:var(--g);color:#fff}
-    .reflex-pad{width:100%;padding:20px 12px;border-radius:14px;border:2px solid var(--b);background:var(--s2);color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:8px}
+    .reflex-pad{width:100%;padding:18px 12px;border-radius:14px;border:2px solid var(--b);background:var(--s2);color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:8px}
     .reflex-pad.ready{background:#059669;border-color:#a7f3d0}
     .reflex-pad.wait{background:#7f1d1d;border-color:#fca5a5}
     .wheel-wrap{position:relative;width:220px;height:220px;margin:10px auto}
@@ -189,6 +195,8 @@
           <button class="btn br" onclick="gp('women')">نسائي</button>
           <button class="dots" id="dotsBtn" onclick="toggleMoreMenu(event)">⋮</button>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();openQuickModal('cup')">☕ لعبة الفنجان</button>
+            <button class="ditem" onclick="closeMoreMenu();openQuickModal('music')">🎵 الموسيقى والصوت</button>
             <button class="ditem" onclick="closeMoreMenu();cycleCardStyle()">🪟 طبقة البطاقات (زجاج/ورق/نيون)</button>
             <button class="ditem" onclick="closeMoreMenu();toggleSoundSFX()">🔊 صوت التفاعل (تشغيل/كتم)</button>
             <button class="ditem" onclick="closeMoreMenu();shareThemeCard()">📸 شارك ثيمك كصورة</button>
@@ -207,6 +215,8 @@
 
     <div class="quick-strip">
       <button class="qpill hot" onclick="openQuickModal('wheel')">🎡 لعبة الحظ</button>
+      <button class="qpill" onclick="openQuickModal('cup')">☕ الفنجان</button>
+      <button class="qpill" onclick="openQuickModal('music')">🎵 موسيقى</button>
       <button class="qpill" onclick="openQuickModal('games')">🎮 الألعاب</button>
       <button class="qpill" onclick="openQuickModal('stores')">🟠 أمازون ونون</button>
       <button class="qpill" onclick="openQuickModal('cart')">🛒 السلة (<span id="qCart">0</span>)</button>
@@ -223,7 +233,7 @@
     </div>
 
     <div class="hero">
-      <span class="hb">V59 Full • Amazon + Jumia + Noon</span>
+      <span class="hb">V59 Complete • Amazon + Jumia + Noon</span>
       <h1 id="heroTitle">مقارنة فورية.. وأرخص سعر في مكان واحد</h1>
       <div class="stats">
         <span class="stat">العروض: <b id="sP">0</b></span>
@@ -342,13 +352,46 @@
 
     <section class="page" id="page-games">
       <div class="panel">
+        <h3>☕ لعبة الفنجان السريعة</h3>
+        <div class="cups-row">
+          <button class="cup-btn" onclick="pickCup(0)">☕ 1</button>
+          <button class="cup-btn" onclick="pickCup(1)">☕ 2</button>
+          <button class="cup-btn" onclick="pickCup(2)">☕ 3</button>
+        </div>
+        <div id="cupPageOut" style="margin-top:8px;font-size:12px;color:var(--g)">اختر فنجانًا لربح نقاط أو كود خصم.</div>
+      </div>
+
+      <div class="panel">
+        <h3>🎵 الموسيقى والإذاعة</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+          <button class="btn ba" onclick="playBeat()">▶ إيقاع DGN</button>
+          <button class="btn bq" onclick="toggleRadio()">📻 راديو مباشر</button>
+          <button class="btn" onclick="stopAudioAll()">⏹ إيقاف</button>
+        </div>
+        <audio id="radioPlayer" preload="none"></audio>
+        <div id="musicStatus" style="margin-top:6px;font-size:12px;color:var(--m)">متوقف</div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head"><h3>🐍 سلم وتعبان (Snake)</h3><span>النقاط: <b id="snakeScore">0</b></span></div>
+        <div class="snake-board" id="snakeBoard"></div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap">
+          <button class="btn" onclick="setSnakeDir(0,-1)">⬆️</button>
+          <button class="btn" onclick="setSnakeDir(-1,0)">⬅️</button>
+          <button class="btn" onclick="setSnakeDir(1,0)">➡️</button>
+          <button class="btn" onclick="setSnakeDir(0,1)">⬇️</button>
+          <button class="btn ba" onclick="resetSnake()">إعادة</button>
+        </div>
+      </div>
+
+      <div class="panel">
         <div class="sec-head"><h3>❓ Trivia</h3><span>النقاط: <b id="quizScore">0</b></span></div>
         <div id="quizQuestion" style="font-weight:900"></div>
         <div class="quiz-opts" id="quizOptions"></div>
       </div>
       <div class="panel" style="text-align:center">
         <h3>🧱 Stack</h3>
-        <canvas id="stackCanvas" width="340" height="240" onclick="dropStackBlock()"></canvas>
+        <canvas id="stackCanvas" width="340" height="220" onclick="dropStackBlock()"></canvas>
         <button class="btn ba" onclick="dropStackBlock()">⬇ رص</button>
         <button class="btn" onclick="resetStackGame()">إعادة</button>
       </div>
@@ -403,10 +446,13 @@
       clicks:{},catClicks:{},coins:0,quizScore:0,light:false,soundOn:true,cardStyle:'glass'
     },JSON.parse(localStorage.getItem('dgn_v59')||'{}'));
     let avatarData=localStorage.getItem(AVATAR_KEY)||'';
-    let activeCat='الكل',storeFilter='all',discFilter=0,minPrice=0,maxPrice=0,sortMode='trend',page=1,PER_PAGE=36,weatherCategory='أجهزة منزلية',audioCtx=null,auctionPrice=999;
+    let activeCat='الكل',storeFilter='all',discFilter=0,minPrice=0,maxPrice=0,sortMode='trend',page=1,PER_PAGE=36,weatherCategory='أجهزة منزلية',audioCtx=null,beatTimer=null,auctionPrice=999;
 
     function playTone(f=620,d=0.08,t='triangle'){if(!state.soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=0.07;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(_){}}
     function toggleSoundSFX(){state.soundOn=!state.soundOn;save();toast(state.soundOn?'الصوت مفعّل 🔊':'الصوت مكتوم 🔇');}
+    function playBeat(){clearInterval(beatTimer);const notes=[261.6,329.6,392.0,523.2,392.0,329.6];let i=0;beatTimer=setInterval(()=>playTone(notes[i++%notes.length],0.16,'sine'),240);document.getElementById('musicStatus').textContent='يعمل: إيقاع DGN 🎵';toast('تشغيل إيقاع DGN 🎵');}
+    function toggleRadio(){const a=document.getElementById('radioPlayer');if(!a.paused){a.pause();document.getElementById('musicStatus').textContent='متوقف';return;}a.src='https://stream.radiojar.com/8s5u5t6twzuvv';a.play().then(()=>{document.getElementById('musicStatus').textContent='يعمل: راديو مباشر 📻';}).catch(()=>{playBeat();});}
+    function stopAudioAll(){clearInterval(beatTimer);const a=document.getElementById('radioPlayer');if(a)a.pause();document.getElementById('musicStatus').textContent='متوقف';}
 
     const DISPLAY_IMAGE_POOL=[
       'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=420&q=75',
@@ -555,6 +601,16 @@
       renderCompare();
     }
 
+    let luckyCup=Math.floor(Math.random()*3);
+    function pickCup(idx){
+      const win=idx===luckyCup;luckyCup=Math.floor(Math.random()*3);
+      const msg=win?'☕ مبروك! لقيت الكنز (+30 نقطة • كود FTFTU)':'☕ فاضي المرة دي (+5 نقاط تشجيع)';
+      state.coins+=win?30:5;save();if(win)copyCode('FTFTU');
+      const po=document.getElementById('cupPageOut');if(po)po.textContent=msg;
+      const mo=document.getElementById('qmCupOut');if(mo)mo.textContent=msg;
+      toast(msg);
+    }
+
     function openQuickModal(type){
       const bd=document.getElementById('quickModal'),t=document.getElementById('qmTitle'),b=document.getElementById('qmBody');
       bd.classList.add('open');
@@ -562,6 +618,12 @@
         t.textContent='🎡 لعبة الحظ السريعة';
         b.innerHTML='<div class="wheel-wrap"><div class="wheel-ptr">▼</div><canvas id="qmWheel" width="220" height="220"></canvas></div><div style="text-align:center"><button class="btn ba" onclick="spinWheel()">أدر العجلة</button><div id="qmWheelRes" style="margin-top:8px;color:var(--g);font-weight:900"></div></div>';
         drawWheel('qmWheel');
+      }else if(type==='cup'){
+        t.textContent='☕ لعبة الفنجان';
+        b.innerHTML='<div class="cups-row"><button class="cup-btn" onclick="pickCup(0)">☕ 1</button><button class="cup-btn" onclick="pickCup(1)">☕ 2</button><button class="cup-btn" onclick="pickCup(2)">☕ 3</button></div><div id="qmCupOut" style="margin-top:10px;color:var(--g);font-weight:800">اختر فنجانًا</div>';
+      }else if(type==='music'){
+        t.textContent='🎵 الموسيقى والإذاعة';
+        b.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ba" onclick="playBeat()">▶ إيقاع DGN</button><button class="btn bq" onclick="toggleRadio()">📻 راديو مباشر</button><button class="btn" onclick="stopAudioAll()">⏹ إيقاف</button></div>';
       }else if(type==='stores'){
         t.textContent='🏪 المتاجر والأكواد';
         b.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn ba" href="https://www.amazon.eg/?tag='+AMAZON_TAG+'" target="_blank">أمازون ↗</a><a class="btn" href="https://jforce.jumia.com.eg/" target="_blank">جوميا ↗</a><a class="btn bn" href="https://www.noon.com/egypt-ar/" target="_blank">نون ↗</a></div><p style="margin-top:10px;font-size:12px;color:var(--g)">أكواد نون: FTFTU • WOZXS • OMKJP | أمازون: AMAZON20</p>';
@@ -588,7 +650,7 @@
         b.innerHTML='<p style="font-size:12.5px">المزاد الحالي: <b style="color:var(--g)">'+auctionPrice+' ج</b></p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn ba" onclick="claimAuction()">اقتنص المزاد</button><button class="btn bq" onclick="gp(\'games\');closeQuickModal()">افتح كل الألعاب</button></div>';
       }else{
         t.textContent='🤖 مساعد DGN';
-        b.innerHTML='<p style="font-size:12.5px">اضغط على 🎡 جنب الروبوت للعبة الحظ، أو استخدم الفلاتر للوصول لأرخص سعر فورًا.</p>';
+        b.innerHTML='<p style="font-size:12.5px">اضغط على 🎡 جنب الروبوت للعبة الحظ، أو من القائمة ⋮ افتح الفنجان والموسيقى.</p>';
       }
     }
     function closeQuickModal(){document.getElementById('quickModal').classList.remove('open');}
@@ -608,11 +670,17 @@
     }
     function updateStats(){document.getElementById('sP').textContent=ALL.length;document.getElementById('sC').textContent=Object.values(state.clicks).reduce((a,b)=>a+b,0);document.getElementById('sCr').textContent=state.cart.length;document.getElementById('qCart').textContent=state.cart.length;document.getElementById('qWish').textContent=state.wishlist.length;document.getElementById('sCoins').textContent=state.coins;document.getElementById('sOrders').textContent=state.orders.length;}
 
+    let snake=[{x:4,y:4}],snakeDir={x:1,y:0},snakeFood={x:7,y:4},snakeScore=0;
+    function setSnakeDir(dx,dy){if(snakeDir.x!==-dx||snakeDir.y!==-dy)snakeDir={x:dx,y:dy};}
+    function resetSnake(){snake=[{x:4,y:4}];snakeDir={x:1,y:0};snakeFood={x:7,y:4};snakeScore=0;drawSnake();}
+    function drawSnake(){const el=document.getElementById('snakeBoard');if(!el)return;let h='';for(let y=0;y<10;y++)for(let x=0;x<10;x++){const s=snake.some(p=>p.x===x&&p.y===y),f=snakeFood.x===x&&snakeFood.y===y;h+='<div class="scell '+(s?'snake':f?'food':'')+'">'+(f?'🍎':'')+'</div>';}el.innerHTML=h;const sc=document.getElementById('snakeScore');if(sc)sc.textContent=snakeScore;}
+    setInterval(()=>{const head={x:(snake[0].x+snakeDir.x+10)%10,y:(snake[0].y+snakeDir.y+10)%10};snake.unshift(head);if(head.x===snakeFood.x&&head.y===snakeFood.y){snakeScore+=10;state.coins+=10;save();snakeFood={x:Math.floor(Math.random()*10),y:Math.floor(Math.random()*10)};}else snake.pop();drawSnake();},260);
+
     function renderQuiz(){const q={q:'أسرع كوكب؟',opts:['عطارد','المريخ','زحل'],a:0};document.getElementById('quizScore').textContent=state.quizScore;document.getElementById('quizQuestion').textContent=q.q;document.getElementById('quizOptions').innerHTML=q.opts.map((o,i)=>'<button class="qopt" onclick="if('+i+'===0){this.classList.add(\'ok\');state.coins+=15;state.quizScore+=15;save();}else this.classList.add(\'bad\')">'+o+'</button>').join('');}
     let stackTower=[],stackCurrent=null,stackDir=1;
-    function resetStackGame(){stackTower=[{x:90,y:214,w:160,h:22,c:'#f68b1e'}];stackCurrent={x:0,y:192,w:160,h:22,c:'#ffd700'};drawStack();}
+    function resetStackGame(){stackTower=[{x:90,y:198,w:160,h:22,c:'#f68b1e'}];stackCurrent={x:0,y:176,w:160,h:22,c:'#ffd700'};drawStack();}
     function dropStackBlock(){const top=stackTower[stackTower.length-1];const w=Math.min(top.x+top.w,stackCurrent.x+stackCurrent.w)-Math.max(top.x,stackCurrent.x);if(w>10){stackTower.push({x:Math.max(top.x,stackCurrent.x),y:top.y-22,w,h:22,c:'#ffd700'});state.coins+=10;save();}else resetStackGame();const cur=stackTower[stackTower.length-1];stackCurrent={x:0,y:cur.y-22,w:cur.w,h:22,c:'#ffd700'};drawStack();}
-    function drawStack(){const cv=document.getElementById('stackCanvas'),ctx=cv.getContext('2d');ctx.clearRect(0,0,340,240);stackTower.forEach(b=>{ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h-2);});ctx.fillStyle=stackCurrent.c;ctx.fillRect(stackCurrent.x,stackCurrent.y,stackCurrent.w,stackCurrent.h-2);}
+    function drawStack(){const cv=document.getElementById('stackCanvas');if(!cv)return;const ctx=cv.getContext('2d');ctx.clearRect(0,0,340,220);stackTower.forEach(b=>{ctx.fillStyle=b.c;ctx.fillRect(b.x,b.y,b.w,b.h-2);});ctx.fillStyle=stackCurrent.c;ctx.fillRect(stackCurrent.x,stackCurrent.y,stackCurrent.w,stackCurrent.h-2);}
     setInterval(()=>{if(stackCurrent){stackCurrent.x+=stackDir*3;if(stackCurrent.x+stackCurrent.w>=340||stackCurrent.x<=0)stackDir*=-1;drawStack();}},35);
     const MEM=['🛍️','⚡','🎁','💎'];let memDeck=[];
     function initMemoryGame(){memDeck=[...MEM,...MEM].sort(()=>Math.random()-.5).map((ic,i)=>({i,ic,open:false}));renderMem();}
@@ -633,7 +701,7 @@
     let endT=Number(localStorage.getItem('dgn_flash_v59')||0);if(!endT||endT<=Date.now()){endT=Date.now()+3600000;localStorage.setItem('dgn_flash_v59',String(endT));}
     setInterval(()=>{const d=Math.max(0,endT-Date.now());document.getElementById('flashTimer').textContent=String(Math.floor(d/60000)).padStart(2,'0')+':'+String(Math.floor((d%60000)/1000)).padStart(2,'0');auctionPrice=Math.max(299,auctionPrice-1);const ap=document.getElementById('auctionPrice');if(ap)ap.textContent=auctionPrice;},1000);
 
-    applyFrame();applyTheme();renderCats();renderAll();renderQuiz();resetStackGame();initMemoryGame();armReflex();drawWheel();calcInst();updateStats();renderAccount();loadCairoWeather();
+    applyFrame();applyTheme();renderCats();renderAll();resetSnake();renderQuiz();resetStackGame();initMemoryGame();armReflex();drawWheel();calcInst();updateStats();renderAccount();loadCairoWeather();
     if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=59').catch(()=>{}));}
   </script>
 </body>
