@@ -20,6 +20,7 @@
     body[data-cat="موبايلات"]{--p:#1d4ed8;--b:#2563eb}
     body[data-cat="ملابس نسائية"]{--p:#9d174d;--b:#db2777}
     body[data-cat="الرياضة"]{--p:#9a3412;--b:#ea580c}
+    body[data-cat="جملة وكميات"]{--p:#065f46;--b:#10b981}
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
     html,body{overflow-x:hidden;min-height:100dvh}
     body{background:var(--bg);color:var(--t);padding-bottom:calc(126px + env(safe-area-inset-bottom));line-height:1.5;transition:background .25s ease}
@@ -273,7 +274,7 @@
         </div>
       </div>
       <div class="sw">
-        <input id="searchInput" type="text" placeholder="ابحث عن أي منتج، قسم، أو سعر..." oninput="ds()">
+        <input id="searchInput" type="text" placeholder="ابحث عن أي منتج، قسم، جملة، أو سعر..." oninput="ds()">
         <button class="btn bp" onclick="startVoiceSearch()" title="بحث صوتي">🎤</button>
         <button class="btn ba" onclick="clearAllFilters()">مسح</button>
       </div>
@@ -281,11 +282,14 @@
 
     <div class="trend-strip" id="trendStrip">
       <button class="tchip" onclick="sTrend()">🔥 كل الترند</button>
-      <button class="tchip" onclick="filterTrendTag('موبايلات')">📱 ترند الموبايلات</button>
-      <button class="tchip" onclick="filterTrendTag('أجهزة منزلية')">🏠 ترند الأجهزة</button>
-      <button class="tchip" onclick="filterTrendTag('ألعاب وهوايات')">🎮 ترند الجيمنج</button>
-      <button class="tchip" onclick="filterTrendTag('إكسسوارات')">⌚ ترند الإكسسوارات</button>
-      <button class="tchip" onclick="filterTrendTag('الرياضة')">🚗 ترند السيارات والرياضة</button>
+      <button class="tchip" onclick="filterTrendTag('موبايلات')">📱 موبايلات</button>
+      <button class="tchip" onclick="filterTrendTag('الرياضة')">🚗 سيارات ورياضة</button>
+      <button class="tchip" onclick="filterTrendTag('ملابس نسائية')">👗 حريمي</button>
+      <button class="tchip" onclick="filterTrendTag('ملابس رجالية')">👔 ملابس رجالي</button>
+      <button class="tchip" onclick="filterTrendTag('إكسسوارات')">⌚ إكسسوارات</button>
+      <button class="tchip" onclick="filterTrendTag('أجهزة منزلية')">🏠 أجهزة منزلية</button>
+      <button class="tchip" onclick="filterTrendTag('ألعاب وهوايات')">🎮 جيمنج وألعاب</button>
+      <button class="tchip" onclick="filterTrendTag('جملة وكميات')">📦 جملة وكميات</button>
     </div>
 
     <div class="trend-showcase" id="trendShowcase">
@@ -307,9 +311,9 @@
 
     <div class="hero">
       <div>
-        <span class="hb">V52 Mobile • Trend Edition</span>
+        <span class="hb">V52 Mobile • Trend & Bulk Edition</span>
         <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
-        <p>عروض أمازون، جوميا، ونون + 44 رابط JForce، صور أمازون موسعة، ترند مباشر، وأكواد جديدة.</p>
+        <p>موبايلات، سيارات، حريمي، ملابس، إكسسوارات، أجهزة منزلية، وجملة بكميات كبيرة.</p>
         <div class="stats">
           <span class="stat">العروض: <b id="sP">0</b></span>
           <span class="stat">النقرات: <b id="sC">0</b></span>
@@ -354,9 +358,9 @@
     <a class="car-banner" href="https://www.amazon.eg/s?k=car+accessories&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick('l36')">
       <span class="car-tag">🚗 ترند السيارات على أمازون</span>
       <div class="car-track">
-        <img src="https://m.media-amazon.com/images/I/61+1w4+1+BL._AC_SL1500_.jpg" alt="إكسسوارات سيارات أمازون" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=70'">
-        <img src="https://m.media-amazon.com/images/I/71K8N6z5vJL._AC_SL1500_.jpg" alt="معدات الطريق" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=70'">
-        <img src="https://m.media-amazon.com/images/I/61SUQaFdLuL._AC_SL1500_.jpg" alt="سماعات وعروض" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70'">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=360&q=75" alt="سيارات" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=70'">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=360&q=75" alt="معدات الطريق" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=70'">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=360&q=75" alt="موبايلات" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70'">
       </div>
     </a>
 
@@ -840,64 +844,94 @@
         const mPrice=txt.match(/(\d{2,5})/);
         if(mPrice){budgetMax=parseInt(mPrice[1],10);}
         if(txt.includes('أرخص'))sortMode='priceAsc';
-        if(txt.includes('نسائي'))activeCat='ملابس نسائية';
+        if(txt.includes('نسائي')||txt.includes('حريمي'))activeCat='ملابس نسائية';
+        if(txt.includes('جملة'))activeCat='جملة وكميات';
         inp.value=txt; page=1; renderAll(); toast('🎤 بحث: '+txt);
       };
       rec.start();
     }
 
-    const AMAZON_IMG={
+    const CAT_IMAGES={
       'موبايلات':[
-        'https://m.media-amazon.com/images/I/61SUQaFdLuL._AC_SL1500_.jpg',
-        'https://m.media-amazon.com/images/I/61+1w4+1+BL._AC_SL1500_.jpg',
-        'https://m.media-amazon.com/images/I/71K8N6z5vJL._AC_SL1500_.jpg',
-        'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&q=70',
-        'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=70'
-      ],
-      'ملابس نسائية':[
-        'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=400&q=70',
-        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400&q=70',
-        'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=400&q=70'
-      ],
-      'ملابس رجالية':[
-        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&q=70',
-        'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=400&q=70'
-      ],
-      'أحذية':[
-        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&q=70',
-        'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400&q=70'
-      ],
-      'إكسسوارات':[
-        'https://m.media-amazon.com/images/I/61SUQaFdLuL._AC_SL1500_.jpg',
-        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70',
-        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&q=70'
-      ],
-      'أجهزة منزلية':[
-        'https://m.media-amazon.com/images/I/71K8N6z5vJL._AC_SL1500_.jpg',
-        'https://images.unsplash.com/photo-1585515320310-259814833e62?w=400&q=70',
-        'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=70'
-      ],
-      'منزل ومطبخ':[
-        'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=400&q=70',
-        'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=400&q=70'
-      ],
-      'ألعاب وهوايات':[
-        'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&q=70',
-        'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400&q=70'
+        'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=420&q=75',
+        'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=420&q=75',
+        'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=420&q=75',
+        'https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=420&q=75',
+        'https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=420&q=75'
       ],
       'الرياضة':[
-        'https://m.media-amazon.com/images/I/61+1w4+1+BL._AC_SL1500_.jpg',
-        'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=400&q=70'
+        'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=420&q=75',
+        'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=420&q=75',
+        'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=420&q=75',
+        'https://images.unsplash.com/photo-1549060279-7e168fcee0c2?w=420&q=75',
+        'https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=420&q=75'
+      ],
+      'ملابس نسائية':[
+        'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=420&q=75',
+        'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=420&q=75',
+        'https://images.unsplash.com/photo-1496747611176-843222e1e57c?w=420&q=75',
+        'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=420&q=75',
+        'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=420&q=75'
+      ],
+      'ملابس رجالية':[
+        'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=420&q=75',
+        'https://images.unsplash.com/photo-1617137968427-85924c800a22?w=420&q=75',
+        'https://images.unsplash.com/photo-1516826957135-700dedea698c?w=420&q=75',
+        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=420&q=75'
+      ],
+      'إكسسوارات':[
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=420&q=75',
+        'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=420&q=75',
+        'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=420&q=75',
+        'https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=420&q=75',
+        'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=420&q=75'
+      ],
+      'أحذية':[
+        'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=420&q=75',
+        'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=420&q=75',
+        'https://images.unsplash.com/photo-1549298916-b41d501d3772?w=420&q=75'
+      ],
+      'أجهزة منزلية':[
+        'https://images.unsplash.com/photo-1585515320310-259814833e62?w=420&q=75',
+        'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=420&q=75',
+        'https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?w=420&q=75',
+        'https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?w=420&q=75'
+      ],
+      'منزل ومطبخ':[
+        'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=420&q=75',
+        'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=420&q=75',
+        'https://images.unsplash.com/photo-1584990347449-a624acb9311d?w=420&q=75'
+      ],
+      'ألعاب وهوايات':[
+        'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=420&q=75',
+        'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=420&q=75',
+        'https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=420&q=75',
+        'https://images.unsplash.com/photo-1593305841991-05c297ba4575?w=420&q=75'
+      ],
+      'جملة وكميات':[
+        'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=420&q=75',
+        'https://images.unsplash.com/photo-1553413077-190dd305871c?w=420&q=75',
+        'https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=420&q=75',
+        'https://images.unsplash.com/photo-1566576912321-d58ddd7a6088?w=420&q=75'
       ],
       'عروض عامة':[
-        'https://m.media-amazon.com/images/I/61SUQaFdLuL._AC_SL1500_.jpg',
-        'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&q=70'
+        'https://images.unsplash.com/photo-1607082349016-c173ab0e3158?w=420&q=75',
+        'https://images.unsplash.com/photo-1472851294608-062f824d29cc?w=420&q=75',
+        'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=420&q=75'
       ]
     };
-    function buildImg(cat,idx,seed){
-      const arr=AMAZON_IMG[cat]||AMAZON_IMG['إكسسوارات'];
-      const pick=((idx*7)+(seed||0))%arr.length;
+
+    const ALL_POOL = Object.values(CAT_IMAGES).flat();
+    let globalImgCursor = 0;
+    function buildImg(cat, idx, seed){
+      const arr = CAT_IMAGES[cat] || ALL_POOL;
+      const pick = ((idx * 3) + (seed || 0) + (globalImgCursor++)) % arr.length;
       return arr[pick];
+    }
+    function fallbackImg(cat, id){
+      const arr = CAT_IMAGES[cat] || ALL_POOL;
+      const h = String(id||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
+      return arr[h % arr.length];
     }
 
     function sanitizePricing(item){
@@ -970,7 +1004,7 @@
       ['أحذية','حذاء رياضي مريح',599,1499],
       ['أحذية','سنيكرز يومي خفيف',689,1249],
       ['ملابس نسائية','فستان كاجوال أنيق',649,1199],
-      ['ملابس نسائية','كارديجان خريفي ناعم',479,849],
+      ['ملابس نسائية','كارديجان حريمي ناعم',479,849],
       ['ملابس رجالية','قميص رجالي كلاسيك',549,950],
       ['ملابس رجالية','هودي قطني عملي',629,1049],
       ['أجهزة منزلية','قلاية هوائية ديجيتال',3299,4599],
@@ -978,11 +1012,15 @@
       ['منزل ومطبخ','طقم حلة ستانلس ستيل',1899,2799],
       ['منزل ومطبخ','مفرش سرير قطني فاخر',1199,1799],
       ['ألعاب وهوايات','لعبة تعليمية للأطفال',349,599],
-      ['الرياضة','سوار رياضي لتتبع النشاط',1299,1899]
+      ['الرياضة','سوار رياضي وإكسسوارات سيارة',1299,1899],
+      ['جملة وكميات','كرتونة إكسسوارات موبايل (24 قطعة)',2850,4200],
+      ['جملة وكميات','باقة شواحن وكابلات جملة (50 قطعة)',3400,5100],
+      ['جملة وكميات','طقم ملابس حريمي جملة (12 قطعة)',4100,6200],
+      ['جملة وكميات','كرتونة منظمات سيارات جملة (20 قطعة)',2950,4400]
     ];
 
     const EXTRA_PRODUCTS=[];
-    for(let i=0;i<96;i++){
+    for(let i=0;i<104;i++){
       const t=TEMPLATES[i%TEMPLATES.length];
       const price=t[2]+((i*173)%2200), old=t[3]+((i*211)%2600);
       const q=encodeURIComponent(t[1]);
@@ -991,11 +1029,11 @@
         price, old, disc:0,
         url:'https://www.amazon.eg/s?k='+q+'&tag='+AMAZON_TAG,
         img:buildImg(t[0],i,i*5+3),
-        clicks:15+((i*13)%45), note:'أمازون مصر',
+        clicks:15+((i*13)%45), note:t[0]==='جملة وكميات'?'سعر جملة • كميات':'أمازون مصر',
         badge:''
       });
-      item.note='أمازون مصر • خصم '+item.disc+'%';
-      item.badge=item.disc>=50?'🔥 خصم قوي':'';
+      item.note=(t[0]==='جملة وكميات'?'جملة وكميات':'أمازون مصر')+' • خصم '+item.disc+'%';
+      item.badge=t[0]==='جملة وكميات'?'📦 جملة':(item.disc>=50?'🔥 خصم قوي':'');
       EXTRA_PRODUCTS.push(item);
     }
     const ALL=REAL_LINKS.concat(EXTRA_PRODUCTS);
@@ -1005,10 +1043,10 @@
       if(!box||!row)return;
       const pool=ALL.filter(x=>!cat||cat==='الكل'||x.cat===cat)
         .sort((a,b)=>(b.disc-a.disc)||((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks)))
-        .slice(0,8);
+        .slice(0,10);
       row.innerHTML=pool.map(x=>
         '<a class="tcard" href="'+x.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+x.id+'\')">'+
-          '<img src="'+x.img+'" alt="'+x.title.replace(/"/g,'&quot;')+'" loading="lazy" decoding="async" onerror="this.src=\'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70\'">'+
+          '<img src="'+x.img+'" alt="'+x.title.replace(/"/g,'&quot;')+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+fallbackImg(x.cat,x.id)+'\'">'+
           '<div class="tcard-body">'+
             '<span class="dbadge" style="position:static;align-self:flex-start">-'+x.disc+'%</span>'+
             '<div class="title">'+x.title+'</div>'+
@@ -1088,7 +1126,7 @@
         trendHTML +
         badgeHTML +
         '<a class="ilink" href="' + item.url + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + item.id + '\')">' +
-          '<img src="' + item.img + '" alt="' + item.title.replace(/"/g,'&quot;') + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&q=70\'">' +
+          '<img src="' + item.img + '" alt="' + item.title.replace(/"/g,'&quot;') + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\''+fallbackImg(item.cat,item.id)+'\'">' +
           '<span class="icta">افتح الرابط ↗</span>' +
         '</a>' +
         '<div class="cbody">' +
@@ -1120,7 +1158,7 @@
           const delta=Math.round((Math.random()-0.45)*180);
           item.price=Math.max(80,item.price+delta);
           sanitizePricing(item);
-          item.note='أمازون مصر • خصم '+item.disc+'%';
+          item.note=(item.cat==='جملة وكميات'?'جملة وكميات':'أمازون مصر')+' • خصم '+item.disc+'%';
         }
       });
       checkAlertsAndNotify();renderAll();toast('تم تحديث الأسعار ✅');
@@ -1209,7 +1247,7 @@
     function savePriceAlert(){const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;if(!target){toast('أدخل السعر المستهدف');return;}state.alerts[id]=target;save();renderAlerts();checkAlertsAndNotify();toast('تم حفظ تنبيه السعر');}
     function renderAlerts(){const entries=Object.entries(state.alerts);document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{const p=REAL_LINKS.find(x=>x.id===id);if(!p)return '';return '<div>• '+p.title+' — الهدف: '+t+' ج (الحالي: '+p.price+' ج)'+(p.price<=t?' ✅ وصل للسعر المستهدف!':'')+'</div>';}).join(''):'لا توجد تنبيهات محفوظة.';}
 
-    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+item.img+'" alt="" loading="lazy" decoding="async"><div class="cbody"><div class="title">'+item.title+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+item.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+item.id+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+item.id+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
+    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+item.img+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+fallbackImg(item.cat,item.id)+'\'"><div class="cbody"><div class="title">'+item.title+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+item.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+item.id+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+item.id+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
     function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
     function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
 
