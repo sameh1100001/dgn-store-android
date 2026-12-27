@@ -8,23 +8,50 @@
     }
   });
 
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', function () {
-      navigator.serviceWorker.register('./sw.js').catch(function () {});
+      navigator.serviceWorker.register('./sw.js').catch(function (err) {
+        console.warn('SW registration skipped:', err);
+      });
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () {
-    const installBtn = document.getElementById('topInstallBtn');
-    if (installBtn && typeof window.triggerInstall !== 'function') {
-      installBtn.addEventListener('click', function () {
-        const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-        alert(
-          isIOS
-            ? 'من Safari اضغط مشاركة ثم Add to Home Screen'
-            : 'من قائمة المتصفح اختر Install app أو Add to Home screen'
-        );
-      });
+  let fromAudioEl = null;
+  let audioOn = false;
+
+  function stopOtherAudio(except) {
+    if (except !== 'from' && fromAudioEl) {
+      fromAudioEl.pause();
+      audioOn = false;
     }
-  });
+  }
+
+  window.toggleFromAudio = async function toggleFromAudio() {
+    const btn = document.getElementById('audioBtn');
+    if (audioOn) {
+      if (fromAudioEl) fromAudioEl.pause();
+      audioOn = false;
+      if (btn) btn.textContent = 'موسيقى مسلسل';
+      return;
+    }
+
+    stopOtherAudio('from');
+
+    try {
+      if (!fromAudioEl) {
+        fromAudioEl = new Audio('./from.mp3');
+        fromAudioEl.loop = true;
+        fromAudioEl.preload = 'auto';
+      }
+      audioOn = true;
+      if (btn) btn.textContent = 'إيقاف موسيقى';
+      await fromAudioEl.play();
+    } catch (e) {
+      audioOn = false;
+      if (btn) btn.textContent = 'تعذر تشغيل from.mp3';
+      if (typeof window.showToast === 'function') {
+        window.showToast('تأكد من رفع ملف from.mp3 بجانب index.html');
+      }
+    }
+  };
 })();
