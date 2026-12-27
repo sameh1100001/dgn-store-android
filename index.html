@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="DGN Store">
-  <link rel="manifest" href="./manifest.json?v=59">
+  <link rel="manifest" href="./manifest.json?v=60">
   <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
-  <title>DGN Store V59 Complete — Amazon • Jumia • Noon</title>
+  <title>DGN Store V60 Ultra — Amazon • Jumia • Noon</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
     :root{
@@ -36,8 +36,11 @@
     body.mobile-frame .app-shell{width:100%;max-width:440px;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 0 1px var(--b),0 24px 60px rgba(0,0,0,.75)}
     a{text-decoration:none;color:inherit}
     @keyframes tk{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(50%,0,0)}}
+    @keyframes carDrive{0%{transform:translateX(115vw)}100%{transform:translateX(-140vw)}}
     .trust-strip{background:var(--s2);border-bottom:1px solid var(--b);padding:5px 12px;font-size:11px;font-weight:700;color:var(--g);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
     .weather-strip{background:linear-gradient(90deg,rgba(2,132,199,.22),rgba(124,58,237,.22));border-bottom:1px solid var(--b);padding:6px 12px;font-size:11.5px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+    .car-lane{position:relative;height:30px;overflow:hidden;background:linear-gradient(90deg,#120824,#251149,#120824);border-bottom:1px solid var(--b);display:flex;align-items:center}
+    .car-runner{position:absolute;white-space:nowrap;font-size:12px;font-weight:900;color:var(--g);animation:carDrive 14s linear infinite;cursor:pointer}
     .ticker{background:linear-gradient(90deg,#1e063e,var(--p),#1e063e);border-bottom:1px solid var(--b);overflow:hidden}
     .tt{display:flex;width:max-content;animation:tk 28s linear infinite}
     .tg{display:flex;align-items:center;gap:10px;padding:6px 14px;white-space:nowrap;font-size:12px;font-weight:700;color:var(--g)}
@@ -154,13 +157,17 @@
 <body>
   <div class="app-shell">
     <div class="trust-strip">
-      <span>🚚 شحن سريع • دفع عند الاستلام</span>
+      <span id="trustMsg">🚚 شحن سريع • دفع عند الاستلام</span>
       <span id="themeBadge">ثيم تلقائي • glass</span>
     </div>
 
     <div class="weather-strip">
       <span id="weatherText">🌤️ طقس القاهرة: جاري التحديث...</span>
       <button class="cb" onclick="applyWeatherSuggestion()">اقترح عروض الطقس</button>
+    </div>
+
+    <div class="car-lane">
+      <div class="car-runner" onclick="selectCat('الرياضة');gp('home')">🚗💨 عروض السيارات والطريق • مراوح تبريد • كشافات • إكسسوارات 🏎️</div>
     </div>
 
     <div class="ticker">
@@ -192,11 +199,13 @@
         <div class="mw">
           <button class="acc-chip" id="topAccountBtn" onclick="openQuickModal('account')" title="حسابي">👤</button>
           <button class="btn ba" onclick="openQuickModal('stores')">🏪 المتاجر</button>
+          <button class="btn" id="langBtn" onclick="toggleLang()">EN</button>
           <button class="btn br" onclick="gp('women')">نسائي</button>
           <button class="dots" id="dotsBtn" onclick="toggleMoreMenu(event)">⋮</button>
           <div class="dmenu" id="moreMenu">
             <button class="ditem" onclick="closeMoreMenu();openQuickModal('cup')">☕ لعبة الفنجان</button>
             <button class="ditem" onclick="closeMoreMenu();openQuickModal('music')">🎵 الموسيقى والصوت</button>
+            <button class="ditem" onclick="closeMoreMenu();openQuickModal('tech')">🛠️ تقنية المعلومات والكاش</button>
             <button class="ditem" onclick="closeMoreMenu();cycleCardStyle()">🪟 طبقة البطاقات (زجاج/ورق/نيون)</button>
             <button class="ditem" onclick="closeMoreMenu();toggleSoundSFX()">🔊 صوت التفاعل (تشغيل/كتم)</button>
             <button class="ditem" onclick="closeMoreMenu();shareThemeCard()">📸 شارك ثيمك كصورة</button>
@@ -217,6 +226,7 @@
       <button class="qpill hot" onclick="openQuickModal('wheel')">🎡 لعبة الحظ</button>
       <button class="qpill" onclick="openQuickModal('cup')">☕ الفنجان</button>
       <button class="qpill" onclick="openQuickModal('music')">🎵 موسيقى</button>
+      <button class="qpill" onclick="openQuickModal('tech')">🛠️ تقنية</button>
       <button class="qpill" onclick="openQuickModal('games')">🎮 الألعاب</button>
       <button class="qpill" onclick="openQuickModal('stores')">🟠 أمازون ونون</button>
       <button class="qpill" onclick="openQuickModal('cart')">🛒 السلة (<span id="qCart">0</span>)</button>
@@ -228,12 +238,12 @@
 
     <div class="hub-bar">
       <a class="hub-card hub-amz" href="https://www.amazon.eg/?tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored"><span>🟠 أمازون مصر</span><small>dgnstore06-21</small></a>
-      <a class="hub-card hub-jum" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored"><span>🛍️ جوميا JForce</span><small>44 عرض مباشر</small></a>
+      <a class="hub-card hub-jum" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored"><span>🛍️ جوميا JForce</span><small>44+ عرض مباشر</small></a>
       <a class="hub-card hub-noon" href="https://www.noon.com/egypt-ar/" target="_blank" rel="noopener noreferrer sponsored"><span>🟡 نون مصر</span><small>FTFTU • WOZXS</small></a>
     </div>
 
     <div class="hero">
-      <span class="hb">V59 Complete • Amazon + Jumia + Noon</span>
+      <span class="hb">V60 Ultra • Amazon + Jumia + Noon</span>
       <h1 id="heroTitle">مقارنة فورية.. وأرخص سعر في مكان واحد</h1>
       <div class="stats">
         <span class="stat">العروض: <b id="sP">0</b></span>
@@ -321,7 +331,7 @@
       <div class="grid" id="storesGrid"></div>
     </section>
 
-    <section class="page" id="page-links"><div class="sec-head"><h3>🔗 روابط جوميا المباشرة (44)</h3></div><div class="grid" id="linksGrid"></div></section>
+    <section class="page" id="page-links"><div class="sec-head"><h3>🔗 روابط جوميا المباشرة (44+)</h3></div><div class="grid" id="linksGrid"></div></section>
     <section class="page" id="page-women"><div class="sec-head"><h3>👗 ملابس نسائية</h3></div><div class="grid" id="womenGrid"></div></section>
     <section class="page" id="page-cart"><div class="sec-head"><h3>🛒 السلة (<span id="cartTotal">0 ج</span>)</h3></div><div class="grid" id="cartGrid"></div></section>
     <section class="page" id="page-wishlist"><div class="sec-head"><h3>❤️ المفضلة</h3></div><div class="grid" id="wishGrid"></div></section>
@@ -337,8 +347,9 @@
         </div>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
           <label class="btn ba" style="cursor:pointer">📷 رفع صورة<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label>
+          <button class="btn bd" onclick="openAvatarUrlPrompt()">🔗 رابط صورة</button>
           <button class="btn" onclick="clearAvatar()">إزالة</button>
-          <button class="btn bd" onclick="shareThemeCard()">📸 شارك ثيمك</button>
+          <button class="btn bq" onclick="shareThemeCard()">📸 شارك ثيمك</button>
         </div>
         <div class="kpi-grid">
           <div class="kpi"><b id="accCoins">0</b><span>النقاط</span></div>
@@ -440,19 +451,35 @@
   </div>
 
   <script>
-    const AMAZON_TAG='dgnstore06-21',CARD_STYLES=['glass','origami','neon'],AVATAR_KEY='dgn_avatar_v59';
+    const AMAZON_TAG='dgnstore06-21',CARD_STYLES=['glass','origami','neon'],AVATAR_KEY='dgn_avatar_v60';
     let state=Object.assign({
       profileName:'سامح',cart:[],wishlist:[],compare:[],orders:[],
-      clicks:{},catClicks:{},coins:0,quizScore:0,light:false,soundOn:true,cardStyle:'glass'
-    },JSON.parse(localStorage.getItem('dgn_v59')||'{}'));
-    let avatarData=localStorage.getItem(AVATAR_KEY)||'';
+      clicks:{},catClicks:{},coins:0,quizScore:0,light:false,soundOn:true,cardStyle:'glass',lang:'ar'
+    },JSON.parse(localStorage.getItem('dgn_v60')||'{}'));
+    let avatarData=localStorage.getItem(AVATAR_KEY)||localStorage.getItem('dgn_avatar_v59')||'';
     let activeCat='الكل',storeFilter='all',discFilter=0,minPrice=0,maxPrice=0,sortMode='trend',page=1,PER_PAGE=36,weatherCategory='أجهزة منزلية',audioCtx=null,beatTimer=null,auctionPrice=999;
+
+    function saveAvatarIDB(data){
+      try{
+        const req=indexedDB.open('dgn_store_db',1);
+        req.onupgradeneeded=()=>req.result.createObjectStore('kv');
+        req.onsuccess=()=>{const tx=req.result.transaction('kv','readwrite');tx.objectStore('kv').put(data,'avatar');};
+      }catch(_){}
+    }
+    function loadAvatarIDB(){
+      try{
+        const req=indexedDB.open('dgn_store_db',1);
+        req.onupgradeneeded=()=>req.result.createObjectStore('kv');
+        req.onsuccess=()=>{const tx=req.result.transaction('kv','readonly');const g=tx.objectStore('kv').get('avatar');g.onsuccess=()=>{if(g.result&&!avatarData){avatarData=g.result;localStorage.setItem(AVATAR_KEY,avatarData);renderAccount();}};};
+      }catch(_){}
+    }
 
     function playTone(f=620,d=0.08,t='triangle'){if(!state.soundOn)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.value=f;g.gain.value=0.07;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d);}catch(_){}}
     function toggleSoundSFX(){state.soundOn=!state.soundOn;save();toast(state.soundOn?'الصوت مفعّل 🔊':'الصوت مكتوم 🔇');}
     function playBeat(){clearInterval(beatTimer);const notes=[261.6,329.6,392.0,523.2,392.0,329.6];let i=0;beatTimer=setInterval(()=>playTone(notes[i++%notes.length],0.16,'sine'),240);document.getElementById('musicStatus').textContent='يعمل: إيقاع DGN 🎵';toast('تشغيل إيقاع DGN 🎵');}
     function toggleRadio(){const a=document.getElementById('radioPlayer');if(!a.paused){a.pause();document.getElementById('musicStatus').textContent='متوقف';return;}a.src='https://stream.radiojar.com/8s5u5t6twzuvv';a.play().then(()=>{document.getElementById('musicStatus').textContent='يعمل: راديو مباشر 📻';}).catch(()=>{playBeat();});}
     function stopAudioAll(){clearInterval(beatTimer);const a=document.getElementById('radioPlayer');if(a)a.pause();document.getElementById('musicStatus').textContent='متوقف';}
+    function toggleLang(){state.lang=state.lang==='ar'?'en':'ar';document.documentElement.lang=state.lang;document.documentElement.dir=state.lang==='ar'?'rtl':'ltr';document.getElementById('langBtn').textContent=state.lang==='ar'?'EN':'عربي';document.getElementById('trustMsg').textContent=state.lang==='ar'?'🚚 شحن سريع • دفع عند الاستلام':'🚚 Fast Shipping • Cash on Delivery';save();toast(state.lang==='ar'?'تم التحويل للعربية':'Switched to English');}
 
     const DISPLAY_IMAGE_POOL=[
       'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=420&q=75',
@@ -500,14 +527,17 @@
       ['amz2','أجهزة منزلية','قلاية هوائية ومراوح أمازون',3499,4699,'amazon','https://www.amazon.eg/s?k=air+fryer&tag='+AMAZON_TAG],
       ['noon2','أجهزة منزلية','أجهزة منزلية نون بكود FTFTU',2799,3699,'noon','https://www.noon.com/egypt-ar/home-and-kitchen/'],
       ['amz3','جملة وكميات','كرتونة إكسسوارات جملة أمازون',2850,4200,'amazon','https://www.amazon.eg/s?k=bulk+accessories&tag='+AMAZON_TAG],
-      ['noon3','إكسسوارات','ساعات وسماعات نون بكود WOZXS',1199,1799,'noon','https://www.noon.com/egypt-ar/watches/']
-    ].map((d,i)=>({id:d[0],cat:d[1],title:d[2],price:d[3],old:d[4],disc:Math.round((1-d[3]/d[4])*100),store:d[5],url:d[6],urls:buildMultiUrls(d[2],d[6]),clicks:40+i*6,note:d[5]==='amazon'?'أمازون مصر':'نون مصر'}));
+      ['noon3','إكسسوارات','ساعات وسماعات نون بكود WOZXS',1199,1799,'noon','https://www.noon.com/egypt-ar/watches/'],
+      ['new1','الرياضة','كاميرا داش كام للسيارات 4K',1699,2499,'amazon','https://www.amazon.eg/s?k=dash+cam&tag='+AMAZON_TAG],
+      ['new2','جملة وكميات','باكدج شواحن سريعة جملة 10 قطع',1950,2890,'jumia','https://jforce.jumia.com.eg/'],
+      ['new3','منزل ومطبخ','طقم حلل جرانيت 9 قطع حصري',3299,4599,'noon','https://www.noon.com/egypt-ar/home-and-kitchen/']
+    ].map((d,i)=>({id:d[0],cat:d[1],title:d[2],price:d[3],old:d[4],disc:Math.round((1-d[3]/d[4])*100),store:d[5],url:d[6],urls:buildMultiUrls(d[2],d[6]),clicks:40+i*6,note:d[5]==='amazon'?'أمازون مصر':d[5]==='noon'?'نون مصر':'جوميا JForce'}));
     const ALL=REAL_LINKS.concat(PARTNER_ITEMS);
 
-    function save(){localStorage.setItem('dgn_v59',JSON.stringify(state));applyTheme();updateStats();renderAccount();}
+    function save(){localStorage.setItem('dgn_v60',JSON.stringify(state));applyTheme();updateStats();renderAccount();}
     function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2200);}
     function copyCode(c){navigator.clipboard?.writeText(c).catch(()=>{});playTone(880,0.07,'sine');toast('تم نسخ الكود: '+c);}
-    function applyTheme(){const h=new Date().getHours(),isNight=h>=20||h<6;document.body.dataset.cardStyle=state.cardStyle;document.body.classList.toggle('light',state.light);document.getElementById('heroTitle').textContent=isNight?'عروض السهرة.. وادفع أقل':'ابدأ يومك بعروض الصباح';document.getElementById('themeBadge').textContent=(isNight?'🌙 سهرة':'☀️ صباح')+' • '+state.cardStyle;}
+    function applyTheme(){const h=new Date().getHours(),isNight=h>=20||h<6;document.body.dataset.cardStyle=state.cardStyle;document.body.classList.toggle('light',state.light);document.getElementById('heroTitle').textContent=state.lang==='en'?'Compare Offers • Best Egypt Prices':(isNight?'عروض السهرة.. وادفع أقل':'ابدأ يومك بعروض الصباح');document.getElementById('themeBadge').textContent=(isNight?'🌙 سهرة':'☀️ صباح')+' • '+state.cardStyle;}
     function cycleCardStyle(){state.cardStyle=CARD_STYLES[(CARD_STYLES.indexOf(state.cardStyle)+1)%CARD_STYLES.length];save();}
     function toggleTheme(){state.light=!state.light;save();}
     function toggleMoreMenu(e){e.stopPropagation();document.getElementById('moreMenu').classList.toggle('open');}
@@ -526,6 +556,13 @@
     }
     function applyWeatherSuggestion(){selectCat(weatherCategory);gp('home');}
 
+    function commitAvatarData(dataUrl){
+      avatarData=dataUrl;
+      try{localStorage.setItem(AVATAR_KEY,avatarData);}catch(_){}
+      saveAvatarIDB(avatarData);
+      renderAccount();
+      toast('تم تحديث صورة البروفايل ✅');
+    }
     function handleAvatarUpload(e){
       const file=e&&e.target&&e.target.files&&e.target.files[0];if(!file)return;
       const reader=new FileReader();
@@ -538,16 +575,18 @@
             const size=200,canvas=document.createElement('canvas');canvas.width=size;canvas.height=size;
             const ctx=canvas.getContext('2d'),scale=Math.max(size/img.width,size/img.height);
             ctx.drawImage(img,(size-img.width*scale)/2,(size-img.height*scale)/2,img.width*scale,img.height*scale);
-            avatarData=canvas.toDataURL('image/jpeg',0.78);
-            localStorage.setItem(AVATAR_KEY,avatarData);
-            renderAccount();toast('تم تحديث صورة البروفايل ✅');
-          }catch(_){toast('تعذر حفظ الصورة');}
+            commitAvatarData(canvas.toDataURL('image/jpeg',0.78));
+          }catch(_){commitAvatarData(String(reader.result||''));}
         };
         img.src=reader.result;
       };
       reader.readAsDataURL(file);e.target.value='';
     }
-    function clearAvatar(){avatarData='';localStorage.removeItem(AVATAR_KEY);renderAccount();toast('تمت إزالة الصورة');}
+    function openAvatarUrlPrompt(){
+      const u=prompt('ضع رابط صورة مباشر (HTTPS):','https://');
+      if(u&&u.startsWith('http'))commitAvatarData(u.trim());
+    }
+    function clearAvatar(){avatarData='';localStorage.removeItem(AVATAR_KEY);saveAvatarIDB('');renderAccount();toast('تمت إزالة الصورة');}
 
     function shareThemeCard(){
       const c=document.createElement('canvas');c.width=600;c.height=320;const ctx=c.getContext('2d');
@@ -611,6 +650,14 @@
       toast(msg);
     }
 
+    async function resetSWCache(){
+      try{
+        if('caches' in window){const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));}
+        if('serviceWorker' in navigator){const regs=await navigator.serviceWorker.getRegistrations();await Promise.all(regs.map(r=>r.unregister()));}
+        toast('تم مسح الكاش.. جاري التحديث');setTimeout(()=>location.reload(),700);
+      }catch(_){location.reload();}
+    }
+
     function openQuickModal(type){
       const bd=document.getElementById('quickModal'),t=document.getElementById('qmTitle'),b=document.getElementById('qmBody');
       bd.classList.add('open');
@@ -624,6 +671,9 @@
       }else if(type==='music'){
         t.textContent='🎵 الموسيقى والإذاعة';
         b.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn ba" onclick="playBeat()">▶ إيقاع DGN</button><button class="btn bq" onclick="toggleRadio()">📻 راديو مباشر</button><button class="btn" onclick="stopAudioAll()">⏹ إيقاف</button></div>';
+      }else if(type==='tech'){
+        t.textContent='🛠️ تقنية المعلومات والكاش';
+        b.innerHTML='<div style="font-size:12px;line-height:1.8"><div>• الحالة: <b>'+(navigator.onLine?'متصل بالإنترنت':'وضع أوفلاين')+'</b></div><div>• التخزين: <b>localStorage + IndexedDB</b></div><div>• الإصدار: <b>V60 Ultra</b></div></div><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px"><button class="btn bh" onclick="resetSWCache()">♻️ مسح كاش Service Worker</button><button class="btn bd" onclick="toggleLang()">🌐 تبديل اللغة</button></div>';
       }else if(type==='stores'){
         t.textContent='🏪 المتاجر والأكواد';
         b.innerHTML='<div style="display:flex;gap:6px;flex-wrap:wrap"><a class="btn ba" href="https://www.amazon.eg/?tag='+AMAZON_TAG+'" target="_blank">أمازون ↗</a><a class="btn" href="https://jforce.jumia.com.eg/" target="_blank">جوميا ↗</a><a class="btn bn" href="https://www.noon.com/egypt-ar/" target="_blank">نون ↗</a></div><p style="margin-top:10px;font-size:12px;color:var(--g)">أكواد نون: FTFTU • WOZXS • OMKJP | أمازون: AMAZON20</p>';
@@ -637,7 +687,7 @@
         b.innerHTML=items.length?items.map(x=>'<div style="padding:6px 0;border-bottom:1px solid var(--b)">• '+x.title+' — <b>'+x.price+' ج</b></div>').join(''):'<p style="color:var(--m)">المفضلة فارغة</p>';
       }else if(type==='account'){
         t.textContent='👤 حسابي';
-        b.innerHTML='<div style="display:flex;gap:10px;align-items:center"><div class="avatar-box">'+(avatarData?'<img src="'+avatarData+'">':'👤')+'</div><div><b>'+state.profileName+'</b><div style="font-size:12px;color:var(--g)">النقاط: '+state.coins+'</div></div></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><label class="btn ba" style="cursor:pointer">📷 رفع صورة<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label><button class="btn" onclick="clearAvatar()">إزالة</button></div>';
+        b.innerHTML='<div style="display:flex;gap:10px;align-items:center"><div class="avatar-box">'+(avatarData?'<img src="'+avatarData+'">':'👤')+'</div><div><b>'+state.profileName+'</b><div style="font-size:12px;color:var(--g)">النقاط: '+state.coins+'</div></div></div><div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap"><label class="btn ba" style="cursor:pointer">📷 رفع صورة<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label><button class="btn bd" onclick="openAvatarUrlPrompt()">🔗 رابط</button><button class="btn" onclick="clearAvatar()">إزالة</button></div>';
       }else if(type==='gift'){
         t.textContent='🎁 مُنشئ الهدايا';
         b.innerHTML='<input id="qmGB" type="number" value="1500" style="width:100%;padding:7px;border-radius:9px;background:var(--s2);color:var(--t);border:1px solid var(--b)"><button class="btn ba" style="margin-top:8px" onclick="qmGift()">اقترح</button><div id="qmGO" style="margin-top:8px;color:var(--g);font-size:12px"></div>';
@@ -650,7 +700,7 @@
         b.innerHTML='<p style="font-size:12.5px">المزاد الحالي: <b style="color:var(--g)">'+auctionPrice+' ج</b></p><div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px"><button class="btn ba" onclick="claimAuction()">اقتنص المزاد</button><button class="btn bq" onclick="gp(\'games\');closeQuickModal()">افتح كل الألعاب</button></div>';
       }else{
         t.textContent='🤖 مساعد DGN';
-        b.innerHTML='<p style="font-size:12.5px">اضغط على 🎡 جنب الروبوت للعبة الحظ، أو من القائمة ⋮ افتح الفنجان والموسيقى.</p>';
+        b.innerHTML='<p style="font-size:12.5px">اضغط على 🎡 جنب الروبوت للعبة الحظ، أو من القائمة ⋮ افتح الفنجان والموسيقى وتقنية المعلومات.</p>';
       }
     }
     function closeQuickModal(){document.getElementById('quickModal').classList.remove('open');}
@@ -698,11 +748,11 @@
     document.addEventListener('click',e=>{const m=document.getElementById('moreMenu');if(m&&m.classList.contains('open')&&!m.contains(e.target)&&e.target.id!=='dotsBtn')closeMoreMenu();});
     window.addEventListener('resize',applyFrame);
 
-    let endT=Number(localStorage.getItem('dgn_flash_v59')||0);if(!endT||endT<=Date.now()){endT=Date.now()+3600000;localStorage.setItem('dgn_flash_v59',String(endT));}
+    let endT=Number(localStorage.getItem('dgn_flash_v60')||0);if(!endT||endT<=Date.now()){endT=Date.now()+3600000;localStorage.setItem('dgn_flash_v60',String(endT));}
     setInterval(()=>{const d=Math.max(0,endT-Date.now());document.getElementById('flashTimer').textContent=String(Math.floor(d/60000)).padStart(2,'0')+':'+String(Math.floor((d%60000)/1000)).padStart(2,'0');auctionPrice=Math.max(299,auctionPrice-1);const ap=document.getElementById('auctionPrice');if(ap)ap.textContent=auctionPrice;},1000);
 
-    applyFrame();applyTheme();renderCats();renderAll();resetSnake();renderQuiz();resetStackGame();initMemoryGame();armReflex();drawWheel();calcInst();updateStats();renderAccount();loadCairoWeather();
-    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=59').catch(()=>{}));}
+    loadAvatarIDB();applyFrame();applyTheme();renderCats();renderAll();resetSnake();renderQuiz();resetStackGame();initMemoryGame();armReflex();drawWheel();calcInst();updateStats();renderAccount();loadCairoWeather();
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=60').catch(()=>{}));}
   </script>
 </body>
 </html>
