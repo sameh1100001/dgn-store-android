@@ -1,8 +1,9 @@
 // DGN Store - sw.js (Safe cache with auto-cleanup)
-const CACHE_NAME = 'dgn-store-v2026-12-27';
+const CACHE_NAME = 'dgn-store-v2026-12-27-audio';
 const CORE_ASSETS = [
   './',
   './index.html',
+  './from-theme.html',
   './script.js',
   './manifest.json'
 ];
@@ -32,6 +33,12 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
+
+  // Never cache audio files so MP3 updates/ranges always work properly
+  if (event.request.destination === 'audio' || url.pathname.endsWith('.mp3')) {
+    event.respondWith(fetch(event.request));
+    return;
+  }
 
   // Network-first for HTML & JS so updates appear immediately on GitHub Pages
   if (event.request.destination === 'document' || url.pathname.endsWith('.js')) {
