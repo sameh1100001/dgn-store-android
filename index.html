@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
-  <title>DGN Store V50 Mobile — All-in-One</title>
+  <title>DGN Store V51 Mobile — All-in-One</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
     :root{--bg:#0b0618;--s:#150c2b;--s2:#221346;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;--r:#ec4899;--h:#b91c1c;--q:#059669;--rad:#0ea5e9;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373}
@@ -50,6 +50,9 @@
     .sw input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:13px;padding:4px;min-width:0}
     .sw input::placeholder{color:rgba(255,255,255,.75)}
     .mw{position:relative;margin-inline-start:auto;display:inline-flex;gap:5px;align-items:center;flex-wrap:wrap}
+
+    .acc-chip{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--g);background:rgba(0,0,0,.3);color:#fff;font-size:14px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;overflow:hidden;padding:0}
+    .acc-chip img{width:100%;height:100%;object-fit:cover}
 
     .btn{border:1px solid var(--b);border-radius:11px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;background:var(--s2);color:var(--t);display:inline-flex;align-items:center;gap:4px}
     .ba{background:var(--a);color:#fff;border-color:var(--a)}
@@ -118,6 +121,29 @@
     .leader-item{display:flex;justify-content:space-between;align-items:center;background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:12px;font-weight:700}
     .boxes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
     .mbox{background:var(--s2);border:1px solid var(--g);border-radius:14px;padding:14px 8px;color:var(--g);font-size:13px;font-weight:900;cursor:pointer}
+
+    .profile-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+    .avatar-box{width:76px;height:76px;border-radius:50%;border:2.5px solid var(--g);background:var(--s2);display:flex;align-items:center;justify-content:center;font-size:32px;overflow:hidden;flex-shrink:0}
+    .avatar-box img{width:100%;height:100%;object-fit:cover}
+    .kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}
+    .kpi{background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:10px;text-align:center}
+    .kpi b{display:block;font-size:16px;color:var(--g)}
+    .kpi span{font-size:11px;color:var(--m)}
+
+    .quiz-opts{display:grid;grid-template-columns:1fr;gap:6px;margin-top:8px}
+    .qopt{background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:11px;padding:9px 11px;font-size:12.5px;font-weight:700;cursor:pointer;text-align:start}
+    .qopt.ok{background:#064e3b;border-color:#34d399;color:#ecfdf5}
+    .qopt.bad{background:#450a0a;border-color:#f87171;color:#fee2e2}
+
+    #stackCanvas{width:100%;max-width:340px;height:260px;display:block;margin:8px auto;border-radius:14px;border:1.5px solid var(--g);background:#090414;touch-action:manipulation}
+
+    .mem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+    .mcard{aspect-ratio:1;border-radius:11px;border:1px solid var(--b);background:var(--s2);color:var(--g);font-size:16px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center}
+    .mcard.open,.mcard.done{background:var(--p);border-color:var(--g);color:#fff}
+
+    .reflex-pad{width:100%;padding:22px 12px;border-radius:14px;border:2px solid var(--b);background:var(--s2);color:#fff;font-size:15px;font-weight:900;cursor:pointer;margin-top:8px}
+    .reflex-pad.ready{background:#059669;border-color:#a7f3d0}
+    .reflex-pad.wait{background:#7f1d1d;border-color:#fca5a5}
 
     .wheel-wrap{position:relative;width:230px;height:230px;margin:10px auto}
     #wheelCanvas{width:230px;height:230px;border-radius:50%;border:3px solid var(--g)}
@@ -206,11 +232,14 @@
       <div class="tb">
         <button class="brand" onclick="gp('home')">DGN <span>Store</span></button>
         <div class="mw">
+          <button class="acc-chip" id="topAccountBtn" onclick="gp('account')" title="حسابي">👤</button>
+          <button class="btn ba" id="topInstallBtn" onclick="triggerInstall()" style="display:none" title="تثبيت التطبيق">📲 تثبيت</button>
           <button class="btn bq" id="qHBtn" onclick="tq()">📖 تشغيل القرآن</button>
           <button class="btn br" onclick="gp('women')">نسائي</button>
           <button class="btn ba" onclick="sTrend()">🔥 الترند</button>
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();gp('account')">👤 حسابي وصورتي</button>
             <button class="ditem" onclick="closeMoreMenu();triggerInstall()">📱 تثبيت على الموبايل</button>
             <button class="ditem" onclick="closeMoreMenu();toggleMobileFrame()">📐 وضع الموبايل / ملء الشاشة</button>
             <button class="ditem" onclick="closeMoreMenu();gp('reels')">🎥 ريلز المنتجات</button>
@@ -249,9 +278,9 @@
 
     <div class="hero">
       <div>
-        <span class="hb">V50 Mobile</span>
+        <span class="hb">V51 Mobile</span>
         <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
-        <p>عروض أمازون، جوميا، ونون + مقارنة، بحث صوتي، مشاركة بصورة، وتحدي التوفير.</p>
+        <p>عروض أمازون، جوميا، ونون + حسابي، مقارنة، بحث صوتي، وألعاب جديدة.</p>
         <div class="stats">
           <span class="stat">العروض: <b id="sP">0</b></span>
           <span class="stat">النقرات: <b id="sC">0</b></span>
@@ -282,6 +311,7 @@
 
     <div class="stabs">
       <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
+      <button class="stab" data-p="account" onclick="gp('account')">👤 حسابي</button>
       <button class="stab" data-p="reels" onclick="gp('reels')">🎥 الريلز</button>
       <button class="stab" data-p="links" onclick="gp('links')">🔗 روابط جوميا</button>
       <button class="stab" data-p="women" onclick="gp('women')">👗 نسائي</button>
@@ -300,6 +330,39 @@
         <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70" alt="معدات السيارة" loading="lazy" decoding="async" fetchpriority="low">
       </div>
     </a>
+
+    <section class="page" id="page-account">
+      <div class="panel">
+        <div class="profile-top">
+          <div class="avatar-box" id="accountAvatar">👤</div>
+          <div style="flex:1;min-width:180px">
+            <input id="profileNameInput" type="text" placeholder="اسمك في DGN Store" oninput="updateProfileName(this.value)" style="width:100%;padding:7px 10px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t);font-weight:800">
+            <div style="font-size:11px;color:var(--m);margin-top:4px">المعرف: <span id="accountUid"></span> • المستوى: <b id="accountVip" style="color:var(--g)">برونزي</b></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+          <label class="btn ba" style="cursor:pointer">📷 رفع / تغيير صورة البروفايل<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label>
+          <button class="btn" onclick="removeAvatar()">إزالة الصورة</button>
+          <button class="btn bq" onclick="copyRefLink()">🤝 رابط الدعوة</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><b id="accCoins">0</b><span>النقاط (XP)</span></div>
+          <div class="kpi"><b id="accClicks">0</b><span>إجمالي النقرات</span></div>
+          <div class="kpi"><b id="accCart">0</b><span>منتجات السلة</span></div>
+          <div class="kpi"><b id="accWish">0</b><span>منتجات المفضلة</span></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎟️ أكوادك المحفوظة</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="cb" onclick="copyCode('dgnstore06-21')">أمازون: dgnstore06-21</button>
+          <button class="cb" onclick="copyCode('FTFTU')">نون: FTFTU</button>
+          <button class="cb" onclick="copyCode('WOZXS')">نون: WOZXS</button>
+          <button class="cb" onclick="copyCode('OMKJP')">نون: OMKJP</button>
+        </div>
+      </div>
+    </section>
 
     <section class="page active" id="page-home">
       <div class="sec-head">
@@ -411,6 +474,47 @@
     </section>
 
     <section class="page" id="page-games">
+      <div class="panel">
+        <div class="sec-head">
+          <h3>❓ لعبة الأسئلة العامة (Trivia)</h3>
+          <span style="font-size:12px;color:var(--g)">النقاط: <b id="quizScore">0</b></span>
+        </div>
+        <div id="quizQuestion" style="font-size:13.5px;font-weight:900;margin-top:4px"></div>
+        <div class="quiz-opts" id="quizOptions"></div>
+        <div style="display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap">
+          <button class="btn bp" onclick="nextQuiz()">سؤال جديد</button>
+          <span id="quizFeedback" style="font-size:12px;color:var(--g)"></span>
+        </div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <div class="sec-head">
+          <h3>🧱 لعبة المكعبات المتراصة (Stack)</h3>
+          <span style="font-size:12px;color:var(--g)">الدور: <b id="stackScore">0</b> • الأعلى: <b id="stackBest">0</b></span>
+        </div>
+        <canvas id="stackCanvas" width="340" height="260" onclick="dropStackBlock()"></canvas>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+          <button class="btn ba" onclick="dropStackBlock()">⬇ رص المكعب</button>
+          <button class="btn" onclick="resetStackGame()">إعادة البرج</button>
+        </div>
+        <div id="stackStatus" style="margin-top:6px;font-size:12px;color:var(--m)">اضغط على المكعب أو زر «رص المكعب» في التوقيت الصح (+10 لكل دور)</div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h3>🧠 لعبة الذاكرة السريعة</h3>
+          <span style="font-size:12px;color:var(--g)">المحاولات: <b id="memMoves">0</b></span>
+        </div>
+        <div class="mem-grid" id="memGrid"></div>
+        <div style="margin-top:8px"><button class="btn" onclick="initMemoryGame()">إعادة خلط الكروت</button></div>
+      </div>
+
+      <div class="panel" style="text-align:center">
+        <h3>⚡ تحدي سرعة رد الفعل</h3>
+        <button class="reflex-pad wait" id="reflexBtn" onclick="handleReflexClick()">انتظر اللون الأخضر...</button>
+        <div id="reflexResult" style="margin-top:6px;font-size:12px;color:var(--g)"></div>
+      </div>
+
       <div class="panel" style="text-align:center">
         <h3>🎰 عجلة الحظ الكبيرة (Physics)</h3>
         <div class="wheel-wrap">
@@ -615,15 +719,18 @@
   </div>
 
   <script>
-    let audioCtx=null, horrorTimer=null, audioOn=false;
+    let audioCtx=null, horrorTimer=null, horrorNodes=[], audioOn=false;
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
 
-    let state = JSON.parse(localStorage.getItem('dgn_v50') || localStorage.getItem('dgn_v49') || localStorage.getItem('dgn_v48') || '{}');
+    let state = JSON.parse(localStorage.getItem('dgn_v51') || localStorage.getItem('dgn_v50') || localStorage.getItem('dgn_v49') || '{}');
     state = Object.assign({
       uid: 'u_' + Math.random().toString(36).slice(2, 8),
+      profileName: 'سامح',
+      avatarData: '',
       cart:[], wishlist:[], compare:[], recent:[], alerts:{},
       light:false, lang:'ar', clicks:{}, ratings:{},
-      p1:0, p2:0, coins:0, lastGiftDay:'', boxPlayedDay:'', bdayClaimed:'',
+      p1:0, p2:0, coins:0, quizScore:0, stackBest:0,
+      lastGiftDay:'', boxPlayedDay:'', bdayClaimed:'',
       snlPos:1, snlRolls:0, cardVal:7, energyIdx:0, reelIdx:0,
       quranPlaying:false, radioPlaying:false, muted:false, refBonusClaimed:false,
       mobileFrame:true, installDismissed:false
@@ -631,7 +738,7 @@
 
     let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
 
-    function save(){try{localStorage.setItem('dgn_v50',JSON.stringify(state));}catch(e){}updateStats();}
+    function save(){try{localStorage.setItem('dgn_v51',JSON.stringify(state));}catch(e){}updateStats();renderAccount();}
     function toggleMoreMenu(e){e.stopPropagation();const m=document.getElementById('moreMenu');if(m)m.classList.toggle('open');}
     function closeMoreMenu(){const m=document.getElementById('moreMenu');if(m)m.classList.remove('open');}
     function toggleTheme(){state.light=!state.light;document.body.classList.toggle('light',state.light);save();}
@@ -639,27 +746,77 @@
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
       const useFrame = !isStandalone && window.innerWidth >= 768 && state.mobileFrame !== false;
       document.body.classList.toggle('mobile-frame', useFrame);
+      syncInstallUI();
     }
     function toggleMobileFrame(){state.mobileFrame=!state.mobileFrame;save();applyMobileFrame();toast(state.mobileFrame?'وضع الموبايل مفعل':'وضع ملء الشاشة مفعل');}
     function dismissInstall(){state.installDismissed=true;save();const el=document.getElementById('installStrip');if(el)el.classList.remove('show');}
+    function syncInstallUI(){
+      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const topBtn = document.getElementById('topInstallBtn');
+      const strip = document.getElementById('installStrip');
+      const canShow = !isStandalone && (!!deferredInstallPrompt || isIOS);
+      if(topBtn) topBtn.style.display = canShow ? 'inline-flex' : 'none';
+      if(strip){
+        if(!canShow || state.installDismissed) strip.classList.remove('show');
+        else if(deferredInstallPrompt) strip.classList.add('show');
+      }
+    }
     async function triggerInstall(){
       if(deferredInstallPrompt){
         deferredInstallPrompt.prompt();
         const res=await deferredInstallPrompt.userChoice.catch(()=>null);
         deferredInstallPrompt=null;
-        const el=document.getElementById('installStrip');if(el)el.classList.remove('show');
+        syncInstallUI();
         if(res&&res.outcome==='accepted')toast('تم تثبيت DGN Store ✅');
       }else{
         const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
         toast(isIOS?'من Safari اضغط مشاركة ثم Add to Home Screen':'من قائمة Chrome اختر Install app أو Add to Home screen');
       }
     }
-    window.addEventListener('beforeinstallprompt',(e)=>{
-      e.preventDefault();
-      deferredInstallPrompt=e;
-      if(!state.installDismissed){const el=document.getElementById('installStrip');if(el)el.classList.add('show');}
-    });
+    window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredInstallPrompt=e;syncInstallUI();});
+    window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;syncInstallUI();toast('تم تثبيت DGN Store ✅');});
     window.addEventListener('resize',applyMobileFrame);
+
+    function updateProfileName(v){state.profileName=(v||'').slice(0,30);save();}
+    function handleAvatarUpload(ev){
+      const file=ev.target.files&&ev.target.files[0]; if(!file)return;
+      const reader=new FileReader();
+      reader.onload=()=>{
+        const img=new Image();
+        img.onload=()=>{
+          const cv=document.createElement('canvas'); cv.width=180; cv.height=180;
+          const ctx=cv.getContext('2d');
+          const size=Math.min(img.width,img.height);
+          const sx=(img.width-size)/2, sy=(img.height-size)/2;
+          ctx.drawImage(img,sx,sy,size,size,0,0,180,180);
+          state.avatarData=cv.toDataURL('image/jpeg',0.82);
+          save(); toast('تم تحديث صورة حسابك ✅');
+        };
+        img.src=reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+    function removeAvatar(){state.avatarData='';save();toast('تمت إزالة الصورة');}
+    function renderAccount(){
+      const topBtn=document.getElementById('topAccountBtn');
+      const box=document.getElementById('accountAvatar');
+      if(state.avatarData){
+        if(topBtn)topBtn.innerHTML='<img src="'+state.avatarData+'" alt="حسابي">';
+        if(box)box.innerHTML='<img src="'+state.avatarData+'" alt="صورة الحساب">';
+      }else{
+        if(topBtn)topBtn.innerHTML='👤';
+        if(box)box.innerHTML='👤';
+      }
+      const ni=document.getElementById('profileNameInput');
+      if(ni&&document.activeElement!==ni)ni.value=state.profileName||'';
+      const u=document.getElementById('accountUid');if(u)u.textContent=state.uid;
+      const v=document.getElementById('accountVip');if(v)v.textContent=getVipLevel(state.coins);
+      const c=document.getElementById('accCoins');if(c)c.textContent=state.coins;
+      const cl=document.getElementById('accClicks');if(cl)cl.textContent=Object.values(state.clicks).reduce((a,b)=>a+b,0);
+      const cr=document.getElementById('accCart');if(cr)cr.textContent=state.cart.length;
+      const w=document.getElementById('accWish');if(w)w.textContent=state.wishlist.length;
+    }
 
     function toggleMute(){const a=document.getElementById('qA'),r=document.getElementById('rA');state.muted=!state.muted;a.muted=state.muted;r.muted=state.muted;document.getElementById('muteBtn').textContent=state.muted?'🔇':'🔊';save();}
     function toggleLang(){
@@ -780,10 +937,7 @@
     function toggleCompare(id){
       const i=state.compare.indexOf(id);
       if(i>-1)state.compare.splice(i,1);
-      else{
-        if(state.compare.length>=4){toast('الحد الأقصى 4 منتجات للمقارنة');return;}
-        state.compare.push(id);
-      }
+      else{if(state.compare.length>=4){toast('الحد الأقصى 4 منتجات للمقارنة');return;}state.compare.push(id);}
       save();renderCompare();renderAll();
     }
     function clearCompare(){state.compare=[];save();renderCompare();renderAll();}
@@ -808,7 +962,7 @@
       const cv=document.getElementById('shareCanvas'), ctx=cv.getContext('2d');
       ctx.fillStyle='#150c2b'; ctx.fillRect(0,0,720,440);
       ctx.strokeStyle='#ffd700'; ctx.lineWidth=6; ctx.strokeRect(14,14,692,412);
-      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V50',40,70);
+      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V51',40,70);
       ctx.fillStyle='#ffffff'; ctx.font='bold 28px Cairo, sans-serif'; ctx.fillText(item.title.slice(0,36),40,145);
       ctx.fillStyle='#f68b1e'; ctx.font='bold 42px Cairo, sans-serif'; ctx.fillText(item.price+' ج.م  (-'+item.disc+'%)',40,220);
       ctx.fillStyle='#c4b5fd'; ctx.font='bold 22px Cairo, sans-serif';
@@ -818,12 +972,8 @@
       cv.toBlob(blob=>{
         if(!blob)return;
         const file=new File([blob],'dgn-offer.png',{type:'image/png'});
-        if(navigator.canShare&&navigator.canShare({files:[file]})){
-          navigator.share({title:item.title,files:[file]}).catch(()=>{});
-        }else{
-          const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='dgn-offer.png'; a.click();
-          toast('تم تحميل صورة العرض 🖼️');
-        }
+        if(navigator.canShare&&navigator.canShare({files:[file]}))navigator.share({title:item.title,files:[file]}).catch(()=>{});
+        else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='dgn-offer.png';a.click();toast('تم تحميل صورة العرض 🖼️');}
       });
     }
 
@@ -894,10 +1044,8 @@
 
     function renderRecent(){
       const items=ALL.filter(x=>state.recent.includes(x.id)).slice(0,4);
-      const panel=document.getElementById('recentPanel');
-      if(panel)panel.style.display=items.length?'block':'none';
-      const grid=document.getElementById('recentGrid');
-      if(grid)grid.innerHTML=items.map(productCard).join('');
+      const panel=document.getElementById('recentPanel');if(panel)panel.style.display=items.length?'block':'none';
+      const grid=document.getElementById('recentGrid');if(grid)grid.innerHTML=items.map(productCard).join('');
     }
 
     function renderAll(){
@@ -912,18 +1060,13 @@
       document.getElementById('pagerBar').innerHTML=pHtml;
       document.getElementById('linksGrid').innerHTML=REAL_LINKS.map(productCard).join('');
       document.getElementById('womenGrid').innerHTML=ALL.filter(x=>x.cat==='ملابس نسائية').map(productCard).join('');
-      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();
+      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();renderAccount();
     }
 
     function renderCart(){const items=ALL.filter(x=>state.cart.includes(x.id));document.getElementById('cartGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">السلة فارغة</p>';document.getElementById('cartTotal').textContent=items.reduce((s,x)=>s+x.price,0).toLocaleString('en-US')+' ج';}
     function renderWishlist(){const items=ALL.filter(x=>state.wishlist.includes(x.id));document.getElementById('wishGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">المفضلة فارغة</p>';}
 
-    function getVipLevel(coins){
-      if(coins>=500)return 'بلاتيني 💎';
-      if(coins>=250)return 'ذهبي 🥇';
-      if(coins>=100)return 'فضي 🥈';
-      return 'برونزي';
-    }
+    function getVipLevel(coins){if(coins>=500)return 'بلاتيني 💎';if(coins>=250)return 'ذهبي 🥇';if(coins>=100)return 'فضي 🥈';return 'برونزي';}
     function updateStats(){
       document.getElementById('sP').textContent=ALL.length;
       document.getElementById('sC').textContent=Object.values(state.clicks).reduce((a,b)=>a+b,0);
@@ -934,190 +1077,210 @@
       document.getElementById('p1S').textContent=state.p1;
       document.getElementById('p2S').textContent=state.p2;
     }
-    function updateBudgetBar(){
-      const total=state.cart.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?p.price:0);},0);
-      document.getElementById('budgetVal').textContent=total.toLocaleString('en-US');
-      document.getElementById('budgetBar').style.width=Math.min(100,(total/5000)*100)+'%';
-    }
-    function updateSaveGoal(){
-      const ids=Array.from(new Set(state.cart.concat(state.wishlist)));
-      const saved=ids.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?Math.max(0,p.old-p.price):0);},0);
-      document.getElementById('saveGoalVal').textContent=saved.toLocaleString('en-US');
-      document.getElementById('saveGoalBar').style.width=Math.min(100,(saved/1000)*100)+'%';
-    }
+    function updateBudgetBar(){const total=state.cart.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?p.price:0);},0);document.getElementById('budgetVal').textContent=total.toLocaleString('en-US');document.getElementById('budgetBar').style.width=Math.min(100,(total/5000)*100)+'%';}
+    function updateSaveGoal(){const ids=Array.from(new Set(state.cart.concat(state.wishlist)));const saved=ids.reduce((s,id)=>{const p=ALL.find(x=>x.id===id);return s+(p?Math.max(0,p.old-p.price):0);},0);document.getElementById('saveGoalVal').textContent=saved.toLocaleString('en-US');document.getElementById('saveGoalBar').style.width=Math.min(100,(saved/1000)*100)+'%';}
 
-    function renderMarket(){
-      const avgDisc=Math.round(ALL.reduce((s,x)=>s+x.disc,0)/ALL.length);
-      const minPrice=Math.min(...ALL.map(x=>x.price));
-      document.getElementById('marketBox').innerHTML='متوسط الخصم: <b style="color:var(--g)">'+avgDisc+'%</b> • أقل سعر: <b style="color:var(--g)">'+minPrice+' ج.م</b> • توقع الأسبوع: احتمالية ارتفاع طفيفة في الموبايلات (5%-8%)';
-    }
+    function renderMarket(){const avgDisc=Math.round(ALL.reduce((s,x)=>s+x.disc,0)/ALL.length);const minPrice=Math.min(...ALL.map(x=>x.price));document.getElementById('marketBox').innerHTML='متوسط الخصم: <b style="color:var(--g)">'+avgDisc+'%</b> • أقل سعر: <b style="color:var(--g)">'+minPrice+' ج.م</b> • توقع الأسبوع: احتمالية ارتفاع طفيفة في الموبايلات (5%-8%)';}
     function getLeaderboardTop3(){return [...ALL].sort((a,b)=>((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks))).slice(0,3);}
-    function renderLeaderboard(){
-      const medals=['🥇','🥈','🥉'];
-      document.getElementById('leaderboardBox').innerHTML=getLeaderboardTop3().map((x,i)=>
-        '<div class="leader-item"><span>'+medals[i]+' '+x.title+'</span><span style="color:var(--g)">'+(state.clicks[x.id]||x.clicks)+' نقرة</span></div>'
-      ).join('');
-    }
+    function renderLeaderboard(){const medals=['🥇','🥈','🥉'];document.getElementById('leaderboardBox').innerHTML=getLeaderboardTop3().map((x,i)=>'<div class="leader-item"><span>'+medals[i]+' '+x.title+'</span><span style="color:var(--g)">'+(state.clicks[x.id]||x.clicks)+' نقرة</span></div>').join('');}
 
     function calcFairPrice(){
-      const catEl=document.getElementById('fairCat');
-      const priceEl=document.getElementById('fairPrice');
-      const resEl=document.getElementById('fairResult');
+      const catEl=document.getElementById('fairCat'), priceEl=document.getElementById('fairPrice'), resEl=document.getElementById('fairResult');
       if(!catEl||!priceEl||!resEl)return;
-      const cat=catEl.value||'إكسسوارات';
-      const price=parseFloat(priceEl.value)||0;
-      const list=ALL.filter(x=>x.cat===cat);
+      const cat=catEl.value||'إكسسوارات', price=parseFloat(priceEl.value)||0, list=ALL.filter(x=>x.cat===cat);
       if(!list.length)return;
-      const avg=list.reduce((s,x)=>s+x.price,0)/list.length;
-      const diff=Math.round(((avg-price)/avg)*100);
-      const verdict=diff>0?'أقل من المتوسط بـ '+diff+'% ✅':'أعلى من المتوسط بـ '+Math.abs(diff)+'% ⚠️';
-      resEl.textContent='متوسط '+cat+': '+Math.round(avg)+' ج — '+verdict;
+      const avg=list.reduce((s,x)=>s+x.price,0)/list.length, diff=Math.round(((avg-price)/avg)*100);
+      resEl.textContent='متوسط '+cat+': '+Math.round(avg)+' ج — '+(diff>0?'أقل من المتوسط بـ '+diff+'% ✅':'أعلى من المتوسط بـ '+Math.abs(diff)+'% ⚠️');
     }
 
-    function requestNotifPerm(){
-      if(!('Notification' in window)){toast('الإشعارات غير مدعومة');return;}
-      Notification.requestPermission().then(p=>toast(p==='granted'?'تم تفعيل الإشعارات 🔔':'لم يتم التفعيل'));
-    }
-    function checkAlertsAndNotify(){
-      if(!('Notification' in window)||Notification.permission!=='granted')return;
-      Object.entries(state.alerts).forEach(([id,t])=>{
-        const p=ALL.find(x=>x.id===id);
-        if(p&&p.price<=t)new Notification('DGN Store',{body:p.title+' وصل إلى '+p.price+' ج'});
-      });
-    }
+    function requestNotifPerm(){if(!('Notification' in window)){toast('الإشعارات غير مدعومة');return;}Notification.requestPermission().then(p=>toast(p==='granted'?'تم تفعيل الإشعارات 🔔':'لم يتم التفعيل'));}
+    function checkAlertsAndNotify(){if(!('Notification' in window)||Notification.permission!=='granted')return;Object.entries(state.alerts).forEach(([id,t])=>{const p=ALL.find(x=>x.id===id);if(p&&p.price<=t)new Notification('DGN Store',{body:p.title+' وصل إلى '+p.price+' ج'});});}
+    function initAlertsSelect(){document.getElementById('alertProd').innerHTML=REAL_LINKS.map(x=>'<option value="'+x.id+'">'+x.title+' ('+x.price+' ج)</option>').join('');}
+    function savePriceAlert(){const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;if(!target){toast('أدخل السعر المستهدف');return;}state.alerts[id]=target;save();renderAlerts();checkAlertsAndNotify();toast('تم حفظ تنبيه السعر');}
+    function renderAlerts(){const entries=Object.entries(state.alerts);document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{const p=REAL_LINKS.find(x=>x.id===id);if(!p)return '';return '<div>• '+p.title+' — الهدف: '+t+' ج (الحالي: '+p.price+' ج)'+(p.price<=t?' ✅ وصل للسعر المستهدف!':'')+'</div>';}).join(''):'لا توجد تنبيهات محفوظة.';}
 
-    function initAlertsSelect(){
-      document.getElementById('alertProd').innerHTML=REAL_LINKS.map(x=>'<option value="'+x.id+'">'+x.title+' ('+x.price+' ج)</option>').join('');
-    }
-    function savePriceAlert(){
-      const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;
-      if(!target){toast('أدخل السعر المستهدف');return;}
-      state.alerts[id]=target; save(); renderAlerts(); checkAlertsAndNotify(); toast('تم حفظ تنبيه السعر');
-    }
-    function renderAlerts(){
-      const entries=Object.entries(state.alerts);
-      document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{
-        const p=REAL_LINKS.find(x=>x.id===id); if(!p) return '';
-        const hit=p.price<=t?' ✅ وصل للسعر المستهدف!':'';
-        return '<div>• '+p.title+' — الهدف: '+t+' ج (الحالي: '+p.price+' ج)'+hit+'</div>';
-      }).join(''):'لا توجد تنبيهات محفوظة.';
-    }
-
-    function renderReel(){
-      const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];
-      document.getElementById('reelContainer').innerHTML=
-        '<div class="reel-card"><img src="'+item.img+'" alt="" loading="lazy" decoding="async"><div class="cbody"><div class="title">'+item.title+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+item.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+item.id+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+item.id+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';
-    }
+    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+item.img+'" alt="" loading="lazy" decoding="async"><div class="cbody"><div class="title">'+item.title+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+item.url+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+item.id+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+item.id+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
     function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
     function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
 
-    const WHEEL_SLICES=[
-      {label:'FTFTU',color:'#4c1d95',code:'FTFTU'},
-      {label:'+30 نقطة',color:'#b91c1c',coins:30},
-      {label:'WOZXS',color:'#059669',code:'WOZXS'},
-      {label:'+50 نقطة',color:'#d97706',coins:50},
-      {label:'OMKJP',color:'#0ea5e9',code:'OMKJP'},
-      {label:'حظ أوفر',color:'#334155'}
+    // لعبة الأسئلة العامة
+    const TRIVIA=[
+      {q:'ما هو أسرع كوكب في المجموعة الشمسية؟',opts:['عطارد','المريخ','زحل','الأرض'],a:0},
+      {q:'كم عدد قارات العالم؟',opts:['5','6','7','8'],a:2},
+      {q:'ما هي عاصمة اليابان؟',opts:['سيول','طوكيو','أوساكا','بكين'],a:1},
+      {q:'أي عنصر كيميائي رمزه Au؟',opts:['الفضة','الحديد','الذهب','النحاس'],a:2},
+      {q:'ما هو أطول نهر في العالم؟',opts:['الأمازون','النيل','الدانوب','الفرات'],a:1}
     ];
-    let wheelAngle=0, wheelSpinning=false;
-    function drawWheel(){
-      const c=document.getElementById('wheelCanvas'), ctx=c.getContext('2d');
-      const n=WHEEL_SLICES.length, step=(Math.PI*2)/n;
-      ctx.clearRect(0,0,230,230);
-      for(let i=0;i<n;i++){
-        const a=wheelAngle+i*step;
-        ctx.beginPath(); ctx.moveTo(115,115); ctx.arc(115,115,108,a,a+step);
-        ctx.fillStyle=WHEEL_SLICES[i].color; ctx.fill();
-        ctx.save(); ctx.translate(115,115); ctx.rotate(a+step/2);
-        ctx.fillStyle='#fff'; ctx.font='bold 12px Cairo, sans-serif'; ctx.fillText(WHEEL_SLICES[i].label,36,4);
-        ctx.restore();
+    let quizIdx=0, quizAnswered=false;
+    function renderQuiz(){
+      const item=TRIVIA[quizIdx%TRIVIA.length]; quizAnswered=false;
+      const qEl=document.getElementById('quizQuestion'), oEl=document.getElementById('quizOptions'), sEl=document.getElementById('quizScore'), fEl=document.getElementById('quizFeedback');
+      if(sEl)sEl.textContent=state.quizScore;
+      if(fEl)fEl.textContent='';
+      if(qEl)qEl.textContent=(quizIdx+1)+'. '+item.q;
+      if(oEl)oEl.innerHTML=item.opts.map((opt,i)=>'<button class="qopt" onclick="answerQuiz('+i+',this)">'+opt+'</button>').join('');
+    }
+    function answerQuiz(i,btn){
+      if(quizAnswered)return; quizAnswered=true;
+      const item=TRIVIA[quizIdx%TRIVIA.length];
+      const btns=document.querySelectorAll('#quizOptions .qopt');
+      btns.forEach((b,idx)=>{if(idx===item.a)b.classList.add('ok');});
+      const fEl=document.getElementById('quizFeedback');
+      if(i===item.a){state.quizScore+=15;state.coins+=15;save();if(fEl)fEl.textContent='✅ إجابة صحيحة! +15 نقطة';}
+      else{btn.classList.add('bad');if(fEl)fEl.textContent='❌ الإجابة الصحيحة: '+item.opts[item.a];}
+    }
+    function nextQuiz(){quizIdx=(quizIdx+1)%TRIVIA.length;renderQuiz();}
+
+    // لعبة المكعبات المتراصة (Stack)
+    let stackRaf=null, stackTower=[], stackCurrent=null, stackDir=1, stackGameOver=false;
+    function resetStackGame(){
+      stackTower=[{x:90,y:234,w:160,h:22,color:'#f68b1e'}];
+      stackCurrent={x:0,y:212,w:160,h:22,color:'#ffd700'};
+      stackDir=1; stackGameOver=false;
+      const st=document.getElementById('stackStatus');if(st)st.textContent='رص المكعبات فوق بعضها!';
+      updateStackHud();
+      if(!stackRaf)loopStackGame();
+    }
+    function updateStackHud(){
+      const score=stackTower.length-1;
+      if(score>state.stackBest)state.stackBest=score;
+      const sc=document.getElementById('stackScore'), bs=document.getElementById('stackBest');
+      if(sc)sc.textContent=score; if(bs)bs.textContent=state.stackBest;
+    }
+    function dropStackBlock(){
+      if(stackGameOver){resetStackGame();return;}
+      const top=stackTower[stackTower.length-1];
+      const overlapStart=Math.max(top.x,stackCurrent.x);
+      const overlapEnd=Math.min(top.x+top.w,stackCurrent.x+stackCurrent.w);
+      const overlapW=overlapEnd-overlapStart;
+      if(overlapW<=8){
+        stackGameOver=true; save();
+        const st=document.getElementById('stackStatus');
+        if(st)st.textContent='انتهى البرج! اضغط «إعادة البرج» للعب تاني.';
+        return;
+      }
+      const nextY=top.y-22;
+      const palette=['#f68b1e','#ec4899','#0ea5e9','#10b981','#a855f7'];
+      stackTower.push({x:overlapStart,y:top.y-22,w:overlapW,h:22,color:palette[stackTower.length%palette.length]});
+      state.coins+=10; save(); updateStackHud();
+      if(nextY<30){
+        stackTower.forEach(b=>b.y+=22);
+        stackTower.splice(0,1);
+      }
+      const curTop=stackTower[stackTower.length-1];
+      stackCurrent={x:0,y:curTop.y-22,w:curTop.w,h:22,color:'#ffd700'};
+    }
+    function loopStackGame(){
+      const cv=document.getElementById('stackCanvas');if(!cv)return;
+      const ctx=cv.getContext('2d');
+      if(!stackGameOver&&stackCurrent){
+        const speed=2.4+Math.min(4,stackTower.length*0.18);
+        stackCurrent.x+=stackDir*speed;
+        if(stackCurrent.x+stackCurrent.w>=cv.width){stackCurrent.x=cv.width-stackCurrent.w;stackDir=-1;}
+        if(stackCurrent.x<=0){stackCurrent.x=0;stackDir=1;}
+      }
+      ctx.clearRect(0,0,cv.width,cv.height);
+      stackTower.forEach(b=>{ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h-2);});
+      if(!stackGameOver&&stackCurrent){ctx.fillStyle=stackCurrent.color;ctx.fillRect(stackCurrent.x,stackCurrent.y,stackCurrent.w,stackCurrent.h-2);}
+      stackRaf=requestAnimationFrame(loopStackGame);
+    }
+
+    // لعبة الذاكرة السريعة
+    const MEM_ICONS=['🛍️','⚡','🎁','💎','🎧','🚗','👑','🔥'];
+    let memCards=[], memFlipped=[], memMoves=0, memLock=false;
+    function initMemoryGame(){
+      memCards=[...MEM_ICONS,...MEM_ICONS].sort(()=>Math.random()-0.5).map((icon,i)=>({id:i,icon,open:false,done:false}));
+      memFlipped=[]; memMoves=0; memLock=false;
+      renderMemory();
+    }
+    function renderMemory(){
+      const el=document.getElementById('memGrid'), mv=document.getElementById('memMoves');
+      if(mv)mv.textContent=memMoves;
+      if(!el)return;
+      el.innerHTML=memCards.map(c=>'<button class="mcard '+(c.open?'open':'')+' '+(c.done?'done':'')+'" onclick="flipMem('+c.id+')">'+(c.open||c.done?c.icon:'?')+'</button>').join('');
+    }
+    function flipMem(id){
+      if(memLock)return;
+      const c=memCards[id]; if(!c||c.open||c.done)return;
+      c.open=true; memFlipped.push(c); renderMemory();
+      if(memFlipped.length===2){
+        memMoves++; memLock=true;
+        const [a,b]=memFlipped;
+        if(a.icon===b.icon){
+          a.done=b.done=true; memFlipped=[]; memLock=false; state.coins+=12; save(); renderMemory();
+          if(memCards.every(x=>x.done))toast('🏆 كسبت لعبة الذاكرة! +نقاط');
+        }else{
+          setTimeout(()=>{a.open=b.open=false;memFlipped=[];memLock=false;renderMemory();},650);
+        }
       }
     }
-    function beepClick(freq){
-      try{
-        const ac=new(window.AudioContext||window.webkitAudioContext)(), o=ac.createOscillator(), g=ac.createGain();
-        o.frequency.value=freq||620; g.gain.value=0.04; o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.04);
-      }catch(e){}
+
+    // تحدي سرعة رد الفعل
+    let reflexState='idle', reflexStart=0, reflexTimer=null;
+    function armReflex(){
+      clearTimeout(reflexTimer); reflexState='wait';
+      const btn=document.getElementById('reflexBtn');
+      if(btn){btn.className='reflex-pad wait';btn.textContent='انتظر اللون الأخضر...';}
+      reflexTimer=setTimeout(()=>{
+        reflexState='ready'; reflexStart=performance.now();
+        if(btn){btn.className='reflex-pad ready';btn.textContent='اضغط الآن! ⚡';}
+      },1200+Math.random()*2200);
     }
+    function handleReflexClick(){
+      const res=document.getElementById('reflexResult');
+      if(reflexState==='wait'){
+        clearTimeout(reflexTimer); reflexState='idle';
+        if(res)res.textContent='⚠️ استعجلت! اضغط تاني للبدء.';
+        const btn=document.getElementById('reflexBtn');if(btn){btn.className='reflex-pad';btn.textContent='إعادة المحاولة';}
+      }else if(reflexState==='ready'){
+        const ms=Math.round(performance.now()-reflexStart);
+        reflexState='idle';
+        const pts=ms<320?20:10; state.coins+=pts; save();
+        if(res)res.textContent='⚡ سرعتك: '+ms+' مللي ثانية • +'+pts+' نقطة';
+        const btn=document.getElementById('reflexBtn');if(btn){btn.className='reflex-pad';btn.textContent='ابدأ جولة جديدة';}
+      }else{armReflex();}
+    }
+
+    const WHEEL_SLICES=[{label:'FTFTU',color:'#4c1d95',code:'FTFTU'},{label:'+30 نقطة',color:'#b91c1c',coins:30},{label:'WOZXS',color:'#059669',code:'WOZXS'},{label:'+50 نقطة',color:'#d97706',coins:50},{label:'OMKJP',color:'#0ea5e9',code:'OMKJP'},{label:'حظ أوفر',color:'#334155'}];
+    let wheelAngle=0, wheelSpinning=false;
+    function drawWheel(){const c=document.getElementById('wheelCanvas'),ctx=c.getContext('2d');const n=WHEEL_SLICES.length,step=(Math.PI*2)/n;ctx.clearRect(0,0,230,230);for(let i=0;i<n;i++){const a=wheelAngle+i*step;ctx.beginPath();ctx.moveTo(115,115);ctx.arc(115,115,108,a,a+step);ctx.fillStyle=WHEEL_SLICES[i].color;ctx.fill();ctx.save();ctx.translate(115,115);ctx.rotate(a+step/2);ctx.fillStyle='#fff';ctx.font='bold 12px Cairo, sans-serif';ctx.fillText(WHEEL_SLICES[i].label,36,4);ctx.restore();}}
+    function beepClick(freq){try{const ac=new(window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.frequency.value=freq||620;g.gain.value=0.04;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.04);}catch(e){}}
     function spinWheel(){
-      if(wheelSpinning)return;
-      wheelSpinning=true;
-      const start=performance.now(), dur=2400, extra=Math.PI*7+Math.random()*Math.PI*2, initA=wheelAngle;
-      let lastTick=0;
+      if(wheelSpinning)return; wheelSpinning=true;
+      const start=performance.now(),dur=2400,extra=Math.PI*7+Math.random()*Math.PI*2,initA=wheelAngle; let lastTick=0;
       function frame(now){
-        const t=Math.min(1,(now-start)/dur);
-        wheelAngle=initA+(1-Math.pow(1-t,3))*extra;
-        const tick=Math.floor(wheelAngle/(Math.PI/3));
-        if(tick!==lastTick){lastTick=tick;beepClick(520+(tick%6)*55);}
+        const t=Math.min(1,(now-start)/dur); wheelAngle=initA+(1-Math.pow(1-t,3))*extra;
+        const tick=Math.floor(wheelAngle/(Math.PI/3)); if(tick!==lastTick){lastTick=tick;beepClick(520+(tick%6)*55);}
         drawWheel();
         if(t<1)requestAnimationFrame(frame);
         else{
-          wheelSpinning=false;
-          const n=WHEEL_SLICES.length, step=(Math.PI*2)/n;
-          const norm=((Math.PI*1.5-wheelAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
-          const win=WHEEL_SLICES[Math.floor(norm/step)%n];
-          if(win.coins)state.coins+=win.coins;
-          if(win.code)cc(win.code);
-          if(navigator.vibrate)navigator.vibrate([100,50,100]);
-          save();
+          wheelSpinning=false;const n=WHEEL_SLICES.length,step=(Math.PI*2)/n,norm=((Math.PI*1.5-wheelAngle)%(Math.PI*2)+Math.PI*2)%(Math.PI*2),win=WHEEL_SLICES[Math.floor(norm/step)%n];
+          if(win.coins)state.coins+=win.coins; if(win.code)cc(win.code); if(navigator.vibrate)navigator.vibrate([100,50,100]); save();
           document.getElementById('wheelResult').textContent='🎉 النتيجة: '+win.label;
         }
       }
       requestAnimationFrame(frame);
     }
 
-    function newGuessRound(){
-      guessTarget=REAL_LINKS[Math.floor(Math.random()*REAL_LINKS.length)];
-      const titleEl=document.getElementById('guessProdTitle');
-      const resEl=document.getElementById('guessResult');
-      const inpEl=document.getElementById('guessInput');
-      if(titleEl)titleEl.textContent=guessTarget.title;
-      if(resEl)resEl.textContent='';
-      if(inpEl)inpEl.value='';
-    }
-    function submitPriceGuess(){
-      if(!guessTarget)newGuessRound();
-      const val=parseFloat(document.getElementById('guessInput').value); if(!val)return;
-      const diff=Math.abs(val-guessTarget.price);
-      const pts=diff<=30?35:(diff<=120?15:5);
-      state.coins+=pts; save();
-      document.getElementById('guessResult').textContent='السعر الحقيقي: '+guessTarget.price+' ج (الفرق '+diff+' ج) • +'+pts+' نقطة';
-    }
+    function newGuessRound(){guessTarget=REAL_LINKS[Math.floor(Math.random()*REAL_LINKS.length)];const t=document.getElementById('guessProdTitle'),r=document.getElementById('guessResult'),i=document.getElementById('guessInput');if(t)t.textContent=guessTarget.title;if(r)r.textContent='';if(i)i.value='';}
+    function submitPriceGuess(){if(!guessTarget)newGuessRound();const val=parseFloat(document.getElementById('guessInput').value);if(!val)return;const diff=Math.abs(val-guessTarget.price),pts=diff<=30?35:(diff<=120?15:5);state.coins+=pts;save();document.getElementById('guessResult').textContent='السعر الحقيقي: '+guessTarget.price+' ج (الفرق '+diff+' ج) • +'+pts+' نقطة';}
 
     function claimDailyGift(){const today=new Date().toISOString().slice(0,10);if(state.lastGiftDay===today){toast('أخذت هدية اليوم');return;}const codes=['FTFTU','WOZXS','OMKJP'],code=codes[Math.floor(Math.random()*codes.length)];state.lastGiftDay=today;state.coins+=25;save();cc(code);toast('🎁 +25 نقطة وكود '+code);}
     function pickMysteryBox(index){const today=new Date().toISOString().slice(0,10);if(state.boxPlayedDay===today){toast('فتحت صندوق اليوم');return;}const prizes=[{label:'كوبون FTFTU',code:'FTFTU'},{label:'+40 نقطة',coins:40},{label:'كوبون WOZXS',code:'WOZXS'}],win=prizes[(index+new Date().getDate())%prizes.length];state.boxPlayedDay=today;if(win.coins)state.coins+=win.coins;if(win.code)cc(win.code);save();toast('📦 '+win.label);}
     function claimBirthday(){const v=document.getElementById('bdayInput').value;if(!v){toast('اختر تاريخ ميلادك');return;}if(state.bdayClaimed===v){toast('تم صرف كوبون عيد الميلاد');return;}state.bdayClaimed=v;state.coins+=60;save();cc('OMKJP');toast('🎂 +60 نقطة وكود OMKJP');}
-    function copyRefLink(){
-      const url=location.origin+location.pathname+'?ref='+state.uid;
-      if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;save();}
-      cc(url);
-    }
+    function copyRefLink(){const url=location.origin+location.pathname+'?ref='+state.uid;if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;save();}cc(url);}
 
     let auctionPrice=999, flashSec=3599, flashIdx=0, viewers=14;
-    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v50'):null;
+    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v51'):null;
     if(bc)bc.onmessage=(e)=>{if(e.data?.type==='ping')updateViewerText();};
-    function updateViewerText(){
-      viewers=Math.max(5,viewers+Math.floor(Math.random()*5)-2);
-      const t='👀 '+viewers+' يشاهدون الآن';
-      const a=document.getElementById('liveViewers'),b=document.getElementById('liveViewers2');
-      if(a)a.textContent=t; if(b)b.textContent=t;
-    }
+    function updateViewerText(){viewers=Math.max(5,viewers+Math.floor(Math.random()*5)-2);const t='👀 '+viewers+' يشاهدون الآن';const a=document.getElementById('liveViewers'),b=document.getElementById('liveViewers2');if(a)a.textContent=t;if(b)b.textContent=t;}
     function claimAuction(){state.coins+=20;save();toast('🕹️ حجزت المزاد على '+auctionPrice+' ج (+20 نقطة)');}
 
-    function stopTimers(){
-      clearInterval(auctionTimer); auctionTimer=null;
-      clearInterval(flashTimer); flashTimer=null;
-      clearInterval(viewerTimer); viewerTimer=null;
-    }
+    function stopTimers(){clearInterval(auctionTimer);auctionTimer=null;clearInterval(flashTimer);flashTimer=null;clearInterval(viewerTimer);viewerTimer=null;}
     function startTimers(){
       stopTimers();
       auctionTimer=setInterval(()=>{auctionPrice=auctionPrice>399?auctionPrice-15:999;const el=document.getElementById('auctionPrice');if(el)el.textContent=auctionPrice;},4000);
-      flashTimer=setInterval(()=>{
-        flashSec=flashSec>0?flashSec-1:3599;
-        if(flashSec===0){flashIdx=(flashIdx+1)%REAL_LINKS.length;const f=REAL_LINKS[flashIdx];document.getElementById('flashName').textContent=f.title;document.getElementById('flashLink').href=f.url;}
-        const m=String(Math.floor(flashSec/60)).padStart(2,'0'),s=String(flashSec%60).padStart(2,'0');
-        const el=document.getElementById('flashTimer');if(el)el.textContent=m+':'+s;
-      },1000);
+      flashTimer=setInterval(()=>{flashSec=flashSec>0?flashSec-1:3599;if(flashSec===0){flashIdx=(flashIdx+1)%REAL_LINKS.length;const f=REAL_LINKS[flashIdx];document.getElementById('flashName').textContent=f.title;document.getElementById('flashLink').href=f.url;}const m=String(Math.floor(flashSec/60)).padStart(2,'0'),s=String(flashSec%60).padStart(2,'0');const el=document.getElementById('flashTimer');if(el)el.textContent=m+':'+s;},1000);
       viewerTimer=setInterval(()=>{updateViewerText();if(bc)bc.postMessage({type:'ping'});},6000);
     }
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stopTimers();else startTimers();});
@@ -1128,95 +1291,43 @@
     function shareEnergy(){window.open('https://wa.me/?text='+encodeURIComponent(ENERGY_QUOTES[state.energyIdx%ENERGY_QUOTES.length]),'_blank');}
 
     const SNL_JUMPS={3:8,9:15,14:21,17:11,23:16};
-    function renderSnl(){
-      let h='';
-      for(let i=1;i<=25;i++){
-        const cls=['snl-cell'];if(SNL_JUMPS[i]>i)cls.push('ladder');if(SNL_JUMPS[i]<i)cls.push('snake');if(state.snlPos===i)cls.push('player');
-        const mark=SNL_JUMPS[i]>i?'🪜'+SNL_JUMPS[i]:(SNL_JUMPS[i]<i?'🐍'+SNL_JUMPS[i]:'');
-        h+='<div class="'+cls.join(' ')+'">'+i+(mark?'<div style="font-size:9px">'+mark+'</div>':'')+'</div>';
-      }
-      document.getElementById('snlBoard').innerHTML=h;document.getElementById('snlPos').textContent=state.snlPos;document.getElementById('snlRolls').textContent=state.snlRolls;
-    }
+    function renderSnl(){let h='';for(let i=1;i<=25;i++){const cls=['snl-cell'];if(SNL_JUMPS[i]>i)cls.push('ladder');if(SNL_JUMPS[i]<i)cls.push('snake');if(state.snlPos===i)cls.push('player');const mark=SNL_JUMPS[i]>i?'🪜'+SNL_JUMPS[i]:(SNL_JUMPS[i]<i?'🐍'+SNL_JUMPS[i]:'');h+='<div class="'+cls.join(' ')+'">'+i+(mark?'<div style="font-size:9px">'+mark+'</div>':'')+'</div>';}document.getElementById('snlBoard').innerHTML=h;document.getElementById('snlPos').textContent=state.snlPos;document.getElementById('snlRolls').textContent=state.snlRolls;}
     function rollSnl(){const dice=Math.floor(Math.random()*6)+1;state.snlRolls++;let next=Math.min(25,state.snlPos+dice),msg='🎲 '+dice;if(SNL_JUMPS[next]){const d=SNL_JUMPS[next];msg+=(d>next?' • سلم '+d:' • ثعبان '+d);next=d;}state.snlPos=next;if(next===25){state.coins+=50;msg+=' • 🏆 +50 نقطة';state.snlPos=1;}save();renderSnl();document.getElementById('snlMsg').textContent=msg;}
     function resetSnl(){state.snlPos=1;state.snlRolls=0;save();renderSnl();document.getElementById('snlMsg').textContent='';}
 
     const SUITS=['♠','♥','♦','♣'];
     function fmtCard(v){return v+' '+SUITS[v%4];}
-    function guessCard(dir){
-      const prev=state.cardVal||7,next=Math.floor(Math.random()*13)+1;
-      document.getElementById('cardPrev').textContent=fmtCard(prev);
-      document.getElementById('cardNext').textContent=fmtCard(next);
-      const win=(dir==='high'&&next>=prev)||(dir==='low'&&next<=prev);
-      state.cardVal=next;
-      if(win){state.coins+=10;document.getElementById('cardMsg').textContent='✅ صحيح! +10 نقاط';}
-      else document.getElementById('cardMsg').textContent='حظ أوفر!';
-      save();
-    }
+    function guessCard(dir){const prev=state.cardVal||7,next=Math.floor(Math.random()*13)+1;document.getElementById('cardPrev').textContent=fmtCard(prev);document.getElementById('cardNext').textContent=fmtCard(next);const win=(dir==='high'&&next>=prev)||(dir==='low'&&next<=prev);state.cardVal=next;if(win){state.coins+=10;document.getElementById('cardMsg').textContent='✅ صحيح! +10 نقاط';}else document.getElementById('cardMsg').textContent='حظ أوفر!';save();}
     function playDomino(){const a=Math.floor(Math.random()*7),b=Math.floor(Math.random()*7),c=Math.floor(Math.random()*7),d=Math.floor(Math.random()*7);document.getElementById('domPlayer').textContent='[ '+a+' | '+b+' ]';document.getElementById('domBot').textContent='[ '+c+' | '+d+' ]';if(a+b>=c+d){state.coins+=10;document.getElementById('domMsg').textContent='🏆 فوز +10 نقاط';}else document.getElementById('domMsg').textContent='حظ أوفر';save();}
 
-    const PIANO_NOTES=[
-      {n:'C4',f:261.63,b:false},{n:'C#4',f:277.18,b:true},{n:'D4',f:293.66,b:false},{n:'D#4',f:311.13,b:true},
-      {n:'E4',f:329.63,b:false},{n:'F4',f:349.23,b:false},{n:'F#4',f:369.99,b:true},{n:'G4',f:392.00,b:false},
-      {n:'G#4',f:415.30,b:true},{n:'A4',f:440.00,b:false},{n:'A#4',f:466.16,b:true},{n:'B4',f:493.88,b:false},
-      {n:'C5',f:523.25,b:false}
-    ];
+    const PIANO_NOTES=[{n:'C4',f:261.63,b:false},{n:'C#4',f:277.18,b:true},{n:'D4',f:293.66,b:false},{n:'D#4',f:311.13,b:true},{n:'E4',f:329.63,b:false},{n:'F4',f:349.23,b:false},{n:'F#4',f:369.99,b:true},{n:'G4',f:392.00,b:false},{n:'G#4',f:415.30,b:true},{n:'A4',f:440.00,b:false},{n:'A#4',f:466.16,b:true},{n:'B4',f:493.88,b:false},{n:'C5',f:523.25,b:false}];
     let pianoCtx=null, pianoRec=false, pianoTrack=[];
-    function playNote(idx,fromPlayback){
-      const note=PIANO_NOTES[idx];if(!note)return;
-      try{
-        pianoCtx=pianoCtx||new(window.AudioContext||window.webkitAudioContext)();
-        const o=pianoCtx.createOscillator(),g=pianoCtx.createGain();
-        o.type='triangle';o.frequency.value=note.f;
-        g.gain.setValueAtTime(0.18,pianoCtx.currentTime);
-        g.gain.exponentialRampToValueAtTime(0.001,pianoCtx.currentTime+0.45);
-        o.connect(g);g.connect(pianoCtx.destination);o.start();o.stop(pianoCtx.currentTime+0.46);
-      }catch(e){}
-      const el=document.querySelector('[data-note="'+idx+'"]');
-      if(el){el.classList.add('playing');setTimeout(()=>el.classList.remove('playing'),180);}
-      if(!fromPlayback){if(pianoRec)pianoTrack.push(idx);state.coins+=2;save();}
-    }
-    function renderPiano(){
-      const wrap=document.getElementById('pianoKeys');if(!wrap)return;
-      wrap.innerHTML=PIANO_NOTES.map((n,i)=>
-        '<button class="pkey '+(n.b?'black':'')+'" data-note="'+i+'" onpointerdown="playNote('+i+',false)">'+n.n+'</button>'
-      ).join('');
-    }
+    function playNote(idx,fromPlayback){const note=PIANO_NOTES[idx];if(!note)return;try{pianoCtx=pianoCtx||new(window.AudioContext||window.webkitAudioContext)();const o=pianoCtx.createOscillator(),g=pianoCtx.createGain();o.type='triangle';o.frequency.value=note.f;g.gain.setValueAtTime(0.18,pianoCtx.currentTime);g.gain.exponentialRampToValueAtTime(0.001,pianoCtx.currentTime+0.45);o.connect(g);g.connect(pianoCtx.destination);o.start();o.stop(pianoCtx.currentTime+0.46);}catch(e){}const el=document.querySelector('[data-note="'+idx+'"]');if(el){el.classList.add('playing');setTimeout(()=>el.classList.remove('playing'),180);}if(!fromPlayback){if(pianoRec)pianoTrack.push(idx);state.coins+=2;save();}}
+    function renderPiano(){const wrap=document.getElementById('pianoKeys');if(!wrap)return;wrap.innerHTML=PIANO_NOTES.map((n,i)=>'<button class="pkey '+(n.b?'black':'')+'" data-note="'+i+'" onpointerdown="playNote('+i+',false)">'+n.n+'</button>').join('');}
     function togglePianoRec(){pianoRec=!pianoRec;if(pianoRec)pianoTrack=[];document.getElementById('pianoRecBtn').textContent=pianoRec?'⏹ إيقاف التسجيل':'⏺ تسجيل لحن';document.getElementById('pianoStatus').textContent=pianoRec?'جاري التسجيل... اعزف الآن':'تم حفظ اللحن ('+pianoTrack.length+' نغمة)';}
     function playPianoRec(){if(!pianoTrack.length){toast('سجّل لحنًا أولًا');return;}pianoTrack.forEach((idx,i)=>setTimeout(()=>playNote(idx,true),i*260));}
     function clearPianoRec(){pianoTrack=[];pianoRec=false;document.getElementById('pianoRecBtn').textContent='⏺ تسجيل لحن';document.getElementById('pianoStatus').textContent='تم مسح اللحن';}
 
     function toggleBot(){document.getElementById('botBox').classList.toggle('open');}
     function askBot(k){const r=document.getElementById('botReply');if(k==='noon')r.textContent='أكواد نون: FTFTU, WOZXS, OMKJP.';if(k==='amazon')r.textContent='كود أمازون مصر: dgnstore06-21.';if(k==='cheap')r.textContent='أقل عرض مباشر: عروض بـ 12 جنيه من جوميا.';if(k==='vip')r.textContent='مستواك: '+getVipLevel(state.coins)+' ('+state.coins+' نقطة).';}
-    function askBotFree(){
-      const q=(document.getElementById('botInput').value||'').trim(), r=document.getElementById('botReply');
-      if(!q)return;
-      const m=q.match(/(\d{2,5})/);
-      if(q.includes('نون'))return askBot('noon');
-      if(q.includes('أمازون'))return askBot('amazon');
-      if(q.includes('أرخص'))return askBot('cheap');
-      if(m){
-        const lim=parseInt(m[1],10);
-        const picks=ALL.filter(x=>x.price<=lim).slice(0,2);
-        r.textContent=picks.length?'مناسب لـ '+lim+' ج: '+picks.map(x=>x.title+' ('+x.price+' ج)').join(' • '):'لا يوجد عرض تحت '+lim+' ج.';
-      }else r.textContent='جرّب أكواد نون (FTFTU, WOZXS, OMKJP) أو اكتب «هدية بـ 500».';
-    }
+    function askBotFree(){const q=(document.getElementById('botInput').value||'').trim(),r=document.getElementById('botReply');if(!q)return;const m=q.match(/(\d{2,5})/);if(q.includes('نون'))return askBot('noon');if(q.includes('أمازون'))return askBot('amazon');if(q.includes('أرخص'))return askBot('cheap');if(m){const lim=parseInt(m[1],10),picks=ALL.filter(x=>x.price<=lim).slice(0,2);r.textContent=picks.length?'مناسب لـ '+lim+' ج: '+picks.map(x=>x.title+' ('+x.price+' ج)').join(' • '):'لا يوجد عرض تحت '+lim+' ج.';}else r.textContent='جرّب أكواد نون (FTFTU, WOZXS, OMKJP) أو اكتب «هدية بـ 500».';}
 
     function gp(name){
       closeMoreMenu();if(name!=='games'&&typeof audioOn!=='undefined'&&audioOn)stopHorror();
       document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
       const t=document.getElementById('page-'+name);if(t)t.classList.add('active');
       document.querySelectorAll('.stab,.nbtn').forEach(b=>b.classList.toggle('active',b.dataset.p===name));
-      if(name==='cart')renderCart();if(name==='wishlist')renderWishlist();if(name==='radio')renderRadio();if(name==='reels')renderReel();if(name==='calc'){calcInst();calcFairPrice();}
+      if(name==='account')renderAccount();if(name==='cart')renderCart();if(name==='wishlist')renderWishlist();if(name==='radio')renderRadio();if(name==='reels')renderReel();if(name==='calc'){calcInst();calcFairPrice();}
       window.scrollTo({top:0,behavior:'smooth'});
     }
     function calcInst(){const p=parseFloat(document.getElementById('instPrice').value)||0,m=parseInt(document.getElementById('instMonths').value)||6,r=parseFloat(document.getElementById('instRate').value)||0;const total=p+(p*r/100*m),monthly=total/m;document.getElementById('instResult').innerHTML='💰 <b>الإجمالي:</b> '+total.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>📅 <b>القسط الشهري:</b> '+monthly.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>💵 <b>الزيادة:</b> '+(total-p).toLocaleString('en-US',{maximumFractionDigits:0})+' ج';}
     function shL(ids,label){const items=ALL.filter(x=>ids.includes(x.id));if(!items.length){toast('القائمة فارغة');return;}window.open('https://wa.me/?text='+encodeURIComponent(label+':\n'+items.map(x=>'- '+x.title+' ('+x.price+' ج): '+x.url).join('\n')),'_blank');}
-    function shSt(){const txt='DGN Store V50 - أمازون: dgnstore06-21 - نون: FTFTU, WOZXS, OMKJP';if(navigator.share)navigator.share({title:'DGN Store V50',text:txt,url:location.href}).catch(()=>{});else cc(txt+' - '+location.href);}
+    function shSt(){const txt='DGN Store V51 - أمازون: dgnstore06-21 - نون: FTFTU, WOZXS, OMKJP';if(navigator.share)navigator.share({title:'DGN Store V51',text:txt,url:location.href}).catch(()=>{});else cc(txt+' - '+location.href);}
     function oAll(){const items=ALL.filter(x=>state.cart.includes(x.id));if(!items.length){toast('السلة فارغة');return;}cc(items.map(x=>x.title+': '+x.url).join('\n'));}
     const COUPONS=['FTFTU','WOZXS','OMKJP','dgnstore06-21'];
     function scw(){const c=COUPONS[Math.floor(Math.random()*COUPONS.length)];document.getElementById('luckyC').textContent='🎡 '+c;cc(c);}
 
-    function stopHorror(){clearInterval(horrorTimer);horrorTimer=null;if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}audioOn=false;const b=document.getElementById('audioBtn');if(b)b.textContent='🔊 موسيقى الرعب';}
+    function stopHorror(){clearInterval(horrorTimer);horrorTimer=null;horrorNodes.forEach(n=>{try{if(n.stop)n.stop();}catch(e){}try{if(n.disconnect)n.disconnect();}catch(e){}});horrorNodes=[];if(audioCtx){audioCtx.close().catch(()=>{});audioCtx=null;}audioOn=false;const b=document.getElementById('audioBtn');if(b)b.textContent='🔊 موسيقى الرعب';}
     function stopOtherAudio(ex){if(ex!=='quran'){const a=document.getElementById('qA');if(a&&!a.paused){a.pause();state.quranPlaying=false;document.getElementById('qHBtn').textContent='📖 تشغيل القرآن';document.getElementById('qBBtn').textContent='▶ تشغيل القرآن';document.getElementById('qStat').textContent='متوقف';}}if(ex!=='radio'){const r=document.getElementById('rA');if(r&&!r.paused){r.pause();r.src='';currentRadio=null;document.getElementById('radioNow').textContent='اضغط تشغيل على أي إذاعة';renderRadio();}}if(ex!=='horror')stopHorror();}
 
     const SURAHS=[{code:'001',name:'الفاتحة'},{code:'002',name:'البقرة'},{code:'018',name:'الكهف'},{code:'036',name:'يس'},{code:'067',name:'الملك'},{code:'112',name:'الإخلاص'}];
@@ -1234,33 +1345,34 @@
 
     const ZODIAC=[['الحمل','اندفاع ناري'],['الثور','ثبات أرضي'],['الجوزاء','تيار هوائي'],['السرطان','مد مائي'],['الأسد','وهج شمسي'],['العذراء','دقة تحليلية'],['الميزان','توازن كوني'],['العقرب','عمق غامض'],['القوس','أفق مفتوح'],['الجدي','قمة صخرية'],['الدلو','ومضة كهربائية'],['الحوت','حلم غامر']];
     function renderZodiac(){const g=document.getElementById('zodiacGrid');if(!g)return;g.innerHTML=ZODIAC.map((z,i)=>'<button class="zbtn '+(i===0?'active':'')+'" onclick="selectZodiac('+i+',this)">'+z[0]+'</button>').join('');selectZodiac(0,g.querySelector('.zbtn'));}
-    function selectZodiac(i,el){
-      document.querySelectorAll('.zbtn').forEach(b=>b.classList.remove('active'));
-      if(el)el.classList.add('active');
-      const box=document.getElementById('zodiacBox');
-      if(box&&ZODIAC[i])box.innerHTML='<strong>🔮 '+ZODIAC[i][0]+'</strong> — التحرك: '+ZODIAC[i][1];
-    }
+    function selectZodiac(i,el){document.querySelectorAll('.zbtn').forEach(b=>b.classList.remove('active'));if(el)el.classList.add('active');const box=document.getElementById('zodiacBox');if(box&&ZODIAC[i])box.innerHTML='<strong>🔮 '+ZODIAC[i][0]+'</strong> — التحرك: '+ZODIAC[i][1];}
 
     function startHorror(){
-      if(audioOn)return;
-      stopOtherAudio('horror');
-      audioCtx=new(window.AudioContext||window.webkitAudioContext)();
-      const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
-      osc.type='sawtooth';osc.frequency.value=52;gain.gain.value=0.09;
-      osc.connect(gain);gain.connect(audioCtx.destination);osc.start();
-      audioOn=true;
+      if(audioOn)return; stopOtherAudio('horror');
+      const Ctx=window.AudioContext||window.webkitAudioContext; audioCtx=new Ctx(); audioOn=true;
       const b=document.getElementById('audioBtn');if(b)b.textContent='🔇 كتم الرعب';
-      horrorTimer=setInterval(()=>{
-        if(!audioCtx)return;
-        const t=audioCtx.currentTime,o=audioCtx.createOscillator(),g=audioCtx.createGain();
-        o.type='sine';
-        o.frequency.setValueAtTime(190+Math.random()*180,t);
-        o.frequency.exponentialRampToValueAtTime(65,t+0.4);
-        g.gain.setValueAtTime(0.06,t);
-        g.gain.exponentialRampToValueAtTime(0.001,t+0.5);
-        o.connect(g);g.connect(audioCtx.destination);
-        o.start(t);o.stop(t+0.5);
-      },1200);
+      const master=audioCtx.createGain();master.gain.value=0.55;const comp=audioCtx.createDynamicsCompressor();comp.threshold.value=-18;comp.ratio.value=6;
+      master.connect(comp);comp.connect(audioCtx.destination);horrorNodes.push(master,comp);
+      const bufSize=audioCtx.sampleRate*2,noiseBuf=audioCtx.createBuffer(1,bufSize,audioCtx.sampleRate),data=noiseBuf.getChannelData(0);
+      for(let i=0;i<bufSize;i++)data[i]=Math.random()*2-1;
+      const wind=audioCtx.createBufferSource();wind.buffer=noiseBuf;wind.loop=true;
+      const windFilter=audioCtx.createBiquadFilter();windFilter.type='bandpass';windFilter.frequency.value=420;windFilter.Q.value=2.4;
+      const windLfo=audioCtx.createOscillator();windLfo.frequency.value=0.14;const windLfoGain=audioCtx.createGain();windLfoGain.gain.value=260;
+      windLfo.connect(windLfoGain);windLfoGain.connect(windFilter.frequency);
+      const windGain=audioCtx.createGain();windGain.gain.value=0.045;
+      wind.connect(windFilter);windFilter.connect(windGain);windGain.connect(master);wind.start();windLfo.start();horrorNodes.push(wind,windLfo);
+      [73.42,110.0,146.83].forEach((f,idx)=>{const osc=audioCtx.createOscillator(),g=audioCtx.createGain(),lp=audioCtx.createBiquadFilter();osc.type=idx===0?'triangle':'sine';osc.frequency.value=f;osc.detune.value=(idx-1)*7;lp.type='lowpass';lp.frequency.value=340;g.gain.value=idx===0?0.05:0.025;osc.connect(lp);lp.connect(g);g.connect(master);osc.start();horrorNodes.push(osc);});
+      const motif=[293.66,349.23,440.0,466.16,440.0,349.23,329.63,277.18];let step=0;
+      const playStep=()=>{
+        if(!audioCtx||!audioOn)return;const t=audioCtx.currentTime;
+        const note=audioCtx.createOscillator(),nGain=audioCtx.createGain(),nFilter=audioCtx.createBiquadFilter();
+        note.type='sawtooth';note.frequency.setValueAtTime(motif[step%motif.length],t);nFilter.type='lowpass';nFilter.frequency.setValueAtTime(1400,t);nFilter.frequency.exponentialRampToValueAtTime(260,t+0.65);
+        nGain.gain.setValueAtTime(0.0001,t);nGain.gain.linearRampToValueAtTime(0.075,t+0.03);nGain.gain.exponentialRampToValueAtTime(0.0008,t+0.72);
+        note.connect(nFilter);nFilter.connect(nGain);nGain.connect(master);note.start(t);note.stop(t+0.75);
+        if(step%2===0){[0,0.24].forEach((offset,i)=>{const hb=audioCtx.createOscillator(),hGain=audioCtx.createGain();hb.type='sine';hb.frequency.setValueAtTime(i===0?58:50,t+offset);hb.frequency.exponentialRampToValueAtTime(28,t+offset+0.16);hGain.gain.setValueAtTime(i===0?0.24:0.16,t+offset);hGain.gain.exponentialRampToValueAtTime(0.001,t+offset+0.18);hb.connect(hGain);hGain.connect(master);hb.start(t+offset);hb.stop(t+offset+0.2);});}
+        step++;
+      };
+      playStep();horrorTimer=setInterval(playStep,700);
     }
     function th(){if(audioOn)stopHorror();else startHorror();}
     function aSc(who){if(who===1)state.p1++;else state.p2++;save();}
@@ -1273,41 +1385,20 @@
     if(state.light===undefined)state.light=(hr>=7&&hr<19);
     document.body.classList.toggle('light',!!state.light);
 
-    if(state.lang==='en'){
-      document.documentElement.lang='en';
-      document.documentElement.dir='ltr';
-      document.getElementById('heroTitle').textContent='Shop Smart, Pay Less';
-    }
+    if(state.lang==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.getElementById('heroTitle').textContent='Shop Smart, Pay Less';}
 
     const params=new URLSearchParams(location.search);
-    if(params.get('ref')&&params.get('ref')!==state.uid&&!state.refBonusClaimed){
-      state.coins+=30;
-      state.refBonusClaimed=true;
-      toast('🤝 +30 نقطة دعوة!');
-    }
+    if(params.get('ref')&&params.get('ref')!==state.uid&&!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;toast('🤝 +30 نقطة دعوة!');}
 
     applyMobileFrame();
-
-    initSurahs();
-    initAlertsSelect();
-    renderCats();
-    renderAll();
-    renderSnl();
-    renderPiano();
-    renderEnergy();
-    renderZodiac();
-    drawWheel();
-    newGuessRound();
-    updateStats();
-    calcInst();
-    startTimers();
-    save();
+    initSurahs(); initAlertsSelect(); renderCats(); renderAll();
+    renderQuiz(); resetStackGame(); initMemoryGame(); armReflex();
+    renderSnl(); renderPiano(); renderEnergy(); renderZodiac();
+    drawWheel(); newGuessRound(); updateStats(); calcInst(); startTimers(); save();
 
     if('serviceWorker' in navigator){
       window.addEventListener('load',()=>{
-        navigator.serviceWorker.register('./sw.js').catch(err=>{
-          console.warn('SW registration failed:', err);
-        });
+        navigator.serviceWorker.register('./sw.js').catch(err=>{console.warn('SW registration failed:',err);});
       });
     }
   </script>
