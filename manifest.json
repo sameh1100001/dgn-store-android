@@ -1,10 +1,12 @@
 {
+  "id": "/dgn-store-android/",
   "name": "DGN STORE - متجر العروض والمقارنات الذكية",
   "short_name": "DGN STORE",
   "description": "منصة DGN STORE ألعاب تفاعلية",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
   "orientation": "portrait",
   "lang": "ar",
   "dir": "rtl",
@@ -16,6 +18,12 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
