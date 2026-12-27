@@ -1,9 +1,9 @@
-const CACHE_NAME = 'dgn-store-v56';
+const CACHE_NAME = 'dgn-store-v58';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './manifest.json?v=56',
+  './manifest.json?v=58',
   './icon-512.png'
 ];
 
@@ -45,7 +45,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لصفحة HTML الرئيسية: Network First ثم Fallback للكاش
+  // لصفحة HTML الرئيسية: Network First ثم Fallback للكاش لضمان وصول التحديثات فورًا
   if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
     event.respondWith(
       fetch(req)
