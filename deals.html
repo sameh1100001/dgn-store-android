@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عروض وأكواد اليوم | DGN STORE V54</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #263554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .hero {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 1.15rem; }
+    .hero p { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
+    .search-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .search-row input {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem;
+    }
+    .btn, .link-btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      padding: 9px 13px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .deal-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .badge {
+      align-self: flex-start; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15); color: var(--accent-2);
+    }
+    .badge.gold { background: rgba(245, 158, 11, 0.18); color: var(--accent); }
+    .deal-title { font-weight: 800; font-size: 0.98rem; }
+    .deal-desc { color: var(--muted); font-size: 0.84rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="back-link" href="./index.html">← الرئيسية</a>
+      <div class="brand">DGN <span>DEALS</span> V54</div>
+    </div>
+    <div id="dgn-menu-slot"></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>🔥 عروض وأكواد اليوم</h1>
+      <p>قارن وافتح العروض المباشرة مع كود العمولة وأكواد الخصم الجاهزة، وسجل تفاعلك في حسابك.</p>
+      <div class="search-row">
+        <input id="deal-search" type="text" placeholder="ابحث عن منتج أو ASIN في أمازون مصر..." />
+        <button class="btn primary" onclick="goAmazon()">فتح أمازون</button>
+      </div>
+    </section>
+
+    <section class="grid" id="deals-grid"></section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="forum-menu.js"></script>
+  <script>
+    const DEALS = [
+      {
+        id: 'amz-eg',
+        store: 'أمازون مصر',
+        gold: true,
+        title: 'عروض أمازون مصر بالـ Tag الرسمي',
+        desc: 'يضيف تلقائياً كود العمولة dgnstore06-21 على البحث أو الصفحة الرئيسية.',
+        cta: 'فتح العرض',
+        action: () => goAmazon()
+      },
+      {
+        id: 'jumia-jforce',
+        store: 'جوميا JForce',
+        gold: false,
+        title: 'بوابة جوميا مصر للمسوقين',
+        desc: 'ادخل على بوابة JForce لمتابعة الحملات والروابط المعتمدة.',
+        cta: 'فتح JForce',
+        url: 'https://jforce.jumia.com.eg'
+      },
+      {
+        id: 'noon-ftftu',
+        store: 'كود نون',
+        gold: true,
+        title: 'كوبون FTFTU',
+        desc: 'انسخ الكود واستخدمه عند إتمام الطلب في نون حسب الشروط السارية.',
+        code: 'FTFTU'
+      },
+      {
+        id: 'noon-wozxs',
+        store: 'كود نون',
+        gold: true,
+        title: 'كوبون WOZXS',
+        desc: 'كوبون احتياطي سريع للمقارنة والتجربة على سلة المشتريات.',
+        code: 'WOZXS'
+      },
+      {
+        id: 'noon-omkjp',
+        store: 'كود نون',
+        gold: true,
+        title: 'كوبون OMKJP',
+        desc: 'كوبون إضافي ضمن قائمة أكواد DGN STORE.',
+        code: 'OMKJP'
+      },
+      {
+        id: 'lowest-page',
+        store: 'مقارنة الأسعار',
+        gold: false,
+        title: 'صفحة أقل سعر والموردون',
+        desc: 'تنقل سريع لصفحة أقل سعر أو الموردون أو المحفظة.',
+        cta: 'أقل سعر',
+        url: './lowest-price.html'
+      }
+    ];
+
+    function goAmazon() {
+      const q = (document.getElementById('deal-search').value || '').trim();
+      const core = window.DGN_CORE;
+      const tag = (core && core.config && core.config.amazonTag) || 'dgnstore06-21';
+      const url = q
+        ? `https://www.amazon.eg/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(tag)}`
+        : (core ? core.buildAmazonUrl('') : `https://www.amazon.eg/?tag=${encodeURIComponent(tag)}`);
+      if (core) {
+        core.logEvent('deals_amazon_open', { query: q || 'home' });
+        core.addXP(2, 'deal_click');
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function copyCode(code) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).catch(() => {});
+      }
+      if (window.DGN_CORE) {
+        DGN_CORE.logEvent('deals_code_copy', { code });
+        DGN_CORE.addXP(2, 'code_copy');
+      }
+      alert('تم نسخ الكود: ' + code);
+    }
+
+    function renderDeals() {
+      const grid = document.getElementById('deals-grid');
+      grid.innerHTML = DEALS.map((d, idx) => {
+        const btnHtml = d.code
+          ? `<button class="btn primary" type="button" onclick="copyCode('${d.code}')">نسخ ${d.code}</button>`
+          : d.action
+            ? `<button class="btn primary" type="button" onclick="DEALS[${idx}].action()">${d.cta}</button>`
+            : `<a class="link-btn" href="${d.url}" ${d.url.startsWith('http') ? 'target="_blank" rel="noopener"' : ''}>${d.cta}</a>`;
+        return `
+          <article class="deal-card">
+            <span class="badge ${d.gold ? 'gold' : ''}">${d.store}</span>
+            <div class="deal-title">${d.title}</div>
+            <div class="deal-desc">${d.desc}</div>
+            <div class="actions">${btnHtml}</div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderDeals);
+  </script>
+</body>
+</html>
