@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الألعاب والتحديات | DGN STORE V54</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #263554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1e1b4b 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    .pill {
+      background: var(--card); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; color: var(--accent-2);
+    }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .note {
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #bae6fd; border-radius: 12px; padding: 10px 12px; font-size: 0.84rem; margin-bottom: 14px;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .panel h2 { margin: 0 0 8px; font-size: 1.05rem; }
+    .panel p { margin: 0 0 12px; color: var(--muted); font-size: 0.86rem; }
+    .btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .spin-display {
+      background: var(--card-2); border: 1px dashed var(--accent);
+      border-radius: 14px; padding: 18px; text-align: center;
+      font-size: 1.3rem; font-weight: 800; color: var(--accent); margin-bottom: 12px;
+    }
+    .guess-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .num-btn {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--text);
+      padding: 12px; border-radius: 10px; font-size: 1rem; font-weight: 800; cursor: pointer;
+    }
+    .num-btn:hover { border-color: var(--accent-2); color: var(--accent-2); }
+    .result-msg { margin-top: 10px; font-size: 0.9rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="back-link" href="index.html">← الرئيسية</a>
+      <div class="brand">DGN <span>GAMES</span> V54</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <span class="pill" id="g-stats">0 XP • 0 عملة</span>
+      <div id="dgn-menu-slot"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="note">
+      ألعاب اجتماعية وترفيهية فقط: المكافآت عبارة عن نقاط XP وCoins داخل المنصة للتفاعل والمزايا، بدون أي مراهنات نقدية.
+    </div>
+
+    <section class="panel">
+      <h2>🎡 عجلة الحظ اليومية</h2>
+      <p>لفة مجانية واحدة كل يوم لجمع نقاط خبرة وعملات اجتماعية.</p>
+      <div class="spin-display" id="spin-result">جاهز للّف!</div>
+      <button class="btn primary" id="spin-btn" style="width:100%;" onclick="spinWheel()">لف العجلة الآن</button>
+    </section>
+
+    <section class="panel">
+      <h2>🎯 تحدي التخمين السريع</h2>
+      <p>اختر رقم من 1 إلى 3 — لو طابق الرقم السري تكسب +5 XP و +10 عملة.</p>
+      <div class="guess-grid">
+        <button class="num-btn" onclick="playGuess(1)">1</button>
+        <button class="num-btn" onclick="playGuess(2)">2</button>
+        <button class="num-btn" onclick="playGuess(3)">3</button>
+      </div>
+      <div class="result-msg" id="guess-msg"></div>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="forum-menu.js"></script>
+  <script>
+    const SPIN_KEY = 'dgn_v54_last_spin';
+    const REWARDS = [
+      { label: '+10 XP', xp: 10, coins: 0 },
+      { label: '+20 عملة', xp: 0, coins: 20 },
+      { label: '+15 XP و +15 عملة', xp: 15, coins: 15 },
+      { label: '+5 XP', xp: 5, coins: 0 },
+      { label: '+30 عملة', xp: 0, coins: 30 }
+    ];
+
+    function updateHeader() {
+      const user = (window.DGN_CORE && DGN_CORE.getUser) ? DGN_CORE.getUser() : { xp: 0, coins: 0 };
+      document.getElementById('g-stats').textContent = `${user.xp || 0} XP • ${user.coins || 0} عملة`;
+    }
+
+    function spinWheel() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem(SPIN_KEY) === today) {
+        document.getElementById('spin-result').textContent = 'استخدمت لفتك اليوم — ارجع بكرة!';
+        document.getElementById('spin-btn').disabled = true;
+        return;
+      }
+      const reward = REWARDS[Math.floor(Math.random() * REWARDS.length)];
+      localStorage.setItem(SPIN_KEY, today);
+      if (window.DGN_CORE) {
+        if (reward.xp) DGN_CORE.addXP(reward.xp, 'daily_spin');
+        if (reward.coins) DGN_CORE.addCoins(reward.coins, 'daily_spin');
+        DGN_CORE.logEvent('game_spin_played', { reward: reward.label });
+      }
+      document.getElementById('spin-result').textContent = `مبروك! كسبت ${reward.label}`;
+      document.getElementById('spin-btn').disabled = true;
+      updateHeader();
+    }
+
+    function playGuess(choice) {
+      const secret = Math.floor(Math.random() * 3) + 1;
+      const msg = document.getElementById('guess-msg');
+      if (choice === secret) {
+        if (window.DGN_CORE) {
+          DGN_CORE.addXP(5, 'guess_win');
+          DGN_CORE.addCoins(10, 'guess_win');
+          DGN_CORE.logEvent('game_guess_win', { choice });
+        }
+        msg.style.color = '#86efac';
+        msg.textContent = `إجابة صحيحة! الرقم السري هو ${secret} — كسبت +5 XP و +10 عملة.`;
+        updateHeader();
+      } else {
+        if (window.DGN_CORE) DGN_CORE.logEvent('game_guess_miss', { choice, secret });
+        msg.style.color = '#fca5a5';
+        msg.textContent = `محاولة قريبة! الرقم السري كان ${secret}، جرّب تاني.`;
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHeader();
+      const today = new Date().toISOString().slice(0, 10);
+      if (localStorage.getItem(SPIN_KEY) === today) {
+        document.getElementById('spin-result').textContent = 'استخدمت لفتك اليوم — ارجع بكرة!';
+        document.getElementById('spin-btn').disabled = true;
+      }
+    });
+  </script>
+</body>
+</html>
