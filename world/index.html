@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DGN WORLD — DGN STORE V54</title>
+  <title>DGN WORLD — DGN COMMUNITY &amp; V54</title>
   <style>
     :root {
       --bg: #070913;
@@ -70,6 +70,31 @@
       max-width: 980px;
       margin: 0 auto;
       padding: 14px;
+    }
+    .community-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(17, 21, 40, 0.92);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .community-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .community-tag {
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #0b0f1f;
+      border: 1px solid #2b3564;
     }
     .tabs-bar {
       display: flex;
@@ -140,6 +165,7 @@
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      text-decoration: none;
     }
     .focus-btn {
       background: rgba(251, 191, 36, 0.14);
@@ -406,21 +432,52 @@
       border: 1px solid #202847;
       margin-top: 8px;
     }
+    .item-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .share-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
-    <a class="nav-btn primary" href="../index.html">← الرئيسية</a>
+    <a class="nav-btn primary" href="../index.html">فتح DGN STORE الحالي</a>
     <div class="topbar-title">
-      DGN WORLD
-      <span class="topbar-sub">DGN STORE V54 • نظام اقتصادي متكامل</span>
+      DGN COMMUNITY
+      <span class="topbar-sub">DGN WORLD • V54</span>
     </div>
     <a class="nav-btn" href="../deals.html">العروض</a>
   </header>
 
   <main class="container">
+    <section class="community-strip" aria-label="ملخص DGN COMMUNITY">
+      <div class="community-tags">
+        <span class="community-tag">سوق خدمات</span>
+        <span class="community-tag">مستعمل</span>
+        <span class="community-tag">مشروعات وشراكات</span>
+        <span class="community-tag">تبادل مهارات</span>
+        <span class="community-tag">مهام صغيرة</span>
+      </div>
+      <a class="mini-btn" href="../index.html">← فتح DGN STORE الحالي</a>
+    </section>
+
     <nav class="tabs-bar" id="worldTabs" aria-label="تصفية منظومة DGN WORLD">
       <button class="tab-pill active" type="button" data-filter="all">الكل (20)</button>
+      <button class="tab-pill" type="button" data-filter="community">DGN COMMUNITY</button>
       <button class="tab-pill" type="button" data-filter="economy">النظام الاقتصادي (8)</button>
       <button class="tab-pill" type="button" data-filter="work">أعمال ومشاريع</button>
       <button class="tab-pill" type="button" data-filter="trade">تبادل ومزادات</button>
@@ -429,7 +486,7 @@
     </nav>
 
     <section class="hero-banner" aria-label="التطبيق النشط">
-      <div class="hero-kicker">DGN STORE V54 • كل تطبيق يربط المستخدمين ببعضهم</div>
+      <div class="hero-kicker">DGN COMMUNITY • حفظ كامل لكل الأقسام الحالية</div>
       <div class="panel-head">
         <h2 id="activeTitle">DGN JOBS — منصة فرص عمل ومهام صغيرة مقابل أجر.</h2>
         <div class="hero-actions">
@@ -446,12 +503,11 @@
       <div class="marquee-track" id="worldMarquee"></div>
     </section>
 
-    <!-- أدوات V54: مساعد ذكي + حاسبات + خريطة وريلز وراديو -->
     <section class="suite-grid" aria-label="أدوات DGN الذكية">
       <div class="panel">
         <h3>🤖 مساعد DGN الذكي</h3>
         <div class="form-row">
-          <input id="aiPrompt" type="text" placeholder="اكتب هدفك: مثلاً تقسيط، متجر، شراكة، وقت، مزاد..." />
+          <input id="aiPrompt" type="text" placeholder="اكتب هدفك: مستعمل، خدمات، شراكة، مهام، تقسيط..." />
           <button class="mini-btn" id="aiAskBtn" type="button">رشّح التطبيق وفعّله</button>
         </div>
         <div class="result-box" id="aiOutput">اسأل المساعد لتوجيهك إلى أنسب تطبيق داخل المنظومة.</div>
@@ -488,11 +544,14 @@
     </section>
 
     <section class="panel" id="postPanel" style="margin-top:14px;">
-      <h3>📌 النشر في التطبيق النشط</h3>
+      <h3>📌 إضافة العروض والبحث فيها ومشاركتها</h3>
       <div class="form-row">
-        <input id="postTitle" type="text" placeholder="عنوان العرض، المهمة، المتجر، الشراكة، أو المزاد..." />
-        <textarea id="postDetails" rows="2" placeholder="التفاصيل، الساعات، الميزانية، أو شروط التبادل..."></textarea>
-        <button class="submit-btn" type="button" onclick="addPost()">نشر في التطبيق النشط</button>
+        <input id="postTitle" type="text" placeholder="عنوان العرض، المهمة، المنتج المستعمل، أو الشراكة..." />
+        <textarea id="postDetails" rows="2" placeholder="التفاصيل، السعر أو الساعات، الموقع، أو شروط التبادل..."></textarea>
+        <button class="submit-btn" type="button" onclick="addPost()">نشر ومشاركة في التطبيق النشط</button>
+      </div>
+      <div class="form-row">
+        <input id="postSearch" type="search" placeholder="ابحث في العروض والمنشورات المحفوظة..." />
       </div>
       <div id="postsList"></div>
     </section>
@@ -517,7 +576,6 @@
       }
 
       const APPS = [
-        // 12 فكرة مختبر DGN WORLD الأصلية
         { id: 'dgn-jobs', name: 'DGN JOBS', icon: '💼', badge: 'مهام مدفوعة', wave: 'عمل حر', desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.', bg: makeBg('#1d4ed8', '#0f172a') },
         { id: 'dgn-exchange', name: 'DGN EXCHANGE', icon: '🔄', badge: 'مقايضة', wave: 'مهارات', desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.', bg: makeBg('#0f766e', '#111827') },
         { id: 'dgn-projects', name: 'DGN PROJECTS', icon: '🚀', badge: 'شراكات', wave: 'أعمال', desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.', bg: makeBg('#7c3aed', '#1e1b4b') },
@@ -530,9 +588,7 @@
         { id: 'dgn-design', name: 'DGN DESIGN', icon: '🎨', badge: 'هوية بصرية', wave: 'إبداع', desc: 'تصميم الشعارات والإعلانات والبطاقات.', bg: makeBg('#a21caf', '#1c102b') },
         { id: 'dgn-local', name: 'DGN LOCAL', icon: '📍', badge: 'قريب منك', wave: 'دليل', desc: 'دليل المحلات والخدمات القريبة.', bg: makeBg('#15803d', '#0b1c14') },
         { id: 'dgn-group-buy', name: 'DGN GROUP BUY', icon: '👥', badge: 'سعر أقل', wave: 'تجميع', desc: 'تجميع المشترين للحصول على سعر جماعي أقل.', bg: makeBg('#d97706', '#1e1608') },
-
-        // 8 تطبيقات جديدة لمنظومة النظام الاقتصادي المتكامل (V54)
-        { id: 'eco-p2p-market', name: 'سوق بين المستخدمين', icon: '🛒', badge: 'اقتصاد V54', wave: 'P2P', desc: 'بيع وشراء مباشر بين الأعضاء بدون تعقيد.', bg: makeBg('#0e7490', '#0f172a') },
+        { id: 'eco-p2p-market', name: 'سوق بين المستخدمين', icon: '🛒', badge: 'اقتصاد V54', wave: 'P2P', desc: 'بيع وشراء المنتجات المستعملة ومباشرة بين الأعضاء.', bg: makeBg('#0e7490', '#0f172a') },
         { id: 'eco-services-hub', name: 'سوق الخدمات والمهن', icon: '🧰', badge: 'اقتصاد V54', wave: 'مهن', desc: 'ربط أصحاب الحرف والخدمات بطالبي التنفيذ.', bg: makeBg('#4f46e5', '#111827') },
         { id: 'eco-partnerships', name: 'نظام الشراكة في المشروعات', icon: '🤝', badge: 'اقتصاد V54', wave: 'شراكة', desc: 'توزيع أدوار وحصص وتمويل مشترك للمشروعات.', bg: makeBg('#6d28d9', '#191330') },
         { id: 'eco-bulk-orders', name: 'نظام الطلب الجماعي', icon: '📦', badge: 'اقتصاد V54', wave: 'تخفيض', desc: 'توحيد الطلبات للوصول إلى شرائح أسعار أقل.', bg: makeBg('#b45309', '#1b140c') },
@@ -543,6 +599,7 @@
       ];
 
       const GROUPS = {
+        community: ['eco-services-hub', 'eco-p2p-market', 'dgn-projects', 'dgn-exchange', 'dgn-jobs', 'eco-tasks-jobs'],
         economy: [
           'eco-p2p-market', 'eco-services-hub', 'eco-partnerships', 'eco-bulk-orders',
           'eco-time-bank', 'eco-tasks-jobs', 'eco-member-store', 'eco-sme-center'
@@ -562,6 +619,7 @@
       const postsEl = document.getElementById('postsList');
       const titleInput = document.getElementById('postTitle');
       const detailsInput = document.getElementById('postDetails');
+      const searchInput = document.getElementById('postSearch');
       const heroEl = document.querySelector('.hero-banner');
       const panelEl = document.getElementById('postPanel');
 
@@ -600,17 +658,29 @@
 
       function renderPosts() {
         if (!postsEl) return;
-        const list = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
+        const rawList = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        const list = q
+          ? rawList.filter(function (p) {
+              return String(p.title || '').toLowerCase().includes(q) || String(p.details || '').toLowerCase().includes(q);
+            })
+          : rawList;
+
         if (!list.length) {
-          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:6px">لا توجد منشورات بعد في هذا التطبيق — أضف أول عنصر بالأعلى.</div>';
+          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:6px">' +
+            (q ? 'لا توجد نتائج مطابقة للبحث.' : 'لا توجد عروض أو منشورات بعد في هذا القسم — أضف أول عنصر بالأعلى.') +
+            '</div>';
           return;
         }
-        postsEl.innerHTML = list.map(function (p) {
+        postsEl.innerHTML = list.map(function (p, idx) {
           return (
             '<div class="item">' +
               '<b>' + esc(p.title || '') + '</b>' +
               (p.details ? '<div style="font-size:12px;color:#c4b5fd;margin-top:3px">' + esc(p.details) + '</div>' : '') +
-              '<div style="font-size:10px;color:#94a3b8;margin-top:4px">' + esc(p.date || '') + '</div>' +
+              '<div class="item-foot">' +
+                '<span style="font-size:10px;color:#94a3b8">' + esc(p.date || '') + '</span>' +
+                '<button type="button" class="share-btn" data-share-idx="' + idx + '">مشاركة / نسخ</button>' +
+              '</div>' +
             '</div>'
           );
         }).join('');
@@ -714,6 +784,29 @@
         });
       }
 
+      if (searchInput) {
+        searchInput.addEventListener('input', renderPosts);
+      }
+
+      if (postsEl) {
+        postsEl.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-share-idx]');
+          if (!btn) return;
+          const idx = Number(btn.getAttribute('data-share-idx'));
+          const list = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+          const item = list[idx];
+          if (!item) return;
+          const text = item.title + (item.details ? ' — ' + item.details : '');
+          if (navigator.share) {
+            navigator.share({ title: 'DGN COMMUNITY', text: text }).catch(function () {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = 'تم النسخ';
+            }).catch(function () {});
+          }
+        });
+      }
+
       window.addPost = function () {
         if (!titleInput || !detailsInput) return;
         const title = titleInput.value.trim();
@@ -731,7 +824,6 @@
         renderPosts();
       };
 
-      // مساعد DGN الذكي
       const aiInput = document.getElementById('aiPrompt');
       const aiBtn = document.getElementById('aiAskBtn');
       const aiOut = document.getElementById('aiOutput');
@@ -739,14 +831,13 @@
         aiBtn.addEventListener('click', function () {
           const q = aiInput.value.trim().toLowerCase();
           let pick = 'eco-sme-center';
-          if (q.includes('متجر') || q.includes('عضو')) pick = 'eco-member-store';
-          else if (q.includes('وقت') || q.includes('ساع')) pick = 'eco-time-bank';
-          else if (q.includes('جماع') || q.includes('تخفيض')) pick = 'eco-bulk-orders';
-          else if (q.includes('شراك') || q.includes('مشروع')) pick = 'eco-partnerships';
+          if (q.includes('مستعمل') || q.includes('بيع')) pick = 'eco-p2p-market';
           else if (q.includes('مهن') || q.includes('خدم')) pick = 'eco-services-hub';
-          else if (q.includes('مستخدم') || q.includes('بيع')) pick = 'eco-p2p-market';
-          else if (q.includes('مهم') || q.includes('عمل')) pick = 'eco-tasks-jobs';
-          else if (q.includes('مزاد')) pick = 'dgn-auction';
+          else if (q.includes('شراك') || q.includes('مشروع')) pick = 'dgn-projects';
+          else if (q.includes('مهار') || q.includes('وقت')) pick = 'dgn-exchange';
+          else if (q.includes('مهم') || q.includes('عمل')) pick = 'dgn-jobs';
+          else if (q.includes('متجر') || q.includes('عضو')) pick = 'eco-member-store';
+          else if (q.includes('جماع') || q.includes('تخفيض')) pick = 'eco-bulk-orders';
 
           state.activeApp = pick;
           writeState(state);
@@ -756,7 +847,6 @@
         });
       }
 
-      // حاسبات التقسيط والعمولات
       const calcPrice = document.getElementById('calcPrice');
       const calcMonths = document.getElementById('calcMonths');
       const calcRate = document.getElementById('calcRate');
@@ -780,7 +870,6 @@
       });
       updateCalc();
 
-      // خريطة العروض والريلز والراديو
       const mapEl = document.getElementById('offersMap');
       const reelsEl = document.getElementById('reelsStrip');
       const radioBtn = document.getElementById('radioToggleBtn');
