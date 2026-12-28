@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DGN WORLD — أفكار ومبادرات جديدة</title>
+  <title>DGN WORLD — DGN STORE V54</title>
   <style>
     :root {
       --bg: #070913;
@@ -14,6 +14,7 @@
       --muted: #c4b5fd;
       --accent: #fbbf24;
       --accent-2: #7c3aed;
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
@@ -39,8 +40,15 @@
     .topbar-title {
       color: var(--accent);
       font-weight: 900;
-      font-size: 15px;
-      letter-spacing: 0.4px;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      text-align: center;
+    }
+    .topbar-sub {
+      display: block;
+      font-size: 10px;
+      color: var(--muted);
+      font-weight: 700;
     }
     .nav-btn {
       color: var(--text);
@@ -122,7 +130,7 @@
       gap: 8px;
       align-items: center;
     }
-    .next-app-btn, .focus-btn {
+    .next-app-btn, .focus-btn, .mini-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -131,6 +139,7 @@
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
+      font-family: inherit;
     }
     .focus-btn {
       background: rgba(251, 191, 36, 0.14);
@@ -141,6 +150,12 @@
       background: #1e293b;
       border: 1px solid #475569;
       color: #f8fafc;
+    }
+    .mini-btn {
+      background: var(--accent-2);
+      border: 0;
+      color: #fff;
+      padding: 7px 12px;
     }
     .section-label {
       font-size: 13px;
@@ -170,11 +185,11 @@
     }
     .card-media {
       width: 100%;
-      height: 112px;
+      height: 104px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px;
+      padding: 12px;
       position: relative;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -189,25 +204,24 @@
     .card-badge-pill {
       position: relative;
       z-index: 2;
-      background: rgba(7, 9, 19, 0.72);
+      background: rgba(7, 9, 19, 0.75);
       border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--accent);
       font-size: 10px;
       font-weight: 800;
       padding: 4px 8px;
       border-radius: 999px;
-      backdrop-filter: blur(4px);
     }
     .card-icon-chip {
       position: relative;
       z-index: 2;
-      width: 44px;
-      height: 44px;
-      border-radius: 13px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
       display: grid;
       place-items: center;
-      font-size: 22px;
-      background: rgba(7, 9, 19, 0.72);
+      font-size: 20px;
+      background: rgba(7, 9, 19, 0.75);
       border: 1px solid rgba(255, 255, 255, 0.16);
     }
     .card-body { padding: 12px; }
@@ -217,14 +231,13 @@
 
     .marquee-wrap {
       margin: 16px 0;
-      min-height: 84px;
+      min-height: 82px;
       background: linear-gradient(90deg, rgba(17, 21, 40, 0.96), rgba(30, 27, 75, 0.9), rgba(17, 21, 40, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 0;
       overflow: hidden;
       direction: ltr;
-      position: relative;
     }
     .marquee-track {
       display: flex;
@@ -232,14 +245,12 @@
       gap: 10px;
       width: max-content;
       padding: 0 10px;
-      animation: dgnIdeasMarquee 32s linear infinite;
+      animation: dgnV54Marquee 36s linear infinite;
       will-change: transform;
     }
     .marquee-wrap:hover .marquee-track,
-    .marquee-wrap:active .marquee-track {
-      animation-play-state: paused;
-    }
-    @keyframes dgnIdeasMarquee {
+    .marquee-wrap:active .marquee-track { animation-play-state: paused; }
+    @keyframes dgnV54Marquee {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
@@ -248,7 +259,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 215px;
+      min-width: 210px;
       padding: 8px 11px;
       border-radius: 14px;
       background: #0b0f1f;
@@ -261,35 +272,46 @@
     }
     .reel-card:hover { border-color: var(--accent); }
     .reel-thumb {
-      width: 44px;
-      height: 44px;
+      width: 42px;
+      height: 42px;
       border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 20px;
+      font-size: 19px;
       flex-shrink: 0;
       border: 1px solid rgba(251, 191, 36, 0.35);
     }
     .reel-title { font-size: 12px; font-weight: 800; color: var(--text); }
     .reel-sub { font-size: 10px; color: var(--accent); margin-top: 2px; }
 
+    .suite-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
     .panel {
-      margin-top: 16px;
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 14px;
     }
-    .form-row { display: grid; gap: 8px; margin-bottom: 12px; }
-    input, textarea {
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .form-row { display: grid; gap: 8px; margin-bottom: 10px; }
+    .two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    input, textarea, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       border-radius: 10px;
       border: 1px solid var(--border);
       background: #0b0f1f;
       color: var(--text);
       font-family: inherit;
-      font-size: 13px;
+      font-size: 12px;
     }
     button.submit-btn {
       width: 100%;
@@ -301,7 +323,82 @@
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
+      font-family: inherit;
     }
+    .result-box {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0b0f1f;
+      border: 1px solid #25305c;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #e2e8f0;
+    }
+    .map-canvas {
+      position: relative;
+      height: 135px;
+      border-radius: 14px;
+      background:
+        radial-gradient(circle at 25% 35%, rgba(251, 191, 36, 0.25), transparent 36%),
+        radial-gradient(circle at 75% 65%, rgba(124, 58, 237, 0.35), transparent 42%),
+        repeating-linear-gradient(0deg, rgba(148,163,184,0.08) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(90deg, rgba(148,163,184,0.08) 0 1px, transparent 1px 26px),
+        #090d1b;
+      border: 1px solid #2b3564;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(11, 15, 31, 0.9);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .reels-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .reel-chip {
+      padding: 7px 11px;
+      border-radius: 12px;
+      background: #0b0f1f;
+      border: 1px solid #2b3564;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .radio-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: #0b0f1f;
+      border: 1px solid #25305c;
+      font-size: 12px;
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #64748b;
+      margin-left: 6px;
+    }
+    .live-dot.on { background: var(--ok); }
     .item {
       padding: 10px 12px;
       border-radius: 12px;
@@ -314,42 +411,88 @@
 <body>
   <header class="topbar">
     <a class="nav-btn primary" href="../index.html">← الرئيسية</a>
-    <div class="topbar-title">DGN WORLD LABS</div>
+    <div class="topbar-title">
+      DGN WORLD
+      <span class="topbar-sub">DGN STORE V54 • نظام اقتصادي متكامل</span>
+    </div>
     <a class="nav-btn" href="../deals.html">العروض</a>
   </header>
 
   <main class="container">
-    <nav class="tabs-bar" id="worldTabs" aria-label="تصفية الأفكار">
-      <button class="tab-pill active" type="button" data-filter="all">الكل (12)</button>
+    <nav class="tabs-bar" id="worldTabs" aria-label="تصفية منظومة DGN WORLD">
+      <button class="tab-pill active" type="button" data-filter="all">الكل (20)</button>
+      <button class="tab-pill" type="button" data-filter="economy">النظام الاقتصادي (8)</button>
       <button class="tab-pill" type="button" data-filter="work">أعمال ومشاريع</button>
       <button class="tab-pill" type="button" data-filter="trade">تبادل ومزادات</button>
       <button class="tab-pill" type="button" data-filter="life">حياة يومية ومحلي</button>
       <button class="tab-pill" type="button" data-filter="skills">مهارات وتجميع</button>
     </nav>
 
-    <section class="hero-banner" aria-label="الفكرة النشطة">
-      <div class="hero-kicker">مختبر أفكار DGN WORLD • 12 منصة جديدة</div>
+    <section class="hero-banner" aria-label="التطبيق النشط">
+      <div class="hero-kicker">DGN STORE V54 • كل تطبيق يربط المستخدمين ببعضهم</div>
       <div class="panel-head">
         <h2 id="activeTitle">DGN JOBS — منصة فرص عمل ومهام صغيرة مقابل أجر.</h2>
         <div class="hero-actions">
           <button id="focusPostBtn" class="focus-btn" type="button">أضف في DGN JOBS ↓</button>
-          <button id="nextChainBtn" class="next-app-btn" type="button">الفكرة التالية ←</button>
+          <button id="nextChainBtn" class="next-app-btn" type="button">التطبيق التالي ←</button>
         </div>
       </div>
     </section>
 
-    <div class="section-label">منصات وأفكار DGN WORLD الجديدة</div>
-    <section id="appsGrid" class="grid" aria-label="أفكار DGN WORLD"></section>
+    <div class="section-label">تطبيقات ومنصات DGN WORLD</div>
+    <section id="appsGrid" class="grid" aria-label="تطبيقات DGN WORLD"></section>
 
-    <section class="marquee-wrap" aria-label="ممر صور الأفكار الجديدة">
+    <section class="marquee-wrap" aria-label="ممر صور المنظومة">
       <div class="marquee-track" id="worldMarquee"></div>
     </section>
 
-    <section class="panel" id="postPanel">
+    <!-- أدوات V54: مساعد ذكي + حاسبات + خريطة وريلز وراديو -->
+    <section class="suite-grid" aria-label="أدوات DGN الذكية">
+      <div class="panel">
+        <h3>🤖 مساعد DGN الذكي</h3>
+        <div class="form-row">
+          <input id="aiPrompt" type="text" placeholder="اكتب هدفك: مثلاً تقسيط، متجر، شراكة، وقت، مزاد..." />
+          <button class="mini-btn" id="aiAskBtn" type="button">رشّح التطبيق وفعّله</button>
+        </div>
+        <div class="result-box" id="aiOutput">اسأل المساعد لتوجيهك إلى أنسب تطبيق داخل المنظومة.</div>
+      </div>
+
+      <div class="panel">
+        <h3>🧮 حاسبات التقسيط والعمولات</h3>
+        <div class="two-col form-row">
+          <input id="calcPrice" type="number" min="1" value="3000" placeholder="السعر / المبلغ" />
+          <input id="calcMonths" type="number" min="1" max="60" value="6" placeholder="عدد الأشهر" />
+          <input id="calcRate" type="number" min="0" max="100" value="12" placeholder="نسبة فائدة/إدارية %" />
+          <input id="calcComm" type="number" min="0" max="100" value="8" placeholder="نسبة العمولة %" />
+        </div>
+        <div class="result-box" id="calcOutput">جارٍ الحساب...</div>
+      </div>
+
+      <div class="panel">
+        <h3>🗺️ خريطة العروض والريلز والراديو</h3>
+        <div class="map-canvas" id="offersMap">
+          <button type="button" class="map-pin" style="top:28%;left:26%;" data-pin="سوق المستخدمين • خصم 15%">سوق P2P</button>
+          <button type="button" class="map-pin" style="top:42%;left:66%;" data-pin="طلب جماعي • 12 مشتري">تجميع</button>
+          <button type="button" class="map-pin" style="top:74%;left:44%;" data-pin="دليل محلي • خدمات قريبة">محلي</button>
+        </div>
+        <div class="reels-row" id="reelsStrip">
+          <button type="button" class="reel-chip" data-reel-msg="ريل #1: مقارنة سريعة قبل الشراء الجماعي">▶ ريل 1</button>
+          <button type="button" class="reel-chip" data-reel-msg="ريل #2: جولة داخل متاجر الأعضاء الجديدة">▶ ريل 2</button>
+          <button type="button" class="reel-chip" data-reel-msg="ريل #3: تبادل ساعة خدمة بدون كاش">▶ ريل 3</button>
+        </div>
+        <div class="radio-bar">
+          <div><span class="live-dot" id="radioDot"></span><span id="radioStatus">راديو DGN متوقف</span></div>
+          <button type="button" class="mini-btn" id="radioToggleBtn">تشغيل الراديو</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="postPanel" style="margin-top:14px;">
+      <h3>📌 النشر في التطبيق النشط</h3>
       <div class="form-row">
-        <input id="postTitle" type="text" placeholder="عنوان العرض، المهمة، المشروع، أو المزاد..." />
-        <textarea id="postDetails" rows="2" placeholder="التفاصيل، الميزانية، الموقع، أو شروط التبادل..."></textarea>
-        <button class="submit-btn" type="button" onclick="addPost()">نشر في الفكرة النشطة</button>
+        <input id="postTitle" type="text" placeholder="عنوان العرض، المهمة، المتجر، الشراكة، أو المزاد..." />
+        <textarea id="postDetails" rows="2" placeholder="التفاصيل، الساعات، الميزانية، أو شروط التبادل..."></textarea>
+        <button class="submit-btn" type="button" onclick="addPost()">نشر في التطبيق النشط</button>
       </div>
       <div id="postsList"></div>
     </section>
@@ -357,9 +500,9 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'dgn_world_ideas_v1';
+      const STORAGE_KEY = 'dgn_world_v54_v1';
 
-      function makePatternBg(c1, c2) {
+      function makeBg(c1, c2) {
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">' +
             '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
@@ -373,41 +516,41 @@
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      const IDEAS = [
-        { id: 'dgn-jobs', name: 'DGN JOBS', icon: '💼', badge: 'مهام مدفوعة', wave: 'عمل حر', desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.', bg: makePatternBg('#1d4ed8', '#0f172a'), photo: '' },
-        { id: 'dgn-exchange', name: 'DGN EXCHANGE', icon: '🔄', badge: 'مقايضة', wave: 'مهارات', desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.', bg: makePatternBg('#0f766e', '#111827'), photo: '' },
-        { id: 'dgn-projects', name: 'DGN PROJECTS', icon: '🚀', badge: 'شراكات', wave: 'أعمال', desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.', bg: makePatternBg('#7c3aed', '#1e1b4b'), photo: '' },
-        { id: 'dgn-inventor', name: 'DGN INVENTOR', icon: '💡', badge: 'ابتكار', wave: 'أفكار', desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.', bg: makePatternBg('#b45309', '#1c1917'), photo: '' },
-        { id: 'dgn-auction', name: 'DGN AUCTION', icon: '🔨', badge: 'مزايدة', wave: 'مباشر', desc: 'مزادات بين المستخدمين.', bg: makePatternBg('#be123c', '#1f1224'), photo: '' },
-        { id: 'dgn-rent', name: 'DGN RENT', icon: '🛠️', badge: 'إيجار يومي', wave: 'معدات', desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.', bg: makePatternBg('#0369a1', '#0c192c'), photo: '' },
-        { id: 'dgn-garage', name: 'DGN GARAGE', icon: '🚗', badge: 'قطع غيار', wave: 'سيارات', desc: 'بيع وشراء وتبادل قطع غيار السيارات.', bg: makePatternBg('#334155', '#090d16'), photo: '' },
-        { id: 'dgn-food', name: 'DGN FOOD', icon: '🍲', badge: 'أكل بيتي', wave: 'طازج', desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.', bg: makePatternBg('#c2410c', '#24120b'), photo: '' },
-        { id: 'dgn-learn', name: 'DGN LEARN', icon: '🎓', badge: 'شهادات', wave: 'تعلم', desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.', bg: makePatternBg('#4338ca', '#111827'), photo: '' },
-        { id: 'dgn-design', name: 'DGN DESIGN', icon: '🎨', badge: 'هوية بصرية', wave: 'إبداع', desc: 'تصميم الشعارات والإعلانات والبطاقات.', bg: makePatternBg('#a21caf', '#1c102b'), photo: '' },
-        { id: 'dgn-local', name: 'DGN LOCAL', icon: '📍', badge: 'قريب منك', wave: 'دليل', desc: 'دليل المحلات والخدمات القريبة.', bg: makePatternBg('#15803d', '#0b1c14'), photo: '' },
-        { id: 'dgn-group-buy', name: 'DGN GROUP BUY', icon: '👥', badge: 'سعر أقل', wave: 'تجميع', desc: 'تجميع المشترين للحصول على سعر جماعي أقل.', bg: makePatternBg('#d97706', '#1e1608'), photo: '' }
+      const APPS = [
+        // 12 فكرة مختبر DGN WORLD الأصلية
+        { id: 'dgn-jobs', name: 'DGN JOBS', icon: '💼', badge: 'مهام مدفوعة', wave: 'عمل حر', desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.', bg: makeBg('#1d4ed8', '#0f172a') },
+        { id: 'dgn-exchange', name: 'DGN EXCHANGE', icon: '🔄', badge: 'مقايضة', wave: 'مهارات', desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.', bg: makeBg('#0f766e', '#111827') },
+        { id: 'dgn-projects', name: 'DGN PROJECTS', icon: '🚀', badge: 'شراكات', wave: 'أعمال', desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.', bg: makeBg('#7c3aed', '#1e1b4b') },
+        { id: 'dgn-inventor', name: 'DGN INVENTOR', icon: '💡', badge: 'ابتكار', wave: 'أفكار', desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.', bg: makeBg('#b45309', '#1c1917') },
+        { id: 'dgn-auction', name: 'DGN AUCTION', icon: '🔨', badge: 'مزايدة', wave: 'مباشر', desc: 'مزادات بين المستخدمين.', bg: makeBg('#be123c', '#1f1224') },
+        { id: 'dgn-rent', name: 'DGN RENT', icon: '🛠️', badge: 'إيجار يومي', wave: 'معدات', desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.', bg: makeBg('#0369a1', '#0c192c') },
+        { id: 'dgn-garage', name: 'DGN GARAGE', icon: '🚗', badge: 'قطع غيار', wave: 'سيارات', desc: 'بيع وشراء وتبادل قطع غيار السيارات.', bg: makeBg('#334155', '#090d16') },
+        { id: 'dgn-food', name: 'DGN FOOD', icon: '🍲', badge: 'أكل بيتي', wave: 'طازج', desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.', bg: makeBg('#c2410c', '#24120b') },
+        { id: 'dgn-learn', name: 'DGN LEARN', icon: '🎓', badge: 'شهادات', wave: 'تعلم', desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.', bg: makeBg('#4338ca', '#111827') },
+        { id: 'dgn-design', name: 'DGN DESIGN', icon: '🎨', badge: 'هوية بصرية', wave: 'إبداع', desc: 'تصميم الشعارات والإعلانات والبطاقات.', bg: makeBg('#a21caf', '#1c102b') },
+        { id: 'dgn-local', name: 'DGN LOCAL', icon: '📍', badge: 'قريب منك', wave: 'دليل', desc: 'دليل المحلات والخدمات القريبة.', bg: makeBg('#15803d', '#0b1c14') },
+        { id: 'dgn-group-buy', name: 'DGN GROUP BUY', icon: '👥', badge: 'سعر أقل', wave: 'تجميع', desc: 'تجميع المشترين للحصول على سعر جماعي أقل.', bg: makeBg('#d97706', '#1e1608') },
+
+        // 8 تطبيقات جديدة لمنظومة النظام الاقتصادي المتكامل (V54)
+        { id: 'eco-p2p-market', name: 'سوق بين المستخدمين', icon: '🛒', badge: 'اقتصاد V54', wave: 'P2P', desc: 'بيع وشراء مباشر بين الأعضاء بدون تعقيد.', bg: makeBg('#0e7490', '#0f172a') },
+        { id: 'eco-services-hub', name: 'سوق الخدمات والمهن', icon: '🧰', badge: 'اقتصاد V54', wave: 'مهن', desc: 'ربط أصحاب الحرف والخدمات بطالبي التنفيذ.', bg: makeBg('#4f46e5', '#111827') },
+        { id: 'eco-partnerships', name: 'نظام الشراكة في المشروعات', icon: '🤝', badge: 'اقتصاد V54', wave: 'شراكة', desc: 'توزيع أدوار وحصص وتمويل مشترك للمشروعات.', bg: makeBg('#6d28d9', '#191330') },
+        { id: 'eco-bulk-orders', name: 'نظام الطلب الجماعي', icon: '📦', badge: 'اقتصاد V54', wave: 'تخفيض', desc: 'توحيد الطلبات للوصول إلى شرائح أسعار أقل.', bg: makeBg('#b45309', '#1b140c') },
+        { id: 'eco-time-bank', name: 'بنك تبادل الخدمات بالوقت', icon: '⏳', badge: 'اقتصاد V54', wave: 'ساعات', desc: 'رصيد ساعات خدمة متبادلة بين أعضاء المجتمع.', bg: makeBg('#047857', '#0a1f1b') },
+        { id: 'eco-tasks-jobs', name: 'منصة فرص العمل والمهام', icon: '⚡', badge: 'اقتصاد V54', wave: 'مهام', desc: 'نشر المهام اليومية والتقديم السريع عليها.', bg: makeBg('#1d4ed8', '#0b132b') },
+        { id: 'eco-member-store', name: 'متجر خاص لكل عضو', icon: '🏪', badge: 'اقتصاد V54', wave: 'واجهة', desc: 'إنشاء واجهة عرض شخصية ومنتجات لكل عضو.', bg: makeBg('#be185d', '#230f1e') },
+        { id: 'eco-sme-center', name: 'مركز إدارة المشروعات الصغيرة', icon: '📊', badge: 'اقتصاد V54', wave: 'إدارة', desc: 'متابعة العروض والطلبات والعمولات في مكان واحد.', bg: makeBg('#374151', '#0d1117') }
       ];
 
       const GROUPS = {
-        work: ['dgn-jobs', 'dgn-projects', 'dgn-inventor', 'dgn-design'],
-        trade: ['dgn-exchange', 'dgn-auction', 'dgn-rent', 'dgn-garage'],
-        life: ['dgn-food', 'dgn-local'],
-        skills: ['dgn-learn', 'dgn-group-buy']
-      };
-
-      const DEFAULT_POSTS = {
-        'dgn-jobs': [{ title: 'مراجعة وصف 20 منتج عربي', details: 'مهمة سريعة • تسليم خلال 24 ساعة', date: 'اليوم' }],
-        'dgn-exchange': [{ title: 'تصميم شعار مقابل مونتاج فيديو قصير', details: 'تبادل مباشر بين مستقلين', date: 'اليوم' }],
-        'dgn-projects': [{ title: 'مطلوب شريك تقني لمنصة مقارنة أسعار', details: 'حصة + تطوير مشترك', date: 'اليوم' }],
-        'dgn-inventor': [{ title: 'حامل شحن ذكي متعدد المنافذ للسيارة', details: 'فكرة أولية قابلة للتنفيذ', date: 'اليوم' }],
-        'dgn-auction': [{ title: 'مزاد على حزمة إكسسوارات أصلية', details: 'يبدأ من 250 ج.م', date: 'اليوم' }],
-        'dgn-rent': [{ title: 'تأجير مثقاب لاسلكي وعدة صيانة', details: 'إيجار يومي مرن', date: 'اليوم' }],
-        'dgn-garage': [{ title: 'فلاتر ومساعدات أمامية بحالة ممتازة', details: 'إمكانية الاستبدال', date: 'اليوم' }],
-        'dgn-food': [{ title: 'بوكس وجبات منزلية ومخبوزات', details: 'حجز مسبق للتوصيل', date: 'اليوم' }],
-        'dgn-learn': [{ title: 'دورة مكثفة: كتابة إعلانات تبيع', details: 'اختبار عملي + شهادة إتمام', date: 'اليوم' }],
-        'dgn-design': [{ title: 'باقة هوية سريعة: لوجو + غلاف + بطاقة', details: 'تسليم ملفات جاهزة للنشر', date: 'اليوم' }],
-        'dgn-local': [{ title: 'دليل ورش الصيانة والمحلات الموثوقة', details: 'تقييمات الجيران والمنطقة', date: 'اليوم' }],
-        'dgn-group-buy': [{ title: 'تجميع 15 مشتري لخصم جملة إضافي', details: 'يتم التفعيل عند اكتمال العدد', date: 'اليوم' }]
+        economy: [
+          'eco-p2p-market', 'eco-services-hub', 'eco-partnerships', 'eco-bulk-orders',
+          'eco-time-bank', 'eco-tasks-jobs', 'eco-member-store', 'eco-sme-center'
+        ],
+        work: ['dgn-jobs', 'dgn-projects', 'dgn-inventor', 'dgn-design', 'eco-tasks-jobs', 'eco-sme-center'],
+        trade: ['dgn-exchange', 'dgn-auction', 'dgn-rent', 'dgn-garage', 'eco-p2p-market', 'eco-time-bank'],
+        life: ['dgn-food', 'dgn-local', 'eco-services-hub', 'eco-member-store'],
+        skills: ['dgn-learn', 'dgn-group-buy', 'eco-bulk-orders', 'eco-partnerships']
       };
 
       const tabsEl = document.getElementById('worldTabs');
@@ -426,11 +569,11 @@
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           return {
-            activeApp: raw.activeApp || IDEAS[0].id,
+            activeApp: raw.activeApp || APPS[0].id,
             postsByApp: raw.postsByApp && typeof raw.postsByApp === 'object' ? raw.postsByApp : {}
           };
         } catch (_) {
-          return { activeApp: IDEAS[0].id, postsByApp: {} };
+          return { activeApp: APPS[0].id, postsByApp: {} };
         }
       }
 
@@ -449,18 +592,19 @@
           .replace(/"/g, '&quot;');
       }
 
-      function getFilteredIdeas() {
+      function getFilteredApps() {
         const allowed = GROUPS[currentFilter];
-        if (!allowed) return IDEAS;
-        return IDEAS.filter(function (item) { return allowed.indexOf(item.id) !== -1; });
+        if (!allowed) return APPS;
+        return APPS.filter(function (item) { return allowed.indexOf(item.id) !== -1; });
       }
 
       function renderPosts() {
         if (!postsEl) return;
-        const userList = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
-        const baseList = Array.isArray(DEFAULT_POSTS[state.activeApp]) ? DEFAULT_POSTS[state.activeApp] : [];
-        const list = userList.concat(baseList);
-
+        const list = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        if (!list.length) {
+          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:6px">لا توجد منشورات بعد في هذا التطبيق — أضف أول عنصر بالأعلى.</div>';
+          return;
+        }
         postsEl.innerHTML = list.map(function (p) {
           return (
             '<div class="item">' +
@@ -473,21 +617,20 @@
       }
 
       function renderAll(scrollToHero) {
-        const current = IDEAS.find(function (a) { return a.id === state.activeApp; }) || IDEAS[0];
+        const current = APPS.find(function (a) { return a.id === state.activeApp; }) || APPS[0];
         state.activeApp = current.id;
 
         if (gridEl) {
-          const visible = getFilteredIdeas();
+          const visible = getFilteredApps();
           gridEl.innerHTML = visible.map(function (item, idx) {
             const activeClass = item.id === current.id ? ' active' : '';
             const spanLast = (visible.length % 2 === 1 && idx === visible.length - 1)
               ? ' style="grid-column:1 / -1;"'
               : '';
-            const mediaSrc = item.photo ? item.photo : item.bg;
             return (
               '<article class="card' + activeClass + '" data-app-id="' + esc(item.id) + '"' + spanLast + '>' +
                 '<div class="card-media">' +
-                  '<img class="art-photo" src="' + mediaSrc + '" alt="' + esc(item.name) + '" loading="lazy" />' +
+                  '<img class="art-photo" src="' + item.bg + '" alt="' + esc(item.name) + '" loading="lazy" />' +
                   '<span class="card-badge-pill">' + esc(item.badge) + '</span>' +
                   '<span class="card-icon-chip" aria-hidden="true">' + item.icon + '</span>' +
                 '</div>' +
@@ -520,12 +663,11 @@
       }
 
       if (marqueeEl) {
-        const doubled = IDEAS.concat(IDEAS);
+        const doubled = APPS.concat(APPS);
         marqueeEl.innerHTML = doubled.map(function (item) {
-          const mediaSrc = item.photo ? item.photo : item.bg;
           return (
             '<button type="button" class="reel-card" data-reel-id="' + esc(item.id) + '">' +
-              '<div class="reel-thumb" style="background:url(\'' + mediaSrc + '\') center/cover;">' + item.icon + '</div>' +
+              '<div class="reel-thumb" style="background:url(\'' + item.bg + '\') center/cover;">' + item.icon + '</div>' +
               '<div>' +
                 '<div class="reel-title">' + esc(item.name) + '</div>' +
                 '<div class="reel-sub">' + esc(item.badge) + '</div>' +
@@ -557,8 +699,8 @@
 
       if (nextBtn) {
         nextBtn.addEventListener('click', function () {
-          const idx = IDEAS.findIndex(function (a) { return a.id === state.activeApp; });
-          const next = IDEAS[(idx + 1) % IDEAS.length];
+          const idx = APPS.findIndex(function (a) { return a.id === state.activeApp; });
+          const next = APPS[(idx + 1) % APPS.length];
           state.activeApp = next.id;
           writeState(state);
           renderAll(false);
@@ -588,6 +730,113 @@
         detailsInput.value = '';
         renderPosts();
       };
+
+      // مساعد DGN الذكي
+      const aiInput = document.getElementById('aiPrompt');
+      const aiBtn = document.getElementById('aiAskBtn');
+      const aiOut = document.getElementById('aiOutput');
+      if (aiBtn && aiInput && aiOut) {
+        aiBtn.addEventListener('click', function () {
+          const q = aiInput.value.trim().toLowerCase();
+          let pick = 'eco-sme-center';
+          if (q.includes('متجر') || q.includes('عضو')) pick = 'eco-member-store';
+          else if (q.includes('وقت') || q.includes('ساع')) pick = 'eco-time-bank';
+          else if (q.includes('جماع') || q.includes('تخفيض')) pick = 'eco-bulk-orders';
+          else if (q.includes('شراك') || q.includes('مشروع')) pick = 'eco-partnerships';
+          else if (q.includes('مهن') || q.includes('خدم')) pick = 'eco-services-hub';
+          else if (q.includes('مستخدم') || q.includes('بيع')) pick = 'eco-p2p-market';
+          else if (q.includes('مهم') || q.includes('عمل')) pick = 'eco-tasks-jobs';
+          else if (q.includes('مزاد')) pick = 'dgn-auction';
+
+          state.activeApp = pick;
+          writeState(state);
+          renderAll(false);
+          const app = APPS.find(function (a) { return a.id === pick; });
+          aiOut.textContent = 'الترشيح الأنسب: ' + app.name + ' — ' + app.desc;
+        });
+      }
+
+      // حاسبات التقسيط والعمولات
+      const calcPrice = document.getElementById('calcPrice');
+      const calcMonths = document.getElementById('calcMonths');
+      const calcRate = document.getElementById('calcRate');
+      const calcComm = document.getElementById('calcComm');
+      const calcOut = document.getElementById('calcOutput');
+      function updateCalc() {
+        if (!calcPrice || !calcMonths || !calcRate || !calcComm || !calcOut) return;
+        const p = Math.max(0, Number(calcPrice.value) || 0);
+        const m = Math.max(1, Number(calcMonths.value) || 1);
+        const r = Math.max(0, Number(calcRate.value) || 0) / 100;
+        const c = Math.max(0, Number(calcComm.value) || 0) / 100;
+        const totalInstallment = p * (1 + r);
+        const monthly = totalInstallment / m;
+        const commission = p * c;
+        calcOut.innerHTML =
+          'القسط الشهري التقديري: <b>' + monthly.toFixed(2) + '</b> (الإجمالي: ' + totalInstallment.toFixed(2) + ')<br>' +
+          'العمولة المقدرة: <b>' + commission.toFixed(2) + '</b> • الصافي بعد العمولة: <b>' + (p - commission).toFixed(2) + '</b>';
+      }
+      [calcPrice, calcMonths, calcRate, calcComm].forEach(function (el) {
+        if (el) el.addEventListener('input', updateCalc);
+      });
+      updateCalc();
+
+      // خريطة العروض والريلز والراديو
+      const mapEl = document.getElementById('offersMap');
+      const reelsEl = document.getElementById('reelsStrip');
+      const radioBtn = document.getElementById('radioToggleBtn');
+      const radioDot = document.getElementById('radioDot');
+      const radioStatus = document.getElementById('radioStatus');
+      let audioCtx = null;
+      let radioTimer = null;
+
+      if (mapEl && aiOut) {
+        mapEl.addEventListener('click', function (e) {
+          const pin = e.target.closest('[data-pin]');
+          if (!pin) return;
+          aiOut.textContent = '📍 نقطة الخريطة: ' + pin.getAttribute('data-pin');
+        });
+      }
+      if (reelsEl && aiOut) {
+        reelsEl.addEventListener('click', function (e) {
+          const chip = e.target.closest('[data-reel-msg]');
+          if (!chip) return;
+          aiOut.textContent = '🎬 ' + chip.getAttribute('data-reel-msg');
+        });
+      }
+      if (radioBtn && radioDot && radioStatus) {
+        radioBtn.addEventListener('click', function () {
+          if (radioTimer) {
+            clearInterval(radioTimer);
+            radioTimer = null;
+            radioDot.classList.remove('on');
+            radioStatus.textContent = 'راديو DGN متوقف';
+            radioBtn.textContent = 'تشغيل الراديو';
+            return;
+          }
+          radioDot.classList.add('on');
+          radioStatus.textContent = 'راديو DGN مباشر • موجات العروض';
+          radioBtn.textContent = 'إيقاف الراديو';
+          try {
+            const Ctx = window.AudioContext || window.webkitAudioContext;
+            if (Ctx) {
+              audioCtx = audioCtx || new Ctx();
+              const pulse = function () {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.value = 528;
+                gain.gain.value = 0.02;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.14);
+              };
+              pulse();
+              radioTimer = setInterval(pulse, 4500);
+            }
+          } catch (_) {}
+        });
+      }
 
       renderAll(false);
     })();
