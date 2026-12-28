@@ -2,12 +2,21 @@
 (function () {
   const MENU_SECTIONS = [
     { label: '🛍️ المتجر والرئيسية', path: 'index.html' },
-    { label: '💰 أقل سعر والمقارنات', path: 'أقل سعر.html' },
-    { label: '💬 المنتدى وحرية التعبير', path: 'community.html' },
-    { label: '📦 الموردون', path: 'الموردون.html' },
-    { label: '🔐 تسجيل الدخول', path: 'login.html' },
+    { label: '🔥 عروض وأكواد اليوم', path: 'deals.html' },
+    { label: '🔎 البحث الذكي', path: 'search.html' },
+    { label: '💰 أقل سعر والمقارنات', path: 'lowest-price.html' },
+    { label: '📦 الموردون', path: 'suppliers.html' },
     { divider: true },
-    { label: '🛡️ لوحة الإدارة (قريباً)', path: 'admin.html', accent: true }
+    { label: '🎁 المكافآت اليومية', path: 'rewards.html', accent: true },
+    { label: '🎮 الألعاب والتحديات', path: 'games.html' },
+    { label: '👛 المحفظة', path: 'wallet.html' },
+    { label: '👤 حسابي والرتبة', path: 'profile.html' },
+    { label: '💬 المنتدى وحرية التعبير', path: 'community.html' },
+    { label: '🎵 أغنية البداية', path: 'music.html' },
+    { divider: true },
+    { label: '❓ الدعم والمساعدة', path: 'support.html' },
+    { label: '🔐 تسجيل الدخول', path: 'login.html' },
+    { label: '🛡️ لوحة الإدارة', path: 'admin.html', accent: true }
   ];
 
   function injectStyles() {
