@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DGN WORLD — عالم التطبيقات الصغيرة</title>
+  <style>
+    body{margin:0;font-family:Cairo,sans-serif;background:#0b0618;color:#f8fafc;padding:14px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .btn{background:#221346;color:#fff;border:1px solid #ffd700;border-radius:10px;padding:7px 12px;text-decoration:none;font-weight:700;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px;margin-bottom:14px}
+    .card{background:#150c2b;border:1px solid #3b2373;border-radius:12px;padding:10px;cursor:pointer}
+    .card.active{border-color:#f68b1e}
+    .panel{background:#150c2b;border:1px solid #3b2373;border-radius:14px;padding:12px}
+    input,textarea{width:100%;box-sizing:border-box;margin-top:6px;padding:8px;border-radius:9px;border:1px solid #3b2373;background:#0b0618;color:#fff}
+    .item{background:#0b0618;border:1px solid #3b2373;border-radius:10px;padding:8px;margin-top:8px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <strong>🌍 DGN WORLD (19 تطبيقًا)</strong>
+    <div>
+      <a class="btn" href="../index.html">← الرئيسية (V54)</a>
+      <a class="btn" href="../labs/">🧪 المختبر</a>
+    </div>
+  </div>
+  <div class="grid" id="appsGrid"></div>
+  <div class="panel">
+    <h3 id="activeTitle">DGN GROUP BUY</h3>
+    <input id="postTitle" placeholder="العنوان أو الطلب">
+    <textarea id="postDetails" rows="3" placeholder="التفاصيل / المنطقة / السعر"></textarea>
+    <button class="btn" style="margin-top:8px;background:#f68b1e;color:#0b0618" onclick="addPost()">نشر</button>
+    <div id="postsList"></div>
+  </div>
+  <script src="./world.js"></script>
+  <script>
+    const st = DGN_WORLD.loadState();
+    function renderApps() {
+      const g = document.getElementById('appsGrid');
+      g.innerHTML = DGN_WORLD.APPS.map(a =>
+        '<div class="card ' + (a.id === st.activeApp ? 'active' : '') + '" onclick="selectApp(\'' + a.id + '\')">' +
+          '<b>' + a.name + '</b><div style="font-size:11px;color:#c4b5fd">موجة ' + a.wave + ' • ' + a.type + '</div>' +
+          '<div style="font-size:12px;margin-top:4px">' + a.desc + '</div>' +
+        '</div>'
+      ).join('');
+      const cur = DGN_WORLD.APPS.find(x => x.id === st.activeApp) || DGN_WORLD.APPS[0];
+      document.getElementById('activeTitle').textContent = cur.name + ' — ' + cur.desc;
+      renderPosts();
+    }
+    function selectApp(id) { st.activeApp = id; DGN_WORLD.saveState(st); renderApps(); }
+    function addPost() {
+      const title = document.getElementById('postTitle').value.trim();
+      const details = document.getElementById('postDetails').value.trim();
+      if (!title) return;
+      st.posts.unshift({ app: st.activeApp, title, details, date: new Date().toLocaleString('ar-EG') });
+      DGN_WORLD.saveState(st);
+      document.getElementById('postTitle').value = '';
+      document.getElementById('postDetails').value = '';
+      renderPosts();
+    }
+    function renderPosts() {
+      const list = st.posts.filter(p => p.app === st.activeApp);
+      document.getElementById('postsList').innerHTML = list.length
+        ? list.map(p => '<div class="item"><b>' + p.title + '</b><div style="font-size:12px;color:#c4b5fd">' + p.details + '</div><div style="font-size:10px;color:#94a3b8">' + p.date + '</div></div>').join('')
+        : '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد في هذا القسم.</div>';
+    }
+    renderApps();
+  </script>
+</body>
+</html>
