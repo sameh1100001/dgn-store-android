@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DGN Studio — لوحة إدارة المشاريع</title>
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --line:#30363d; --txt:#e6edf3; --mut:#8b949e; --acc:#2f81f7; --ok:#2ea043; --warn:#d29922; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--txt); padding:16px; }
+    .wrap { max-width:960px; margin:0 auto; display:grid; gap:14px; }
+    .top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+    h1 { margin:0; font-size:20px; }
+    h2 { margin:0 0 10px; font-size:15px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+    .stat b { display:block; font-size:20px; margin-top:4px; }
+    .mut { color:var(--mut); font-size:13px; }
+    form { display:grid; grid-template-columns:2fr 1fr auto; gap:8px; }
+    @media (max-width:640px){ form{ grid-template-columns:1fr; } }
+    input, select, textarea, button {
+      background:#0d1117; color:var(--txt); border:1px solid var(--line);
+      border-radius:8px; padding:9px 11px; font-size:14px;
+    }
+    button { cursor:pointer; background:var(--acc); border-color:var(--acc); font-weight:600; }
+    button.ghost { background:transparent; border-color:var(--line); }
+    button.ok { background:var(--ok); border-color:var(--ok); }
+    button.warn { background:var(--warn); border-color:var(--warn); color:#0d1117; }
+    .list { display:grid; gap:10px; }
+    .proj { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; border:1px solid var(--line); border-radius:10px; padding:12px; }
+    .row { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+    .badge { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); }
+    textarea { width:100%; min-height:110px; font-family:monospace; font-size:12px; }
+    a { color:#58a6ff; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>DGN Studio</h1>
+        <div class="mut">إدارة المشاريع والتطبيقات المصغرة فوق DGN Store</div>
+      </div>
+      <div class="row">
+        <a class="badge" href="./">العودة للمتجر</a>
+        <button class="ghost" id="btnAudit" type="button">فحص البيانات</button>
+      </div>
+    </div>
+
+    <div class="grid" id="auditCards"></div>
+
+    <div class="card">
+      <h2>إنشاء مشروع جديد</h2>
+      <form id="createForm">
+        <input id="projName" type="text" placeholder="اسم المشروع أو التطبيق المصغّر" required />
+        <select id="projTpl"></select>
+        <button type="submit">إنشاء</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="top" style="margin-bottom:10px">
+        <h2 style="margin:0">المشاريع المسجلة</h2>
+        <select id="filterStatus">
+          <option value="all">الكل</option>
+          <option value="draft">مسودة</option>
+          <option value="live">مباشر</option>
+          <option value="paused">متوقف</option>
+        </select>
+      </div>
+      <div class="list" id="projList"></div>
+    </div>
+
+    <div class="card">
+      <h2>نسخ احتياطي واستيراد (JSON)</h2>
+      <textarea id="ioBox" placeholder="يظهر هنا تصدير المشاريع أو الصق JSON للاستيراد"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" id="btnExport" type="button">تصدير</button>
+        <button class="ghost" id="btnImport" type="button">استيراد</button>
+        <span class="mut" id="ioMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./dgn-platform.js"></script>
+  <script src="./dgn-studio.js"></script>
+  <script>
+    (function () {
+      const studio = window.DGN_STUDIO;
+      const tplSelect = document.getElementById('projTpl');
+      const filterSelect = document.getElementById('filterStatus');
+      const projList = document.getElementById('projList');
+      const auditCards = document.getElementById('auditCards');
+      const ioBox = document.getElementById('ioBox');
+      const ioMsg = document.getElementById('ioMsg');
+
+      if (!studio) {
+        projList.innerHTML = '<div class="mut">تعذر تحميل DGN_STUDIO. تأكد من وجود dgn-studio.js في نفس المجلد.</div>';
+        return;
+      }
+
+      tplSelect.innerHTML = studio.listTemplates()
+        .map((t) => `<option value="${t.id}">${t.label}</option>`)
+        .join('');
+
+      function readLegacyState() {
+        try {
+          for (let i = 0; i < localStorage.length; i++) {
+            const k = localStorage.key(i);
+            if (!k || k.startsWith('dgn_platform_') || k.startsWith('dgn_studio_')) continue;
+            const parsed = JSON.parse(localStorage.getItem(k));
+            if (parsed && typeof parsed === 'object' && parsed.clicks && typeof parsed.clicks === 'object') {
+              return parsed;
+            }
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function renderAudit() {
+        const legacy = readLegacyState();
+        const audit = studio.auditStore(window.ALL || [], legacy ? legacy.clicks : {});
+        const cards = [
+          ['حالة المنصة', audit.platformReady ? 'جاهز' : 'غير محمّل'],
+          ['مشاريع نشطة', `${audit.liveProjects} / ${audit.projectsCount}`],
+          ['نقرات مسجلة', audit.totalClicks],
+          ['أسعار صالحة', `${audit.validPriceCount} / ${audit.catalogCount}`]
+        ];
+        auditCards.innerHTML = cards.map(([label, val]) =>
+          `<div class="card stat"><span class="mut">${label}</span><b>${val}</b></div>`
+        ).join('');
+      }
+
+      function renderProjects() {
+        const list = studio.listProjects(filterSelect.value);
+        if (!list.length) {
+          projList.innerHTML = '<div class="mut">لا توجد مشاريع مطابقة للفلتر الحالي.</div>';
+          return;
+        }
+        projList.innerHTML = list.map((p) => `
+          <div class="proj">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <div class="mut">القالب: ${escapeHtml(p.template)} · نقرات: ${p.metrics.clicks} · نقاط: ${p.metrics.coins}</div>
+            </div>
+            <div class="row">
+              <span class="badge">${escapeHtml(p.status)}</span>
+              <button class="ok" data-act="live" data-id="${p.id}" type="button">تشغيل</button>
+              <button class="warn" data-act="paused" data-id="${p.id}" type="button">إيقاف</button>
+              <button class="ghost" data-act="click" data-id="${p.id}" type="button">+1 نقرة</button>
+              <button class="ghost" data-act="del" data-id="${p.id}" type="button">حذف</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, (m) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+      }
+
+      document.getElementById('createForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('projName');
+        const res = studio.createProject({ name: input.value, template: tplSelect.value });
+        if (res.ok) {
+          input.value = '';
+          renderAll();
+        }
+      });
+
+      projList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const { act, id } = btn.dataset;
+        if (act === 'live' || act === 'paused') studio.setStatus(id, act);
+        if (act === 'click') studio.recordMetric(id, { clicks: 1, coins: 5 });
+        if (act === 'del') studio.removeProject(id);
+        renderAll();
+      });
+
+      filterSelect.addEventListener('change', renderProjects);
+      document.getElementById('btnAudit').addEventListener('click', renderAudit);
+
+      document.getElementById('btnExport').addEventListener('click', () => {
+        ioBox.value = studio.exportSnapshot();
+        ioMsg.textContent = 'تم التصدير';
+      });
+
+      document.getElementById('btnImport').addEventListener('click', () => {
+        const res = studio.importSnapshot(ioBox.value);
+        ioMsg.textContent = res.ok ? `تم استيراد ${res.count} مشروع` : 'JSON غير صالح';
+        if (res.ok) renderAll();
+      });
+
+      function renderAll() {
+        renderAudit();
+        renderProjects();
+      }
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
