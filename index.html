@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
-  <title>DGN Store V53 Mobile — Complete Edition</title>
+  <title>DGN Store V54 Mobile — Complete Edition</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
     :root{--bg:#0b0618;--s:#150c2b;--s2:#221346;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;--r:#ec4899;--h:#b91c1c;--q:#059669;--rad:#0ea5e9;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373}
@@ -244,7 +244,7 @@
       </div>
     </div>
 
-    <header>
+    <header class="topbar">
       <div class="tb">
         <button class="brand" onclick="gp('home')">DGN <span>Store</span></button>
         <div class="mw">
@@ -254,7 +254,9 @@
           <button class="btn br" onclick="gp('women')">نسائي</button>
           <button class="btn ba" onclick="sTrend()">🔥 الترند</button>
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
+          <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();location.href='./hub.html'">🧭 بوابة V54 وفحص الصفحات</button>
             <button class="ditem" onclick="closeMoreMenu();gp('account')">👤 حسابي وصورتي</button>
             <button class="ditem" onclick="closeMoreMenu();triggerInstall()">📱 تثبيت على الموبايل</button>
             <button class="ditem" onclick="closeMoreMenu();toggleMobileFrame()">📐 وضع الموبايل / ملء الشاشة</button>
@@ -318,7 +320,7 @@
 
     <div class="hero">
       <div>
-        <span class="hb">V53 Mobile • Complete + Affiliate Edition</span>
+        <span class="hb">V54 Mobile • Complete + Affiliate Edition</span>
         <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
         <p>موبايلات، إلكترونيات، سيارات، حريمي، عطور، إكسسوارات، أجهزة منزلية، وجملة.</p>
         <div class="stats">
@@ -739,7 +741,7 @@
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
 
-    let state = JSON.parse(localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
+    let state = JSON.parse(localStorage.getItem('dgn_v54') || localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
     state = Object.assign({
       uid: 'u_' + Math.random().toString(36).slice(2, 8),
       profileName: 'سامح',
@@ -757,14 +759,14 @@
 
     function saveAvatarIDB(data){
       try{
-        const req=indexedDB.open('dgn_v53_db',1);
+        const req=indexedDB.open('dgn_v54_db',1);
         req.onupgradeneeded=()=>req.result.createObjectStore('kv');
         req.onsuccess=()=>{const tx=req.result.transaction('kv','readwrite');tx.objectStore('kv').put(data,'avatar');};
       }catch(e){}
     }
     function loadAvatarIDB(){
       try{
-        const req=indexedDB.open('dgn_v53_db',1);
+        const req=indexedDB.open('dgn_v54_db',1);
         req.onupgradeneeded=()=>req.result.createObjectStore('kv');
         req.onsuccess=()=>{
           const tx=req.result.transaction('kv','readonly');
@@ -783,7 +785,7 @@
       try{
         const slim=Object.assign({},state);
         if(slim.avatarData && slim.avatarData.length>120000) delete slim.avatarData;
-        localStorage.setItem('dgn_v53',JSON.stringify(slim));
+        localStorage.setItem('dgn_v54',JSON.stringify(slim));
       }catch(e){}
       if(state.avatarData)saveAvatarIDB(state.avatarData);
       updateStats();renderAccount();
@@ -1187,7 +1189,7 @@
       const cv=document.getElementById('shareCanvas'), ctx=cv.getContext('2d');
       ctx.fillStyle='#150c2b'; ctx.fillRect(0,0,720,440);
       ctx.strokeStyle='#ffd700'; ctx.lineWidth=6; ctx.strokeRect(14,14,692,412);
-      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V53',40,70);
+      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V54',40,70);
       ctx.fillStyle='#ffffff'; ctx.font='bold 28px Cairo, sans-serif'; ctx.fillText(item.title.slice(0,36),40,145);
       ctx.fillStyle='#f68b1e'; ctx.font='bold 42px Cairo, sans-serif'; ctx.fillText(item.price+' ج.م  (-'+item.disc+'%)',40,220);
       ctx.fillStyle='#c4b5fd'; ctx.font='bold 22px Cairo, sans-serif';
@@ -1392,7 +1394,7 @@
     function copyRefLink(){const url=location.origin+location.pathname+'?ref='+state.uid;if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;save();}cc(url);}
 
     let auctionPrice=999, flashSec=3599, flashIdx=2, viewers=14;
-    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v53'):null;
+    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v54'):null;
     if(bc)bc.onmessage=(e)=>{if(e.data?.type==='ping')updateViewerText();};
     function updateViewerText(){viewers=Math.max(5,viewers+Math.floor(Math.random()*5)-2);const t='👀 '+viewers+' يشاهدون الآن';const a=document.getElementById('liveViewers'),b=document.getElementById('liveViewers2');if(a)a.textContent=t;if(b)b.textContent=t;}
     function claimAuction(){state.coins+=20;save();toast('🕹️ حجزت المزاد على '+auctionPrice+' ج (+20 نقطة)');}
@@ -1490,10 +1492,12 @@
       renderQuiz();resetStackGame();initMemoryGame();armReflex();
       renderSnl();renderPiano();renderEnergy();renderZodiac();
       drawWheel();newGuessRound();updateStats();calcInst();calcAff();startTimers();save();
-      if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=53').catch(()=>{});});}
+      if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js?v=54').catch(()=>{});});}
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
   </script>
+  <script src="./core.js"></script>
+  <script src="./forum-menu.js"></script>
 </body>
 </html>
