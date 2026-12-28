@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المكافآت اليومية | DGN STORE V54</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #263554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .panel h1, .panel h2 { margin: 0 0 8px; font-size: 1.08rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; margin: 0 0 12px; }
+    .streak-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-bottom: 14px;
+    }
+    @media (max-width: 520px) { .streak-grid { grid-template-columns: repeat(4, 1fr); } }
+    .day-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 4px; text-align: center; font-size: 0.78rem;
+    }
+    .day-box.done {
+      border-color: var(--ok); background: rgba(34, 197, 94, 0.14); color: #bbf7d0;
+    }
+    .day-box.today {
+      border-color: var(--accent); background: rgba(245, 158, 11, 0.16); color: var(--accent); font-weight: 800;
+    }
+    .btn {
+      border: 1px solid var(--accent); background: var(--accent); color: #0b1120;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.9rem; font-weight: 800; cursor: pointer;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn.secondary {
+      background: var(--card-2); color: var(--text); border-color: var(--border);
+      font-size: 0.8rem; padding: 7px 11px; text-decoration: none; display: inline-flex; align-items: center;
+    }
+    .mission {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .mission strong { display: block; font-size: 0.92rem; }
+    .mission small { color: var(--muted); font-size: 0.8rem; }
+    .status { font-size: 0.85rem; color: var(--ok); font-weight: 700; margin-top: 10px; min-height: 20px; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="back-link" href="./index.html">← الرئيسية</a>
+      <div class="brand">DGN <span>REWARDS</span> V54</div>
+    </div>
+    <div id="dgn-menu-slot"></div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>🎁 المكافأة اليومية (سلسلة 7 أيام)</h1>
+      <p class="muted">سجّل دخولك يومياً لجمع نقاط XP وعملات تفاعلية ورفع رتبتك في الحساب الشخصي.</p>
+      <div class="streak-grid" id="streak-grid"></div>
+      <button class="btn" id="claim-daily-btn" type="button" onclick="claimDaily()">استلام مكافأة اليوم</button>
+      <div class="status" id="daily-status"></div>
+    </section>
+
+    <section class="panel">
+      <h2>✅ مهام التفاعل اليومية</h2>
+      <p class="muted">افتح الأقسام التالية وارجع لاستلام مكافأة كل مهمة.</p>
+      <div id="missions-list"></div>
+    </section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="forum-menu.js"></script>
+  <script>
+    const STREAK_KEY = 'dgn_v54_daily_streak';
+    const MISSIONS_KEY = 'dgn_v54_daily_missions';
+
+    const MISSIONS = [
+      { id: 'visit_deals', title: 'تصفح عروض وأكواد اليوم', reward: 10, xp: 5, href: './deals.html' },
+      { id: 'visit_search', title: 'جرّب البحث الذكي', reward: 10, xp: 5, href: './search.html' },
+      { id: 'visit_games', title: 'العب جولة في الألعاب والتحديات', reward: 15, xp: 8, href: './games.html' },
+      { id: 'visit_community', title: 'شارك في المنتدى', reward: 15, xp: 10, href: './community.html' }
+    ];
+
+    function todayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+    }
+
+    function getStreakState() {
+      try {
+        return JSON.parse(localStorage.getItem(STREAK_KEY) || '{"day":0,"lastDate":""}');
+      } catch {
+        return { day: 0, lastDate: '' };
+      }
+    }
+
+    function getMissionsState() {
+      try {
+        const data = JSON.parse(localStorage.getItem(MISSIONS_KEY) || '{}');
+        return data.date === todayKey() ? data : { date: todayKey(), claimed: {} };
+      } catch {
+        return { date: todayKey(), claimed: {} };
+      }
+    }
+
+    function renderStreak() {
+      const st = getStreakState();
+      const claimedToday = st.lastDate === todayKey();
+      const currentDay = claimedToday ? st.day : (st.day >= 7 ? 1 : st.day + 1);
+      const grid = document.getElementById('streak-grid');
+      const btn = document.getElementById('claim-daily-btn');
+
+      grid.innerHTML = Array.from({ length: 7 }, (_, i) => {
+        const dayNum = i + 1;
+        const coins = dayNum * 10;
+        let cls = 'day-box';
+        if (dayNum < currentDay || (claimedToday && dayNum === currentDay)) cls += ' done';
+        else if (!claimedToday && dayNum === currentDay) cls += ' today';
+        return `<div class="${cls}"><div>اليوم ${dayNum}</div><strong>+${coins}</strong></div>`;
+      }).join('');
+
+      btn.disabled = claimedToday;
+      btn.textContent = claimedToday ? 'تم استلام مكافأة اليوم ✓' : `استلام مكافأة اليوم ${currentDay}`;
+    }
+
+    function claimDaily() {
+      const st = getStreakState();
+      const status = document.getElementById('daily-status');
+      if (st.lastDate === todayKey()) return;
+
+      const nextDay = st.day >= 7 ? 1 : st.day + 1;
+      const coins = nextDay * 10;
+      const xp = 5 + nextDay * 2;
+
+      localStorage.setItem(STREAK_KEY, JSON.stringify({ day: nextDay, lastDate: todayKey() }));
+
+      if (window.DGN_CORE) {
+        if (typeof DGN_CORE.addXP === 'function') DGN_CORE.addXP(xp, 'daily_streak');
+        if (typeof DGN_CORE.addCoins === 'function') DGN_CORE.addCoins(coins, 'daily_streak');
+        if (typeof DGN_CORE.logEvent === 'function') DGN_CORE.logEvent('daily_streak_claim', { day: nextDay, coins, xp });
+      }
+
+      status.textContent = `مبروك! تم إضافة +${coins} عملة و +${xp} XP (اليوم ${nextDay}).`;
+      renderStreak();
+    }
+
+    function claimMission(id, coins, xp) {
+      const ms = getMissionsState();
+      if (ms.claimed[id]) return;
+      ms.claimed[id] = true;
+      localStorage.setItem(MISSIONS_KEY, JSON.stringify(ms));
+
+      if (window.DGN_CORE) {
+        if (typeof DGN_CORE.addXP === 'function') DGN_CORE.addXP(xp, 'daily_mission');
+        if (typeof DGN_CORE.addCoins === 'function') DGN_CORE.addCoins(coins, 'daily_mission');
+        if (typeof DGN_CORE.logEvent === 'function') DGN_CORE.logEvent('daily_mission_claim', { id, coins, xp });
+      }
+
+      renderMissions();
+    }
+
+    function renderMissions() {
+      const ms = getMissionsState();
+      const box = document.getElementById('missions-list');
+      box.innerHTML = MISSIONS.map(m => {
+        const done = !!ms.claimed[m.id];
+        return `
+          <div class="mission">
+            <div>
+              <strong>${m.title}</strong>
+              <small>المكافأة: +${m.reward} عملة • +${m.xp} XP</small>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn secondary" href="${m.href}">فتح</a>
+              <button class="btn secondary" type="button" ${done ? 'disabled' : ''} onclick="claimMission('${m.id}', ${m.reward}, ${m.xp})">
+                ${done ? 'مكتملة ✓' : 'استلام'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderStreak();
+      renderMissions();
+    });
+  </script>
+</body>
+</html>
