@@ -170,37 +170,54 @@
     }
     .card-media {
       width: 100%;
-      height: 106px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      position: relative;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-media img.art-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      display: block;
-      background: #0b0f1f;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      opacity: 0.92;
     }
-    .card-body {
-      padding: 12px;
-    }
-    .card-meta {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-    .card-desc {
-      font-size: 12px;
-      margin-top: 6px;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-    .card-tag {
-      font-size: 10px;
+    .card-badge-pill {
+      position: relative;
+      z-index: 2;
+      background: rgba(7, 9, 19, 0.72);
+      border: 1px solid rgba(251, 191, 36, 0.45);
       color: var(--accent);
-      margin-top: 8px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
     }
+    .card-icon-chip {
+      position: relative;
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      background: rgba(7, 9, 19, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .card-body { padding: 12px; }
+    .card-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .card-desc { font-size: 12px; margin-top: 6px; line-height: 1.5; color: #e2e8f0; }
+    .card-tag { font-size: 10px; color: var(--accent); margin-top: 8px; font-weight: 700; }
 
-    /* ممر صور متحرك للأفكار الجديدة */
     .marquee-wrap {
       margin: 16px 0;
-      min-height: 92px;
+      min-height: 84px;
       background: linear-gradient(90deg, rgba(17, 21, 40, 0.96), rgba(30, 27, 75, 0.9), rgba(17, 21, 40, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -231,8 +248,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 220px;
-      padding: 7px 10px;
+      min-width: 215px;
+      padding: 8px 11px;
       border-radius: 14px;
       background: #0b0f1f;
       border: 1px solid #2a335e;
@@ -244,10 +261,12 @@
     }
     .reel-card:hover { border-color: var(--accent); }
     .reel-thumb {
-      width: 56px;
+      width: 44px;
       height: 44px;
-      border-radius: 10px;
-      object-fit: cover;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
       flex-shrink: 0;
       border: 1px solid rgba(251, 191, 36, 0.35);
     }
@@ -313,7 +332,7 @@
       <div class="panel-head">
         <h2 id="activeTitle">DGN JOBS — منصة فرص عمل ومهام صغيرة مقابل أجر.</h2>
         <div class="hero-actions">
-          <button id="focusPostBtn" class="focus-btn" type="button">أضف عرضًا أو طلبًا هنا ↓</button>
+          <button id="focusPostBtn" class="focus-btn" type="button">أضف في DGN JOBS ↓</button>
           <button id="nextChainBtn" class="next-app-btn" type="button">الفكرة التالية ←</button>
         </div>
       </div>
@@ -340,121 +359,33 @@
     (function () {
       const STORAGE_KEY = 'dgn_world_ideas_v1';
 
-      function makeScene(code, title, c1, c2, badge) {
+      function makePatternBg(c1, c2) {
         const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="160" viewBox="0 0 400 160">' +
             '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
               '<stop offset="0%" stop-color="' + c1 + '"/>' +
               '<stop offset="100%" stop-color="' + c2 + '"/>' +
             '</linearGradient></defs>' +
-            '<rect width="600" height="240" fill="url(#g)"/>' +
-            '<circle cx="515" cy="52" r="78" fill="#ffffff" fill-opacity="0.08"/>' +
-            '<circle cx="95" cy="210" r="95" fill="#fbbf24" fill-opacity="0.12"/>' +
-            '<rect x="36" y="36" width="144" height="44" rx="12" fill="#070913" fill-opacity="0.55"/>' +
-            '<text x="108" y="65" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="18" font-weight="700">' + code + '</text>' +
-            '<text x="564" y="148" text-anchor="end" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">' + title + '</text>' +
-            '<text x="564" y="188" text-anchor="end" fill="#e2e8f0" font-family="sans-serif" font-size="18">' + badge + '</text>' +
+            '<rect width="400" height="160" fill="url(#g)"/>' +
+            '<circle cx="345" cy="28" r="56" fill="#ffffff" fill-opacity="0.1"/>' +
+            '<circle cx="52" cy="145" r="68" fill="#fbbf24" fill-opacity="0.14"/>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
       const IDEAS = [
-        {
-          id: 'dgn-jobs',
-          name: 'DGN JOBS',
-          badge: 'مهام مدفوعة',
-          wave: 'عمل حر',
-          desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.',
-          img: makeScene('JOBS', 'فرص ومهام', '#1d4ed8', '#0f172a', 'إنجاز سريع بمقابل')
-        },
-        {
-          id: 'dgn-exchange',
-          name: 'DGN EXCHANGE',
-          badge: 'مقايضة',
-          wave: 'مهارات',
-          desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.',
-          img: makeScene('SWAP', 'تبادل مهارات', '#0f766e', '#111827', 'خدمة مقابل خدمة')
-        },
-        {
-          id: 'dgn-projects',
-          name: 'DGN PROJECTS',
-          badge: 'شراكات',
-          wave: 'أعمال',
-          desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.',
-          img: makeScene('PROJECTS', 'مشاريع وشركاء', '#7c3aed', '#1e1b4b', 'تأسيس وتعاون')
-        },
-        {
-          id: 'dgn-inventor',
-          name: 'DGN INVENTOR',
-          badge: 'ابتكار',
-          wave: 'أفكار',
-          desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.',
-          img: makeScene('LAB', 'اختراعات', '#b45309', '#1c1917', 'نماذج أولية وأفكار')
-        },
-        {
-          id: 'dgn-auction',
-          name: 'DGN AUCTION',
-          badge: 'مزايدة',
-          wave: 'مباشر',
-          desc: 'مزادات بين المستخدمين.',
-          img: makeScene('BID', 'مزادات', '#be123c', '#1f1224', 'أعلى عرض يربح')
-        },
-        {
-          id: 'dgn-rent',
-          name: 'DGN RENT',
-          badge: 'إيجار يومي',
-          wave: 'معدات',
-          desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.',
-          img: makeScene('RENT', 'تأجير معدات', '#0369a1', '#0c192c', 'استخدمها وقت الحاجة')
-        },
-        {
-          id: 'dgn-garage',
-          name: 'DGN GARAGE',
-          badge: 'قطع غيار',
-          wave: 'سيارات',
-          desc: 'بيع وشراء وتبادل قطع غيار السيارات.',
-          img: makeScene('GARAGE', 'قطع غيار', '#334155', '#090d16', 'فحص وتبادل مباشر')
-        },
-        {
-          id: 'dgn-food',
-          name: 'DGN FOOD',
-          badge: 'أكل بيتي',
-          wave: 'طازج',
-          desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.',
-          img: makeScene('FOOD', 'أكل منزلي', '#c2410c', '#24120b', 'مطبخ محلي ومشروعات')
-        },
-        {
-          id: 'dgn-learn',
-          name: 'DGN LEARN',
-          badge: 'شهادات',
-          wave: 'تعلم',
-          desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.',
-          img: makeScene('LEARN', 'مهارات قصيرة', '#4338ca', '#111827', 'دروس + اختبار')
-        },
-        {
-          id: 'dgn-design',
-          name: 'DGN DESIGN',
-          badge: 'هوية بصرية',
-          wave: 'إبداع',
-          desc: 'تصميم الشعارات والإعلانات والبطاقات.',
-          img: makeScene('DESIGN', 'تصميم وإعلان', '#a21caf', '#1c102b', 'لوجو • بانر • كروت')
-        },
-        {
-          id: 'dgn-local',
-          name: 'DGN LOCAL',
-          badge: 'قريب منك',
-          wave: 'دليل',
-          desc: 'دليل المحلات والخدمات القريبة.',
-          img: makeScene('LOCAL', 'دليل محلي', '#15803d', '#0b1c14', 'خدمات الحي والمنطقة')
-        },
-        {
-          id: 'dgn-group-buy',
-          name: 'DGN GROUP BUY',
-          badge: 'سعر أقل',
-          wave: 'تجميع',
-          desc: 'تجميع المشترين للحصول على سعر جماعي أقل.',
-          img: makeScene('GROUP', 'شراء جماعي', '#d97706', '#1e1608', 'قوة التجميع')
-        }
+        { id: 'dgn-jobs', name: 'DGN JOBS', icon: '💼', badge: 'مهام مدفوعة', wave: 'عمل حر', desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.', bg: makePatternBg('#1d4ed8', '#0f172a'), photo: '' },
+        { id: 'dgn-exchange', name: 'DGN EXCHANGE', icon: '🔄', badge: 'مقايضة', wave: 'مهارات', desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.', bg: makePatternBg('#0f766e', '#111827'), photo: '' },
+        { id: 'dgn-projects', name: 'DGN PROJECTS', icon: '🚀', badge: 'شراكات', wave: 'أعمال', desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.', bg: makePatternBg('#7c3aed', '#1e1b4b'), photo: '' },
+        { id: 'dgn-inventor', name: 'DGN INVENTOR', icon: '💡', badge: 'ابتكار', wave: 'أفكار', desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.', bg: makePatternBg('#b45309', '#1c1917'), photo: '' },
+        { id: 'dgn-auction', name: 'DGN AUCTION', icon: '🔨', badge: 'مزايدة', wave: 'مباشر', desc: 'مزادات بين المستخدمين.', bg: makePatternBg('#be123c', '#1f1224'), photo: '' },
+        { id: 'dgn-rent', name: 'DGN RENT', icon: '🛠️', badge: 'إيجار يومي', wave: 'معدات', desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.', bg: makePatternBg('#0369a1', '#0c192c'), photo: '' },
+        { id: 'dgn-garage', name: 'DGN GARAGE', icon: '🚗', badge: 'قطع غيار', wave: 'سيارات', desc: 'بيع وشراء وتبادل قطع غيار السيارات.', bg: makePatternBg('#334155', '#090d16'), photo: '' },
+        { id: 'dgn-food', name: 'DGN FOOD', icon: '🍲', badge: 'أكل بيتي', wave: 'طازج', desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.', bg: makePatternBg('#c2410c', '#24120b'), photo: '' },
+        { id: 'dgn-learn', name: 'DGN LEARN', icon: '🎓', badge: 'شهادات', wave: 'تعلم', desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.', bg: makePatternBg('#4338ca', '#111827'), photo: '' },
+        { id: 'dgn-design', name: 'DGN DESIGN', icon: '🎨', badge: 'هوية بصرية', wave: 'إبداع', desc: 'تصميم الشعارات والإعلانات والبطاقات.', bg: makePatternBg('#a21caf', '#1c102b'), photo: '' },
+        { id: 'dgn-local', name: 'DGN LOCAL', icon: '📍', badge: 'قريب منك', wave: 'دليل', desc: 'دليل المحلات والخدمات القريبة.', bg: makePatternBg('#15803d', '#0b1c14'), photo: '' },
+        { id: 'dgn-group-buy', name: 'DGN GROUP BUY', icon: '👥', badge: 'سعر أقل', wave: 'تجميع', desc: 'تجميع المشترين للحصول على سعر جماعي أقل.', bg: makePatternBg('#d97706', '#1e1608'), photo: '' }
       ];
 
       const GROUPS = {
@@ -530,10 +461,6 @@
         const baseList = Array.isArray(DEFAULT_POSTS[state.activeApp]) ? DEFAULT_POSTS[state.activeApp] : [];
         const list = userList.concat(baseList);
 
-        if (!list.length) {
-          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد.</div>';
-          return;
-        }
         postsEl.innerHTML = list.map(function (p) {
           return (
             '<div class="item">' +
@@ -556,12 +483,17 @@
             const spanLast = (visible.length % 2 === 1 && idx === visible.length - 1)
               ? ' style="grid-column:1 / -1;"'
               : '';
+            const mediaSrc = item.photo ? item.photo : item.bg;
             return (
               '<article class="card' + activeClass + '" data-app-id="' + esc(item.id) + '"' + spanLast + '>' +
-                '<img class="card-media" src="' + item.img + '" alt="' + esc(item.name) + '" loading="lazy" />' +
+                '<div class="card-media">' +
+                  '<img class="art-photo" src="' + mediaSrc + '" alt="' + esc(item.name) + '" loading="lazy" />' +
+                  '<span class="card-badge-pill">' + esc(item.badge) + '</span>' +
+                  '<span class="card-icon-chip" aria-hidden="true">' + item.icon + '</span>' +
+                '</div>' +
                 '<div class="card-body">' +
                   '<b>' + esc(item.name) + '</b>' +
-                  '<div class="card-meta">موجة ' + esc(item.wave) + ' • ' + esc(item.badge) + '</div>' +
+                  '<div class="card-meta">موجة ' + esc(item.wave) + '</div>' +
                   '<div class="card-desc">' + esc(item.desc) + '</div>' +
                   '<div class="card-tag">اضغط للتفعيل والنشر</div>' +
                 '</div>' +
@@ -570,17 +502,11 @@
           }).join('');
         }
 
-        if (titleEl) {
-          titleEl.textContent = current.name + ' — ' + current.desc;
-        }
-        if (focusBtn) {
-          focusBtn.textContent = 'أضف في ' + current.name + ' ↓';
-        }
+        if (titleEl) titleEl.textContent = current.name + ' — ' + current.desc;
+        if (focusBtn) focusBtn.textContent = 'أضف في ' + current.name + ' ↓';
 
         renderPosts();
-        if (scrollToHero && heroEl) {
-          heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }
+        if (scrollToHero && heroEl) heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
       if (gridEl) {
@@ -596,9 +522,10 @@
       if (marqueeEl) {
         const doubled = IDEAS.concat(IDEAS);
         marqueeEl.innerHTML = doubled.map(function (item) {
+          const mediaSrc = item.photo ? item.photo : item.bg;
           return (
             '<button type="button" class="reel-card" data-reel-id="' + esc(item.id) + '">' +
-              '<img class="reel-thumb" src="' + item.img + '" alt="' + esc(item.name) + '" />' +
+              '<div class="reel-thumb" style="background:url(\'' + mediaSrc + '\') center/cover;">' + item.icon + '</div>' +
               '<div>' +
                 '<div class="reel-title">' + esc(item.name) + '</div>' +
                 '<div class="reel-sub">' + esc(item.badge) + '</div>' +
@@ -649,13 +576,8 @@
         if (!titleInput || !detailsInput) return;
         const title = titleInput.value.trim();
         const details = detailsInput.value.trim();
-        if (!title) {
-          titleInput.focus();
-          return;
-        }
-        if (!Array.isArray(state.postsByApp[state.activeApp])) {
-          state.postsByApp[state.activeApp] = [];
-        }
+        if (!title) { titleInput.focus(); return; }
+        if (!Array.isArray(state.postsByApp[state.activeApp])) state.postsByApp[state.activeApp] = [];
         state.postsByApp[state.activeApp].unshift({
           title: title,
           details: details,
