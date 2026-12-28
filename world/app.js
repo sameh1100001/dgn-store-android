@@ -3,6 +3,10 @@
   if (!world) return;
 
   const state = world.loadState();
+  if (!Array.isArray(state.posts)) {
+    state.posts = [];
+  }
+
   const gridEl = document.getElementById('appsGrid');
   const titleEl = document.getElementById('activeTitle');
   const postsEl = document.getElementById('postsList');
@@ -17,18 +21,21 @@
     if (!gridEl) return;
     gridEl.innerHTML = world.APPS.map(function (app) {
       const activeClass = app.id === state.activeApp ? ' active' : '';
+      const waveText = app.wave || 'مباشر';
+      const typeText = app.type || app.badge || app.tag || 'أداة';
+      const descText = app.desc || '';
       return (
         '<div class="card' + activeClass + '" data-app-id="' + app.id + '">' +
           '<b>' + app.name + '</b>' +
-          '<div style="font-size:11px;color:#c4b5fd">موجة ' + app.wave + ' • ' + app.type + '</div>' +
-          '<div style="font-size:12px;margin-top:4px">' + app.desc + '</div>' +
+          '<div style="font-size:11px;color:#c4b5fd">موجة ' + waveText + ' • ' + typeText + '</div>' +
+          '<div style="font-size:12px;margin-top:4px">' + descText + '</div>' +
         '</div>'
       );
     }).join('');
 
     const current = getActiveApp();
     if (titleEl && current) {
-      titleEl.textContent = current.name + ' — ' + current.desc;
+      titleEl.textContent = current.name + (current.desc ? ' — ' + current.desc : '');
     }
     renderPosts();
   }
