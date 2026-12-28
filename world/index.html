@@ -96,6 +96,21 @@
       background: #0b0f1f;
       border: 1px solid #2b3564;
     }
+    .stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 13px;
+      border-radius: 14px;
+      background: #0b0f1f;
+      border: 1px solid #25305c;
+      margin-bottom: 12px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .stats-strip b { color: var(--accent); }
     .tabs-bar {
       display: flex;
       gap: 8px;
@@ -455,12 +470,12 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="nav-btn primary" href="../index.html">فتح DGN STORE الحالي</a>
+    <a class="nav-btn primary" href="../index.html" data-track-nav="store_home">فتح DGN STORE الحالي</a>
     <div class="topbar-title">
       DGN COMMUNITY
       <span class="topbar-sub">DGN WORLD • V54</span>
     </div>
-    <a class="nav-btn" href="../deals.html">العروض</a>
+    <a class="nav-btn" href="../deals.html" data-track-nav="deals_page">العروض</a>
   </header>
 
   <main class="container">
@@ -472,7 +487,12 @@
         <span class="community-tag">تبادل مهارات</span>
         <span class="community-tag">مهام صغيرة</span>
       </div>
-      <a class="mini-btn" href="../index.html">← فتح DGN STORE الحالي</a>
+      <a class="mini-btn" href="../index.html" data-track-nav="strip_store">← فتح DGN STORE الحالي</a>
+    </section>
+
+    <section class="stats-strip" id="telemetryStrip" aria-label="إحصاءات فعلية">
+      <span>النقاط: <b id="statPoints">0</b> • XP: <b id="statXp">0</b></span>
+      <span>النقرات: <b id="statClicks">0</b> • النسخ/المشاركة: <b id="statCopies">0</b></span>
     </section>
 
     <nav class="tabs-bar" id="worldTabs" aria-label="تصفية منظومة DGN WORLD">
@@ -559,9 +579,11 @@
 
   <script src="../guard.js"></script>
   <script src="../dgn-sync.js"></script>
+  <script src="../dgn-data.js"></script>
   <script>
     (function () {
       const sync = window.DGN_SYNC || null;
+      const dataApi = window.DGN_DATA || null;
       const STORAGE_KEY = (sync && sync.storageKey) || 'dgn_world_v54_v1';
 
       if (sync && typeof sync.installShield === 'function') {
@@ -631,6 +653,20 @@
       const searchInput = document.getElementById('postSearch');
       const heroEl = document.querySelector('.hero-banner');
       const panelEl = document.getElementById('postPanel');
+      const statPointsEl = document.getElementById('statPoints');
+      const statXpEl = document.getElementById('statXp');
+      const statClicksEl = document.getElementById('statClicks');
+      const statCopiesEl = document.getElementById('statCopies');
+
+      function renderTelemetryStrip() {
+        if (!dataApi) return;
+        const r = typeof dataApi.getRewardsState === 'function' ? dataApi.getRewardsState() : { points: 0, xp: 0 };
+        const t = typeof dataApi.getTelemetry === 'function' ? dataApi.getTelemetry() : { totalClicks: 0, totalCopies: 0 };
+        if (statPointsEl) statPointsEl.textContent = String(r.points || 0);
+        if (statXpEl) statXpEl.textContent = String(r.xp || 0);
+        if (statClicksEl) statClicksEl.textContent = String(t.totalClicks || 0);
+        if (statCopiesEl) statCopiesEl.textContent = String(t.totalCopies || 0);
+      }
 
       function esc(s) {
         if (sync && typeof sync.escapeHtml === 'function') return sync.escapeHtml(s);
@@ -738,8 +774,18 @@
         if (focusBtn) focusBtn.textContent = 'أضف في ' + current.name + ' ↓';
 
         renderPosts();
+        renderTelemetryStrip();
         if (scrollToHero && heroEl) heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
+
+      document.querySelectorAll('[data-track-nav]').forEach(function (link) {
+        link.addEventListener('click', function () {
+          if (dataApi && typeof dataApi.trackEvent === 'function') {
+            dataApi.trackEvent('click', 'nav:' + link.getAttribute('data-track-nav'));
+            renderTelemetryStrip();
+          }
+        });
+      });
 
       if (sync && typeof sync.subscribe === 'function') {
         sync.subscribe(function (nextState) {
@@ -753,6 +799,7 @@
           const card = e.target.closest('[data-app-id]');
           if (!card) return;
           const id = card.getAttribute('data-app-id');
+          if (dataApi && typeof dataApi.trackEvent === 'function') dataApi.trackEvent('view', 'app:' + id);
           if (sync && typeof sync.setActiveApp === 'function') {
             state = sync.setActiveApp(id);
           } else {
@@ -839,6 +886,9 @@
           const item = list[idx];
           if (!item) return;
           const text = item.title + (item.details ? ' — ' + item.details : '');
+          if (dataApi && typeof dataApi.trackEvent === 'function') {
+            dataApi.trackEvent('copy', 'post:' + state.activeApp + ':' + idx);
+          }
           if (navigator.share) {
             navigator.share({ title: 'DGN COMMUNITY', text: text }).catch(function () {});
           } else if (navigator.clipboard) {
@@ -846,6 +896,7 @@
               btn.textContent = 'تم النسخ';
             }).catch(function () {});
           }
+          renderTelemetryStrip();
         });
       }
 
@@ -868,9 +919,14 @@
           writeState(state);
         }
 
+        if (dataApi && typeof dataApi.claimGameReward === 'function') {
+          dataApi.claimGameReward('world_post', 15, 30);
+        }
+
         titleInput.value = '';
         detailsInput.value = '';
         renderPosts();
+        renderTelemetryStrip();
       };
 
       const aiInput = document.getElementById('aiPrompt');
