@@ -168,9 +168,9 @@
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
 
-    /* ممر الصور المتحرك في المنتصف */
     .marquee-wrap {
       margin: 16px 0;
+      min-height: 74px;
       background: linear-gradient(90deg, rgba(17, 21, 40, 0.9), rgba(30, 27, 75, 0.85), rgba(17, 21, 40, 0.9));
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -190,7 +190,7 @@
     }
     @keyframes dgnMarquee {
       0% { transform: translateX(0); }
-      100% { transform: translateX(50%); }
+      100% { transform: translateX(-50%); }
     }
     .reel-card {
       display: flex;
@@ -214,16 +214,8 @@
       border: 1px solid rgba(251, 191, 36, 0.3);
       flex-shrink: 0;
     }
-    .reel-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .reel-sub {
-      font-size: 10px;
-      color: var(--accent);
-      margin-top: 2px;
-    }
+    .reel-title { font-size: 12px; font-weight: 800; color: var(--text); }
+    .reel-sub { font-size: 10px; color: var(--accent); margin-top: 2px; }
 
     .panel {
       margin-top: 16px;
@@ -232,11 +224,7 @@
       border-radius: 18px;
       padding: 14px;
     }
-    .form-row {
-      display: grid;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .form-row { display: grid; gap: 8px; margin-bottom: 12px; }
     input, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -297,7 +285,6 @@
     <div class="section-label">تطبيقات وأدوات DGN WORLD</div>
     <section id="appsGrid" class="grid" aria-label="أقسام DGN WORLD"></section>
 
-    <!-- ممر صور متحرك لأصناف وألعاب وتطبيقات العالم -->
     <section class="marquee-wrap" aria-label="ممر الأصناف والألعاب والتطبيقات">
       <div class="marquee-track" id="worldMarquee"></div>
     </section>
@@ -313,16 +300,29 @@
   </main>
 
   <script src="./world.js"></script>
-  <script src="./app.js"></script>
   <script>
     (function () {
-      const world = window.DGN_WORLD;
-      if (!world) return;
+      const STORAGE_KEY = 'dgn_world_state_v1';
+      const FALLBACK_APPS = [
+        { id: 'dgn-market', name: 'DGN Market', badge: 'متعدد المتاجر', wave: 'متجر', desc: 'التسوق ومقارنة أسعار المتاجر والعروض.', url: '../index.html' },
+        { id: 'dgn-games', name: 'DGN Games', badge: 'تحديات', wave: 'تفاعل', desc: 'ألعاب وتحديات بين الأصدقاء.', url: '../index.html' },
+        { id: 'dgn-earn', name: 'DGN Earn', badge: 'نقاط', wave: 'مكافآت', desc: 'مهام ومكافآت ونقاط.', url: '../deals.html' },
+        { id: 'dgn-deals', name: 'DGN Deals', badge: 'مقارنة', wave: 'أسعار', desc: 'مقارنة الأسعار واكتشاف العروض.', url: '../lowest-price.html' },
+        { id: 'dgn-social', name: 'DGN Social', badge: 'مجتمع', wave: 'مشاركة', desc: 'مجتمع ومشاركة المنتجات.', url: '../deals.html' },
+        { id: 'dgn-ai', name: 'DGN AI', badge: 'مساعد', wave: 'ذكي', desc: 'مساعد ذكي للشراء والبحث.', url: '../search.html' },
+        { id: 'dgn-business', name: 'DGN Business', badge: 'شركاء', wave: 'أعمال', desc: 'إدارة العروض والباقات وروابط العمولة.', url: '../deals.html' }
+      ];
+
+      const world = window.DGN_WORLD || {};
+      const apps = Array.isArray(world.APPS) && world.APPS.length ? world.APPS : FALLBACK_APPS;
 
       const tabsEl = document.getElementById('worldTabs');
       const gridEl = document.getElementById('appsGrid');
       const titleEl = document.getElementById('activeTitle');
       const linkEl = document.getElementById('activeRouteLink');
+      const postsEl = document.getElementById('postsList');
+      const titleInput = document.getElementById('postTitle');
+      const detailsInput = document.getElementById('postDetails');
       const nextBtn = document.getElementById('nextChainBtn');
       const marqueeEl = document.getElementById('worldMarquee');
 
@@ -346,10 +346,39 @@
         { id: 'home-picks', label: 'اختيارات المنزل', sub: 'بيت ومطبخ', icon: '🏠' }
       ];
 
+      function readState() {
+        if (typeof world.loadState === 'function') {
+          const st = world.loadState();
+          if (st && typeof st === 'object') {
+            st.postsByApp = st.postsByApp && typeof st.postsByApp === 'object' ? st.postsByApp : {};
+            return st;
+          }
+        }
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            activeApp: raw.activeApp || apps[0].id,
+            postsByApp: raw.postsByApp && typeof raw.postsByApp === 'object' ? raw.postsByApp : {}
+          };
+        } catch (_) {
+          return { activeApp: apps[0].id, postsByApp: {} };
+        }
+      }
+
+      function writeState(st) {
+        if (typeof world.saveState === 'function') {
+          world.saveState(st);
+        }
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
+        } catch (_) {}
+      }
+
+      let state = readState();
       let currentFilter = 'all';
 
-      function escapeHtml(str) {
-        return String(str || '')
+      function esc(s) {
+        return String(s || '')
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;')
@@ -365,40 +394,78 @@
         });
       }
 
-      // ضمان ظهور الكروت حتى لو app.js لم يرسمها بعد
-      function ensureGridRendered() {
-        if (!gridEl || gridEl.children.length > 0 || !Array.isArray(world.APPS)) return;
-        const state = world.loadState ? world.loadState() : { activeApp: 'dgn-market' };
-        const current = world.APPS.find(function (a) { return a.id === state.activeApp; }) || world.APPS[0];
+      function renderPosts() {
+        if (!postsEl) return;
+        const list = Array.isArray(state.postsByApp[state.activeApp])
+          ? state.postsByApp[state.activeApp]
+          : (Array.isArray(world.DEFAULT_POSTS && world.DEFAULT_POSTS[state.activeApp]) ? world.DEFAULT_POSTS[state.activeApp] : []);
 
-        gridEl.innerHTML = world.APPS.map(function (app) {
-          const activeClass = current && app.id === current.id ? ' active' : '';
+        if (!list.length) {
+          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد في هذا التطبيق.</div>';
+          return;
+        }
+        postsEl.innerHTML = list.map(function (p) {
           return (
-            '<div class="card' + activeClass + '" data-app-id="' + escapeHtml(app.id) + '">' +
-              '<b>' + escapeHtml(app.name) + '</b>' +
-              '<div style="font-size:11px;color:#c4b5fd">موجة ' + escapeHtml(app.wave || 'مباشر') + ' • ' + escapeHtml(app.badge || app.tag || 'أداة') + '</div>' +
-              '<div style="font-size:12px;margin-top:4px">' + escapeHtml(app.desc || '') + '</div>' +
-              (app.url ? '<div style="font-size:10px;color:#fbbf24;margin-top:6px">متصل بصفحة في المتجر</div>' : '') +
+            '<div class="item">' +
+              '<b>' + esc(p.title || '') + '</b>' +
+              (p.details ? '<div style="font-size:12px;color:#c4b5fd">' + esc(p.details) + '</div>' : '') +
+              '<div style="font-size:10px;color:#94a3b8">' + esc(p.date || '') + '</div>' +
             '</div>'
           );
         }).join('');
-
-        if (titleEl && current) {
-          titleEl.textContent = current.name + (current.desc ? ' — ' + current.desc : '');
-        }
-        if (linkEl && current && current.url) {
-          linkEl.href = current.url;
-          linkEl.style.display = 'inline-flex';
-          linkEl.textContent = 'فتح ' + current.name + ' في المتجر ←';
-        }
       }
 
-      // بناء الممر المتحرك (مكرر مرتين لحركة سلسة مستمرة)
+      function renderAll() {
+        const current = apps.find(function (a) { return a.id === state.activeApp; }) || apps[0];
+        state.activeApp = current.id;
+
+        if (gridEl) {
+          gridEl.innerHTML = apps.map(function (app) {
+            const activeClass = app.id === current.id ? ' active' : '';
+            return (
+              '<div class="card' + activeClass + '" data-app-id="' + esc(app.id) + '">' +
+                '<b>' + esc(app.name) + '</b>' +
+                '<div style="font-size:11px;color:#c4b5fd">موجة ' + esc(app.wave || 'مباشر') + ' • ' + esc(app.badge || app.tag || 'أداة') + '</div>' +
+                '<div style="font-size:12px;margin-top:4px">' + esc(app.desc || '') + '</div>' +
+                (app.url ? '<div style="font-size:10px;color:#fbbf24;margin-top:6px">متصل بصفحة في المتجر</div>' : '') +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        if (titleEl) {
+          titleEl.textContent = current.name + (current.desc ? ' — ' + current.desc : '');
+        }
+        if (linkEl) {
+          if (current.url) {
+            linkEl.href = current.url;
+            linkEl.style.display = 'inline-flex';
+            linkEl.textContent = 'فتح ' + current.name + ' في المتجر ←';
+          } else {
+            linkEl.removeAttribute('href');
+            linkEl.style.display = 'none';
+          }
+        }
+
+        applyFilter();
+        renderPosts();
+      }
+
+      if (gridEl) {
+        gridEl.addEventListener('click', function (e) {
+          const card = e.target.closest('[data-app-id]');
+          if (!card) return;
+          state.activeApp = card.getAttribute('data-app-id');
+          writeState(state);
+          renderAll();
+        });
+      }
+
       if (marqueeEl) {
         const doubled = REEL_ITEMS.concat(REEL_ITEMS);
         marqueeEl.innerHTML = doubled.map(function (item) {
           return (
-            '<div class="reel-card" data-reel-id="' + escapeHtml(item.id) + '">' +
+            '<div class="reel-card" data-reel-id="' + esc(item.id) + '">' +
               '<div class="reel-art" aria-hidden="true">' +
                 '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
                   '<circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3"/>' +
@@ -406,8 +473,8 @@
                 '</svg>' +
               '</div>' +
               '<div>' +
-                '<div class="reel-title">' + escapeHtml(item.label) + '</div>' +
-                '<div class="reel-sub">' + escapeHtml(item.sub) + '</div>' +
+                '<div class="reel-title">' + esc(item.label) + '</div>' +
+                '<div class="reel-sub">' + esc(item.sub) + '</div>' +
               '</div>' +
             '</div>'
           );
@@ -416,23 +483,15 @@
         marqueeEl.addEventListener('click', function (e) {
           const reel = e.target.closest('[data-reel-id]');
           if (!reel) return;
-          const id = reel.getAttribute('data-reel-id');
-          if (typeof window.selectApp === 'function') {
-            window.selectApp(id);
-          } else if (world.saveState && world.loadState) {
-            const st = world.loadState();
-            st.activeApp = id;
-            world.saveState(st);
-            gridEl.innerHTML = '';
-            ensureGridRendered();
-          }
-          applyFilter();
+          state.activeApp = reel.getAttribute('data-reel-id');
+          writeState(state);
+          renderAll();
         });
       }
 
       if (tabsEl) {
-        tabsEl.addEventListener('click', function (event) {
-          const btn = event.target.closest('[data-filter]');
+        tabsEl.addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-filter]');
           if (!btn) return;
           currentFilter = btn.getAttribute('data-filter');
           tabsEl.querySelectorAll('[data-filter]').forEach(function (el) {
@@ -445,27 +504,39 @@
       if (nextBtn) {
         nextBtn.addEventListener('click', function () {
           const chain = GROUPS.ecosystem;
-          const state = world.loadState ? world.loadState() : { activeApp: chain[0] };
           const idx = chain.indexOf(state.activeApp);
-          const nextId = chain[(idx + 1) % chain.length];
-          if (typeof window.selectApp === 'function') {
-            window.selectApp(nextId);
-          } else if (world.saveState) {
-            state.activeApp = nextId;
-            world.saveState(state);
-            gridEl.innerHTML = '';
-            ensureGridRendered();
-          }
-          applyFilter();
+          state.activeApp = chain[(idx + 1) % chain.length];
+          writeState(state);
+          renderAll();
         });
       }
 
-      ensureGridRendered();
-      if (gridEl) {
-        const observer = new MutationObserver(applyFilter);
-        observer.observe(gridEl, { childList: true });
-      }
-      applyFilter();
+      window.selectApp = function (id) {
+        state.activeApp = id;
+        writeState(state);
+        renderAll();
+      };
+
+      window.addPost = function () {
+        if (!titleInput || !detailsInput) return;
+        const title = titleInput.value.trim();
+        const details = detailsInput.value.trim();
+        if (!title) return;
+        if (!Array.isArray(state.postsByApp[state.activeApp])) {
+          state.postsByApp[state.activeApp] = [];
+        }
+        state.postsByApp[state.activeApp].unshift({
+          title: title,
+          details: details,
+          date: new Date().toLocaleString('ar-EG')
+        });
+        writeState(state);
+        titleInput.value = '';
+        detailsInput.value = '';
+        renderPosts();
+      };
+
+      renderAll();
     })();
   </script>
 </body>
