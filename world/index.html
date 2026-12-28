@@ -108,12 +108,13 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
     #activeTitle {
       margin: 0;
       font-size: 15px;
       font-weight: 800;
+      line-height: 1.5;
     }
     .hero-actions {
       display: flex;
@@ -125,7 +126,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 7px 12px;
+      padding: 8px 13px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
@@ -133,7 +134,6 @@
       cursor: pointer;
     }
     #activeRouteLink {
-      display: none;
       background: rgba(251, 191, 36, 0.14);
       border: 1px solid var(--accent);
       color: var(--accent);
@@ -168,50 +168,63 @@
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
 
+    /* الممر المتحرك — direction: ltr يضمن بقاءه داخل الإطار وعدم اختفائه في RTL */
     .marquee-wrap {
       margin: 16px 0;
-      min-height: 74px;
-      background: linear-gradient(90deg, rgba(17, 21, 40, 0.9), rgba(30, 27, 75, 0.85), rgba(17, 21, 40, 0.9));
+      min-height: 76px;
+      background: linear-gradient(90deg, rgba(17, 21, 40, 0.96), rgba(30, 27, 75, 0.9), rgba(17, 21, 40, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 12px 0;
       overflow: hidden;
+      direction: ltr;
       position: relative;
     }
     .marquee-track {
       display: flex;
+      align-items: center;
       gap: 10px;
       width: max-content;
-      padding-inline: 10px;
-      animation: dgnMarquee 26s linear infinite;
+      padding: 0 10px;
+      animation: dgnMarquee 28s linear infinite;
+      will-change: transform;
     }
-    .marquee-wrap:hover .marquee-track {
+    .marquee-wrap:hover .marquee-track,
+    .marquee-wrap:active .marquee-track {
       animation-play-state: paused;
     }
     @keyframes dgnMarquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
     }
     .reel-card {
+      direction: rtl;
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 190px;
+      min-width: 185px;
       padding: 8px 12px;
       border-radius: 14px;
       background: #0b0f1f;
       border: 1px solid #2a335e;
+      color: var(--text);
+      font-family: inherit;
       cursor: pointer;
       flex-shrink: 0;
+      text-align: right;
+    }
+    .reel-card:hover {
+      border-color: var(--accent);
     }
     .reel-art {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 12px;
       display: grid;
       place-items: center;
+      font-size: 18px;
       background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(251, 191, 36, 0.22));
-      border: 1px solid rgba(251, 191, 36, 0.3);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       flex-shrink: 0;
     }
     .reel-title { font-size: 12px; font-weight: 800; color: var(--text); }
@@ -274,9 +287,9 @@
     <section class="hero-banner" aria-label="التطبيق النشط">
       <div class="hero-kicker">عالم مترابط • كل تطبيق يخدم الآخر</div>
       <div class="panel-head">
-        <h2 id="activeTitle">اختر تطبيقًا</h2>
+        <h2 id="activeTitle">DGN Market — التسوق ومقارنة أسعار المتاجر والعروض.</h2>
         <div class="hero-actions">
-          <a id="activeRouteLink" rel="noopener">فتح التطبيق في المتجر ←</a>
+          <a id="activeRouteLink" href="../index.html" rel="noopener">فتح DGN Market في المتجر ←</a>
           <button id="nextChainBtn" class="next-app-btn" type="button">التطبيق التالي في الحلقة ←</button>
         </div>
       </div>
@@ -325,6 +338,7 @@
       const detailsInput = document.getElementById('postDetails');
       const nextBtn = document.getElementById('nextChainBtn');
       const marqueeEl = document.getElementById('worldMarquee');
+      const heroEl = document.querySelector('.hero-banner');
 
       const GROUPS = {
         ecosystem: ['dgn-market', 'dgn-games', 'dgn-earn', 'dgn-deals', 'dgn-social', 'dgn-ai', 'dgn-business'],
@@ -347,13 +361,6 @@
       ];
 
       function readState() {
-        if (typeof world.loadState === 'function') {
-          const st = world.loadState();
-          if (st && typeof st === 'object') {
-            st.postsByApp = st.postsByApp && typeof st.postsByApp === 'object' ? st.postsByApp : {};
-            return st;
-          }
-        }
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           return {
@@ -366,12 +373,10 @@
       }
 
       function writeState(st) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
         if (typeof world.saveState === 'function') {
-          world.saveState(st);
+          try { world.saveState(st); } catch (_) {}
         }
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(st));
-        } catch (_) {}
       }
 
       let state = readState();
@@ -385,20 +390,21 @@
           .replace(/"/g, '&quot;');
       }
 
-      function applyFilter() {
-        if (!gridEl) return;
+      function getFilteredApps() {
         const allowed = GROUPS[currentFilter];
-        gridEl.querySelectorAll('[data-app-id]').forEach(function (card) {
-          const id = card.getAttribute('data-app-id');
-          card.style.display = !allowed || allowed.indexOf(id) !== -1 ? '' : 'none';
-        });
+        if (!allowed) return apps;
+        const filtered = apps.filter(function (a) { return allowed.indexOf(a.id) !== -1; });
+        return filtered.length ? filtered : apps;
       }
 
       function renderPosts() {
         if (!postsEl) return;
-        const list = Array.isArray(state.postsByApp[state.activeApp])
+        const defaultList = world.DEFAULT_POSTS && Array.isArray(world.DEFAULT_POSTS[state.activeApp])
+          ? world.DEFAULT_POSTS[state.activeApp]
+          : [];
+        const list = Array.isArray(state.postsByApp[state.activeApp]) && state.postsByApp[state.activeApp].length
           ? state.postsByApp[state.activeApp]
-          : (Array.isArray(world.DEFAULT_POSTS && world.DEFAULT_POSTS[state.activeApp]) ? world.DEFAULT_POSTS[state.activeApp] : []);
+          : defaultList;
 
         if (!list.length) {
           postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد في هذا التطبيق.</div>';
@@ -408,26 +414,30 @@
           return (
             '<div class="item">' +
               '<b>' + esc(p.title || '') + '</b>' +
-              (p.details ? '<div style="font-size:12px;color:#c4b5fd">' + esc(p.details) + '</div>' : '') +
-              '<div style="font-size:10px;color:#94a3b8">' + esc(p.date || '') + '</div>' +
+              (p.details ? '<div style="font-size:12px;color:#c4b5fd;margin-top:3px">' + esc(p.details) + '</div>' : '') +
+              '<div style="font-size:10px;color:#94a3b8;margin-top:4px">' + esc(p.date || '') + '</div>' +
             '</div>'
           );
         }).join('');
       }
 
-      function renderAll() {
+      function renderAll(scrollToHero) {
         const current = apps.find(function (a) { return a.id === state.activeApp; }) || apps[0];
         state.activeApp = current.id;
 
         if (gridEl) {
-          gridEl.innerHTML = apps.map(function (app) {
+          const visibleApps = getFilteredApps();
+          gridEl.innerHTML = visibleApps.map(function (app, idx) {
             const activeClass = app.id === current.id ? ' active' : '';
+            const spanLast = (visibleApps.length % 2 === 1 && idx === visibleApps.length - 1)
+              ? ' style="grid-column:1 / -1;"'
+              : '';
             return (
-              '<div class="card' + activeClass + '" data-app-id="' + esc(app.id) + '">' +
+              '<div class="card' + activeClass + '" data-app-id="' + esc(app.id) + '"' + spanLast + '>' +
                 '<b>' + esc(app.name) + '</b>' +
                 '<div style="font-size:11px;color:#c4b5fd">موجة ' + esc(app.wave || 'مباشر') + ' • ' + esc(app.badge || app.tag || 'أداة') + '</div>' +
                 '<div style="font-size:12px;margin-top:4px">' + esc(app.desc || '') + '</div>' +
-                (app.url ? '<div style="font-size:10px;color:#fbbf24;margin-top:6px">متصل بصفحة في المتجر</div>' : '') +
+                '<div style="font-size:10px;color:#fbbf24;margin-top:6px">' + (app.url ? 'متصل بصفحة في المتجر' : 'وضع تفاعلي داخل العالم') + '</div>' +
               '</div>'
             );
           }).join('');
@@ -439,16 +449,22 @@
         if (linkEl) {
           if (current.url) {
             linkEl.href = current.url;
-            linkEl.style.display = 'inline-flex';
             linkEl.textContent = 'فتح ' + current.name + ' في المتجر ←';
+            linkEl.onclick = null;
           } else {
             linkEl.removeAttribute('href');
-            linkEl.style.display = 'none';
+            linkEl.textContent = 'إضافة منشور في ' + current.name;
+            linkEl.onclick = function (e) {
+              e.preventDefault();
+              if (titleInput) titleInput.focus();
+            };
           }
         }
 
-        applyFilter();
         renderPosts();
+        if (scrollToHero && heroEl) {
+          heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
       }
 
       if (gridEl) {
@@ -457,7 +473,7 @@
           if (!card) return;
           state.activeApp = card.getAttribute('data-app-id');
           writeState(state);
-          renderAll();
+          renderAll(true);
         });
       }
 
@@ -465,18 +481,13 @@
         const doubled = REEL_ITEMS.concat(REEL_ITEMS);
         marqueeEl.innerHTML = doubled.map(function (item) {
           return (
-            '<div class="reel-card" data-reel-id="' + esc(item.id) + '">' +
-              '<div class="reel-art" aria-hidden="true">' +
-                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
-                  '<circle cx="12" cy="12" r="9" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="4 3"/>' +
-                  '<text x="12" y="16" text-anchor="middle" font-size="11">' + item.icon + '</text>' +
-                '</svg>' +
-              '</div>' +
+            '<button type="button" class="reel-card" data-reel-id="' + esc(item.id) + '">' +
+              '<div class="reel-art" aria-hidden="true">' + item.icon + '</div>' +
               '<div>' +
                 '<div class="reel-title">' + esc(item.label) + '</div>' +
                 '<div class="reel-sub">' + esc(item.sub) + '</div>' +
               '</div>' +
-            '</div>'
+            '</button>'
           );
         }).join('');
 
@@ -485,7 +496,7 @@
           if (!reel) return;
           state.activeApp = reel.getAttribute('data-reel-id');
           writeState(state);
-          renderAll();
+          renderAll(true);
         });
       }
 
@@ -497,7 +508,7 @@
           tabsEl.querySelectorAll('[data-filter]').forEach(function (el) {
             el.classList.toggle('active', el === btn);
           });
-          applyFilter();
+          renderAll(false);
         });
       }
 
@@ -507,21 +518,24 @@
           const idx = chain.indexOf(state.activeApp);
           state.activeApp = chain[(idx + 1) % chain.length];
           writeState(state);
-          renderAll();
+          renderAll(false);
         });
       }
 
       window.selectApp = function (id) {
         state.activeApp = id;
         writeState(state);
-        renderAll();
+        renderAll(false);
       };
 
       window.addPost = function () {
         if (!titleInput || !detailsInput) return;
         const title = titleInput.value.trim();
         const details = detailsInput.value.trim();
-        if (!title) return;
+        if (!title) {
+          titleInput.focus();
+          return;
+        }
         if (!Array.isArray(state.postsByApp[state.activeApp])) {
           state.postsByApp[state.activeApp] = [];
         }
@@ -536,7 +550,7 @@
         renderPosts();
       };
 
-      renderAll();
+      renderAll(false);
     })();
   </script>
 </body>
