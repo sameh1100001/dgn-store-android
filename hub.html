@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة V54 وفحص الصفحات | DGN STORE</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #263554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --ok: #22c55e;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    .container { max-width: 860px; margin: 0 auto; padding: 14px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .panel h1 { margin: 0 0 6px; font-size: 1.1rem; }
+    .muted { color: var(--muted); font-size: 0.84rem; margin: 0 0 12px; line-height: 1.6; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .btn {
+      border: 1px solid var(--accent); background: var(--accent); color: #0b1120;
+      padding: 9px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 800; cursor: pointer;
+    }
+    .btn.sec {
+      background: var(--card-2); color: var(--text); border-color: var(--border);
+    }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+    .card {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .card a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 0.9rem; }
+    .card small { display: block; color: var(--muted); font-size: 0.76rem; margin-top: 2px; }
+    .badge {
+      padding: 4px 8px; border-radius: 999px; font-size: 0.75rem; font-weight: 800;
+      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .badge.ok { color: #86efac; border-color: rgba(34,197,94,.45); background: rgba(34,197,94,.12); }
+    .badge.bad { color: #fca5a5; border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.12); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="back-link" href="./index.html">← الرئيسية</a>
+      <div class="brand">DGN <span>HUB</span> V54</div>
+    </div>
+    <div id="dgn-menu-slot"></div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1>🧭 بوابة روابط V54 وفحص الجاهزية</h1>
+      <p class="muted">
+        الصفحة الرئيسية `index.html` تظل بقائمتها القديمة كما هي، ومن هنا تقدر تفتح كل صفحات V54 وتفحص فوراً أي ملف مرفوع أو ناقص (404).
+      </p>
+      <div class="actions">
+        <button class="btn" type="button" onclick="checkAllPages()">فحص كل الصفحات الآن</button>
+        <button class="btn sec" type="button" onclick="clearCacheAndReload()">تحديث بدون كاش</button>
+      </div>
+      <div class="muted" id="summary">لم يتم الفحص بعد.</div>
+    </section>
+
+    <section class="grid" id="pages-grid"></section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="forum-menu.js"></script>
+  <script>
+    const PAGES = [
+      { title: 'الرئيسية (V53)', file: 'index.html' },
+      { title: 'العروض والأكواد', file: 'deals.html' },
+      { title: 'البحث الذكي', file: 'search.html' },
+      { title: 'أقل سعر', file: 'lowest-price.html' },
+      { title: 'الموردون', file: 'suppliers.html' },
+      { title: 'المكافآت اليومية', file: 'rewards.html' },
+      { title: 'الألعاب والتحديات', file: 'games.html' },
+      { title: 'المحفظة', file: 'wallet.html' },
+      { title: 'حسابي والرتبة', file: 'profile.html' },
+      { title: 'المنتدى', file: 'community.html' },
+      { title: 'أغنية البداية', file: 'music.html' },
+      { title: 'الدعم والمساعدة', file: 'support.html' },
+      { title: 'لوحة التحكم', file: 'admin.html' }
+    ];
+
+    function renderGrid(statuses = {}) {
+      const grid = document.getElementById('pages-grid');
+      grid.innerHTML = PAGES.map(p => {
+        const st = statuses[p.file];
+        let badge = '<span class="badge">جاهز</span>';
+        if (st === 'ok') badge = '<span class="badge ok">موجود ✓</span>';
+        if (st === 'bad') badge = '<span class="badge bad">404 / ناقص</span>';
+        return `
+          <div class="card">
+            <div>
+              <a href="./${p.file}">${p.title}</a>
+              <small>${p.file}</small>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function checkAllPages() {
+      const statuses = {};
+      let okCount = 0;
+      const summary = document.getElementById('summary');
+      summary.textContent = 'جاري الفحص...';
+
+      await Promise.all(PAGES.map(async (p) => {
+        try {
+          const res = await fetch(`./${p.file}?t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            statuses[p.file] = 'ok';
+            okCount++;
+          } else {
+            statuses[p.file] = 'bad';
+          }
+        } catch {
+          statuses[p.file] = 'bad';
+        }
+      }));
+
+      renderGrid(statuses);
+      summary.textContent = `النتيجة: ${okCount} من أصل ${PAGES.length} صفحة متاحة على النشر الحالي.`;
+    }
+
+    async function clearCacheAndReload() {
+      if ('caches' in window) {
+        const keys = await caches.keys();
+        await Promise.all(keys.map(k => caches.delete(k)));
+      }
+      location.href = `./hub.html?v=${Date.now()}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      checkAllPages();
+    });
+  </script>
+</body>
+</html>
