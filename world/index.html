@@ -557,9 +557,18 @@
     </section>
   </main>
 
+  <script src="../guard.js"></script>
+  <script src="../dgn-sync.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = 'dgn_world_v54_v1';
+      const sync = window.DGN_SYNC || null;
+      const STORAGE_KEY = (sync && sync.storageKey) || 'dgn_world_v54_v1';
+
+      if (sync && typeof sync.installShield === 'function') {
+        sync.installShield(function (err) {
+          console.warn('[DGN_WORLD]', err.type, err.message);
+        });
+      }
 
       function makeBg(c1, c2) {
         const svg =
@@ -623,7 +632,19 @@
       const heroEl = document.querySelector('.hero-banner');
       const panelEl = document.getElementById('postPanel');
 
+      function esc(s) {
+        if (sync && typeof sync.escapeHtml === 'function') return sync.escapeHtml(s);
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
       function readState() {
+        if (sync && typeof sync.readState === 'function') {
+          return sync.readState(APPS[0].id);
+        }
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           return {
@@ -636,19 +657,15 @@
       }
 
       function writeState(st) {
+        if (sync && typeof sync.writeState === 'function') {
+          sync.writeState(st);
+          return;
+        }
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
       }
 
       let state = readState();
       let currentFilter = 'all';
-
-      function esc(s) {
-        return String(s || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;');
-      }
 
       function getFilteredApps() {
         const allowed = GROUPS[currentFilter];
@@ -659,7 +676,9 @@
       function renderPosts() {
         if (!postsEl) return;
         const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-        const rawList = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        const rawList = sync && typeof sync.getPosts === 'function'
+          ? sync.getPosts(state.activeApp, state)
+          : (Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : []);
         const list = q
           ? rawList.filter(function (p) {
               return String(p.title || '').toLowerCase().includes(q) || String(p.details || '').toLowerCase().includes(q);
@@ -722,12 +741,24 @@
         if (scrollToHero && heroEl) heroEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
+      if (sync && typeof sync.subscribe === 'function') {
+        sync.subscribe(function (nextState) {
+          state = nextState;
+          renderAll(false);
+        });
+      }
+
       if (gridEl) {
         gridEl.addEventListener('click', function (e) {
           const card = e.target.closest('[data-app-id]');
           if (!card) return;
-          state.activeApp = card.getAttribute('data-app-id');
-          writeState(state);
+          const id = card.getAttribute('data-app-id');
+          if (sync && typeof sync.setActiveApp === 'function') {
+            state = sync.setActiveApp(id);
+          } else {
+            state.activeApp = id;
+            writeState(state);
+          }
           renderAll(true);
         });
       }
@@ -749,8 +780,13 @@
         marqueeEl.addEventListener('click', function (e) {
           const reel = e.target.closest('[data-reel-id]');
           if (!reel) return;
-          state.activeApp = reel.getAttribute('data-reel-id');
-          writeState(state);
+          const id = reel.getAttribute('data-reel-id');
+          if (sync && typeof sync.setActiveApp === 'function') {
+            state = sync.setActiveApp(id);
+          } else {
+            state.activeApp = id;
+            writeState(state);
+          }
           renderAll(true);
         });
       }
@@ -771,8 +807,12 @@
         nextBtn.addEventListener('click', function () {
           const idx = APPS.findIndex(function (a) { return a.id === state.activeApp; });
           const next = APPS[(idx + 1) % APPS.length];
-          state.activeApp = next.id;
-          writeState(state);
+          if (sync && typeof sync.setActiveApp === 'function') {
+            state = sync.setActiveApp(next.id);
+          } else {
+            state.activeApp = next.id;
+            writeState(state);
+          }
           renderAll(false);
         });
       }
@@ -793,7 +833,9 @@
           const btn = e.target.closest('[data-share-idx]');
           if (!btn) return;
           const idx = Number(btn.getAttribute('data-share-idx'));
-          const list = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+          const list = sync && typeof sync.getPosts === 'function'
+            ? sync.getPosts(state.activeApp, state)
+            : (Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : []);
           const item = list[idx];
           if (!item) return;
           const text = item.title + (item.details ? ' — ' + item.details : '');
@@ -812,13 +854,20 @@
         const title = titleInput.value.trim();
         const details = detailsInput.value.trim();
         if (!title) { titleInput.focus(); return; }
-        if (!Array.isArray(state.postsByApp[state.activeApp])) state.postsByApp[state.activeApp] = [];
-        state.postsByApp[state.activeApp].unshift({
-          title: title,
-          details: details,
-          date: new Date().toLocaleString('ar-EG')
-        });
-        writeState(state);
+
+        if (sync && typeof sync.addPost === 'function') {
+          const res = sync.addPost(state.activeApp, { title: title, details: details }, APPS[0].id);
+          if (res && res.ok) state = res.state;
+        } else {
+          if (!Array.isArray(state.postsByApp[state.activeApp])) state.postsByApp[state.activeApp] = [];
+          state.postsByApp[state.activeApp].unshift({
+            title: title,
+            details: details,
+            date: new Date().toLocaleString('ar-EG')
+          });
+          writeState(state);
+        }
+
         titleInput.value = '';
         detailsInput.value = '';
         renderPosts();
@@ -839,8 +888,12 @@
           else if (q.includes('متجر') || q.includes('عضو')) pick = 'eco-member-store';
           else if (q.includes('جماع') || q.includes('تخفيض')) pick = 'eco-bulk-orders';
 
-          state.activeApp = pick;
-          writeState(state);
+          if (sync && typeof sync.setActiveApp === 'function') {
+            state = sync.setActiveApp(pick);
+          } else {
+            state.activeApp = pick;
+            writeState(state);
+          }
           renderAll(false);
           const app = APPS.find(function (a) { return a.id === pick; });
           aiOut.textContent = 'الترشيح الأنسب: ' + app.name + ' — ' + app.desc;
