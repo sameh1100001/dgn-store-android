@@ -252,6 +252,7 @@
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();gp('os')">⚡ DGN OS (تطبيقات + سوق + نقاط)</button>
             <button class="ditem" onclick="closeMoreMenu();location.href='./hub.html'">🧭 بوابة V54 وفحص الصفحات</button>
             <button class="ditem" onclick="closeMoreMenu();location.href='./world/'">🌍 DGN WORLD (19 تطبيق مصغّر)</button>
             <button class="ditem" onclick="closeMoreMenu();gp('account')">👤 حسابي وصورتي</button>
@@ -350,6 +351,7 @@
 
     <div class="stabs">
       <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
+      <button class="stab" data-p="os" onclick="gp('os')">⚡ DGN OS</button>
       <button class="stab" data-p="account" onclick="gp('account')">👤 حسابي</button>
       <button class="stab" data-p="reels" onclick="gp('reels')">🎥 الريلز</button>
       <button class="stab" data-p="links" onclick="gp('links')">🔗 روابط جوميا</button>
@@ -688,6 +690,37 @@
       </div>
     </section>
 
+    <section class="page" id="page-os">
+      <div class="panel">
+        <h3>⚡ DGN SUPER APP (تطبيقات مصغرة داخل المتجر)</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bp" onclick="gp('games')">🎮 الألعاب والعجلة</button>
+          <button class="btn bd" onclick="gp('radio')">📻 الراديو</button>
+          <button class="btn bq" onclick="tq()">📖 تشغيل/إيقاف القرآن</button>
+          <button class="btn ba" onclick="gp('reels')">🎥 الريلز</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🛒 DGN MARKET (مقارنة سريعة)</h3>
+        <div id="osMarketSummary" style="font-size:12px;color:var(--m);margin-top:6px"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn ba" onclick="gp('home');document.getElementById('comparePanel').scrollIntoView({behavior:'smooth'})">⚖️ جدول المقارنة</button>
+          <a class="btn" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored">🛍️ جوميا JForce</a>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>💰 DGN MONEY (النقاط والعمولات والإحالات)</h3>
+        <div id="osMoneySummary" style="font-size:12px;color:var(--g);margin-top:6px"></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn ba" onclick="copyRefLink()">🤝 نسخ رابط الإحالة</button>
+          <button class="btn" onclick="window.DGN_OS.money.exportJson()">📋 نسخ سجل JSON</button>
+        </div>
+        <div id="osLedgerList" style="margin-top:8px;font-size:12px"></div>
+      </div>
+    </section>
+
     <div class="cmp-bar" id="cmpBar">
       <span id="cmpText" style="font-size:12px;font-weight:800">المقارنة: 0 منتجات</span>
       <div style="display:flex;gap:6px">
@@ -742,7 +775,7 @@
       uid: 'u_' + Math.random().toString(36).slice(2, 8),
       profileName: 'سامح',
       avatarData: '',
-      cart:[], wishlist:[], compare:[], recent:[], alerts:{},
+      cart:[], wishlist:[], compare:[], recent:[], alerts:{}, ledger:[],
       light:false, lang:'ar', clicks:{}, ratings:{},
       p1:0, p2:0, coins:0, quizScore:0, stackBest:0,
       lastGiftDay:'', boxPlayedDay:'', bdayClaimed:'',
@@ -750,6 +783,7 @@
       quranPlaying:false, radioPlaying:false, muted:false, refBonusClaimed:false,
       mobileFrame:true, installDismissed:false
     }, state);
+    state.ledger = Array.isArray(state.ledger) ? state.ledger : [];
 
     let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
 
@@ -1183,6 +1217,8 @@
     function trackClick(id){
       state.clicks[id]=(state.clicks[id]||0)+1;
       state.coins+=2;
+      state.ledger.unshift({ label: 'نقرة: ' + id, pts: 2, at: new Date().toLocaleTimeString('ar-EG') });
+      state.ledger = state.ledger.slice(0, 25);
       pushRecent(id);
       trackDgnData('click', id);
       save();renderLeaderboard();renderRecent();
@@ -1259,7 +1295,7 @@
           '<div class="stores">' +
             '<a class="schip" href="https://www.amazon.eg/s?k=' + q + '&tag=' + AMAZON_TAG + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '_amz\')">أمازون</a>' +
             '<a class="schip" href="https://www.noon.com/egypt-ar/search/?q=' + q + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '_noon\')">نون</a>' +
-            '<a class="schip" href="https://www.jumia.com.eg/catalog/?q=' + q + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '_jmia\')">جوميا</a>' +
+            '<a class="schip" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '_jmia\')">جوميا</a>' +
           '</div>' +
           '<div class="actions">' +
             '<button class="btn ' + (inCart?'bp':'ba') + '" style="flex:1;justify-content:center" onclick="toggleCart(\'' + safeId + '\')">' + (inCart?'✓ بالسلة':'+ أضف') + '</button>' +
@@ -1330,7 +1366,7 @@
       document.getElementById('pagerBar').innerHTML=pHtml;
       document.getElementById('linksGrid').innerHTML=REAL_LINKS.map(productCard).join('');
       document.getElementById('womenGrid').innerHTML=ALL.filter(x=>x.cat==='ملابس نسائية').map(productCard).join('');
-      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();calcAff();renderAccount();
+      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();calcAff();renderAccount();renderDgnOsTab();
     }
 
     function renderCart(){const items=ALL.filter(x=>state.cart.includes(x.id));document.getElementById('cartGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">السلة فارغة</p>';document.getElementById('cartTotal').textContent=items.reduce((s,x)=>s+x.price,0).toLocaleString('en-US')+' ج';}
@@ -1419,10 +1455,10 @@
     function newGuessRound(){guessTarget=REAL_LINKS[Math.floor(Math.random()*REAL_LINKS.length)];const t=document.getElementById('guessProdTitle'),r=document.getElementById('guessResult'),i=document.getElementById('guessInput');if(t)t.textContent=guessTarget.title;if(r)r.textContent='';if(i)i.value='';}
     function submitPriceGuess(){if(!guessTarget)newGuessRound();const val=parseFloat(document.getElementById('guessInput').value);if(!val)return;const diff=Math.abs(val-guessTarget.price),pts=diff<=30?35:(diff<=120?15:5);state.coins+=pts;save();document.getElementById('guessResult').textContent='السعر الحقيقي: '+guessTarget.price+' ج (الفرق '+diff+' ج) • +'+pts+' نقطة';}
 
-    function claimDailyGift(){const today=new Date().toISOString().slice(0,10);if(state.lastGiftDay===today){toast('أخذت هدية اليوم');return;}const codes=['FTFTU','WOZXS','OMKJP'],code=codes[Math.floor(Math.random()*codes.length)];state.lastGiftDay=today;state.coins+=25;save();copyCode(code);toast('🎁 +25 نقطة وكود '+code);}
+    function claimDailyGift(){const today=new Date().toISOString().slice(0,10);if(state.lastGiftDay===today){toast('أخذت هدية اليوم');return;}const codes=['FTFTU','WOZXS','OMKJP'],code=codes[Math.floor(Math.random()*codes.length)];state.lastGiftDay=today;state.coins+=25;state.ledger.unshift({label:'هدية اليوم + '+code,pts:25,at:new Date().toLocaleTimeString('ar-EG')});save();copyCode(code);toast('🎁 +25 نقطة وكود '+code);}
     function pickMysteryBox(index){const today=new Date().toISOString().slice(0,10);if(state.boxPlayedDay===today){toast('فتحت صندوق اليوم');return;}const prizes=[{label:'كوبون FTFTU',code:'FTFTU'},{label:'+40 نقطة',coins:40},{label:'كوبون WOZXS',code:'WOZXS'}],win=prizes[(index+new Date().getDate())%prizes.length];state.boxPlayedDay=today;if(win.coins)state.coins+=win.coins;if(win.code)copyCode(win.code);save();toast('📦 '+win.label);}
     function claimBirthday(){const v=document.getElementById('bdayInput').value;if(!v){toast('اختر تاريخ ميلادك');return;}if(state.bdayClaimed===v){toast('تم صرف كوبون عيد الميلاد');return;}state.bdayClaimed=v;state.coins+=60;save();copyCode('OMKJP');toast('🎂 +60 نقطة وكود OMKJP');}
-    function copyRefLink(){const url=location.origin+location.pathname+'?ref='+state.uid;if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;save();}copyCode(url);}
+    function copyRefLink(){const url=location.origin+location.pathname+'?ref='+state.uid;if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;state.ledger.unshift({label:'مكافأة دعوة',pts:30,at:new Date().toLocaleTimeString('ar-EG')});save();}copyCode(url);}
 
     let auctionPrice=999, flashSec=3599, flashIdx=2, viewers=14;
     const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v54'):null;
@@ -1498,13 +1534,48 @@
     function askBot(kind){const r=document.getElementById('botReply');if(kind==='noon')r.innerHTML='أكواد نون: <b>FTFTU</b> • <b>WOZXS</b> • <b>OMKJP</b>';if(kind==='amazon')r.innerHTML='أمازون: <b>'+AMAZON_TAG+'</b>';if(kind==='cheap'){const p=[...ALL].sort((a,b)=>a.price-b.price)[0];r.innerHTML='أرخص عرض: <b>'+escHtml(p.title)+'</b> بـ '+p.price+' ج.م';}if(kind==='vip')r.innerHTML='نادي VIP: '+escHtml(getVipLevel(state.coins))+' ('+state.coins+' نقطة).';}
     function askBotFree(){const q=(document.getElementById('botInput').value||'').toLowerCase().trim(),r=document.getElementById('botReply');if(!q){r.textContent='اكتب سؤالك أولاً.';return;}if(q.includes('نون')||q.includes('كود'))return askBot('noon');if(q.includes('امازون')||q.includes('أمازون'))return askBot('amazon');if(q.includes('ارخص')||q.includes('أرخص'))return askBot('cheap');if(q.includes('vip')||q.includes('نادي'))return askBot('vip');const mPrice=q.match(/(\d{2,5})/);if(mPrice){const budget=parseInt(mPrice[1],10),opts=ALL.filter(x=>x.price<=budget).slice(0,3);r.innerHTML='في حدود '+budget+' ج:<br>'+opts.map(p=>'• '+escHtml(p.title)+' ('+p.price+' ج)').join('<br>');return;}r.textContent='جرّب: أكواد نون، كود أمازون، أرخص عرض، أو نادي VIP.';}
 
-    function gp(pageId){closeMoreMenu();if(pageId!=='games'&&audioOn)stopHorror();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById('page-'+pageId);if(target)target.classList.add('active');document.querySelectorAll('.stab,.nbtn').forEach(b=>b.classList.toggle('active',b.dataset.p===pageId));if(pageId==='account')renderAccount();if(pageId==='cart')renderCart();if(pageId==='wishlist')renderWishlist();if(pageId==='radio')renderRadio();if(pageId==='reels')renderReel();if(pageId==='calc'){calcInst();calcAff();calcFairPrice();}window.scrollTo({top:0,behavior:'smooth'});}
+    function renderDgnOsTab(){
+      const mEl=document.getElementById('osMarketSummary');
+      const mnEl=document.getElementById('osMoneySummary');
+      const lEl=document.getElementById('osLedgerList');
+      if(mEl)mEl.textContent='إجمالي العروض: '+ALL.length+' • في المقارنة: '+state.compare.length+' • السلة: '+state.cart.length;
+      if(mnEl)mnEl.textContent='النقاط: '+state.coins+' • المستوى: '+getVipLevel(state.coins)+' • الإحالات: '+(state.refBonusClaimed?1:0);
+      if(lEl)lEl.innerHTML=(state.ledger||[]).slice(0,8).map(x=>'<div>+'+Number(x.pts||0)+' • '+escHtml(x.label)+' ('+escHtml(x.at||'')+')</div>').join('')||'لا توجد حركات بعد';
+    }
+
+    function gp(pageId){closeMoreMenu();if(pageId!=='games'&&audioOn)stopHorror();document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const target=document.getElementById('page-'+pageId);if(target)target.classList.add('active');document.querySelectorAll('.stab,.nbtn').forEach(b=>b.classList.toggle('active',b.dataset.p===pageId));if(pageId==='account')renderAccount();if(pageId==='os')renderDgnOsTab();if(pageId==='cart')renderCart();if(pageId==='wishlist')renderWishlist();if(pageId==='radio')renderRadio();if(pageId==='reels')renderReel();if(pageId==='calc'){calcInst();calcAff();calcFairPrice();}window.scrollTo({top:0,behavior:'smooth'});}
     function calcInst(){const p=parseFloat(document.getElementById('instPrice').value)||0,m=parseInt(document.getElementById('instMonths').value)||6,r=parseFloat(document.getElementById('instRate').value)||0;const total=p+(p*r/100*m),monthly=total/m;document.getElementById('instResult').innerHTML='💰 <b>الإجمالي:</b> '+total.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>📅 <b>القسط الشهري:</b> '+monthly.toLocaleString('en-US',{maximumFractionDigits:0})+' ج<br>💵 <b>الزيادة:</b> '+(total-p).toLocaleString('en-US',{maximumFractionDigits:0})+' ج';}
     function shL(items,title){if(!items.length){toast('القائمة فارغة');return;}const txt=title+':\n'+items.map(id=>{const p=ALL.find(x=>x.id===id);return p?('• '+p.title+' - '+p.price+' ج\n'+p.url):'';}).join('\n');window.open('https://wa.me/?text='+encodeURIComponent(txt),'_blank');}
     function oAll(){const txt=state.cart.map(id=>{const p=ALL.find(x=>x.id===id);return p?p.url:'';}).filter(Boolean).join('\n');if(!txt){toast('السلة فارغة');return;}copyCode(txt);}
     function shSt(){if(navigator.share)navigator.share({title:'DGN Store',text:'تسوق بذكاء',url:location.href}).catch(()=>{});else copyCode(location.href);}
     const COUPONS=['FTFTU','WOZXS','OMKJP',AMAZON_TAG];
     function scw(){const c=COUPONS[Math.floor(Math.random()*COUPONS.length)];document.getElementById('luckyC').textContent='🎡 '+c;copyCode(c);}
+
+    window.DGN_OS = {
+      superApp: { open(pageId){ gp(pageId); } },
+      market: {
+        count(){ return ALL.length; },
+        links(title){
+          const q=encodeURIComponent(title);
+          return {
+            amazon:'https://www.amazon.eg/s?k='+q+'&tag='+AMAZON_TAG,
+            noon:'https://www.noon.com/egypt-ar/search/?q='+q,
+            jumia:'https://jforce.jumia.com.eg/'
+          };
+        }
+      },
+      money: {
+        add(label, pts){
+          state.coins += Number(pts)||0;
+          state.ledger.unshift({label, pts:Number(pts)||0, at:new Date().toLocaleTimeString('ar-EG')});
+          state.ledger = state.ledger.slice(0,25);
+          save(); renderDgnOsTab();
+        },
+        exportJson(){
+          copyCode(JSON.stringify({uid:state.uid, coins:state.coins, ledger:state.ledger}, null, 2));
+        }
+      }
+    };
 
     document.addEventListener('click',(e)=>{const menu=document.getElementById('moreMenu');if(menu&&menu.classList.contains('open')&&!menu.contains(e.target)&&e.target.id!=='dotsBtn')closeMoreMenu();});
 
