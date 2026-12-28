@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DGN System — مركز تشغيل المنظومة</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --line: #253047;
+      --txt: #e6edf7;
+      --mut: #8fa1bd;
+      --acc: #3b82f6;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      padding: 16px;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 14px; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    h1 { margin: 0; font-size: 21px; }
+    h2 { margin: 0 0 10px; font-size: 15px; }
+    .mut { color: var(--mut); font-size: 13px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .stat b { display: block; font-size: 20px; margin-top: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .stack { display: grid; gap: 8px; }
+    input, select, textarea, button {
+      background: #0b0f17;
+      color: var(--txt);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+    }
+    button { cursor: pointer; background: var(--acc); border-color: var(--acc); font-weight: 600; }
+    button.ghost { background: transparent; border-color: var(--line); }
+    button.ok { background: var(--ok); border-color: var(--ok); color: #052e16; }
+    button.warn { background: var(--warn); border-color: var(--warn); color: #271700; }
+    button.bad { background: var(--bad); border-color: var(--bad); }
+    a { color: #60a5fa; text-decoration: none; }
+    .badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); }
+    .item {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    textarea { width: 100%; min-height: 120px; font-family: ui-monospace, monospace; font-size: 12px; }
+    .msg { font-size: 13px; color: #34d399; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>DGN System Control</h1>
+        <div class="mut">منظومة تشغيل مستقلة خارج المتجر لإدارة التطبيقات والربط والأرباح والتحليلات</div>
+      </div>
+      <div class="row">
+        <a class="badge" href="./">المتجر (DGN Store)</a>
+        <a class="badge" href="./studio.html">الاستوديو (studio.html)</a>
+        <button class="ghost" id="btnRefresh" type="button">تحديث الحالة</button>
+      </div>
+    </div>
+
+    <div class="grid4" id="kpiGrid"></div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>1) إنشاء تطبيق تلقائي</h2>
+        <form class="stack" id="genForm">
+          <input id="genIntent" type="text" placeholder="هدف التطبيق (مثال: تتبع أرخص شاحن موبايل)" required />
+          <input id="genRoutes" type="text" placeholder="المسارات مفصولة بفاصلة (مثال: /deals, /alert)" />
+          <button type="submit">توليد وتسجيل التطبيق</button>
+        </form>
+        <div class="stack" id="autoAppsList" style="margin-top:10px"></div>
+      </div>
+
+      <div class="card">
+        <h2>2) ربط التطبيقات (Event Bus & Pipelines)</h2>
+        <form class="stack" id="pipeForm">
+          <input id="pipeTopic" type="text" placeholder="موضوع الحدث (مثال: deal.found)" required />
+          <select id="pipeService"></select>
+          <button class="ghost" type="submit">ربط حدث بخدمة</button>
+        </form>
+        <form class="row" id="emitForm" style="margin-top:8px">
+          <input id="emitTopic" type="text" placeholder="إطلاق حدث الآن" style="flex:1" required />
+          <button class="ok" type="submit">إرسال</button>
+        </form>
+        <div class="stack" id="eventsList" style="margin-top:10px"></div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>3) مركز المستخدمين والأرباح</h2>
+        <form class="stack" id="earnForm">
+          <div class="row">
+            <input id="earnUser" type="text" placeholder="معرّف المستخدم (مثال: u_101)" style="flex:1" required />
+            <input id="earnAmount" type="number" step="0.01" placeholder="المبلغ (ج.م)" style="width:130px" required />
+          </div>
+          <div class="row">
+            <select id="earnSource" style="flex:1">
+              <option value="amazon">Amazon (dgnstore06-21)</option>
+              <option value="jumia">Jumia (jforce.jumia.com.eg)</option>
+              <option value="noon">Noon (FTFTU / WOZXS / OMKJP)</option>
+            </select>
+            <button class="ok" type="submit">تسجيل ربح</button>
+          </div>
+        </form>
+        <div class="mut" id="econSummary" style="margin-top:10px"></div>
+        <div class="stack" id="ledgerList" style="margin-top:8px"></div>
+      </div>
+
+      <div class="card">
+        <h2>4) تحليل السلوك والتوصيات</h2>
+        <div class="row" style="margin-bottom:8px">
+          <input id="telRoute" type="text" placeholder="مسار أو خطوة (مثال: checkout)" style="flex:1" />
+          <button class="ghost" id="btnView" type="button">+ زيارة</button>
+          <button class="warn" id="btnDrop" type="button">+ تعثر</button>
+        </div>
+        <div class="stack" id="insightsBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>5) الخدمات الديناميكية (بدون تعديل الموقع)</h2>
+      <div class="row" style="margin-bottom:10px">
+        <select id="svcSelect" style="flex:1"></select>
+        <input id="svcInput" type="text" placeholder='مدخلات JSON (مثال: {"market":"noon"})' style="flex:2" />
+        <button id="btnInvoke" type="button">تشغيل الخدمة</button>
+      </div>
+      <div class="stack" id="svcList"></div>
+      <div class="mut" id="svcResult" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
+      <h2>6) لقطة كاملة للنظام (Backup / Restore)</h2>
+      <textarea id="snapBox" placeholder="تصدير أو استيراد بيانات DGN_OS وDGN_STUDIO وDGN_PLATFORM"></textarea>
+      <div class="row" style="margin-top:8px">
+        <button class="ghost" id="btnExportAll" type="button">تصدير الكل</button>
+        <button class="ghost" id="btnImportStudio" type="button">استيراد مشاريع Studio</button>
+        <span class="msg" id="snapMsg"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="./dgn-platform.js"></script>
+  <script src="./dgn-studio.js"></script>
+  <script src="./dgn-os.js"></script>
+  <script>
+    (function () {
+      const os = window.DGN_OS;
+      const studio = window.DGN_STUDIO;
+      const kpiGrid = document.getElementById('kpiGrid');
+      const autoAppsList = document.getElementById('autoAppsList');
+      const pipeService = document.getElementById('pipeService');
+      const eventsList = document.getElementById('eventsList');
+      const econSummary = document.getElementById('econSummary');
+      const ledgerList = document.getElementById('ledgerList');
+      const insightsBox = document.getElementById('insightsBox');
+      const svcSelect = document.getElementById('svcSelect');
+      const svcList = document.getElementById('svcList');
+      const svcResult = document.getElementById('svcResult');
+      const snapBox = document.getElementById('snapBox');
+      const snapMsg = document.getElementById('snapMsg');
+
+      function esc(s) {
+        return String(s ?? '').replace(/[&<>"']/g, (m) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[m]));
+      }
+
+      if (!os) {
+        kpiGrid.innerHTML = '<div class="card mut">DGN_OS غير محمّل. تأكد من وجود dgn-os.js في نفس المجلد.</div>';
+        return;
+      }
+
+      function renderKPIs() {
+        const h = os.health();
+        const cards = [
+          ['Platform', h.platformLinked ? 'مرتبط' : 'غير مرتبط'],
+          ['Studio', h.studioLinked ? 'مرتبط' : 'غير مرتبط'],
+          ['الخدمات', h.servicesCount],
+          ['التطبيقات المولّدة', h.autoAppsCount],
+          ['المستخدمون', h.economy.usersCount],
+          ['أرباح مؤكدة', (h.economy.totals.confirmed || 0).toFixed(2) + ' ج.م']
+        ];
+        kpiGrid.innerHTML = cards.map(([k, v]) =>
+          `<div class="card stat"><span class="mut">${esc(k)}</span><b>${esc(v)}</b></div>`
+        ).join('');
+      }
+
+      function renderAutoApps() {
+        const apps = os.generator.list();
+        autoAppsList.innerHTML = apps.length
+          ? apps.slice(0, 8).map((a) => `
+              <div class="item">
+                <div>
+                  <strong>${esc(a.intent)}</strong>
+                  <div class="mut">${esc(a.id)} · ${esc((a.routes || []).join(', '))}</div>
+                </div>
+                <span class="badge">auto</span>
+              </div>
+            `).join('')
+          : '<div class="mut">لم يتم توليد تطبيقات تلقائية بعد.</div>';
+      }
+
+      function renderServices() {
+        const list = os.services.list();
+        const opts = list.map((s) => `<option value="${esc(s.id)}">${esc(s.id)} (${s.enabled ? 'ON' : 'OFF'})</option>`).join('');
+        pipeService.innerHTML = opts;
+        svcSelect.innerHTML = opts;
+
+        svcList.innerHTML = list.map((s) => `
+          <div class="item">
+            <div>
+              <strong>${esc(s.id)}</strong>
+              <div class="mut">v${esc(s.version)} · ${s.enabled ? 'مفعّلة' : 'متوقفة'}</div>
+            </div>
+            <button class="ghost" data-svc-toggle="${esc(s.id)}" data-next="${s.enabled ? '0' : '1'}" type="button">
+              ${s.enabled ? 'إيقاف' : 'تشغيل'}
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function renderEvents() {
+        const evs = os.bus.recentEvents(6);
+        eventsList.innerHTML = evs.length
+          ? evs.map((e) => `
+              <div class="item">
+                <div><strong>${esc(e.topic)}</strong> <span class="mut">من ${esc(e.fromApp)}</span></div>
+                <span class="mut">${new Date(e.ts).toLocaleTimeString('ar-EG')}</span>
+              </div>
+            `).join('')
+          : '<div class="mut">لا توجد أحداث مسجلة.</div>';
+      }
+
+      function renderEconomy() {
+        const sum = os.economy.summary();
+        econSummary.textContent =
+          `معلّق: ${(sum.totals.pending || 0).toFixed(2)} ج.م | ` +
+          `مؤكد: ${(sum.totals.confirmed || 0).toFixed(2)} ج.م | ` +
+          `مرفوض: ${(sum.totals.rejected || 0).toFixed(2)} ج.م`;
+
+        const keys = ['dgn_os_kernel_v1'];
+        let rawLedger = [];
+        try {
+          const parsed = JSON.parse(localStorage.getItem(keys[0]) || '{}');
+          rawLedger = Array.isArray(parsed.ledger) ? parsed.ledger : [];
+        } catch (_) {}
+
+        ledgerList.innerHTML = rawLedger.slice(0, 6).map((x) => `
+          <div class="item">
+            <div>
+              <strong>${esc(x.userId)}</strong> · ${esc(x.source)} · ${esc(x.amount)} ج.م
+              <div class="mut">الحالة: ${esc(x.status)} · ${esc(x.ref)}</div>
+            </div>
+            <div class="row">
+              <button class="ok" data-ern="${esc(x.id)}" data-st="confirmed" type="button">تأكيد</button>
+              <button class="bad" data-ern="${esc(x.id)}" data-st="rejected" type="button">رفض</button>
+            </div>
+          </div>
+        `).join('') || '<div class="mut">لا توجد قيود أرباح بعد.</div>';
+      }
+
+      function renderInsights() {
+        const ins = os.telemetry.insights();
+        const recs = ins.recommendations.length
+          ? ins.recommendations.map((r) => `<div class="item"><div><strong>${esc(r.type)}</strong><div class="mut">${esc(r.action)}</div></div></div>`).join('')
+          : '<div class="mut">لا توجد توصيات حرجة حاليًا.</div>';
+        const drops = ins.topDropoffs.length
+          ? `<div class="mut">أعلى نقاط التعثر: ${ins.topDropoffs.map(([k, v]) => `${esc(k)} (${v})`).join('، ')}</div>`
+          : '<div class="mut">لا يوجد تعثر مسجل.</div>';
+        insightsBox.innerHTML = recs + drops;
+      }
+
+      function renderAll() {
+        renderKPIs();
+        renderAutoApps();
+        renderServices();
+        renderEvents();
+        renderEconomy();
+        renderInsights();
+      }
+
+      document.getElementById('genForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const intent = document.getElementById('genIntent').value.trim();
+        const routes = document.getElementById('genRoutes').value
+          .split(',').map((s) => s.trim()).filter(Boolean);
+        const res = os.generator.synthesize({ intent, routes });
+        if (res.ok) {
+          e.target.reset();
+          renderAll();
+        }
+      });
+
+      document.getElementById('pipeForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('pipeTopic').value.trim();
+        os.bus.pipe(topic, pipeService.value);
+        e.target.reset();
+        renderEvents();
+      });
+
+      document.getElementById('emitForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const topic = document.getElementById('emitTopic').value.trim();
+        os.bus.emit(topic, { source: 'control_panel' }, 'dgn-system');
+        e.target.reset();
+        renderAll();
+      });
+
+      document.getElementById('earnForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const userId = document.getElementById('earnUser').value.trim();
+        const amount = Number(document.getElementById('earnAmount').value);
+        const source = document.getElementById('earnSource').value;
+        const refMap = {
+          amazon: 'dgnstore06-21',
+          jumia: 'jforce.jumia.com.eg',
+          noon: 'FTFTU'
+        };
+        os.economy.upsertUser({ id: userId });
+        os.economy.recordEarning({ userId, source, ref: refMap[source], amount, status: 'pending' });
+        e.target.reset();
+        renderAll();
+      });
+
+      ledgerList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-ern]');
+        if (!btn) return;
+        os.economy.setStatus(btn.dataset.ern, btn.dataset.st);
+        renderAll();
+      });
+
+      svcList.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-svc-toggle]');
+        if (!btn) return;
+        os.services.setEnabled(btn.dataset.svcToggle, btn.dataset.next === '1');
+        renderServices();
+        renderKPIs();
+      });
+
+      document.getElementById('btnInvoke').addEventListener('click', () => {
+        let input = {};
+        const raw = document.getElementById('svcInput').value.trim();
+        if (raw) {
+          try { input = JSON.parse(raw); } catch (_) {
+            svcResult.textContent = 'JSON المدخل غير صالح';
+            return;
+          }
+        }
+        const res = os.services.invoke(svcSelect.value, input, { actor: 'dgn-system' });
+        svcResult.textContent = JSON.stringify(res);
+        renderEvents();
+      });
+
+      document.getElementById('btnView').addEventListener('click', () => {
+        const r = document.getElementById('telRoute').value.trim() || 'home';
+        os.telemetry.trackView(r, 'panel_admin');
+        renderAll();
+      });
+
+      document.getElementById('btnDrop').addEventListener('click', () => {
+        const r = document.getElementById('telRoute').value.trim() || 'checkout';
+        os.telemetry.trackDropoff(r, 'manual_flag');
+        renderAll();
+      });
+
+      document.getElementById('btnExportAll').addEventListener('click', () => {
+        snapBox.value = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          os: JSON.parse(localStorage.getItem('dgn_os_kernel_v1') || '{}'),
+          studio: studio ? JSON.parse(studio.exportSnapshot()) : null
+        }, null, 2);
+        snapMsg.textContent = 'تم تصدير لقطة المنظومة';
+      });
+
+      document.getElementById('btnImportStudio').addEventListener('click', () => {
+        if (!studio) return;
+        try {
+          const parsed = JSON.parse(snapBox.value);
+          const payload = parsed.studio || parsed;
+          const res = studio.importSnapshot(payload);
+          snapMsg.textContent = res.ok ? `تم استيراد ${res.count} مشروع` : 'صيغة غير صالحة';
+          renderAll();
+        } catch (_) {
+          snapMsg.textContent = 'JSON غير صالح';
+        }
+      });
+
+      document.getElementById('btnRefresh').addEventListener('click', renderAll);
+      os.bus.on('service.registered', renderServices);
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
