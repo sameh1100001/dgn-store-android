@@ -3,95 +3,408 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DGN WORLD LABS — تحويل إلى DGN WORLD</title>
-  <meta http-equiv="refresh" content="0; url=../world/index.html" />
+  <title>DGN WORLD LABS — مختبر أفكار 12</title>
   <style>
     :root {
       --bg: #070913;
       --panel: #111528;
+      --card: #161b33;
       --border: #283056;
       --text: #f8fafc;
       --muted: #c4b5fd;
       --accent: #fbbf24;
       --accent-2: #7c3aed;
+      --ok: #22c55e;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 18px;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: radial-gradient(circle at top, #171336 0%, var(--bg) 60%);
+      background: radial-gradient(circle at top, #171336 0%, var(--bg) 55%);
       color: var(--text);
+      overflow-x: hidden;
     }
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 12px 14px;
+      background: rgba(11, 15, 31, 0.95);
+      border-bottom: 1px solid #1e293b;
+      backdrop-filter: blur(10px);
+    }
+    .topbar-title {
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 14px;
       text-align: center;
     }
-    .badge {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--accent);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 18px;
-      font-weight: 900;
-    }
-    p {
-      margin: 0 0 16px;
-      font-size: 13px;
-      line-height: 1.7;
+    .topbar-sub {
+      display: block;
+      font-size: 10px;
       color: var(--muted);
+      font-weight: 700;
     }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-    .btn {
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 10px 16px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #1a203b;
+    .nav-btn {
       color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      white-space: nowrap;
     }
-    .btn.primary {
+    .nav-btn.primary {
+      color: #0f172a;
       background: var(--accent);
       border-color: var(--accent);
+    }
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .upgrade-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 16px;
+      background: rgba(17, 21, 40, 0.94);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: var(--accent-2);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tabs-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .tabs-bar::-webkit-scrollbar { display: none; }
+    .tab-pill {
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .tab-pill.active {
+      background: linear-gradient(135deg, var(--accent-2), #4f46e5);
+      color: #fff;
+      border-color: transparent;
+    }
+    .hero-banner {
+      background: linear-gradient(135deg, rgba(124, 58, 237, 0.28), rgba(15, 23, 42, 0.96));
+      border: 1px solid #3b356b;
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .hero-kicker {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #activeTitle {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.5;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .focus-btn, .next-btn {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .focus-btn {
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+    .next-btn {
+      background: #1e293b;
+      border: 1px solid #475569;
+      color: #f8fafc;
+    }
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 12px 0 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); }
+    .card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+    .card-media {
+      position: relative;
+      height: 112px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      padding: 10px;
+      background: linear-gradient(180deg, rgba(7, 9, 19, 0.15) 0%, rgba(7, 9, 19, 0.85) 100%);
+    }
+    .card-badge {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      background: rgba(7, 9, 19, 0.8);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      background: rgba(7, 9, 19, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .card-body { padding: 12px; }
+    .card-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .card-desc { font-size: 12px; color: #e2e8f0; margin-top: 6px; line-height: 1.5; }
+    .card-tag { font-size: 10px; color: var(--accent); margin-top: 8px; font-weight: 700; }
+
+    .marquee-wrap {
+      margin: 16px 0;
+      background: linear-gradient(90deg, rgba(17, 21, 40, 0.96), rgba(30, 27, 75, 0.9), rgba(17, 21, 40, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 0;
+      overflow: hidden;
+      direction: ltr;
+    }
+    .marquee-track {
+      display: flex;
+      gap: 10px;
+      width: max-content;
+      padding: 0 10px;
+      animation: labsMarquee 32s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes labsMarquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .reel-card {
+      direction: rtl;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 220px;
+      padding: 7px 10px;
+      border-radius: 14px;
+      background: #0b0f1f;
+      border: 1px solid #2a335e;
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: right;
+    }
+    .reel-img {
+      width: 54px;
+      height: 40px;
+      border-radius: 9px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    .reel-title { font-size: 12px; font-weight: 800; }
+    .reel-sub { font-size: 10px; color: var(--accent); margin-top: 2px; }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--accent);
+    }
+    .form-row { display: grid; gap: 8px; margin-bottom: 10px; }
+    input, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0f1f;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
       color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .item {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0b0f1f;
+      border: 1px solid #202847;
+      margin-top: 8px;
+    }
+    .item-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .share-btn {
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #1e293b;
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
     }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">DGN WORLD LABS • تم الدمج</span>
-    <h1>جاري تحويلك إلى DGN WORLD (V54)</h1>
-    <p>
-      تم توحيد المختبر القديم (12 فكرة) داخل منظومة DGN COMMUNITY الكاملة (20 تطبيقًا)
-      مع مزامنة الحالة والتتبع في <code>world/index.html</code>.
-    </p>
-    <div class="actions">
-      <a class="btn primary" id="goWorldBtn" href="../world/index.html">فتح DGN WORLD الآن</a>
-      <a class="btn" id="goStoreBtn" href="../index.html">الرئيسية</a>
+  <header class="topbar">
+    <a class="nav-btn primary" href="../index.html" data-track="labs_store">← الرئيسية</a>
+    <div class="topbar-title">
+      DGN WORLD LABS
+      <span class="topbar-sub">مختبر أفكار 12</span>
     </div>
+    <a class="nav-btn" href="../deals.html" data-track="labs_deals">العروض</a>
+  </header>
+
+  <main class="container">
+    <section class="upgrade-strip">
+      <span>النسخة الكاملة للمنظومة (20 تطبيق + اقتصاد V54) متاحة في <b>world/index.html</b>.</span>
+      <a class="mini-btn" href="../world/index.html" data-track="labs_to_world">فتح DGN WORLD</a>
+    </section>
+
+    <nav class="tabs-bar" id="labsTabs" aria-label="تصفية أفكار المختبر">
+      <button class="tab-pill active" type="button" data-filter="all">الكل (12)</button>
+      <button class="tab-pill" type="button" data-filter="work">أعمال ومشاريع</button>
+      <button class="tab-pill" type="button" data-filter="trade">تبادل ومزادات</button>
+      <button class="tab-pill" type="button" data-filter="life">حياة يومية ومهارات</button>
+    </nav>
+
+    <section class="hero-banner">
+      <div class="hero-kicker">مختبر أفكار 12 • DGN WORLD منصة جديدة</div>
+      <div class="panel-head">
+        <h2 id="activeTitle">DGN JOBS — منصة فرص عمل ومهام صغيرة مقابل أجر.</h2>
+        <div class="hero-actions">
+          <button class="focus-btn" id="focusBtn" type="button">أضف في DGN JOBS ↓</button>
+          <button class="next-btn" id="nextBtn" type="button">الفكرة التالية ←</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-label">منصات وأفكار DGN WORLD الجديدة</div>
+    <section id="labsGrid" class="grid"></section>
+
+    <section class="marquee-wrap" aria-label="شريط صور المختبر">
+      <div class="marquee-track" id="labsMarquee"></div>
+    </section>
+
+    <section class="panel" id="postPanel">
+      <h3>📌 إضافة منشور أو عرض في الفكرة النشطة</h3>
+      <div class="form-row">
+        <input id="postTitle" type="text" placeholder="عنوان الفكرة، المهمة، أو العرض..." />
+        <textarea id="postDetails" rows="2" placeholder="التفاصيل، السعر، أو شروط التبادل..."></textarea>
+        <button class="submit-btn" id="addPostBtn" type="button">نشر وحفظ</button>
+      </div>
+      <input id="postSearch" type="search" placeholder="ابحث في المنشورات المحفوظة..." />
+      <div id="postsList"></div>
+    </section>
   </main>
 
   <script src="../guard.js"></script>
@@ -99,30 +412,235 @@
   <script src="../dgn-data.js"></script>
   <script>
     (function () {
-      const target = '../world/index.html';
+      const sync = window.DGN_SYNC || null;
       const dataApi = window.DGN_DATA || null;
+      const STORAGE_KEY = 'dgn_world_labs_v12_v1';
 
-      if (dataApi && typeof dataApi.trackEvent === 'function') {
-        dataApi.trackEvent('redirect', 'labs_to_world');
+      function makePhoto(label, c1, c2) {
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="220" viewBox="0 0 520 220">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="' + c1 + '"/>' +
+              '<stop offset="100%" stop-color="' + c2 + '"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="520" height="220" fill="url(#g)"/>' +
+            '<circle cx="465" cy="40" r="85" fill="#ffffff" fill-opacity="0.1"/>' +
+            '<circle cx="70" cy="200" r="95" fill="#fbbf24" fill-opacity="0.14"/>' +
+            '<text x="24" y="54" fill="#fbbf24" font-family="Tahoma,sans-serif" font-size="24" font-weight="bold">' + label + '</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      document.getElementById('goWorldBtn')?.addEventListener('click', function () {
-        if (dataApi && typeof dataApi.trackEvent === 'function') {
-          dataApi.trackEvent('click', 'labs_go_world');
-        }
-      });
+      const LAB_APPS = [
+        { id: 'dgn-jobs', name: 'DGN JOBS', icon: '💼', badge: 'مهام مدفوعة', wave: 'عمل حر', desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.', photo: makePhoto('JOBS', '#1d4ed8', '#0f172a') },
+        { id: 'dgn-exchange', name: 'DGN EXCHANGE', icon: '🔄', badge: 'مقايضة', wave: 'مهارات', desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.', photo: makePhoto('SWAP', '#0f766e', '#111827') },
+        { id: 'dgn-projects', name: 'DGN PROJECTS', icon: '🚀', badge: 'شراكات', wave: 'أعمال', desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.', photo: makePhoto('PROJECTS', '#7c3aed', '#1e1b4b') },
+        { id: 'dgn-inventor', name: 'DGN INVENTOR', icon: '💡', badge: 'ابتكار', wave: 'أفكار', desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.', photo: makePhoto('LAB', '#b45309', '#1c1917') },
+        { id: 'dgn-auction', name: 'DGN AUCTION', icon: '🔨', badge: 'مزايدة', wave: 'مباشر', desc: 'مزادات بين المستخدمين.', photo: makePhoto('AUCTION', '#be123c', '#1f1224') },
+        { id: 'dgn-rent', name: 'DGN RENT', icon: '🛠️', badge: 'إيجار يومي', wave: 'معدات', desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.', photo: makePhoto('RENT', '#0369a1', '#0c192c') },
+        { id: 'dgn-garage', name: 'DGN GARAGE', icon: '🚗', badge: 'قطع غيار', wave: 'سيارات', desc: 'بيع وشراء وتبادل قطع غيار السيارات.', photo: makePhoto('GARAGE', '#334155', '#090d16') },
+        { id: 'dgn-food', name: 'DGN FOOD', icon: '🍲', badge: 'أكل بيتي', wave: 'طازج', desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.', photo: makePhoto('FOOD', '#c2410c', '#24120b') },
+        { id: 'dgn-learn', name: 'DGN LEARN', icon: '🎓', badge: 'شهادات', wave: 'تعلم', desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.', photo: makePhoto('LEARN', '#4338ca', '#111827') },
+        { id: 'dgn-design', name: 'DGN DESIGN', icon: '🎨', badge: 'هوية بصرية', wave: 'إبداع', desc: 'تصميم الشعارات والإعلانات والبطاقات.', photo: makePhoto('DESIGN', '#a21caf', '#1c102b') },
+        { id: 'dgn-local', name: 'DGN LOCAL', icon: '📍', badge: 'قريب منك', wave: 'دليل', desc: 'دليل المحلات والخدمات القريبة.', photo: makePhoto('LOCAL', '#15803d', '#0b1c14') },
+        { id: 'dgn-group-buy', name: 'DGN GROUP BUY', icon: '👥', badge: 'سعر أقل', wave: 'تجميع', desc: 'تجميع المشترين للحصول على سعر جماعي أقل.', photo: makePhoto('GROUP', '#d97706', '#1e1608') }
+      ];
 
-      document.getElementById('goStoreBtn')?.addEventListener('click', function () {
-        if (dataApi && typeof dataApi.trackEvent === 'function') {
-          dataApi.trackEvent('click', 'labs_go_store');
-        }
-      });
+      const GROUPS = {
+        work: ['dgn-jobs', 'dgn-projects', 'dgn-inventor', 'dgn-design'],
+        trade: ['dgn-exchange', 'dgn-auction', 'dgn-rent', 'dgn-garage'],
+        life: ['dgn-food', 'dgn-local', 'dgn-learn', 'dgn-group-buy']
+      };
 
-      try {
-        window.location.replace(target);
-      } catch (_) {
-        window.location.href = target;
+      const tabsEl = document.getElementById('labsTabs');
+      const gridEl = document.getElementById('labsGrid');
+      const marqueeEl = document.getElementById('labsMarquee');
+      const titleEl = document.getElementById('activeTitle');
+      const focusBtn = document.getElementById('focusBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const postTitle = document.getElementById('postTitle');
+      const postDetails = document.getElementById('postDetails');
+      const postSearch = document.getElementById('postSearch');
+      const postsList = document.getElementById('postsList');
+      const postPanel = document.getElementById('postPanel');
+
+      function esc(s) {
+        if (sync && typeof sync.escapeHtml === 'function') return sync.escapeHtml(s);
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
+
+      function readState() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+          return {
+            activeApp: raw.activeApp || LAB_APPS[0].id,
+            postsByApp: raw.postsByApp && typeof raw.postsByApp === 'object' ? raw.postsByApp : {}
+          };
+        } catch (_) {
+          return { activeApp: LAB_APPS[0].id, postsByApp: {} };
+        }
+      }
+
+      function writeState(st) {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
+      }
+
+      let state = readState();
+      let filter = 'all';
+
+      function visibleApps() {
+        const ids = GROUPS[filter];
+        return ids ? LAB_APPS.filter(function (a) { return ids.indexOf(a.id) !== -1; }) : LAB_APPS;
+      }
+
+      function renderPosts() {
+        const q = (postSearch.value || '').trim().toLowerCase();
+        const items = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        const list = q
+          ? items.filter(function (p) {
+              return String(p.title || '').toLowerCase().includes(q) || String(p.details || '').toLowerCase().includes(q);
+            })
+          : items;
+        if (!list.length) {
+          postsList.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px;">لا توجد منشورات بعد في هذا القسم.</div>';
+          return;
+        }
+        postsList.innerHTML = list.map(function (p, i) {
+          return (
+            '<div class="item">' +
+              '<b>' + esc(p.title) + '</b>' +
+              (p.details ? '<div style="font-size:12px;color:#c4b5fd;margin-top:4px;">' + esc(p.details) + '</div>' : '') +
+              '<div class="item-foot">' +
+                '<span style="font-size:10px;color:#94a3b8;">' + esc(p.date || '') + '</span>' +
+                '<button type="button" class="share-btn" data-copy="' + i + '">نسخ</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      function render() {
+        const current = LAB_APPS.find(function (a) { return a.id === state.activeApp; }) || LAB_APPS[0];
+        state.activeApp = current.id;
+        titleEl.textContent = current.name + ' — ' + current.desc;
+        focusBtn.textContent = 'أضف في ' + current.name + ' ↓';
+
+        const list = visibleApps();
+        gridEl.innerHTML = list.map(function (app) {
+          return (
+            '<article class="card' + (app.id === current.id ? ' active' : '') + '" data-app="' + esc(app.id) + '">' +
+              '<div class="card-media">' +
+                '<img src="' + app.photo + '" alt="' + esc(app.name) + '" loading="lazy" />' +
+                '<div class="card-overlay">' +
+                  '<span class="card-badge">' + esc(app.badge) + '</span>' +
+                  '<span class="card-icon">' + app.icon + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="card-body">' +
+                '<b>' + esc(app.name) + '</b>' +
+                '<div class="card-meta">موجة ' + esc(app.wave) + ' • ' + esc(app.badge) + '</div>' +
+                '<div class="card-desc">' + esc(app.desc) + '</div>' +
+                '<div class="card-tag">اضغط للتفعيل والنشر</div>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        renderPosts();
+      }
+
+      const doubled = LAB_APPS.concat(LAB_APPS);
+      marqueeEl.innerHTML = doubled.map(function (app) {
+        return (
+          '<button type="button" class="reel-card" data-app="' + esc(app.id) + '">' +
+            '<img class="reel-img" src="' + app.photo + '" alt="' + esc(app.name) + '" />' +
+            '<div>' +
+              '<div class="reel-title">' + app.icon + ' ' + esc(app.name) + '</div>' +
+              '<div class="reel-sub">' + esc(app.badge) + '</div>' +
+            '</div>' +
+          '</button>'
+        );
+      }).join('');
+
+      document.querySelectorAll('[data-track]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          if (dataApi && typeof dataApi.trackEvent === 'function') {
+            dataApi.trackEvent('click', el.getAttribute('data-track'));
+          }
+        });
+      });
+
+      function selectApp(id) {
+        state.activeApp = id;
+        writeState(state);
+        if (dataApi && typeof dataApi.trackEvent === 'function') {
+          dataApi.trackEvent('view', 'labs:' + id);
+        }
+        render();
+      }
+
+      gridEl.addEventListener('click', function (e) {
+        const card = e.target.closest('[data-app]');
+        if (card) selectApp(card.getAttribute('data-app'));
+      });
+
+      marqueeEl.addEventListener('click', function (e) {
+        const reel = e.target.closest('[data-app]');
+        if (reel) selectApp(reel.getAttribute('data-app'));
+      });
+
+      tabsEl.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        filter = btn.getAttribute('data-filter');
+        tabsEl.querySelectorAll('[data-filter]').forEach(function (el) {
+          el.classList.toggle('active', el === btn);
+        });
+        render();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        const idx = LAB_APPS.findIndex(function (a) { return a.id === state.activeApp; });
+        selectApp(LAB_APPS[(idx + 1) % LAB_APPS.length].id);
+      });
+
+      focusBtn.addEventListener('click', function () {
+        postPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        postTitle.focus();
+      });
+
+      document.getElementById('addPostBtn').addEventListener('click', function () {
+        const t = postTitle.value.trim();
+        const d = postDetails.value.trim();
+        if (!t) { postTitle.focus(); return; }
+        if (!Array.isArray(state.postsByApp[state.activeApp])) state.postsByApp[state.activeApp] = [];
+        state.postsByApp[state.activeApp].unshift({ title: t, details: d, date: new Date().toLocaleString('ar-EG') });
+        writeState(state);
+        if (dataApi && typeof dataApi.claimGameReward === 'function') {
+          dataApi.claimGameReward('labs_post', 10, 20);
+        }
+        postTitle.value = '';
+        postDetails.value = '';
+        renderPosts();
+      });
+
+      postSearch.addEventListener('input', renderPosts);
+
+      postsList.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-copy]');
+        if (!btn) return;
+        const idx = Number(btn.getAttribute('data-copy'));
+        const item = (state.postsByApp[state.activeApp] || [])[idx];
+        if (!item) return;
+        const txt = item.title + (item.details ? ' — ' + item.details : '');
+        navigator.clipboard?.writeText(txt).catch(function () {});
+        if (dataApi && typeof dataApi.trackEvent === 'function') {
+          dataApi.trackEvent('copy', 'labs:' + state.activeApp);
+        }
+        btn.textContent = 'تم النسخ';
+      });
+
+      render();
     })();
   </script>
 </body>
