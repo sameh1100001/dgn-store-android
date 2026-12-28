@@ -2,25 +2,25 @@
   const STORAGE_KEY = 'dgn_world_state_v1';
 
   const APPS = [
-    { id: 'coupon-swap', name: 'مبادلة الكوبونات', badge: 'تصويت' },
-    { id: 'group-buy', name: 'الشراء الجماعي', badge: 'انضمام' },
-    { id: 'flash-deals', name: 'عروض خاطفة', badge: 'سريع' },
-    { id: 'price-watch', name: 'مراقب الأسعار', badge: 'تنبيه' },
-    { id: 'bundle-maker', name: 'صانع الباقات', badge: 'توفير' },
-    { id: 'gift-finder', name: 'باحث الهدايا', badge: 'ذكي' },
-    { id: 'clearance-hub', name: 'تصفية المخزون', badge: 'خصم' },
-    { id: 'review-pulse', name: 'نبض التقييمات', badge: 'آراء' },
-    { id: 'cart-split', name: 'تقسيم السلة', badge: 'مشاركة' },
-    { id: 'cashback-log', name: 'سجل الاسترداد', badge: 'نقاط' },
-    { id: 'size-guide', name: 'دليل المقاسات', badge: 'دقة' },
-    { id: 'tech-compare', name: 'مقارنة التقنية', badge: 'مواصفات' },
-    { id: 'home-picks', name: 'اختيارات المنزل', badge: 'منسق' },
-    { id: 'car-gear', name: 'إكسسوارات السيارة', badge: 'طريق' },
-    { id: 'gaming-vault', name: 'خزنة الجيمنج', badge: 'لاعبين' },
-    { id: 'style-drop', name: 'صيحات الملابس', badge: 'موضة' },
-    { id: 'daily-streak', name: 'سلسلة الدخول', badge: 'XP' },
-    { id: 'mystery-box', name: 'صندوق الغموض', badge: 'حظ' },
-    { id: 'ai-hunter', name: 'صائد الأرخص', badge: 'AI' }
+    { id: 'coupon-swap', name: 'مبادلة الكوبونات', badge: 'تصويت', wave: 'مباشر', tag: 'أكواد', mode: 'مجتمعي', desc: 'تبادل أكواد نون وأمازون وجوميا' },
+    { id: 'group-buy', name: 'الشراء الجماعي', badge: 'انضمام', wave: 'مباشر', tag: 'توفير', mode: 'مشترك', desc: 'تجميع طلبات لخفض السعر' },
+    { id: 'flash-deals', name: 'عروض خاطفة', badge: 'سريع', wave: 'سريع', tag: 'خصم', mode: 'فوري', desc: 'صفقات محدودة المدة' },
+    { id: 'price-watch', name: 'مراقب الأسعار', badge: 'تنبيه', wave: 'ذكي', tag: 'أسعار', mode: 'تلقائي', desc: 'متابعة تغير الأسعار' },
+    { id: 'bundle-maker', name: 'صانع الباقات', badge: 'توفير', wave: 'مخصص', tag: 'باقات', mode: 'تفاعلي', desc: 'دمج منتجات بسعر أفضل' },
+    { id: 'gift-finder', name: 'باحث الهدايا', badge: 'ذكي', wave: 'مقترح', tag: 'هدايا', mode: 'موجه', desc: 'ترشيحات حسب الميزانية' },
+    { id: 'clearance-hub', name: 'تصفية المخزون', badge: 'خصم', wave: 'تصفية', tag: 'مخزون', mode: 'مباشر', desc: 'آخر القطع بخصومات قوية' },
+    { id: 'review-pulse', name: 'نبض التقييمات', badge: 'آراء', wave: 'مجتمعي', tag: 'مراجعات', mode: 'تحليلي', desc: 'خلاصة تجارب المشترين' },
+    { id: 'cart-split', name: 'تقسيم السلة', badge: 'مشاركة', wave: 'تعاوني', tag: 'سلة', mode: 'مشترك', desc: 'توزيع المنتجات والحساب' },
+    { id: 'cashback-log', name: 'سجل الاسترداد', badge: 'نقاط', wave: 'مكافآت', tag: 'XP', mode: 'شخصي', desc: 'تتبع النقاط والعمولات' },
+    { id: 'size-guide', name: 'دليل المقاسات', badge: 'دقة', wave: 'مرجع', tag: 'مقاسات', mode: 'سريع', desc: 'مطابقة المقاسات قبل الشراء' },
+    { id: 'tech-compare', name: 'مقارنة التقنية', badge: 'مواصفات', wave: 'تقني', tag: 'مقارنة', mode: 'مباشر', desc: 'مقارنة سريعة للأجهزة' },
+    { id: 'home-picks', name: 'اختيارات المنزل', badge: 'منسق', wave: 'منزلي', tag: 'بيت', mode: 'مختار', desc: 'أدوات منزلية ومطبخ' },
+    { id: 'car-gear', name: 'إكسسوارات السيارة', badge: 'طريق', wave: 'سيارات', tag: 'طريق', mode: 'مباشر', desc: 'مستلزمات وتجهيزات القيادة' },
+    { id: 'gaming-vault', name: 'خزنة الجيمنج', badge: 'لاعبين', wave: 'ألعاب', tag: 'جيمنج', mode: 'سريع', desc: 'سماعات وملحقات اللاعبين' },
+    { id: 'style-drop', name: 'صيحات الملابس', badge: 'موضة', wave: 'أزياء', tag: 'موضة', mode: 'موسمي', desc: 'إطلالات رجالي وحريمي' },
+    { id: 'daily-streak', name: 'سلسلة الدخول', badge: 'XP', wave: 'يومي', tag: 'تفاعل', mode: 'مستمر', desc: 'مكافآت الحضور اليومي' },
+    { id: 'mystery-box', name: 'صندوق الغموض', badge: 'حظ', wave: 'مفاجآت', tag: 'جوائز', mode: 'عشوائي', desc: 'صناديق وكوبونات يومية' },
+    { id: 'ai-hunter', name: 'صائد الأرخص', badge: 'AI', wave: 'ذكي', tag: 'أقل سعر', mode: 'فوري', desc: 'البحث عن أرخص عرض متاح' }
   ];
 
   const DEFAULT_POSTS = {
