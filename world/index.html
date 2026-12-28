@@ -1,89 +1,179 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DGN WORLD</title>
   <style>
+    :root {
+      --bg: #070913;
+      --panel: #111528;
+      --card: #161b33;
+      --border: #283056;
+      --text: #f8fafc;
+      --muted: #c4b5fd;
+      --accent: #fbbf24;
+    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0b0618;
-      color: #f8fafc;
-      padding: 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
     }
-    .wrap { max-width: 900px; margin: 0 auto; }
-    h1 { margin: 0 0 12px; font-size: 22px; color: #fcd34d; }
-    .apps {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 16px;
+      padding: 12px 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border-bottom: 1px solid #1e293b;
+      backdrop-filter: blur(8px);
     }
-    .app-btn {
-      background: #17102c;
-      color: #f8fafc;
-      border: 1px solid #31235c;
+    .topbar-title {
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+    }
+    .nav-btn {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
       border-radius: 10px;
-      padding: 10px;
-      text-align: right;
-      cursor: pointer;
+      border: 1px solid #334155;
+      background: #1e293b;
+      white-space: nowrap;
     }
-    .app-btn.active { border-color: #f68b1e; background: #261642; }
-    .app-btn small { display: block; color: #fcd34d; margin-top: 4px; }
-    .card {
-      background: #140d26;
-      border: 1px solid #2c1e54;
-      border-radius: 12px;
+    .nav-btn.primary {
+      color: #0f172a;
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
       padding: 14px;
     }
-    .form-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
-    input {
-      flex: 1;
-      min-width: 200px;
-      background: #0b0618;
-      color: #fff;
-      border: 1px solid #3b2a6e;
-      border-radius: 8px;
-      padding: 10px;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    button.primary {
-      background: #f68b1e;
-      color: #0b0618;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 14px;
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .card:hover { transform: translateY(-1px); }
+    .card.active {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+    .panel {
+      margin-top: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    #activeTitle {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    #activeRouteLink {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      background: rgba(251, 191, 36, 0.14);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 12px;
       font-weight: 700;
+      text-decoration: none;
+    }
+    .form-row {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0b0f1f;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+    }
+    button.submit-btn {
+      width: 100%;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 13px;
       cursor: pointer;
     }
     .item {
-      background: #1d1338;
-      border: 1px solid #352466;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: #0b0f1f;
+      border: 1px solid #202847;
+      margin-top: 8px;
     }
-    .item div { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>DGN WORLD</h1>
-    <div id="appsGrid" class="apps"></div>
-    <div class="card">
-      <h2 id="activeTitle" style="margin:0 0 10px;font-size:18px;"></h2>
-      <form id="postForm" class="form-row">
-        <input id="postInput" type="text" placeholder="أضف كوبون أو عرض شراء جماعي..." required />
-        <button class="primary" type="submit">نشر</button>
-      </form>
+  <header class="topbar">
+    <a class="nav-btn primary" href="../index.html">← الرئيسية</a>
+    <div class="topbar-title">DGN WORLD</div>
+    <a class="nav-btn" href="../deals.html">العروض</a>
+  </header>
+
+  <main class="container">
+    <section id="appsGrid" class="grid" aria-label="أقسام DGN WORLD"></section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2 id="activeTitle">اختر قسمًا</h2>
+        <a id="activeRouteLink" rel="noopener">فتح صفحة القسم في المتجر ←</a>
+      </div>
+
+      <div class="form-row">
+        <input id="postTitle" type="text" placeholder="عنوان المنشور أو الكوبون..." />
+        <textarea id="postDetails" rows="2" placeholder="التفاصيل أو كود الخصم..."></textarea>
+        <button class="submit-btn" type="button" onclick="addPost()">إضافة للقسم</button>
+      </div>
+
       <div id="postsList"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script src="./world.js"></script>
   <script src="./app.js"></script>
-  <script src="./coupon-swap.js"></script>
-  <script src="./group-buy.js"></script>
 </body>
 </html>
