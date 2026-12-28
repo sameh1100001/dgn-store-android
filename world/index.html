@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGN WORLD</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0b0618;
+      color: #f8fafc;
+      padding: 16px;
+    }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    h1 { margin: 0 0 12px; font-size: 22px; color: #fcd34d; }
+    .apps {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .app-btn {
+      background: #17102c;
+      color: #f8fafc;
+      border: 1px solid #31235c;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: right;
+      cursor: pointer;
+    }
+    .app-btn.active { border-color: #f68b1e; background: #261642; }
+    .app-btn small { display: block; color: #fcd34d; margin-top: 4px; }
+    .card {
+      background: #140d26;
+      border: 1px solid #2c1e54;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .form-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    input {
+      flex: 1;
+      min-width: 200px;
+      background: #0b0618;
+      color: #fff;
+      border: 1px solid #3b2a6e;
+      border-radius: 8px;
+      padding: 10px;
+    }
+    button.primary {
+      background: #f68b1e;
+      color: #0b0618;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .item {
+      background: #1d1338;
+      border: 1px solid #352466;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item div { font-size: 12px; color: #cbd5e1; margin-top: 4px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>DGN WORLD</h1>
+    <div id="appsGrid" class="apps"></div>
+    <div class="card">
+      <h2 id="activeTitle" style="margin:0 0 10px;font-size:18px;"></h2>
+      <form id="postForm" class="form-row">
+        <input id="postInput" type="text" placeholder="أضف كوبون أو عرض شراء جماعي..." required />
+        <button class="primary" type="submit">نشر</button>
+      </form>
+      <div id="postsList"></div>
+    </div>
+  </div>
+
+  <script src="./world.js"></script>
+  <script src="./app.js"></script>
+  <script src="./coupon-swap.js"></script>
+  <script src="./group-buy.js"></script>
+</body>
+</html>
