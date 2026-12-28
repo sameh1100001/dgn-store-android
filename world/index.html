@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DGN WORLD — عالم التطبيقات</title>
+  <title>DGN WORLD — أفكار ومبادرات جديدة</title>
   <style>
     :root {
       --bg: #070913;
@@ -122,7 +122,7 @@
       gap: 8px;
       align-items: center;
     }
-    #activeRouteLink, .next-app-btn {
+    .next-app-btn, .focus-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -130,10 +130,9 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
-      text-decoration: none;
       cursor: pointer;
     }
-    #activeRouteLink {
+    .focus-btn {
       background: rgba(251, 191, 36, 0.14);
       border: 1px solid var(--accent);
       color: var(--accent);
@@ -158,20 +157,50 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 13px;
+      overflow: hidden;
       cursor: pointer;
       transition: border-color 0.15s ease, transform 0.15s ease;
+      display: flex;
+      flex-direction: column;
     }
-    .card:hover { transform: translateY(-1px); }
+    .card:hover { transform: translateY(-2px); }
     .card.active {
       border-color: var(--accent);
       box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
     }
+    .card-media {
+      width: 100%;
+      height: 106px;
+      object-fit: cover;
+      display: block;
+      background: #0b0f1f;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .card-body {
+      padding: 12px;
+    }
+    .card-meta {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .card-desc {
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .card-tag {
+      font-size: 10px;
+      color: var(--accent);
+      margin-top: 8px;
+      font-weight: 700;
+    }
 
-    /* الممر المتحرك — direction: ltr يضمن بقاءه داخل الإطار وعدم اختفائه في RTL */
+    /* ممر صور متحرك للأفكار الجديدة */
     .marquee-wrap {
       margin: 16px 0;
-      min-height: 76px;
+      min-height: 92px;
       background: linear-gradient(90deg, rgba(17, 21, 40, 0.96), rgba(30, 27, 75, 0.9), rgba(17, 21, 40, 0.96));
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -186,14 +215,14 @@
       gap: 10px;
       width: max-content;
       padding: 0 10px;
-      animation: dgnMarquee 28s linear infinite;
+      animation: dgnIdeasMarquee 32s linear infinite;
       will-change: transform;
     }
     .marquee-wrap:hover .marquee-track,
     .marquee-wrap:active .marquee-track {
       animation-play-state: paused;
     }
-    @keyframes dgnMarquee {
+    @keyframes dgnIdeasMarquee {
       from { transform: translateX(0); }
       to { transform: translateX(-50%); }
     }
@@ -202,8 +231,8 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      min-width: 185px;
-      padding: 8px 12px;
+      min-width: 220px;
+      padding: 7px 10px;
       border-radius: 14px;
       background: #0b0f1f;
       border: 1px solid #2a335e;
@@ -213,19 +242,14 @@
       flex-shrink: 0;
       text-align: right;
     }
-    .reel-card:hover {
-      border-color: var(--accent);
-    }
-    .reel-art {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      background: linear-gradient(135deg, rgba(124, 58, 237, 0.35), rgba(251, 191, 36, 0.22));
-      border: 1px solid rgba(251, 191, 36, 0.35);
+    .reel-card:hover { border-color: var(--accent); }
+    .reel-thumb {
+      width: 56px;
+      height: 44px;
+      border-radius: 10px;
+      object-fit: cover;
       flex-shrink: 0;
+      border: 1px solid rgba(251, 191, 36, 0.35);
     }
     .reel-title { font-size: 12px; font-weight: 800; color: var(--text); }
     .reel-sub { font-size: 10px; color: var(--accent); margin-top: 2px; }
@@ -271,112 +295,216 @@
 <body>
   <header class="topbar">
     <a class="nav-btn primary" href="../index.html">← الرئيسية</a>
-    <div class="topbar-title">DGN WORLD</div>
+    <div class="topbar-title">DGN WORLD LABS</div>
     <a class="nav-btn" href="../deals.html">العروض</a>
   </header>
 
   <main class="container">
-    <nav class="tabs-bar" id="worldTabs" aria-label="تصفية العالم">
-      <button class="tab-pill active" type="button" data-filter="all">الكل</button>
-      <button class="tab-pill" type="button" data-filter="ecosystem">تطبيقات العالم (7)</button>
-      <button class="tab-pill" type="button" data-filter="deals">العروض والأسعار</button>
-      <button class="tab-pill" type="button" data-filter="social">المجتمع والألعاب</button>
-      <button class="tab-pill" type="button" data-filter="categories">الأقسام</button>
+    <nav class="tabs-bar" id="worldTabs" aria-label="تصفية الأفكار">
+      <button class="tab-pill active" type="button" data-filter="all">الكل (12)</button>
+      <button class="tab-pill" type="button" data-filter="work">أعمال ومشاريع</button>
+      <button class="tab-pill" type="button" data-filter="trade">تبادل ومزادات</button>
+      <button class="tab-pill" type="button" data-filter="life">حياة يومية ومحلي</button>
+      <button class="tab-pill" type="button" data-filter="skills">مهارات وتجميع</button>
     </nav>
 
-    <section class="hero-banner" aria-label="التطبيق النشط">
-      <div class="hero-kicker">عالم مترابط • كل تطبيق يخدم الآخر</div>
+    <section class="hero-banner" aria-label="الفكرة النشطة">
+      <div class="hero-kicker">مختبر أفكار DGN WORLD • 12 منصة جديدة</div>
       <div class="panel-head">
-        <h2 id="activeTitle">DGN Market — التسوق ومقارنة أسعار المتاجر والعروض.</h2>
+        <h2 id="activeTitle">DGN JOBS — منصة فرص عمل ومهام صغيرة مقابل أجر.</h2>
         <div class="hero-actions">
-          <a id="activeRouteLink" href="../index.html" rel="noopener">فتح DGN Market في المتجر ←</a>
-          <button id="nextChainBtn" class="next-app-btn" type="button">التطبيق التالي في الحلقة ←</button>
+          <button id="focusPostBtn" class="focus-btn" type="button">أضف عرضًا أو طلبًا هنا ↓</button>
+          <button id="nextChainBtn" class="next-app-btn" type="button">الفكرة التالية ←</button>
         </div>
       </div>
     </section>
 
-    <div class="section-label">تطبيقات وأدوات DGN WORLD</div>
-    <section id="appsGrid" class="grid" aria-label="أقسام DGN WORLD"></section>
+    <div class="section-label">منصات وأفكار DGN WORLD الجديدة</div>
+    <section id="appsGrid" class="grid" aria-label="أفكار DGN WORLD"></section>
 
-    <section class="marquee-wrap" aria-label="ممر الأصناف والألعاب والتطبيقات">
+    <section class="marquee-wrap" aria-label="ممر صور الأفكار الجديدة">
       <div class="marquee-track" id="worldMarquee"></div>
     </section>
 
-    <section class="panel">
+    <section class="panel" id="postPanel">
       <div class="form-row">
-        <input id="postTitle" type="text" placeholder="عنوان المنشور أو الكوبون..." />
-        <textarea id="postDetails" rows="2" placeholder="التفاصيل أو كود الخصم..."></textarea>
-        <button class="submit-btn" type="button" onclick="addPost()">إضافة للتطبيق النشط</button>
+        <input id="postTitle" type="text" placeholder="عنوان العرض، المهمة، المشروع، أو المزاد..." />
+        <textarea id="postDetails" rows="2" placeholder="التفاصيل، الميزانية، الموقع، أو شروط التبادل..."></textarea>
+        <button class="submit-btn" type="button" onclick="addPost()">نشر في الفكرة النشطة</button>
       </div>
       <div id="postsList"></div>
     </section>
   </main>
 
-  <script src="./world.js"></script>
   <script>
     (function () {
-      const STORAGE_KEY = 'dgn_world_state_v1';
-      const FALLBACK_APPS = [
-        { id: 'dgn-market', name: 'DGN Market', badge: 'متعدد المتاجر', wave: 'متجر', desc: 'التسوق ومقارنة أسعار المتاجر والعروض.', url: '../index.html' },
-        { id: 'dgn-games', name: 'DGN Games', badge: 'تحديات', wave: 'تفاعل', desc: 'ألعاب وتحديات بين الأصدقاء.', url: '../index.html' },
-        { id: 'dgn-earn', name: 'DGN Earn', badge: 'نقاط', wave: 'مكافآت', desc: 'مهام ومكافآت ونقاط.', url: '../deals.html' },
-        { id: 'dgn-deals', name: 'DGN Deals', badge: 'مقارنة', wave: 'أسعار', desc: 'مقارنة الأسعار واكتشاف العروض.', url: '../lowest-price.html' },
-        { id: 'dgn-social', name: 'DGN Social', badge: 'مجتمع', wave: 'مشاركة', desc: 'مجتمع ومشاركة المنتجات.', url: '../deals.html' },
-        { id: 'dgn-ai', name: 'DGN AI', badge: 'مساعد', wave: 'ذكي', desc: 'مساعد ذكي للشراء والبحث.', url: '../search.html' },
-        { id: 'dgn-business', name: 'DGN Business', badge: 'شركاء', wave: 'أعمال', desc: 'إدارة العروض والباقات وروابط العمولة.', url: '../deals.html' }
+      const STORAGE_KEY = 'dgn_world_ideas_v1';
+
+      function makeScene(code, title, c1, c2, badge) {
+        const svg =
+          '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">' +
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+              '<stop offset="0%" stop-color="' + c1 + '"/>' +
+              '<stop offset="100%" stop-color="' + c2 + '"/>' +
+            '</linearGradient></defs>' +
+            '<rect width="600" height="240" fill="url(#g)"/>' +
+            '<circle cx="515" cy="52" r="78" fill="#ffffff" fill-opacity="0.08"/>' +
+            '<circle cx="95" cy="210" r="95" fill="#fbbf24" fill-opacity="0.12"/>' +
+            '<rect x="36" y="36" width="144" height="44" rx="12" fill="#070913" fill-opacity="0.55"/>' +
+            '<text x="108" y="65" text-anchor="middle" fill="#fbbf24" font-family="sans-serif" font-size="18" font-weight="700">' + code + '</text>' +
+            '<text x="564" y="148" text-anchor="end" fill="#ffffff" font-family="sans-serif" font-size="34" font-weight="700">' + title + '</text>' +
+            '<text x="564" y="188" text-anchor="end" fill="#e2e8f0" font-family="sans-serif" font-size="18">' + badge + '</text>' +
+          '</svg>';
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const IDEAS = [
+        {
+          id: 'dgn-jobs',
+          name: 'DGN JOBS',
+          badge: 'مهام مدفوعة',
+          wave: 'عمل حر',
+          desc: 'منصة فرص عمل ومهام صغيرة مقابل أجر.',
+          img: makeScene('JOBS', 'فرص ومهام', '#1d4ed8', '#0f172a', 'إنجاز سريع بمقابل')
+        },
+        {
+          id: 'dgn-exchange',
+          name: 'DGN EXCHANGE',
+          badge: 'مقايضة',
+          wave: 'مهارات',
+          desc: 'سوق لتبادل الخدمات والمهارات بين المستخدمين.',
+          img: makeScene('SWAP', 'تبادل مهارات', '#0f766e', '#111827', 'خدمة مقابل خدمة')
+        },
+        {
+          id: 'dgn-projects',
+          name: 'DGN PROJECTS',
+          badge: 'شراكات',
+          wave: 'أعمال',
+          desc: 'كل شخص يعرض مشروعه ويبحث عن شركاء.',
+          img: makeScene('PROJECTS', 'مشاريع وشركاء', '#7c3aed', '#1e1b4b', 'تأسيس وتعاون')
+        },
+        {
+          id: 'dgn-inventor',
+          name: 'DGN INVENTOR',
+          badge: 'ابتكار',
+          wave: 'أفكار',
+          desc: 'مساحة لعرض الاختراعات والأفكار الجديدة.',
+          img: makeScene('LAB', 'اختراعات', '#b45309', '#1c1917', 'نماذج أولية وأفكار')
+        },
+        {
+          id: 'dgn-auction',
+          name: 'DGN AUCTION',
+          badge: 'مزايدة',
+          wave: 'مباشر',
+          desc: 'مزادات بين المستخدمين.',
+          img: makeScene('BID', 'مزادات', '#be123c', '#1f1224', 'أعلى عرض يربح')
+        },
+        {
+          id: 'dgn-rent',
+          name: 'DGN RENT',
+          badge: 'إيجار يومي',
+          wave: 'معدات',
+          desc: 'تأجير الأدوات والأجهزة والمعدات بين الأفراد.',
+          img: makeScene('RENT', 'تأجير معدات', '#0369a1', '#0c192c', 'استخدمها وقت الحاجة')
+        },
+        {
+          id: 'dgn-garage',
+          name: 'DGN GARAGE',
+          badge: 'قطع غيار',
+          wave: 'سيارات',
+          desc: 'بيع وشراء وتبادل قطع غيار السيارات.',
+          img: makeScene('GARAGE', 'قطع غيار', '#334155', '#090d16', 'فحص وتبادل مباشر')
+        },
+        {
+          id: 'dgn-food',
+          name: 'DGN FOOD',
+          badge: 'أكل بيتي',
+          wave: 'طازج',
+          desc: 'سوق للأكل المنزلي والمشروعات الصغيرة.',
+          img: makeScene('FOOD', 'أكل منزلي', '#c2410c', '#24120b', 'مطبخ محلي ومشروعات')
+        },
+        {
+          id: 'dgn-learn',
+          name: 'DGN LEARN',
+          badge: 'شهادات',
+          wave: 'تعلم',
+          desc: 'تعليم مهارات قصيرة مع اختبارات وشهادات.',
+          img: makeScene('LEARN', 'مهارات قصيرة', '#4338ca', '#111827', 'دروس + اختبار')
+        },
+        {
+          id: 'dgn-design',
+          name: 'DGN DESIGN',
+          badge: 'هوية بصرية',
+          wave: 'إبداع',
+          desc: 'تصميم الشعارات والإعلانات والبطاقات.',
+          img: makeScene('DESIGN', 'تصميم وإعلان', '#a21caf', '#1c102b', 'لوجو • بانر • كروت')
+        },
+        {
+          id: 'dgn-local',
+          name: 'DGN LOCAL',
+          badge: 'قريب منك',
+          wave: 'دليل',
+          desc: 'دليل المحلات والخدمات القريبة.',
+          img: makeScene('LOCAL', 'دليل محلي', '#15803d', '#0b1c14', 'خدمات الحي والمنطقة')
+        },
+        {
+          id: 'dgn-group-buy',
+          name: 'DGN GROUP BUY',
+          badge: 'سعر أقل',
+          wave: 'تجميع',
+          desc: 'تجميع المشترين للحصول على سعر جماعي أقل.',
+          img: makeScene('GROUP', 'شراء جماعي', '#d97706', '#1e1608', 'قوة التجميع')
+        }
       ];
 
-      const world = window.DGN_WORLD || {};
-      const apps = Array.isArray(world.APPS) && world.APPS.length ? world.APPS : FALLBACK_APPS;
+      const GROUPS = {
+        work: ['dgn-jobs', 'dgn-projects', 'dgn-inventor', 'dgn-design'],
+        trade: ['dgn-exchange', 'dgn-auction', 'dgn-rent', 'dgn-garage'],
+        life: ['dgn-food', 'dgn-local'],
+        skills: ['dgn-learn', 'dgn-group-buy']
+      };
+
+      const DEFAULT_POSTS = {
+        'dgn-jobs': [{ title: 'مراجعة وصف 20 منتج عربي', details: 'مهمة سريعة • تسليم خلال 24 ساعة', date: 'اليوم' }],
+        'dgn-exchange': [{ title: 'تصميم شعار مقابل مونتاج فيديو قصير', details: 'تبادل مباشر بين مستقلين', date: 'اليوم' }],
+        'dgn-projects': [{ title: 'مطلوب شريك تقني لمنصة مقارنة أسعار', details: 'حصة + تطوير مشترك', date: 'اليوم' }],
+        'dgn-inventor': [{ title: 'حامل شحن ذكي متعدد المنافذ للسيارة', details: 'فكرة أولية قابلة للتنفيذ', date: 'اليوم' }],
+        'dgn-auction': [{ title: 'مزاد على حزمة إكسسوارات أصلية', details: 'يبدأ من 250 ج.م', date: 'اليوم' }],
+        'dgn-rent': [{ title: 'تأجير مثقاب لاسلكي وعدة صيانة', details: 'إيجار يومي مرن', date: 'اليوم' }],
+        'dgn-garage': [{ title: 'فلاتر ومساعدات أمامية بحالة ممتازة', details: 'إمكانية الاستبدال', date: 'اليوم' }],
+        'dgn-food': [{ title: 'بوكس وجبات منزلية ومخبوزات', details: 'حجز مسبق للتوصيل', date: 'اليوم' }],
+        'dgn-learn': [{ title: 'دورة مكثفة: كتابة إعلانات تبيع', details: 'اختبار عملي + شهادة إتمام', date: 'اليوم' }],
+        'dgn-design': [{ title: 'باقة هوية سريعة: لوجو + غلاف + بطاقة', details: 'تسليم ملفات جاهزة للنشر', date: 'اليوم' }],
+        'dgn-local': [{ title: 'دليل ورش الصيانة والمحلات الموثوقة', details: 'تقييمات الجيران والمنطقة', date: 'اليوم' }],
+        'dgn-group-buy': [{ title: 'تجميع 15 مشتري لخصم جملة إضافي', details: 'يتم التفعيل عند اكتمال العدد', date: 'اليوم' }]
+      };
 
       const tabsEl = document.getElementById('worldTabs');
       const gridEl = document.getElementById('appsGrid');
       const titleEl = document.getElementById('activeTitle');
-      const linkEl = document.getElementById('activeRouteLink');
+      const focusBtn = document.getElementById('focusPostBtn');
+      const nextBtn = document.getElementById('nextChainBtn');
+      const marqueeEl = document.getElementById('worldMarquee');
       const postsEl = document.getElementById('postsList');
       const titleInput = document.getElementById('postTitle');
       const detailsInput = document.getElementById('postDetails');
-      const nextBtn = document.getElementById('nextChainBtn');
-      const marqueeEl = document.getElementById('worldMarquee');
       const heroEl = document.querySelector('.hero-banner');
-
-      const GROUPS = {
-        ecosystem: ['dgn-market', 'dgn-games', 'dgn-earn', 'dgn-deals', 'dgn-social', 'dgn-ai', 'dgn-business'],
-        deals: ['dgn-deals', 'flash-deals', 'price-watch', 'clearance-hub', 'ai-hunter', 'bundle-maker'],
-        social: ['dgn-social', 'dgn-games', 'coupon-swap', 'group-buy', 'review-pulse', 'daily-streak', 'mystery-box'],
-        categories: ['home-picks', 'car-gear', 'gaming-vault', 'style-drop', 'size-guide', 'tech-compare', 'gift-finder']
-      };
-
-      const REEL_ITEMS = [
-        { id: 'dgn-market', label: 'DGN Market', sub: 'متاجر متعددة', icon: '🛍️' },
-        { id: 'dgn-games', label: 'DGN Games', sub: 'ألعاب وتحديات', icon: '🎮' },
-        { id: 'dgn-earn', label: 'DGN Earn', sub: 'نقاط ومهام', icon: '🪙' },
-        { id: 'dgn-deals', label: 'DGN Deals', sub: 'مقارنة أسعار', icon: '⚡' },
-        { id: 'dgn-social', label: 'DGN Social', sub: 'مجتمع وكوبونات', icon: '💬' },
-        { id: 'dgn-ai', label: 'DGN AI', sub: 'مساعد ذكي', icon: '🤖' },
-        { id: 'dgn-business', label: 'DGN Business', sub: 'شركاء وعمولة', icon: '📊' },
-        { id: 'gaming-vault', label: 'خزنة الجيمنج', sub: 'أجهزة لاعبين', icon: '🎧' },
-        { id: 'car-gear', label: 'إكسسوارات السيارة', sub: 'طريق وقيادة', icon: '🚗' },
-        { id: 'home-picks', label: 'اختيارات المنزل', sub: 'بيت ومطبخ', icon: '🏠' }
-      ];
+      const panelEl = document.getElementById('postPanel');
 
       function readState() {
         try {
           const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
           return {
-            activeApp: raw.activeApp || apps[0].id,
+            activeApp: raw.activeApp || IDEAS[0].id,
             postsByApp: raw.postsByApp && typeof raw.postsByApp === 'object' ? raw.postsByApp : {}
           };
         } catch (_) {
-          return { activeApp: apps[0].id, postsByApp: {} };
+          return { activeApp: IDEAS[0].id, postsByApp: {} };
         }
       }
 
       function writeState(st) {
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(st)); } catch (_) {}
-        if (typeof world.saveState === 'function') {
-          try { world.saveState(st); } catch (_) {}
-        }
       }
 
       let state = readState();
@@ -390,24 +518,20 @@
           .replace(/"/g, '&quot;');
       }
 
-      function getFilteredApps() {
+      function getFilteredIdeas() {
         const allowed = GROUPS[currentFilter];
-        if (!allowed) return apps;
-        const filtered = apps.filter(function (a) { return allowed.indexOf(a.id) !== -1; });
-        return filtered.length ? filtered : apps;
+        if (!allowed) return IDEAS;
+        return IDEAS.filter(function (item) { return allowed.indexOf(item.id) !== -1; });
       }
 
       function renderPosts() {
         if (!postsEl) return;
-        const defaultList = world.DEFAULT_POSTS && Array.isArray(world.DEFAULT_POSTS[state.activeApp])
-          ? world.DEFAULT_POSTS[state.activeApp]
-          : [];
-        const list = Array.isArray(state.postsByApp[state.activeApp]) && state.postsByApp[state.activeApp].length
-          ? state.postsByApp[state.activeApp]
-          : defaultList;
+        const userList = Array.isArray(state.postsByApp[state.activeApp]) ? state.postsByApp[state.activeApp] : [];
+        const baseList = Array.isArray(DEFAULT_POSTS[state.activeApp]) ? DEFAULT_POSTS[state.activeApp] : [];
+        const list = userList.concat(baseList);
 
         if (!list.length) {
-          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد في هذا التطبيق.</div>';
+          postsEl.innerHTML = '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد.</div>';
           return;
         }
         postsEl.innerHTML = list.map(function (p) {
@@ -422,43 +546,35 @@
       }
 
       function renderAll(scrollToHero) {
-        const current = apps.find(function (a) { return a.id === state.activeApp; }) || apps[0];
+        const current = IDEAS.find(function (a) { return a.id === state.activeApp; }) || IDEAS[0];
         state.activeApp = current.id;
 
         if (gridEl) {
-          const visibleApps = getFilteredApps();
-          gridEl.innerHTML = visibleApps.map(function (app, idx) {
-            const activeClass = app.id === current.id ? ' active' : '';
-            const spanLast = (visibleApps.length % 2 === 1 && idx === visibleApps.length - 1)
+          const visible = getFilteredIdeas();
+          gridEl.innerHTML = visible.map(function (item, idx) {
+            const activeClass = item.id === current.id ? ' active' : '';
+            const spanLast = (visible.length % 2 === 1 && idx === visible.length - 1)
               ? ' style="grid-column:1 / -1;"'
               : '';
             return (
-              '<div class="card' + activeClass + '" data-app-id="' + esc(app.id) + '"' + spanLast + '>' +
-                '<b>' + esc(app.name) + '</b>' +
-                '<div style="font-size:11px;color:#c4b5fd">موجة ' + esc(app.wave || 'مباشر') + ' • ' + esc(app.badge || app.tag || 'أداة') + '</div>' +
-                '<div style="font-size:12px;margin-top:4px">' + esc(app.desc || '') + '</div>' +
-                '<div style="font-size:10px;color:#fbbf24;margin-top:6px">' + (app.url ? 'متصل بصفحة في المتجر' : 'وضع تفاعلي داخل العالم') + '</div>' +
-              '</div>'
+              '<article class="card' + activeClass + '" data-app-id="' + esc(item.id) + '"' + spanLast + '>' +
+                '<img class="card-media" src="' + item.img + '" alt="' + esc(item.name) + '" loading="lazy" />' +
+                '<div class="card-body">' +
+                  '<b>' + esc(item.name) + '</b>' +
+                  '<div class="card-meta">موجة ' + esc(item.wave) + ' • ' + esc(item.badge) + '</div>' +
+                  '<div class="card-desc">' + esc(item.desc) + '</div>' +
+                  '<div class="card-tag">اضغط للتفعيل والنشر</div>' +
+                '</div>' +
+              '</article>'
             );
           }).join('');
         }
 
         if (titleEl) {
-          titleEl.textContent = current.name + (current.desc ? ' — ' + current.desc : '');
+          titleEl.textContent = current.name + ' — ' + current.desc;
         }
-        if (linkEl) {
-          if (current.url) {
-            linkEl.href = current.url;
-            linkEl.textContent = 'فتح ' + current.name + ' في المتجر ←';
-            linkEl.onclick = null;
-          } else {
-            linkEl.removeAttribute('href');
-            linkEl.textContent = 'إضافة منشور في ' + current.name;
-            linkEl.onclick = function (e) {
-              e.preventDefault();
-              if (titleInput) titleInput.focus();
-            };
-          }
+        if (focusBtn) {
+          focusBtn.textContent = 'أضف في ' + current.name + ' ↓';
         }
 
         renderPosts();
@@ -478,14 +594,14 @@
       }
 
       if (marqueeEl) {
-        const doubled = REEL_ITEMS.concat(REEL_ITEMS);
+        const doubled = IDEAS.concat(IDEAS);
         marqueeEl.innerHTML = doubled.map(function (item) {
           return (
             '<button type="button" class="reel-card" data-reel-id="' + esc(item.id) + '">' +
-              '<div class="reel-art" aria-hidden="true">' + item.icon + '</div>' +
+              '<img class="reel-thumb" src="' + item.img + '" alt="' + esc(item.name) + '" />' +
               '<div>' +
-                '<div class="reel-title">' + esc(item.label) + '</div>' +
-                '<div class="reel-sub">' + esc(item.sub) + '</div>' +
+                '<div class="reel-title">' + esc(item.name) + '</div>' +
+                '<div class="reel-sub">' + esc(item.badge) + '</div>' +
               '</div>' +
             '</button>'
           );
@@ -514,19 +630,20 @@
 
       if (nextBtn) {
         nextBtn.addEventListener('click', function () {
-          const chain = GROUPS.ecosystem;
-          const idx = chain.indexOf(state.activeApp);
-          state.activeApp = chain[(idx + 1) % chain.length];
+          const idx = IDEAS.findIndex(function (a) { return a.id === state.activeApp; });
+          const next = IDEAS[(idx + 1) % IDEAS.length];
+          state.activeApp = next.id;
           writeState(state);
           renderAll(false);
         });
       }
 
-      window.selectApp = function (id) {
-        state.activeApp = id;
-        writeState(state);
-        renderAll(false);
-      };
+      if (focusBtn) {
+        focusBtn.addEventListener('click', function () {
+          if (panelEl) panelEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          if (titleInput) titleInput.focus();
+        });
+      }
 
       window.addPost = function () {
         if (!titleInput || !detailsInput) return;
