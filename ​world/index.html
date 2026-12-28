@@ -33,38 +33,7 @@
     <div id="postsList"></div>
   </div>
   <script src="./world.js"></script>
-  <script>
-    const st = DGN_WORLD.loadState();
-    function renderApps() {
-      const g = document.getElementById('appsGrid');
-      g.innerHTML = DGN_WORLD.APPS.map(a =>
-        '<div class="card ' + (a.id === st.activeApp ? 'active' : '') + '" onclick="selectApp(\'' + a.id + '\')">' +
-          '<b>' + a.name + '</b><div style="font-size:11px;color:#c4b5fd">موجة ' + a.wave + ' • ' + a.type + '</div>' +
-          '<div style="font-size:12px;margin-top:4px">' + a.desc + '</div>' +
-        '</div>'
-      ).join('');
-      const cur = DGN_WORLD.APPS.find(x => x.id === st.activeApp) || DGN_WORLD.APPS[0];
-      document.getElementById('activeTitle').textContent = cur.name + ' — ' + cur.desc;
-      renderPosts();
-    }
-    function selectApp(id) { st.activeApp = id; DGN_WORLD.saveState(st); renderApps(); }
-    function addPost() {
-      const title = document.getElementById('postTitle').value.trim();
-      const details = document.getElementById('postDetails').value.trim();
-      if (!title) return;
-      st.posts.unshift({ app: st.activeApp, title, details, date: new Date().toLocaleString('ar-EG') });
-      DGN_WORLD.saveState(st);
-      document.getElementById('postTitle').value = '';
-      document.getElementById('postDetails').value = '';
-      renderPosts();
-    }
-    function renderPosts() {
-      const list = st.posts.filter(p => p.app === st.activeApp);
-      document.getElementById('postsList').innerHTML = list.length
-        ? list.map(p => '<div class="item"><b>' + p.title + '</b><div style="font-size:12px;color:#c4b5fd">' + p.details + '</div><div style="font-size:10px;color:#94a3b8">' + p.date + '</div></div>').join('')
-        : '<div style="font-size:12px;color:#c4b5fd;margin-top:8px">لا توجد عناصر بعد في هذا القسم.</div>';
-    }
-    renderApps();
-  </script>
+  <script src="./app.js"></script>
+  <script src="./group-buy.js"></script>
 </body>
 </html>
