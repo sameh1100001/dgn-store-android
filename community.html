@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المنتدى وحرية التعبير | DGN STORE V54</title>
+  <link rel="stylesheet" href="../assets/css/core.css" />
+  <style>
+    .forum-tabs {
+      display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+    .forum-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      background: var(--card); color: var(--muted); border: 1px solid #334155;
+      border-radius: 999px; padding: 7px 14px; font-size: 0.85rem; white-space: nowrap; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #000; border-color: var(--accent); font-weight: 700; }
+
+    .post-form textarea, .post-form input, .post-form select {
+      width: 100%; background: #0f172a; color: var(--text); border: 1px solid #334155;
+      border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; font-size: 0.9rem;
+    }
+    .post-form textarea { min-height: 85px; resize: vertical; }
+
+    .post-card { position: relative; }
+    .post-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); margin-bottom: 8px;
+    }
+    .post-badge {
+      background: #334155; color: var(--accent-2); padding: 2px 8px;
+      border-radius: 6px; font-size: 0.72rem; font-weight: 600;
+    }
+    .post-title { font-size: 1rem; font-weight: 700; margin-bottom: 6px; }
+    .post-body { font-size: 0.9rem; color: #e2e8f0; white-space: pre-wrap; margin-bottom: 12px; }
+
+    .post-actions {
+      display: flex; gap: 12px; align-items: center; border-top: 1px solid #334155; padding-top: 10px;
+    }
+    .action-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 0.82rem; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .action-btn:hover { color: var(--accent); }
+    .action-btn.report:hover { color: var(--danger); }
+
+    .comments-box {
+      margin-top: 12px; padding-top: 10px; border-top: 1px dashed #334155;
+    }
+    .comment-item {
+      background: #0f172a; border-radius: 8px; padding: 8px 10px;
+      margin-bottom: 6px; font-size: 0.84rem;
+    }
+    .comment-item small { display: block; color: var(--muted); font-size: 0.72rem; margin-bottom: 2px; }
+    .comment-input-row { display: flex; gap: 8px; margin-top: 8px; }
+    .comment-input-row input {
+      flex: 1; background: #0f172a; color: var(--text); border: 1px solid #334155;
+      border-radius: 8px; padding: 8px 10px; font-size: 0.85rem;
+    }
+    .empty-state { text-align: center; color: var(--muted); padding: 28px 12px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <a href="../index.html" style="color:var(--text);text-decoration:none;font-size:1.2rem;">←</a>
+      <div class="brand">منتدى DGN</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="user-pill">
+        <span id="ui-xp">0 XP</span>
+      </div>
+      <div id="dgn-menu-slot"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- نموذج نشر موضوع جديد -->
+    <section class="card post-form">
+      <h2 style="font-size:1rem;margin-bottom:10px;">شارك رأيك أو سؤالك أو تجربتك بحرية</h2>
+      <select id="post-category">
+        <option value="general">💬 نقاش عام</option>
+        <option value="deals">🔥 صفقات وعروض (اذكر المتجر والتاريخ)</option>
+        <option value="reviews">⭐ تقييمات ومراجعات منتجات</option>
+        <option value="lost">🔎 لقيته / مفقودات</option>
+        <option value="help">❓ أسئلة ومساعدة</option>
+      </select>
+      <input id="post-title" type="text" placeholder="عنوان الموضوع (مختصر وواضح)" maxlength="100" />
+      <textarea id="post-body" placeholder="اكتب التفاصيل هنا... حرية التعبير مكفولة مع احترام الأعضاء وبدون روابط مضرة."></textarea>
+      <button class="btn" style="width:100%;" onclick="submitPost()">نشر الموضوع</button>
+    </section>
+
+    <!-- فلاتر أقسام المنتدى -->
+    <div class="forum-tabs" id="category-tabs">
+      <button class="tab-btn active" data-cat="all">الكل</button>
+      <button class="tab-btn" data-cat="general">💬 عام</button>
+      <button class="tab-btn" data-cat="deals">🔥 صفقات</button>
+      <button class="tab-btn" data-cat="reviews">⭐ تقييمات</button>
+      <button class="tab-btn" data-cat="lost">🔎 لقيته</button>
+      <button class="tab-btn" data-cat="help">❓ مساعدة</button>
+    </div>
+
+    <!-- قائمة المواضيع -->
+    <section id="posts-feed"></section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="../index.html"><span>🏠</span>الرئيسية</a>
+    <a href="store.html"><span>🛍️</span>المتجر</a>
+    <a href="community.html" class="active"><span>💬</span>المنتدى</a>
+    <a href="games.html"><span>🎮</span>الألعاب</a>
+    <a href="wallet.html"><span>📊</span>أرباحي</a>
+  </nav>
+
+  <script src="../assets/js/core.js"></script>
+  <script src="../assets/js/forum-menu.js"></script>
+  <script>
+    const FORUM_KEY = 'dgn_v54_forum_posts';
+    const REPORTS_KEY = 'dgn_v54_forum_reports';
+    const CAT_LABELS = {
+      general: '💬 نقاش عام',
+      deals: '🔥 صفقات وعروض',
+      reviews: '⭐ تقييم منتج',
+      lost: '🔎 لقيته',
+      help: '❓ مساعدة'
+    };
+
+    let activeCategory = 'all';
+
+    function loadPosts() {
+      let posts = JSON.parse(localStorage.getItem(FORUM_KEY) || 'null');
+      if (!posts) {
+        posts = [
+          {
+            id: 'POST-SEED-1',
+            category: 'general',
+            title: 'أهلاً بكم في ساحة DGN لحرية التعبير',
+            body: 'هنا تقدر تشارك تجربتك مع أي منتج أو متجر، تطلب مقارنة أسعار، أو تبلغ عن مفقودات في قسم لقيته. أي بلاغ عن رابط مضر بيوصل فوراً للمراجعة.',
+            authorId: 'DGN-ADMIN',
+            likes: 0,
+            likedBy: [],
+            comments: [],
+            ts: new Date().toISOString()
+          }
+        ];
+        localStorage.setItem(FORUM_KEY, JSON.stringify(posts));
+      }
+      return posts;
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(FORUM_KEY, JSON.stringify(posts));
+    }
+
+    function updateHeaderXP() {
+      const user = DGN_CORE.getUser();
+      document.getElementById('ui-xp').textContent = `${user.xp} XP`;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function formatTime(iso) {
+      const d = new Date(iso);
+      return d.toLocaleString('ar-EG', { dateStyle: 'short', timeStyle: 'short' });
+    }
+
+    function submitPost() {
+      const cat = document.getElementById('post-category').value;
+      const title = document.getElementById('post-title').value.trim();
+      const body = document.getElementById('post-body').value.trim();
+
+      if (!title || !body) {
+        alert('من فضلك اكتب عنوان الموضوع والمحتوى قبل النشر.');
+        return;
+      }
+
+      const user = DGN_CORE.getUser();
+      const posts = loadPosts();
+      const newPost = {
+        id: 'POST-' + Date.now(),
+        category: cat,
+        title,
+        body,
+        authorId: user.id,
+        likes: 0,
+        likedBy: [],
+        comments: [],
+        ts: new Date().toISOString()
+      };
+
+      posts.unshift(newPost);
+      savePosts(posts);
+      DGN_CORE.logEvent('forum_post_created', { postId: newPost.id, category: cat });
+      DGN_CORE.addXP(5, 'forum_post');
+
+      document.getElementById('post-title').value = '';
+      document.getElementById('post-body').value = '';
+      updateHeaderXP();
+      renderPosts();
+    }
+
+    function toggleLike(postId) {
+      const user = DGN_CORE.getUser();
+      const posts = loadPosts();
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      if (post.likedBy.includes(user.id)) {
+        post.likedBy = post.likedBy.filter(id => id !== user.id);
+        post.likes = Math.max(0, post.likes - 1);
+      } else {
+        post.likedBy.push(user.id);
+        post.likes += 1;
+        DGN_CORE.logEvent('forum_post_liked', { postId });
+      }
+      savePosts(posts);
+      renderPosts();
+    }
+
+    function toggleComments(postId) {
+      const box = document.getElementById('comments-' + postId);
+      if (box) box.hidden = !box.hidden;
+    }
+
+    function addComment(postId) {
+      const input = document.getElementById('cinput-' + postId);
+      const text = input.value.trim();
+      if (!text) return;
+
+      const user = DGN_CORE.getUser();
+      const posts = loadPosts();
+      const post = posts.find(p => p.id === postId);
+      if (!post) return;
+
+      post.comments.push({
+        id: 'CMT-' + Date.now(),
+        authorId: user.id,
+        text,
+        ts: new Date().toISOString()
+      });
+      savePosts(posts);
+      DGN_CORE.logEvent('forum_comment_added', { postId });
+      input.value = '';
+      renderPosts(postId);
+    }
+
+    function reportPost(postId) {
+      const reason = prompt('اكتب سبب الإبلاغ (رابط مزيف / إساءة / تضليل سعر):');
+      if (!reason || !reason.trim()) return;
+
+      const user = DGN_CORE.getUser();
+      const reports = JSON.parse(localStorage.getItem(REPORTS_KEY) || '[]');
+      reports.unshift({
+        id: 'RPT-' + Date.now(),
+        postId,
+        reporterId: user.id,
+        reason: reason.trim(),
+        ts: new Date().toISOString()
+      });
+      localStorage.setItem(REPORTS_KEY, JSON.stringify(reports));
+      DGN_CORE.logEvent('forum_post_reported', { postId, reason: reason.trim() });
+      alert('تم تسجيل البلاغ وإرساله لمراجعة الإدارة.');
+    }
+
+    function renderPosts(keepOpenId = null) {
+      const feed = document.getElementById('posts-feed');
+      const user = DGN_CORE.getUser();
+      const posts = loadPosts().filter(p => activeCategory === 'all' || p.category === activeCategory);
+
+      if (!posts.length) {
+        feed.innerHTML = '<div class="empty-state">لا توجد مواضيع في هذا القسم بعد. كن أول من يشارك!</div>';
+        return;
+      }
+
+      feed.innerHTML = posts.map(p => {
+        const liked = p.likedBy.includes(user.id);
+        const commentsHtml = p.comments.map(c => `
+          <div class="comment-item">
+            <small>${escapeHTML(c.authorId)} • ${formatTime(c.ts)}</small>
+            ${escapeHTML(c.text)}
+          </div>
+        `).join('');
+
+        return `
+          <article class="card post-card">
+            <div class="post-meta">
+              <span class="post-badge">${CAT_LABELS[p.category] || p.category}</span>
+              <span>${escapeHTML(p.authorId)} • ${formatTime(p.ts)}</span>
+            </div>
+            <h3 class="post-title">${escapeHTML(p.title)}</h3>
+            <div class="post-body">${escapeHTML(p.body)}</div>
+            <div class="post-actions">
+              <button class="action-btn" onclick="toggleLike('${p.id}')" style="${liked ? 'color:var(--accent);font-weight:700;' : ''}">
+                👍 ${p.likes}
+              </button>
+              <button class="action-btn" onclick="toggleComments('${p.id}')">
+                💬 ${p.comments.length} تعليق
+              </button>
+              <button class="action-btn report" style="margin-right:auto;" onclick="reportPost('${p.id}')">
+                🚩 إبلاغ
+              </button>
+            </div>
+            <div class="comments-box" id="comments-${p.id}" ${keepOpenId === p.id ? '' : 'hidden'}>
+              ${commentsHtml || '<div style="font-size:0.8rem;color:var(--muted);">لا توجد تعليقات بعد.</div>'}
+              <div class="comment-input-row">
+                <input id="cinput-${p.id}" type="text" placeholder="أضف تعليقك..." />
+                <button class="btn" style="padding:8px 12px;font-size:0.82rem;" onclick="addComment('${p.id}')">إرسال</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateHeaderXP();
+      renderPosts();
+
+      document.getElementById('category-tabs').addEventListener('click', (e) => {
+        const btn = e.target.closest('.tab-btn');
+        if (!btn) return;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCategory = btn.dataset.cat;
+        renderPosts();
+      });
+    });
+  </script>
+</body>
+</html>
