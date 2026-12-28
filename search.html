@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>البحث الذكي | DGN STORE V54</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --card: #131c31;
+      --card-2: #0f172a;
+      --border: #263554;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 36px;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 16px;
+      background: rgba(11, 17, 32, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .back-link {
+      color: var(--text); text-decoration: none;
+      background: var(--card); border: 1px solid var(--border);
+      padding: 5px 10px; border-radius: 8px; font-size: 0.9rem;
+    }
+    .brand { font-weight: 800; font-size: 1rem; }
+    .brand span { color: var(--accent); }
+    .container { max-width: 820px; margin: 0 auto; padding: 14px; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .search-box { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+    .search-box input {
+      background: var(--card-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; font-size: 0.92rem;
+    }
+    .btn, .link-btn {
+      border: 1px solid var(--border); background: var(--card-2); color: var(--text);
+      padding: 10px 14px; border-radius: 10px; font-size: 0.86rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn.primary { background: var(--accent); color: #0b1120; border-color: var(--accent); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip {
+      background: var(--card-2); border: 1px solid var(--border); color: var(--accent-2);
+      padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .results { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .results { grid-template-columns: repeat(2, 1fr); } }
+    .item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .item strong { font-size: 0.96rem; }
+    .item small { color: var(--muted); font-size: 0.82rem; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <a class="back-link" href="./index.html">← الرئيسية</a>
+      <div class="brand">DGN <span>SEARCH</span> V54</div>
+    </div>
+    <div id="dgn-menu-slot"></div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h1 style="margin:0 0 8px;font-size:1.1rem;">🔎 البحث الذكي في الأقسام والعروض</h1>
+      <div class="search-box">
+        <input id="q-input" type="text" placeholder="اكتب اسم منتج، قسم، أو كود خصم..." oninput="renderResults()" />
+        <button class="btn primary" type="button" onclick="searchAmazon()">بحث أمازون</button>
+      </div>
+      <div class="chips">
+        <button class="chip" type="button" onclick="setQuery('إكسسوارات موبايل')">إكسسوارات موبايل</button>
+        <button class="chip" type="button" onclick="setQuery('جيمنج')">جيمنج</button>
+        <button class="chip" type="button" onclick="setQuery('أجهزة منزلية')">أجهزة منزلية</button>
+        <button class="chip" type="button" onclick="setQuery('نون')">أكواد نون</button>
+      </div>
+    </section>
+
+    <section class="results" id="results-grid"></section>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="forum-menu.js"></script>
+  <script>
+    const CATALOG = [
+      { title: 'عروض إكسسوارات موبايل', cat: 'إكسسوارات موبايل', desc: 'شواحن، كابلات، سماعات، وحوامل بأفضل مقارنة.', href: './deals.html' },
+      { title: 'معدات وتجهيزات جيمنج', cat: 'جيمنج', desc: 'ماوس، كيبورد، إضاءة، وإكسسوارات لعب.', href: './lowest-price.html' },
+      { title: 'عروض الأجهزة المنزلية', cat: 'أجهزة منزلية', desc: 'مقارنة أسعار سريعة قبل الشراء.', href: './suppliers.html' },
+      { title: 'أكواد نون (FTFTU / WOZXS / OMKJP)', cat: 'نون', desc: 'نسخ سريع للأكواد المتاحة في صفحة العروض.', href: './deals.html' },
+      { title: 'المحفظة والعمولة', cat: 'محفظة اتصالات كاش', desc: 'متابعة نقاط XP والعملات والروابط.', href: './wallet.html' },
+      { title: 'الألعاب والتحديات اليومية', cat: 'ألعاب', desc: 'عجلة الحظ وتحدي التخمين الاجتماعي.', href: './games.html' }
+    ];
+
+    function setQuery(val) {
+      document.getElementById('q-input').value = val;
+      if (window.DGN_CORE) DGN_CORE.logEvent('search_chip_click', { query: val });
+      renderResults();
+    }
+
+    function searchAmazon() {
+      const q = (document.getElementById('q-input').value || '').trim();
+      const core = window.DGN_CORE;
+      const tag = (core && core.config && core.config.amazonTag) || 'dgnstore06-21';
+      const url = q
+        ? `https://www.amazon.eg/s?k=${encodeURIComponent(q)}&tag=${encodeURIComponent(tag)}`
+        : (core ? core.buildAmazonUrl('') : `https://www.amazon.eg/?tag=${encodeURIComponent(tag)}`);
+      if (core) {
+        core.logEvent('search_amazon_submit', { query: q || 'home' });
+        core.addXP(2, 'smart_search');
+      }
+      window.open(url, '_blank', 'noopener');
+    }
+
+    function renderResults() {
+      const q = (document.getElementById('q-input').value || '').trim().toLowerCase();
+      const grid = document.getElementById('results-grid');
+      const items = q
+        ? CATALOG.filter(i => (i.title + ' ' + i.cat + ' ' + i.desc).toLowerCase().includes(q))
+        : CATALOG;
+
+      if (!items.length) {
+        grid.innerHTML = `<div class="item"><strong>لا توجد نتائج داخل الكتالوج</strong><small>اضغط "بحث أمازون" للبحث المباشر بالـ Tag.</small></div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => `
+        <article class="item">
+          <strong>${item.title}</strong>
+          <small>${item.desc}</small>
+          <div class="row">
+            <a class="link-btn" href="${item.href}">فتح القسم</a>
+            <button class="btn" type="button" onclick="document.getElementById('q-input').value='${item.cat}';searchAmazon();">أمازون</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderResults);
+  </script>
+</body>
+</html>
