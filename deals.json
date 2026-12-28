@@ -1,0 +1,16 @@
+{
+  "version": "v1.0",
+  "updatedAt": "2026-12-28T23:44:00+02:00",
+  "deals": [
+    {
+      "id": "deal_amz_01",
+      "title": "شاحن سريع PD 65W لموبايلات أندرويد",
+      "store": "amazon",
+      "price": 1250,
+      "currency": "EGP",
+      "coupon": "dgnstore06-21",
+      "url": "https://www.amazon.eg/?tag=dgnstore06-21",
+      "updatedAt": "2026-12-28T23:44:00+02:00"
+    }
+  ]
+}
