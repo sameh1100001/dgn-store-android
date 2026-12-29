@@ -1081,6 +1081,9 @@
       return arr[pick];
     }
     function fallbackImg(cat, id){
+      if(window.DGN_SMART_HUB && typeof window.DGN_SMART_HUB.pickImage === 'function'){
+        return window.DGN_SMART_HUB.pickImage(cat, id, '');
+      }
       const arr = CAT_IMAGES[cat] || ALL_POOL;
       const h = String(id||'').split('').reduce((a,c)=>a+c.charCodeAt(0),0);
       return arr[h % arr.length];
@@ -1214,22 +1217,24 @@
       item.badge=t[0]==='جملة وكميات'?'📦 جملة':(item.disc>=50?'🔥 خصم قوي':'');
       EXTRA_PRODUCTS.push(item);
     }
-    let ALL=REAL_LINKS.concat(EXTRA_PRODUCTS);
+    window.ALL = REAL_LINKS.concat(EXTRA_PRODUCTS);
+    let ALL = window.ALL;
 
     function mergeCatalogEntries(rawList){
       if(!Array.isArray(rawList) || !rawList.length) return false;
       const clean = rawList
-        .filter(d => d && d.title && d.url)
+        .filter(d => d && d.title && (d.url || d.stores))
         .map((d,i)=>{
           const cat = String(d.cat || 'عروض عامة');
           const id = String(d.id || ('v55_'+(i+1)));
+          const primaryUrl = d.url || (d.stores && (d.stores.amazon || d.stores.noon || d.stores.jumia)) || '';
           return sanitizePricing({
             id,
             cat,
             title: String(d.title),
             price: Number(d.price) || 199,
             old: Number(d.old) || 299,
-            url: safeUrl(d.url, d.title),
+            url: safeUrl(primaryUrl, d.title),
             img: safeImgUrl(d.img, cat, id),
             disc: 0,
             clicks: Number(d.clicks) || 20,
@@ -1241,11 +1246,14 @@
       const map = new Map(ALL.map(x=>[x.id, x]));
       clean.forEach(x=>map.set(x.id, x));
       ALL = Array.from(map.values());
+      window.ALL = ALL;
       return true;
     }
 
     function hydrateV55Catalog(){
       const candidates = [
+        window.DGN_CATALOG_V2,
+        window.DGN_CATALOG,
         window.DGN_V55_CATALOG,
         window.DGN_V55_ITEMS,
         window.V55_CATALOG
@@ -1256,6 +1264,9 @@
         else if(c && Array.isArray(c.deals) && mergeCatalogEntries(c.deals)) merged = true;
       });
       if(merged){ renderCats(); renderAll(); }
+      if(window.DGN_SMART_HUB && typeof window.DGN_SMART_HUB.sync === 'function'){
+        window.DGN_SMART_HUB.sync();
+      }
     }
 
     function renderTrendShowcase(cat){
@@ -1708,10 +1719,17 @@
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
   </script>
+  <script src="./dgn-catalog.js"></script>
   <script src="./dgn-v55-catalog.js"></script>
+  <script src="./dgn-smart-hub.js"></script>
   <script src="./core.js"></script>
   <script src="./forum-menu.js"></script>
   <script src="./labs/labs-entry.js"></script>
-  <script>if(typeof hydrateV55Catalog === 'function') hydrateV55Catalog();</script>
+  <script>
+    if(typeof hydrateV55Catalog === 'function') hydrateV55Catalog();
+    if(window.DGN_SMART_HUB && typeof window.DGN_SMART_HUB.sync === 'function'){
+      setTimeout(() => window.DGN_SMART_HUB.sync(), 200);
+    }
+  </script>
 </body>
 </html>
