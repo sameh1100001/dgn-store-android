@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <title>DGN Pulse — صفحة التواصل والتعارف المنضبط</title>
+  <style>
+    :root {
+      --bg: #070312;
+      --panel: #120926;
+      --panel-2: #1c1038;
+      --line: #3b2275;
+      --text: #f8fafc;
+      --muted: #c4b5fd;
+      --gold: #ffd700;
+      --acc: #f59e0b;
+      --ok: #10b981;
+      --pink: #ec4899;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(236, 72, 153, 0.2), transparent 45%),
+        radial-gradient(circle at 85% 88%, rgba(56, 189, 248, 0.16), transparent 45%),
+        var(--bg);
+      padding: 14px;
+    }
+    body.locked .wrap { filter: blur(8px); pointer-events: none; user-select: none; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+
+    .topbar {
+      background: linear-gradient(135deg, #2b0666, #14092c 65%);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .topbar h1 { margin: 0; font-size: 1.25rem; }
+    .topbar h1 span { color: var(--gold); }
+    .nav { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .chip {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      text-decoration: none;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active { background: linear-gradient(135deg, #7c3aed, #f59e0b); border-color: var(--gold); color: #fff; }
+
+    .guide {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .guide img { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; border: 1px solid var(--gold); }
+
+    .grid { display: grid; grid-template-columns: 290px 1fr; gap: 12px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .panel h2 { margin: 0; font-size: 0.98rem; color: var(--gold); }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 8px; }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .card.selected { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold); }
+    .card img { width: 100%; height: 118px; object-fit: cover; display: block; }
+    .card-body { padding: 8px; display: flex; flex-direction: column; gap: 3px; }
+    .card-body b { font-size: 13px; }
+    .card-body small { font-size: 11px; color: var(--muted); }
+
+    .feed {
+      min-height: 220px;
+      max-height: 340px;
+      overflow-y: auto;
+      background: #0a0518;
+      border: 1px solid rgba(255, 215, 0, 0.22);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .msg {
+      max-width: 82%;
+      padding: 8px 11px;
+      border-radius: 13px;
+      font-size: 13px;
+      line-height: 1.5;
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .msg.me { align-self: flex-start; background: #3b1d7a; border-color: var(--gold); }
+    .msg.ai { align-self: flex-end; background: #064e3b; border-color: #34d399; }
+    .msg img, .msg audio { max-width: 220px; border-radius: 9px; margin-top: 6px; display: block; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    input[type="text"], input[type="password"] {
+      flex: 1;
+      min-width: 140px;
+      padding: 9px 11px;
+      border-radius: 11px;
+      border: 1px solid var(--line);
+      background: #090416;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn.ok { background: var(--ok); color: #052e16; border-color: #6ee7b7; }
+    .btn.acc { background: var(--acc); color: #190d00; border-color: var(--gold); }
+    .btn.pink { background: var(--pink); color: #fff; border-color: #f9a8d4; }
+    .btn.danger { background: rgba(239, 68, 68, 0.2); color: #fecaca; border-color: #ef4444; }
+
+    .vault { display: none; border: 1px solid var(--pink); background: #1a062b; border-radius: 14px; padding: 10px; gap: 8px; flex-direction: column; }
+    .vault.show { display: flex; }
+    .vault.locked .vault-body { filter: blur(10px); pointer-events: none; user-select: none; }
+    .cams { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .cams video { width: 100%; height: 140px; object-fit: cover; border-radius: 10px; background: #05020c; border: 1px solid rgba(255, 255, 255, 0.15); }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 2, 14, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .gate.hidden { display: none; }
+    .gate-box {
+      width: 100%;
+      max-width: 520px;
+      background: #140a2b;
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .gate-box h2 { margin: 0; color: var(--gold); font-size: 1.12rem; }
+    .gate-rules { font-size: 12.5px; line-height: 1.7; background: rgba(255, 255, 255, 0.05); padding: 10px 12px; border-radius: 12px; }
+  </style>
+</head>
+<body class="locked">
+  <div class="gate" id="legalGate">
+    <div class="gate-box">
+      <h2>بطاقة الموافقة والإقرار القانوني الإلزامي</h2>
+      <div class="gate-rules">
+        1. الالتزام بالاحترام ومنع الإساءة أو انتحال الصفة.<br />
+        2. عدم تصوير أو تسجيل أي مكالمة أو صورة للغير دون إذن صريح.<br />
+        3. شخصيات الذكاء الاصطناعي محاكاة وليست أشخاصًا حقيقيين.<br />
+        4. تسجيل الإقرار محليًا يعرّض المخالف للحظر والإجراء القانوني.
+      </div>
+      <input type="text" id="gateName" placeholder="الاسم أو اللقب المسجل للإقرار (إجباري)" maxlength="32" />
+      <label class="row" style="font-size:12.5px;color:#fde68a;cursor:pointer">
+        <input type="checkbox" id="gateAgree" />
+        <span>أوافق وأتعهد بالالتزام الكامل وتوثيق إقراري.</span>
+      </label>
+      <div class="row">
+        <button class="btn ok" style="flex:1" onclick="acceptGate()">أوافق وأدخل الصفحة</button>
+        <a class="chip" href="./index.html">العودة للمتجر</a>
+      </div>
+      <div id="gateErr" style="font-size:12px;color:#fca5a5"></div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <h1>DGN <span>Pulse</span></h1>
+        <div id="consentBadge" style="font-size:12px;color:var(--muted)">بانتظار الإقرار</div>
+      </div>
+      <nav class="nav">
+        <a class="chip" href="./index.html">المتجر</a>
+        <a class="chip" href="./arena.html">الساحة</a>
+        <a class="chip" href="./arena-legal.html">القانونية</a>
+        <a class="chip" href="./arena-profile.html">الملف</a>
+        <a class="chip" href="./admin.html">الإدارة</a>
+        <button class="chip active" onclick="reopenGate()">مراجعة الإقرار</button>
+      </nav>
+    </header>
+
+    <section class="guide">
+      <img id="guideImg" alt="المرشدة نور" />
+      <div>
+        <div class="row" style="justify-content:space-between">
+          <strong style="color:var(--gold)">نور — مرشدة الدخول والترتيب الاحترافي</strong>
+          <button class="chip" onclick="nextTip()">نصيحة تالية</button>
+        </div>
+        <div id="guideText" style="font-size:12.5px;margin-top:4px"></div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <aside class="panel">
+        <h2>الأقسام والأماكن</h2>
+        <div class="row">
+          <button class="chip active" data-sec="ai" onclick="setSec('ai', this)">شخصيات AI</button>
+          <button class="chip" data-sec="serious" onclick="setSec('serious', this)">تعارف جاد</button>
+          <button class="chip" data-sec="family" onclick="setSec('family', this)">العيلة</button>
+        </div>
+        <div class="cards" id="cardsBox"></div>
+
+        <h2>العمولة والأكواد</h2>
+        <div class="row">
+          <button class="chip" onclick="copyVal('dgnstore06-21')">أمازون: dgnstore06-21</button>
+          <a class="chip" href="https://jforce.jumia.com.eg" target="_blank" rel="noopener">جوميا JForce</a>
+          <button class="chip" onclick="copyVal('FTFTU')">FTFTU</button>
+          <button class="chip" onclick="copyVal('WOZXS')">WOZXS</button>
+          <button class="chip" onclick="copyVal('OMKJP')">OMKJP</button>
+        </div>
+      </aside>
+
+      <main class="panel">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="activeTitle">المحادثة: ليلى (AI)</h2>
+          <div class="row">
+            <button class="btn ok" onclick="startCall(false)">اتصال صوتي</button>
+            <button class="btn pink" onclick="startCall(true)">كاميرا</button>
+            <button class="btn" onclick="toggleVault()">غرفة سرية 1-on-1</button>
+          </div>
+        </div>
+
+        <section class="vault locked" id="vaultBox">
+          <div class="row" style="justify-content:space-between">
+            <strong>غرفة سرية 1-on-1 (PIN محلي)</strong>
+            <div class="row">
+              <input type="password" id="vaultPin" placeholder="PIN (4+)" maxlength="8" style="width:92px" />
+              <button class="btn ok" onclick="unlockVault()">فتح</button>
+              <button class="btn" onclick="lockVault()">قفل</button>
+              <button class="btn danger" onclick="wipeVault()">مسح</button>
+            </div>
+          </div>
+          <div class="vault-body" style="display:flex;flex-direction:column;gap:8px">
+            <div class="cams">
+              <video id="localCam" autoplay playsinline muted></video>
+              <video id="peerCam" autoplay playsinline muted></video>
+            </div>
+            <div class="row">
+              <button class="btn ok" onclick="startCall(true)">تشغيل الكاميرا</button>
+              <button class="btn" onclick="stopCall()">إيقاف</button>
+              <button class="btn acc" id="recBtn" onclick="toggleAudio()">مقطع صوتي</button>
+              <label class="btn">صورة<input type="file" accept="image/*" hidden onchange="sendVaultPhoto(event)" /></label>
+            </div>
+            <div class="feed" id="vaultFeed" style="min-height:110px;max-height:170px"></div>
+            <div class="row">
+              <input type="text" id="vaultInp" placeholder="رسالة سرية..." onkeydown="if(event.key==='Enter')sendVaultText()" />
+              <button class="btn acc" onclick="sendVaultText()">إرسال سري</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="feed" id="chatFeed"></div>
+
+        <div class="row">
+          <label class="btn">صورة<input type="file" accept="image/*" hidden onchange="sendChatPhoto(event)" /></label>
+          <input type="text" id="chatInp" placeholder="اكتب رسالتك..." onkeydown="if(event.key==='Enter')sendChat()" />
+          <button class="btn acc" onclick="sendChat()">إرسال</button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const CONSENT_KEY = 'dgn_legal_consent_v1';
+    const STATE_KEY = 'dgn_pulse_page_v1';
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function portrait(title, c1, c2, tag) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="320" height="200" fill="url(#g)"/><circle cx="160" cy="76" r="38" fill="rgba(255,255,255,.92)"/><path d="M90 184c14-38 44-56 70-56s56 18 70 56" fill="rgba(255,255,255,.92)"/><rect x="12" y="12" width="90" height="24" rx="12" fill="rgba(0,0,0,.45)"/><text x="57" y="28" text-anchor="middle" fill="#ffd700" font-size="11" font-weight="700" font-family="Cairo,sans-serif">${esc(tag)}</text><text x="160" y="194" text-anchor="middle" fill="#fff" font-size="14" font-weight="800" font-family="Cairo,sans-serif">${esc(title)}</text></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    const SECTIONS = {
+      ai: [
+        { id: 'layla', name: 'ليلى (AI)', sub: 'محاكاة AI • حوار راقٍ', ai: true, img: portrait('ليلى AI', '#ec4899', '#7c3aed', 'AI') },
+        { id: 'nour', name: 'نورين (AI)', sub: 'محاكاة AI • إرشاد سريع', ai: true, img: portrait('نورين AI', '#06b6d4', '#1d4ed8', 'AI') },
+        { id: 'salma', name: 'سلمى (AI)', sub: 'محاكاة AI • عروض وهدايا', ai: true, img: portrait('سلمى AI', '#d97706', '#be185d', 'AI') }
+      ],
+      serious: [
+        { id: 'maryam', name: 'مريم — القاهرة', sub: 'تعارف جاد وحوار محترم', ai: false, img: portrait('مريم', '#9333ea', '#db2777', 'موثق') },
+        { id: 'ahmed', name: 'أحمد — الإسكندرية', sub: 'صداقة مهنية ومجتمعية', ai: false, img: portrait('أحمد', '#0284c7', '#0f766e', 'موثق') }
+      ],
+      family: [
+        { id: 'fam1', name: 'عيلة سامح', sub: 'دائرة عائلية مغلقة', ai: false, img: portrait('العيلة', '#047857', '#0369a1', 'مغلق') },
+        { id: 'fam2', name: 'أصدقاء المطرية', sub: 'تجمعات ومشاركات', ai: false, img: portrait('الأصدقاء', '#b45309', '#6d28d9', 'مغلق') }
+      ]
+    };
+
+    const TIPS = [
+      'ابدأ باختيار القسم المناسب من اليمين، والتزم بالاحترام والخصوصية.',
+      'شخصيات الذكاء الاصطناعي محاكاة للرد السريع وليست أشخاصًا حقيقيين.',
+      'الغرفة السرية 1-on-1 محمية بـ PIN محلي؛ اقفلها وامسح السجل بعد الانتهاء.'
+    ];
+
+    let S = Object.assign({
+      sec: 'ai', activeId: 'layla', activeName: 'ليلى (AI)', activeAi: true,
+      tipIdx: 0, vaultOpen: false, vaultMsgs: [],
+      threads: { layla: [{ who: 'ai', text: 'أهلاً بك في DGN Pulse — اختر بطاقة أو ابدأ اتصالًا.' }] }
+    }, JSON.parse(localStorage.getItem(STATE_KEY) || '{}'));
+
+    let stream = null, rec = null, chunks = [];
+
+    function hasConsent() {
+      try { const c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null'); return !!(c && c.agreed && c.name); }
+      catch (e) { return false; }
+    }
+
+    function syncGate() {
+      const ok = hasConsent();
+      document.body.classList.toggle('locked', !ok);
+      document.getElementById('legalGate').classList.toggle('hidden', ok);
+      if (ok) {
+        const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+        document.getElementById('consentBadge').textContent = 'إقرار محفوظ: ' + c.name;
+      }
+    }
+
+    window.acceptGate = function () {
+      const name = (document.getElementById('gateName').value || '').trim();
+      const agreed = document.getElementById('gateAgree').checked;
+      if (!name || !agreed) {
+        document.getElementById('gateErr').textContent = 'اكتب الاسم ووافق على الإقرار للدخول.';
+        return;
+      }
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({ name, agreed: true, ts: new Date().toISOString() }));
+      syncGate();
+    };
+    window.reopenGate = function () { document.getElementById('legalGate').classList.remove('hidden'); };
+    function guard() { if (!hasConsent()) { syncGate(); return false; } return true; }
+
+    function save() {
+      try {
+        const slim = Object.assign({}, S, { vaultMsgs: (S.vaultMsgs || []).slice(-25) });
+        localStorage.setItem(STATE_KEY, JSON.stringify(slim));
+      } catch (e) {}
+    }
+
+    window.nextTip = function () { S.tipIdx = (S.tipIdx + 1) % TIPS.length; save(); renderGuide(); };
+    function renderGuide() {
+      document.getElementById('guideImg').src = portrait('نور', '#db2777', '#4c1d95', 'مرشدة');
+      document.getElementById('guideText').textContent = TIPS[S.tipIdx % TIPS.length];
+    }
+
+    window.setSec = function (sec, el) {
+      if (!guard()) return;
+      S.sec = sec;
+      document.querySelectorAll('[data-sec]').forEach((b) => b.classList.remove('active'));
+      if (el) el.classList.add('active');
+      save(); renderCards();
+    };
+
+    function renderCards() {
+      const list = SECTIONS[S.sec] || SECTIONS.ai;
+      document.getElementById('cardsBox').innerHTML = list.map((p) =>
+        `<div class="card ${S.activeId === p.id ? 'selected' : ''}" onclick="pickCard('${p.id}','${esc(p.name)}',${p.ai})">
+          <img src="${p.img}" alt="${esc(p.name)}" />
+          <div class="card-body"><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></div>
+        </div>`
+      ).join('');
+    }
+
+    window.pickCard = function (id, name, isAi) {
+      if (!guard()) return;
+      S.activeId = id; S.activeName = name; S.activeAi = !!isAi;
+      if (!S.threads[id]) S.threads[id] = [{ who: isAi ? 'ai' : 'me', text: isAi ? `أهلاً بك مع ${name}.` : `بدأت محادثة مع ${name}.` }];
+      document.getElementById('activeTitle').textContent = 'المحادثة: ' + name;
+      save(); renderCards(); renderChat();
+    };
+
+    function pushChat(who, text, img, audio) {
+      if (!S.threads[S.activeId]) S.threads[S.activeId] = [];
+      S.threads[S.activeId].push({ who, text, img: img || '', audio: audio || '' });
+      S.threads[S.activeId] = S.threads[S.activeId].slice(-60);
+      save(); renderChat();
+    }
+
+    window.sendChat = function () {
+      if (!guard()) return;
+      const inp = document.getElementById('chatInp');
+      const t = (inp.value || '').trim();
+      if (!t) return;
+      pushChat('me', t);
+      inp.value = '';
+      if (S.activeAi) {
+        setTimeout(() => pushChat('ai', `${S.activeName}: وصلت رسالتك (${t}) — تحب نكمل في الشات ولا في الغرفة السرية؟`), 450);
+      }
+    };
+
+    function readCompressedPhoto(ev, cb) {
+      const f = ev.target.files && ev.target.files[0];
+      if (!f || f.size > 5 * 1024 * 1024) return;
+      const r = new FileReader();
+      r.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const cv = document.createElement('canvas');
+          const sc = Math.min(1, 640 / img.width);
+          cv.width = Math.round(img.width * sc); cv.height = Math.round(img.height * sc);
+          cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+          cb(cv.toDataURL('image/jpeg', 0.75));
+        };
+        img.src = r.result;
+      };
+      r.readAsDataURL(f);
+    }
+
+    window.sendChatPhoto = function (ev) { if (guard()) readCompressedPhoto(ev, (d) => pushChat('me', 'صورة', d)); };
+
+    function renderChat() {
+      const box = document.getElementById('chatFeed');
+      const list = S.threads[S.activeId] || [];
+      box.innerHTML = list.map((m) =>
+        `<div class="msg ${m.who}">${m.text ? `<div>${esc(m.text)}</div>` : ''}${m.img ? `<img src="${m.img}" />` : ''}${m.audio ? `<audio controls src="${m.audio}"></audio>` : ''}</div>`
+      ).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    window.toggleVault = function () { if (!guard()) return; S.vaultOpen = !S.vaultOpen; document.getElementById('vaultBox').classList.toggle('show', S.vaultOpen); save(); };
+    window.unlockVault = function () {
+      if (!guard()) return;
+      const pin = (document.getElementById('vaultPin').value || '').trim();
+      if (pin.length < 4) { alert('اكتب PIN من 4 أرقام على الأقل.'); return; }
+      document.getElementById('vaultBox').classList.remove('locked');
+      S.vaultMsgs.push({ text: 'تم فتح الغرفة السرية محليًا (المكالمة بين جهازين تحتاج WebRTC).' });
+      save(); renderVault();
+    };
+    window.lockVault = function () { document.getElementById('vaultBox').classList.add('locked'); };
+    window.wipeVault = function () { S.vaultMsgs = []; save(); renderVault(); };
+
+    window.startCall = async function (withVideo) {
+      if (!guard()) return;
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        alert('يتطلب اتصالاً آمنًا (HTTPS) لتشغيل المايك أو الكاميرا.');
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true, video: withVideo ? { facingMode: 'user' } : false });
+        if (withVideo) {
+          S.vaultOpen = true;
+          document.getElementById('vaultBox').classList.add('show');
+          document.getElementById('vaultBox').classList.remove('locked');
+          document.getElementById('localCam').srcObject = stream;
+        }
+        pushChat('me', withVideo ? 'تم تشغيل الكاميرا والصوت المحلي.' : 'تم تشغيل الاتصال الصوتي المحلي.');
+      } catch (e) { alert('تعذر فتح الكاميرا أو المايك.'); }
+    };
+    window.stopCall = function () { if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } };
+
+    window.toggleAudio = async function () {
+      if (!guard()) return;
+      const btn = document.getElementById('recBtn');
+      if (!rec || rec.state === 'inactive') {
+        try {
+          const s = stream || await navigator.mediaDevices.getUserMedia({ audio: true });
+          chunks = []; rec = new MediaRecorder(s);
+          rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
+          rec.onstop = () => {
+            const b = new Blob(chunks, { type: 'audio/webm' });
+            const r = new FileReader();
+            r.onload = () => { S.vaultMsgs.push({ audio: r.result }); save(); renderVault(); };
+            r.readAsDataURL(b);
+          };
+          rec.start(); btn.textContent = 'إرسال';
+        } catch (e) { alert('التسجيل غير متاح.'); }
+      } else { rec.stop(); btn.textContent = 'مقطع صوتي'; }
+    };
+
+    window.sendVaultPhoto = function (ev) { if (guard()) readCompressedPhoto(ev, (d) => { S.vaultMsgs.push({ img: d }); save(); renderVault(); }); };
+    window.sendVaultText = function () {
+      if (!guard()) return;
+      const inp = document.getElementById('vaultInp');
+      const t = (inp.value || '').trim(); if (!t) return;
+      S.vaultMsgs.push({ text: t }); inp.value = ''; save(); renderVault();
+    };
+
+    function renderVault() {
+      const box = document.getElementById('vaultFeed');
+      box.innerHTML = (S.vaultMsgs || []).map((m) =>
+        `<div class="msg me" style="max-width:100%">${m.text ? `<div>${esc(m.text)}</div>` : ''}${m.img ? `<img src="${m.img}" />` : ''}${m.audio ? `<audio controls src="${m.audio}"></audio>` : ''}</div>`
+      ).join('');
+    }
+
+    window.copyVal = function (v) {
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(v).catch(() => {});
+      alert('تم النسخ: ' + v);
+    };
+
+    syncGate(); renderGuide(); renderCards(); renderChat(); renderVault();
+    document.getElementById('activeTitle').textContent = 'المحادثة: ' + S.activeName;
+    document.getElementById('vaultBox').classList.toggle('show', !!S.vaultOpen);
+  </script>
+</body>
+</html>
