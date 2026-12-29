@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
   <link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
-  <title>DGN Store V54 Mobile — Complete Edition</title>
+  <title>DGN Store V55 Mobile — Complete Edition</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
     :root{--bg:#0b0618;--s:#150c2b;--s2:#221346;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;--r:#ec4899;--h:#b91c1c;--q:#059669;--rad:#0ea5e9;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373}
@@ -253,7 +253,8 @@
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
             <button class="ditem" onclick="closeMoreMenu();gp('os')">⚡ DGN OS (تطبيقات + سوق + نقاط)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./hub.html'">🧭 بوابة V54 وفحص الصفحات</button>
+            <button class="ditem" onclick="closeMoreMenu();location.href='./dgn-campaigns.html'">🚀 مولّد الحملات والروابط</button>
+            <button class="ditem" onclick="closeMoreMenu();location.href='./hub.html'">🧭 بوابة V55 وفحص الصفحات</button>
             <button class="ditem" onclick="closeMoreMenu();location.href='./world/'">🌍 DGN WORLD (19 تطبيق مصغّر)</button>
             <button class="ditem" onclick="closeMoreMenu();gp('account')">👤 حسابي وصورتي</button>
             <button class="ditem" onclick="closeMoreMenu();triggerInstall()">📱 تثبيت على الموبايل</button>
@@ -318,7 +319,7 @@
 
     <div class="hero">
       <div>
-        <span class="hb">V54 Mobile • Complete + Affiliate Edition</span>
+        <span class="hb">V55 Mobile • Complete + Verified Links</span>
         <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
         <p>موبايلات، إلكترونيات، سيارات، حريمي، عطور، إكسسوارات، أجهزة منزلية، وجملة.</p>
         <div class="stats">
@@ -770,7 +771,7 @@
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
 
-    let state = JSON.parse(localStorage.getItem('dgn_v54') || localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
+    let state = JSON.parse(localStorage.getItem('dgn_v55') || localStorage.getItem('dgn_v54') || localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
     state = Object.assign({
       uid: 'u_' + Math.random().toString(36).slice(2, 8),
       profileName: 'سامح',
@@ -795,10 +796,13 @@
         .replace(/"/g,'&quot;')
         .replace(/'/g,'&#39;');
     }
-    function safeUrl(u){
+    function safeUrl(u, fallbackTitle){
       const s=String(u||'').trim();
-      if(/^https?:\/\//i.test(s) || /^\.?\//.test(s)) return s;
-      return '#';
+      if(/^https?:\/\/jmia\.io\//i.test(s)) return s;
+      if(/^https?:\/\//i.test(s) && !s.includes('jumia.com.eg/ar/')) return s;
+      if(/^\.?\//.test(s)) return s;
+      if(fallbackTitle) return 'https://www.amazon.eg/s?k=' + encodeURIComponent(fallbackTitle) + '&tag=' + AMAZON_TAG;
+      return 'https://jforce.jumia.com.eg/';
     }
     function trackDgnData(type, label){
       try{
@@ -811,14 +815,14 @@
 
     function saveAvatarIDB(data){
       try{
-        const req=indexedDB.open('dgn_v54_db',1);
+        const req=indexedDB.open('dgn_v55_db',1);
         req.onupgradeneeded=()=>req.result.createObjectStore('kv');
         req.onsuccess=()=>{const tx=req.result.transaction('kv','readwrite');tx.objectStore('kv').put(data,'avatar');};
       }catch(e){}
     }
     function loadAvatarIDB(){
       try{
-        const req=indexedDB.open('dgn_v54_db',1);
+        const req=indexedDB.open('dgn_v55_db',1);
         req.onupgradeneeded=()=>req.result.createObjectStore('kv');
         req.onsuccess=()=>{
           const tx=req.result.transaction('kv','readonly');
@@ -837,7 +841,7 @@
       try{
         const slim=Object.assign({},state);
         if(slim.avatarData && slim.avatarData.length>120000) delete slim.avatarData;
-        localStorage.setItem('dgn_v54',JSON.stringify(slim));
+        localStorage.setItem('dgn_v55',JSON.stringify(slim));
       }catch(e){}
       if(state.avatarData)saveAvatarIDB(state.avatarData);
       updateStats();renderAccount();
@@ -1129,7 +1133,29 @@
       ['l41','ألعاب وهوايات','سوني بلاي ستيشن',18999,22999,'https://jmia.io/YLKi0Nh','ألعاب وهوايات'],
       ['l42','ألعاب وهوايات','مجموعات ألعاب شخصيات الأطفال',279,429,'https://jmia.io/27iGfNH','ألعاب وهوايات'],
       ['l43','ألعاب وهوايات','ألعاب سفن وغواصات بالتحكم عن بعد',649,999,'https://jmia.io/ZTHNmYF','ألعاب وهوايات'],
-      ['l44','منزل ومطبخ','خلاطات وموزعات حليب الأطفال',599,899,'https://jmia.io/g6YePkH','منزل ومطبخ']
+      ['l44','منزل ومطبخ','خلاطات وموزعات حليب الأطفال',599,899,'https://jmia.io/g6YePkH','منزل ومطبخ'],
+      ['l45','موبايلات','هاتف سامسونج جالاكسي نوت 8',6999,8999,'https://jmia.io/r8feL5a','موبايلات'],
+      ['l46','إلكترونيات وكمبيوتر','سماعات Galaxy Buds Live',2499,3499,'https://jmia.io/KaVDilt','إلكترونيات وكمبيوتر'],
+      ['l47','إلكترونيات وكمبيوتر','تلفزيون سامسونج الذكي 32 بوصة',7999,9999,'https://jmia.io/xvPFwQx','إلكترونيات وكمبيوتر'],
+      ['l48','موبايلات','جميع هواتف سامسونج - المتجر الرسمي',5999,8499,'https://jmia.io/vglC3Al','موبايلات'],
+      ['l49','عروض عامة','خصم حتى 300 ج.م على سامسونج',2999,3299,'https://jmia.io/76s9Nr5','موبايلات'],
+      ['l50','الرياضة','إيقاف تشغيل السيارات عند تجاوز السرعة',899,1299,'https://jmia.io/DqWQ9Pq','الرياضة'],
+      ['l51','الرياضة','موزعات معطرات الجو للسيارات',199,329,'https://jmia.io/CXB8ASf','الرياضة'],
+      ['l52','الرياضة','إكسسوارات السيارات - المتجر الرسمي',449,699,'https://jmia.io/GFVLt5h','الرياضة'],
+      ['l53','ألعاب وهوايات','السيارات الكبيرة - المتجر الرسمي',549,799,'https://jmia.io/2EcJeUo','ألعاب وهوايات'],
+      ['l54','ألعاب وهوايات','سيارة متحولة زرقاء',399,599,'https://jmia.io/nFINUvp','ألعاب وهوايات'],
+      ['l55','أجهزة منزلية','أجهزة بوش - المتجر الرسمي',2999,4299,'https://jmia.io/33EcqMW','أجهزة منزلية'],
+      ['l56','أجهزة منزلية','ثلاجة بوش 14 قدمًا',18999,22999,'https://jmia.io/pwiEOi0','أجهزة منزلية'],
+      ['l57','أجهزة منزلية','مطحنة زاوية بوش GWS 6700',1499,1999,'https://jmia.io/KQqWf30','أجهزة منزلية'],
+      ['l58','أجهزة منزلية','خصومات إضافية الأجهزة المنزلية',1999,2999,'https://jmia.io/MxGpnJZ','أجهزة منزلية'],
+      ['l59','أجهزة منزلية','غسالة ملابس ومجفف 10 كجم',14999,18499,'https://jmia.io/NHVgyUB','أجهزة منزلية'],
+      ['l60','أجهزة منزلية','عروض الأجهزة المنزلية',1799,2599,'https://jmia.io/o5HL0U7','أجهزة منزلية'],
+      ['l61','ألعاب وهوايات','سماعة رأس ساديس للألعاب',699,999,'https://jmia.io/RxH67ai','ألعاب وهوايات'],
+      ['l62','إلكترونيات وكمبيوتر','سماعة أذن أبل - المتجر الرسمي',1299,1799,'https://jmia.io/JqtNsji','إلكترونيات وكمبيوتر'],
+      ['l63','إلكترونيات وكمبيوتر','مكبر صوت بلوتوث كبير',1199,1699,'https://jmia.io/AoVz2Cx','إلكترونيات وكمبيوتر'],
+      ['l64','عطور وعناية','ماكينة قص الشعر',499,749,'https://jmia.io/2Tgl210','عطور وعناية'],
+      ['l65','ملابس رجالية','شورتات رجالية من Aeo',250,399,'https://jmia.io/rUC7bzp','ملابس رجالية'],
+      ['l66','ملابس رجالية','تيشيرتات رجالية ونسائية من Aeo',349,549,'https://jmia.io/UrlXJQY','ملابس رجالية']
     ];
 
     const REAL_LINKS=REAL_LINKS_DATA.map((d,i)=>sanitizePricing({
@@ -1192,7 +1218,7 @@
         .sort((a,b)=>(b.disc-a.disc)||((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks)))
         .slice(0,10);
       row.innerHTML=pool.map(x=>
-        '<a class="tcard" href="'+escHtml(safeUrl(x.url))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">'+
+        '<a class="tcard" href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">'+
           '<img src="'+escHtml(safeUrl(x.img))+'" alt="'+escHtml(x.title)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(x.cat,x.id))+'\'">'+
           '<div class="tcard-body">'+
             '<span class="dbadge" style="position:static;align-self:flex-start">-'+Number(x.disc||0)+'%</span>'+
@@ -1243,7 +1269,7 @@
         '<tr><td>الخصم</td>'+items.map(x=>'<td>-'+Number(x.disc||0)+'%</td>').join('')+'</tr>'+
         '<tr><td>التقييم</td>'+items.map(x=>'<td>'+(Number(state.ratings[x.id])||4)+' ★</td>').join('')+'</tr>'+
         '<tr><td>القسم</td>'+items.map(x=>'<td>'+escHtml(x.cat)+'</td>').join('')+'</tr>'+
-        '<tr><td>الرابط</td>'+items.map(x=>'<td><a class="btn ba" href="'+escHtml(safeUrl(x.url))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">فتح ↗</a></td>').join('')+'</tr></table>';
+        '<tr><td>الرابط</td>'+items.map(x=>'<td><a class="btn ba" href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">فتح ↗</a></td>').join('')+'</tr></table>';
     }
 
     async function shareProductCardImage(id){
@@ -1253,7 +1279,7 @@
       const cv=document.getElementById('shareCanvas'), ctx=cv.getContext('2d');
       ctx.fillStyle='#150c2b'; ctx.fillRect(0,0,720,440);
       ctx.strokeStyle='#ffd700'; ctx.lineWidth=6; ctx.strokeRect(14,14,692,412);
-      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V54',40,70);
+      ctx.fillStyle='#ffd700'; ctx.font='bold 30px Cairo, sans-serif'; ctx.fillText('DGN Store V55',40,70);
       ctx.fillStyle='#ffffff'; ctx.font='bold 28px Cairo, sans-serif'; ctx.fillText(String(item.title||'').slice(0,36),40,145);
       ctx.fillStyle='#f68b1e'; ctx.font='bold 42px Cairo, sans-serif'; ctx.fillText(item.price+' ج.م  (-'+item.disc+'%)',40,220);
       ctx.fillStyle='#c4b5fd'; ctx.font='bold 22px Cairo, sans-serif';
@@ -1282,7 +1308,7 @@
         '<span class="cbadge">👁 ' + clicks + '</span>' +
         trendHTML +
         badgeHTML +
-        '<a class="ilink" href="' + escHtml(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '\')">' +
+        '<a class="ilink" href="' + escHtml(safeUrl(item.url,item.title)) + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '\')">' +
           '<img src="' + escHtml(safeUrl(item.img)) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">' +
           '<span class="icta">افتح الرابط ↗</span>' +
         '</a>' +
@@ -1414,7 +1440,7 @@
     function renderAlerts(){const entries=Object.entries(state.alerts);document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{const p=REAL_LINKS.find(x=>x.id===id);if(!p)return '';return '<div>• '+escHtml(p.title)+' — الهدف: '+Number(t)+' ج (الحالي: '+p.price+' ج)'+(p.price<=t?' ✅ وصل للسعر المستهدف!':'')+'</div>';}).join(''):'لا توجد تنبيهات محفوظة.';}
 
     function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+escHtml(safeUrl(item.img))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">'+
-      '<div class="cbody"><div class="title">'+escHtml(item.title)+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+escHtml(safeUrl(item.url))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(item.id)+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+escHtml(item.id)+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
+      '<div class="cbody"><div class="title">'+escHtml(item.title)+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+escHtml(safeUrl(item.url,item.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(item.id)+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+escHtml(item.id)+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
     function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
     function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
 
@@ -1461,7 +1487,7 @@
     function copyRefLink(){const url=location.origin+location.pathname+'?ref='+state.uid;if(!state.refBonusClaimed){state.coins+=30;state.refBonusClaimed=true;state.ledger.unshift({label:'مكافأة دعوة',pts:30,at:new Date().toLocaleTimeString('ar-EG')});save();}copyCode(url);}
 
     let auctionPrice=999, flashSec=3599, flashIdx=2, viewers=14;
-    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v54'):null;
+    const bc=('BroadcastChannel' in window)?new BroadcastChannel('dgn_v55'):null;
     if(bc)bc.onmessage=(e)=>{if(e.data?.type==='ping')updateViewerText();};
     function updateViewerText(){viewers=Math.max(5,viewers+Math.floor(Math.random()*5)-2);const t='👀 '+viewers+' يشاهدون الآن';const a=document.getElementById('liveViewers'),b=document.getElementById('liveViewers2');if(a)a.textContent=t;if(b)b.textContent=t;}
     function claimAuction(){state.coins+=20;save();toast('🕹️ حجزت المزاد على '+auctionPrice+' ج (+20 نقطة)');}
@@ -1594,7 +1620,7 @@
             title: String(d.title),
             price: Number(d.price) || 199,
             old: Number(d.old) || 299,
-            url: safeUrl(d.url),
+            url: safeUrl(d.url, d.title),
             img: safeUrl(d.img) !== '#' ? safeUrl(d.img) : buildImg(String(d.cat||'عروض عامة'), i, i*2),
             disc: 0,
             clicks: Number(d.clicks) || 20,
@@ -1617,7 +1643,7 @@
     function registerSWOnce(){
       if(!('serviceWorker' in navigator) || window.__dgnSwRegistered) return;
       window.__dgnSwRegistered = true;
-      navigator.serviceWorker.register('./sw.js?v=54').catch(()=>{});
+      navigator.serviceWorker.register('./sw.js?v=55').catch(()=>{});
     }
 
     function init(){
@@ -1642,6 +1668,7 @@
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
   </script>
+  <script src="./dgn-v55-catalog.js"></script>
   <script src="./core.js"></script>
   <script src="./forum-menu.js"></script>
   <script src="./labs/labs-entry.js"></script>
