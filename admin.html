@@ -252,7 +252,13 @@
     </div>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./arena-realtime.js"></script>
   <script src="./arena-engine.js"></script>
+  <script src="./arena-local-store.js"></script>
+  <script src="./arena-room-ui.js"></script>
+  <script src="./arena-boot.js"></script>
+  <script src="./arena-reactions.js"></script>
   <script>
     (function(){
       const CONSENT_KEY = 'dgn_legal_consent_v1';
@@ -267,7 +273,7 @@
       }
 
       const GUIDE_TIPS = [
-        'ابدأ باختيار القسم المناسب من الشريط العلوي، والتزم بآداب الحوار والخصوصية.',
+        'ابدأ باختيار القسم المناسب من الشريط أدناه، والتزم بآداب الحوار والخصوصية.',
         'في قسم «التعارف الجاد» راجع الهدف والمدينة قبل إرسال دعوة خاصة.',
         'الغرفة السرية 1-on-1 محمية بـ PIN محلي؛ استخدم زر «قفل» و«مسح» عند الانتهاء.'
       ];
@@ -285,10 +291,13 @@
         { name:'سلمى (AI)', role:'محاكاة AI • عروض وهدايا', img:portrait('سلمى AI','#d97706','#be185d','AI') }
       ];
 
+      let savedState = {};
+      try{ savedState = JSON.parse(localStorage.getItem(STATE_KEY)||'{}'); }catch(e){}
+
       let S = Object.assign({
         wall:'default', customWall:'', ai:true, following:[], pendingPhoto:'',
         realm:'main', personaIdx:0, guideIdx:0, vaultOpen:false, vaultMsgs:[]
-      }, JSON.parse(localStorage.getItem(STATE_KEY)||'{}'));
+      }, savedState);
 
       let stream=null, rec=null, chunks=[];
 
@@ -499,9 +508,13 @@
         box.appendChild(div); box.scrollTop = box.scrollHeight;
       }
 
-      window.toggleDgnAi = function(){ S.ai=!S.ai; document.getElementById('dgnAiBtn').textContent=S.ai?'🤖 AI: مفعل':'🤖 AI: متوقف'; save(); };
+      window.toggleDgnAi = function(){
+        S.ai=!S.ai;
+        document.getElementById('dgnAiBtn').textContent=S.ai?'🤖 AI: مفعل':'🤖 AI: متوقف';
+        save();
+      };
 
-      window.dgnSendWithAi = function(){
+      const baseSendWithAi = function(){
         if(!requireConsent()) return;
         const inp = document.getElementById('chatInput');
         const txt = (inp.value||'').trim(); const photo = S.pendingPhoto;
@@ -512,6 +525,10 @@
         if(photo){ appendAiBubble('تم إرفاق صورة بنجاح', photo); clearDgnPhoto(); }
         if(S.ai) setTimeout(()=>appendAiBubble(`وصلت رسالتك (${txt||'صورة'}) — التزامك بالقواعد محفوظ.`), 450);
       };
+
+      if (!window.dgnSendWithAi) {
+        window.dgnSendWithAi = baseSendWithAi;
+      }
 
       function renderFollow(){
         document.getElementById('dgnFollowStrip').innerHTML = PEERS.map(name=>{
