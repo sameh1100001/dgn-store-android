@@ -3,20 +3,46 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <title>DGN Social Arena — Standalone</title>
+  <title>DGN Pulse Arena — كون الشات والتعارف الذكي</title>
   <link rel="stylesheet" href="./arena-theme.css">
   <style>
     .dgn-top-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
-    .dgn-mini-btn{border:1px solid rgba(255,215,0,.35);background:rgba(32,17,66,.9);color:#f8fafc;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;text-decoration:none;cursor:pointer}
+    .dgn-mini-btn{border:1px solid rgba(255,215,0,.35);background:rgba(32,17,66,.92);color:#f8fafc;border-radius:10px;padding:5px 10px;font-size:12px;font-weight:800;text-decoration:none;cursor:pointer}
+    .dgn-mini-btn.active{background:linear-gradient(135deg,#7c3aed,#f68b1e);border-color:#ffd700;color:#fff}
+
+    .pulse-cosmos{position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,215,0,.35);background:radial-gradient(circle at 20% 20%,rgba(236,72,153,.24),transparent 45%),radial-gradient(circle at 80% 70%,rgba(6,182,212,.22),transparent 50%),#090418;padding:10px;margin-bottom:8px}
+    .pulse-sky{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .pulse-orbit{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+    .realm-card{min-width:155px;background:rgba(19,11,41,.92);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:7px;cursor:pointer;transition:transform .2s,border-color .2s;flex-shrink:0}
+    .realm-card:hover{transform:translateY(-2px)}
+    .realm-card.active{border-color:#ffd700;box-shadow:0 0 16px rgba(255,215,0,.22)}
+    .realm-card img{width:100%;height:74px;object-fit:cover;border-radius:10px;display:block;margin-bottom:5px}
+    .realm-title{font-size:12px;font-weight:900;color:#fff}
+    .realm-sub{font-size:10px;color:#c4b5fd}
+
+    .pulse-stage-grid{display:grid;grid-template-columns:190px 1fr;gap:8px;align-items:stretch}
+    @media(max-width:720px){.pulse-stage-grid{grid-template-columns:1fr}}
+    .avatar-orbit{background:rgba(13,7,28,.85);border:1px solid rgba(255,215,0,.22);border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}
+    .avatar-orbit img{width:100%;height:112px;object-fit:cover;border-radius:11px;animation:floatPulse 4.2s ease-in-out infinite}
+    @keyframes floatPulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-4px) scale(1.02)}}
+
     .dgn-wall-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
     .dgn-chat-surface{border-radius:14px;padding:8px;background-size:cover;background-position:center;border:1px solid rgba(255,215,0,.22)}
     body[data-dgn-wall="aurora"] .dgn-chat-surface{background:radial-gradient(circle at 15% 20%,rgba(16,185,129,.22),transparent 45%),radial-gradient(circle at 85% 15%,rgba(14,165,233,.25),transparent 45%),rgba(7,19,36,.88)}
     body[data-dgn-wall="gold"] .dgn-chat-surface{background:radial-gradient(circle at 50% 0%,rgba(255,215,0,.2),transparent 55%),rgba(27,16,44,.9)}
     body[data-dgn-wall="rose"] .dgn-chat-surface{background:radial-gradient(circle at 20% 80%,rgba(236,72,153,.22),transparent 50%),rgba(20,7,29,.9)}
     body[data-dgn-wall="grid"] .dgn-chat-surface{background-image:linear-gradient(rgba(255,215,0,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,215,0,.06) 1px,transparent 1px);background-size:22px 22px;background-color:rgba(9,4,22,.92)}
+
     .dgn-follow-strip{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
     .dgn-fchip{font-size:11px;padding:4px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#f8fafc;cursor:pointer}
     .dgn-fchip.active{background:#059669;border-color:#34d399;color:#fff}
+
+    .secret-vault{display:none;margin-top:8px;padding:10px;border-radius:14px;border:1px solid rgba(236,72,153,.5);background:rgba(28,6,43,.92)}
+    .secret-vault.show{display:block}
+    .secret-cams{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+    .secret-cams video{width:100%;height:135px;object-fit:cover;border-radius:10px;background:#070312;border:1px solid rgba(255,255,255,.15)}
+    .vault-locked .vault-body{filter:blur(10px);pointer-events:none;user-select:none}
+
     .dgn-photo-preview{display:none;align-items:center;gap:8px;margin-top:6px;font-size:11.5px;color:#ffd700}
     .dgn-photo-preview.show{display:flex}
     .dgn-photo-preview img{width:46px;height:46px;object-fit:cover;border-radius:8px;border:1px solid #ffd700}
@@ -27,13 +53,14 @@
     <div class="dgn-top-links">
       <a class="dgn-mini-btn" href="./index.html">🏠 المتجر</a>
       <a class="dgn-mini-btn" href="./arena-legal.html">⚖️ الموافقة القانونية</a>
+      <a class="dgn-mini-btn" href="./admin.html">🛡️ الإدارة</a>
       <span class="dgn-mini-btn" id="dgnLegalBadge">⚖️ جاري الفحص</span>
     </div>
 
     <div class="top">
       <div>
-        <strong id="appTitle">DGN Social Arena</strong>
-        <span style="font-size:12px;color:var(--mut)">• حزمة مستقلة (غرف، مايك، حروب وصندوق ذهب)</span>
+        <strong id="appTitle">DGN Pulse Arena</strong>
+        <span style="font-size:12px;color:var(--mut)">• كون شات وتعارف وصور متحركة واتصال</span>
       </div>
       <div class="badges">
         <span class="pill gold">🪙 الذهب: <b id="goldVal">250</b></span>
@@ -62,27 +89,83 @@
       </div>
 
       <div class="panel">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
-          <h2 id="roomTitle">غرفة الاحتفال الكبرى</h2>
-          <div class="row">
-            <button class="btn ok" id="micBtn" onclick="ArenaEngine.toggleMic()">🎤 افتح المايك</button>
-            <button class="btn acc" onclick="ArenaEngine.sendPartyBurst()">🎊 إشعال الحفلة (+15 XP)</button>
+        <div class="pulse-cosmos">
+          <div class="pulse-sky">
+            <div>
+              <strong id="realmBannerTitle">🌌 برج الساحة الكبرى</strong>
+              <div style="font-size:11px;color:#ddd6fe" id="realmBannerDesc">تجمعات حية، عروض، وهدايا صوتية داخل الكون</div>
+            </div>
+            <div class="row">
+              <button class="btn ok" onclick="startPulseCall(false)">📞 اتصال صوتي</button>
+              <button class="btn acc" onclick="startPulseCall(true)">📹 كاميرا</button>
+              <button class="btn" onclick="toggleVault()">🕵️ غرفة سرية</button>
+            </div>
+          </div>
+
+          <div class="pulse-orbit" id="realmOrbit"></div>
+
+          <div class="pulse-stage-grid" style="margin-top:8px">
+            <div class="avatar-orbit">
+              <img id="activePersonaImg" alt="شخصية الكون">
+              <strong style="font-size:12px" id="activePersonaName">ليلى (AI)</strong>
+              <span style="font-size:10.5px;color:var(--mut)" id="activePersonaRole">محاكاة AI • رد فوري</span>
+              <button class="btn" style="padding:5px 8px;font-size:11px" onclick="cyclePersona()">🔄 تبديل الشخصية</button>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+                <h2 id="roomTitle">غرفة الاحتفال الكبرى</h2>
+                <div class="row">
+                  <button class="btn ok" id="micBtn" onclick="ArenaEngine.toggleMic()">🎤 افتح المايك</button>
+                  <button class="btn acc" onclick="ArenaEngine.sendPartyBurst()">🎊 إشعال الحفلة (+15 XP)</button>
+                </div>
+              </div>
+
+              <div class="dgn-wall-bar">
+                <span style="font-size:11.5px;color:var(--mut)">🎨 خلفية:</span>
+                <button class="dgn-mini-btn" onclick="setDgnWall('default')">افتراضي</button>
+                <button class="dgn-mini-btn" onclick="setDgnWall('aurora')">شفق</button>
+                <button class="dgn-mini-btn" onclick="setDgnWall('gold')">ذهبي</button>
+                <button class="dgn-mini-btn" onclick="setDgnWall('rose')">وردي</button>
+                <button class="dgn-mini-btn" onclick="setDgnWall('grid')">شبكي</button>
+                <label class="dgn-mini-btn">🖼️ صورة<input type="file" accept="image/*" hidden onchange="uploadDgnWall(event)"></label>
+              </div>
+
+              <div class="dgn-chat-surface" id="dgnChatSurface">
+                <div class="stage" id="micStage"></div>
+                <div class="chat-box" id="chatBox"></div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="dgn-wall-bar">
-          <span style="font-size:11.5px;color:var(--mut)">🎨 خلفية:</span>
-          <button class="dgn-mini-btn" onclick="setDgnWall('default')">افتراضي</button>
-          <button class="dgn-mini-btn" onclick="setDgnWall('aurora')">شفق</button>
-          <button class="dgn-mini-btn" onclick="setDgnWall('gold')">ذهبي</button>
-          <button class="dgn-mini-btn" onclick="setDgnWall('rose')">وردي</button>
-          <button class="dgn-mini-btn" onclick="setDgnWall('grid')">شبكي</button>
-          <label class="dgn-mini-btn">🖼️ صورة<input type="file" accept="image/*" hidden onchange="uploadDgnWall(event)"></label>
-        </div>
-
-        <div class="dgn-chat-surface" id="dgnChatSurface">
-          <div class="stage" id="micStage"></div>
-          <div class="chat-box" id="chatBox"></div>
+        <div class="secret-vault vault-locked" id="secretVault">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
+            <strong>🕵️ غرفة سرية 1-on-1 (PIN محلي)</strong>
+            <div class="row">
+              <input id="vaultPin" type="password" placeholder="PIN" maxlength="8" style="width:76px;padding:5px 8px;border-radius:8px;border:1px solid #ec4899;background:#140421;color:#fff">
+              <button class="btn ok" onclick="unlockVault()">فتح</button>
+              <button class="btn" onclick="lockVault()">🔒 قفل</button>
+              <button class="btn war" onclick="wipeVault()">مسح</button>
+            </div>
+          </div>
+          <div class="vault-body">
+            <div class="secret-cams">
+              <video id="vaultLocalCam" autoplay playsinline muted></video>
+              <video id="vaultPeerCam" autoplay playsinline muted></video>
+            </div>
+            <div class="row">
+              <button class="btn ok" onclick="startPulseCall(true)">📹 تشغيل الكاميرا</button>
+              <button class="btn" onclick="stopPulseCall()">⏹️ إيقاف</button>
+              <button class="btn acc" id="vaultRecBtn" onclick="toggleVaultAudio()">🎤 مقطع صوتي</button>
+              <label class="btn">📷 صورة<input type="file" accept="image/*" hidden onchange="sendVaultPhoto(event)"></label>
+            </div>
+            <div id="vaultFeed" style="max-height:150px;overflow-y:auto;margin-top:6px"></div>
+            <div class="row" style="margin-top:6px">
+              <input id="vaultInp" placeholder="رسالة سرية لصديقك..." onkeydown="if(event.key==='Enter')sendVaultText()">
+              <button class="btn acc" onclick="sendVaultText()">إرسال سري</button>
+            </div>
+          </div>
         </div>
 
         <div class="dgn-photo-preview" id="dgnPhotoPreview">
@@ -123,148 +206,198 @@
   <script src="./arena-engine.js"></script>
   <script>
     (function(){
-      const KEY = 'dgn_arena_ext_v1';
+      const KEY = 'dgn_pulse_arena_v1';
       const PEERS = ['سارة منصور', 'كريم عادل', 'ندى حسن', 'عمر شريف'];
-      let ext = Object.assign({ wall:'default', customWall:'', ai:true, following:[], pendingPhoto:'' }, JSON.parse(localStorage.getItem(KEY)||'{}'));
+
+      function svgArt(label, c1, c2, shape){
+        const icon = shape === 'tower'
+          ? '<rect x="96" y="34" width="48" height="72" rx="10" fill="rgba(255,255,255,.88)"/><circle cx="120" cy="24" r="10" fill="#ffd700"/>'
+          : shape === 'rings'
+          ? '<circle cx="120" cy="60" r="32" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5"/><circle cx="120" cy="60" r="14" fill="#ffd700"/>'
+          : '<circle cx="120" cy="46" r="22" fill="rgba(255,255,255,.92)"/><path d="M74 106c10-24 28-36 46-36s36 12 46 36" fill="rgba(255,255,255,.92)"/>';
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="126"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="240" height="126" fill="url(#g)"/>${icon}<text x="120" y="118" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" font-family="Cairo,sans-serif">${label}</text></svg>`;
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      }
+
+      const REALMS = [
+        { id:'main', title:'🌌 برج الساحة الكبرى', desc:'تجمعات حية، عروض، وهدايا صوتية داخل الكون', img:svgArt('الساحة الكبرى','#7c3aed','#f68b1e','tower') },
+        { id:'serious', title:'💍 واحة التعارف الجاد', desc:'ملفات تعارف واضحة وحوارات محترمة', img:svgArt('تعارف جاد','#ec4899','#6366f1','rings') },
+        { id:'family', title:'👨‍👩‍👧‍👦 مجرة العيلة والأصدقاء', desc:'ترابط عائلي ومجموعات مغلقة', img:svgArt('العيلة','#10b981','#0284c7','person') }
+      ];
+
+      const PERSONAS = [
+        { name:'ليلى (AI)', role:'محاكاة AI • مستشارة ودية', img:svgArt('ليلى AI','#ec4899','#7c3aed','person') },
+        { name:'نورين (AI)', role:'محاكاة AI • مرحة وسريعة', img:svgArt('نورين AI','#06b6d4','#2563eb','person') },
+        { name:'سلمى (AI)', role:'محاكاة AI • صفقات وكوبونات', img:svgArt('سلمى AI','#f59e0b','#db2777','person') }
+      ];
+
+      let ext = Object.assign({
+        wall:'default', customWall:'', ai:true, following:[], pendingPhoto:'',
+        realm:'main', personaIdx:0, vaultOpen:false, vaultMsgs:[]
+      }, JSON.parse(localStorage.getItem(KEY)||'{}'));
+
+      let stream=null, rec=null, chunks=[];
 
       function saveExt(){
         try{
-          const slim = Object.assign({}, ext);
+          const slim = Object.assign({}, ext, { pendingPhoto:'' });
           if(slim.customWall && slim.customWall.length > 220000) slim.customWall = '';
+          slim.vaultMsgs = (slim.vaultMsgs||[]).slice(-30);
           localStorage.setItem(KEY, JSON.stringify(slim));
         }catch(e){}
       }
 
-      window.setDgnWall = function(w){
-        ext.wall = w; ext.customWall = '';
-        document.body.dataset.dgnWall = w;
-        const surf = document.getElementById('dgnChatSurface');
-        if(surf) surf.style.backgroundImage = '';
+      function renderRealms(){
+        document.getElementById('realmOrbit').innerHTML = REALMS.map(r=>
+          `<div class="realm-card ${ext.realm===r.id?'active':''}" onclick="selectRealm('${r.id}')">
+            <img src="${r.img}" alt="${r.title}">
+            <div class="realm-title">${r.title}</div>
+            <div class="realm-sub">${r.desc}</div>
+          </div>`
+        ).join('');
+        const cur = REALMS.find(r=>r.id===ext.realm) || REALMS[0];
+        document.getElementById('realmBannerTitle').textContent = cur.title;
+        document.getElementById('realmBannerDesc').textContent = cur.desc;
+      }
+      window.selectRealm = function(id){
+        ext.realm = id; saveExt(); renderRealms();
+        const cur = REALMS.find(r=>r.id===id);
+        appendAiBubble(`دخلت ${cur.title} — ${cur.desc}`);
+      };
+
+      function renderPersona(){
+        const p = PERSONAS[ext.personaIdx % PERSONAS.length];
+        document.getElementById('activePersonaImg').src = p.img;
+        document.getElementById('activePersonaName').textContent = p.name;
+        document.getElementById('activePersonaRole').textContent = p.role;
+      }
+      window.cyclePersona = function(){
+        ext.personaIdx = (ext.personaIdx + 1) % PERSONAS.length;
+        saveExt(); renderPersona();
+        const p = PERSONAS[ext.personaIdx % PERSONAS.length];
+        appendAiBubble(`تم التبديل إلى ${p.name} — جاهزة للرد!`);
+      };
+
+      window.toggleVault = function(){
+        ext.vaultOpen = !ext.vaultOpen;
+        document.getElementById('secretVault').classList.toggle('show', ext.vaultOpen);
         saveExt();
       };
+      window.unlockVault = function(){
+        const pin = (document.getElementById('vaultPin').value||'').trim();
+        if(!pin){ alert('اكتب PIN للدخول'); return; }
+        document.getElementById('secretVault').classList.remove('vault-locked');
+        ext.vaultMsgs.push({ text:'🔓 تم فتح الغرفة السرية 1-on-1 محليًا.' });
+        saveExt(); renderVault();
+      };
+      window.lockVault = function(){ document.getElementById('secretVault').classList.add('vault-locked'); };
+      window.wipeVault = function(){ ext.vaultMsgs=[]; saveExt(); renderVault(); };
 
-      window.uploadDgnWall = function(ev){
-        const f = ev.target.files && ev.target.files[0]; if(!f) return;
-        const rd = new FileReader();
-        rd.onload = ()=>{
-          const img = new Image();
-          img.onload = ()=>{
-            const cv = document.createElement('canvas');
-            const r = Math.min(1, 720 / img.width);
-            cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r);
-            cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-            ext.customWall = cv.toDataURL('image/jpeg', 0.72);
-            applyWall(); saveExt();
-          };
-          img.src = rd.result;
-        };
-        rd.readAsDataURL(f);
+      window.startPulseCall = async function(withVideo){
+        try{
+          stream = await navigator.mediaDevices.getUserMedia({ audio:true, video: withVideo ? { facingMode:'user' } : false });
+          if(withVideo){
+            ext.vaultOpen = true;
+            document.getElementById('secretVault').classList.add('show');
+            document.getElementById('secretVault').classList.remove('vault-locked');
+            document.getElementById('vaultLocalCam').srcObject = stream;
+          }
+          appendAiBubble(withVideo ? '📹 تم تشغيل الكاميرا والصوت المحلي بنجاح.' : '📞 تم تشغيل الاتصال الصوتي المحلي بنجاح.');
+        }catch(e){ alert('تعذر الوصول للمايك/الكاميرا — تأكد من صلاحية المتصفح على HTTPS.'); }
+      };
+      window.stopPulseCall = function(){ stream?.getTracks().forEach(t=>t.stop()); stream=null; };
+
+      window.toggleVaultAudio = async function(){
+        const btn = document.getElementById('vaultRecBtn');
+        if(!rec || rec.state==='inactive'){
+          try{
+            const s = stream || await navigator.mediaDevices.getUserMedia({ audio:true });
+            chunks=[]; rec = new MediaRecorder(s);
+            rec.ondataavailable = e=>{ if(e.data.size) chunks.push(e.data); };
+            rec.onstop = ()=>{
+              const b = new Blob(chunks,{type:'audio/webm'});
+              const r = new FileReader();
+              r.onload = ()=>{ ext.vaultMsgs.push({ audio:r.result }); saveExt(); renderVault(); };
+              r.readAsDataURL(b);
+            };
+            rec.start(); btn.textContent='⏹️ إرسال';
+          }catch(e){ alert('التسجيل الصوتي غير مدعوم هنا.'); }
+        }else{ rec.stop(); btn.textContent='🎤 مقطع صوتي'; }
       };
 
+      window.sendVaultPhoto = function(ev){
+        const f = ev.target.files?.[0]; if(!f) return;
+        const r = new FileReader();
+        r.onload = ()=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); const sc=Math.min(1,600/img.width); cv.width=img.width*sc; cv.height=img.height*sc; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); ext.vaultMsgs.push({ img:cv.toDataURL('image/jpeg',0.75) }); saveExt(); renderVault(); }; img.src=r.result; };
+        r.readAsDataURL(f);
+      };
+      window.sendVaultText = function(){
+        const inp = document.getElementById('vaultInp');
+        const t = (inp.value||'').trim(); if(!t) return;
+        ext.vaultMsgs.push({ text:t }); inp.value=''; saveExt(); renderVault();
+      };
+      function renderVault(){
+        const box = document.getElementById('vaultFeed'); if(!box) return;
+        box.innerHTML = (ext.vaultMsgs||[]).map(m=>
+          `<div style="margin:5px 0;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.07);font-size:12px">${m.text?`<div>${String(m.text).replace(/</g,'&lt;')}</div>`:''}${m.img?`<img src="${m.img}" style="max-width:200px;border-radius:8px;margin-top:4px">`:''}${m.audio?`<audio controls src="${m.audio}" style="margin-top:4px;max-width:220px"></audio>`:''}</div>`
+        ).join('');
+      }
+
+      window.setDgnWall = function(w){ ext.wall=w; ext.customWall=''; document.body.dataset.dgnWall=w; document.getElementById('dgnChatSurface').style.backgroundImage=''; saveExt(); };
+      window.uploadDgnWall = function(ev){
+        const f=ev.target.files?.[0]; if(!f) return;
+        const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); const r=Math.min(1,720/img.width); cv.width=img.width*r; cv.height=img.height*r; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); ext.customWall=cv.toDataURL('image/jpeg',0.72); applyWall(); saveExt(); }; img.src=rd.result; }; rd.readAsDataURL(f);
+      };
       function applyWall(){
-        document.body.dataset.dgnWall = ext.wall || 'default';
-        const surf = document.getElementById('dgnChatSurface');
-        if(surf && ext.customWall){
-          surf.style.backgroundImage = 'linear-gradient(rgba(9,4,22,.68),rgba(9,4,22,.78)),url("'+ext.customWall+'")';
-        }
+        document.body.dataset.dgnWall = ext.wall||'default';
+        const s = document.getElementById('dgnChatSurface');
+        if(s && ext.customWall) s.style.backgroundImage=`linear-gradient(rgba(9,4,22,.68),rgba(9,4,22,.78)),url("${ext.customWall}")`;
       }
 
       window.attachDgnPhoto = function(ev){
-        const f = ev.target.files && ev.target.files[0]; if(!f) return;
-        const rd = new FileReader();
-        rd.onload = ()=>{
-          const img = new Image();
-          img.onload = ()=>{
-            const cv = document.createElement('canvas');
-            const r = Math.min(1, 640 / img.width);
-            cv.width = Math.round(img.width * r); cv.height = Math.round(img.height * r);
-            cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-            ext.pendingPhoto = cv.toDataURL('image/jpeg', 0.75);
-            const prev = document.getElementById('dgnPhotoPreview');
-            const th = document.getElementById('dgnPhotoThumb');
-            if(th) th.src = ext.pendingPhoto;
-            if(prev) prev.classList.add('show');
-          };
-          img.src = rd.result;
-        };
-        rd.readAsDataURL(f);
+        const f=ev.target.files?.[0]; if(!f) return;
+        const rd=new FileReader(); rd.onload=()=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); const r=Math.min(1,640/img.width); cv.width=img.width*r; cv.height=img.height*r; cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); ext.pendingPhoto=cv.toDataURL('image/jpeg',0.75); document.getElementById('dgnPhotoThumb').src=ext.pendingPhoto; document.getElementById('dgnPhotoPreview').classList.add('show'); }; img.src=rd.result; }; rd.readAsDataURL(f);
       };
-
-      window.clearDgnPhoto = function(){
-        ext.pendingPhoto = '';
-        const prev = document.getElementById('dgnPhotoPreview');
-        if(prev) prev.classList.remove('show');
-      };
+      window.clearDgnPhoto = function(){ ext.pendingPhoto=''; document.getElementById('dgnPhotoPreview').classList.remove('show'); };
 
       function appendAiBubble(text, imgData){
-        const box = document.getElementById('chatBox');
-        if(!box) return;
+        const box = document.getElementById('chatBox'); if(!box) return;
+        const p = PERSONAS[ext.personaIdx % PERSONAS.length];
         const div = document.createElement('div');
         div.style.cssText = 'margin:6px 0;padding:8px 10px;border-radius:12px;background:rgba(5,150,105,.18);border:1px solid rgba(52,211,153,.45);font-size:12.5px';
-        div.innerHTML = '<b style="color:#6ee7b7">🤖 طارق (DGN AI):</b> ' + String(text||'').replace(/</g,'&lt;') +
-          (imgData ? '<div style="margin-top:6px"><img src="'+imgData+'" style="max-width:220px;border-radius:10px"></div>' : '');
-        box.appendChild(div);
-        box.scrollTop = box.scrollHeight;
+        div.innerHTML = '<b style="color:#6ee7b7">🤖 '+p.name+':</b> '+String(text||'').replace(/</g,'&lt;')+(imgData?'<div style="margin-top:6px"><img src="'+imgData+'" style="max-width:220px;border-radius:10px"></div>':'');
+        box.appendChild(div); box.scrollTop = box.scrollHeight;
       }
 
-      function aiReply(q){
-        const s = String(q||'').toLowerCase();
-        if(s.includes('كوبون') || s.includes('نون')) return 'أكواد نون: FTFTU / WOZXS / OMKJP — وتاج أمازون: dgnstore06-21.';
-        if(s.includes('تعارف') || s.includes('فولو')) return 'اضغط على اسم أي عضو في شريط التعارف لمتابعته (فولو) وابدأ محادثة ودية.';
-        return 'وصلت رسالتك! تحب نفتح غارة كوبونات ولا نكمل تعارف في الغرفة؟';
-      }
-
-      window.toggleDgnAi = function(){
-        ext.ai = !ext.ai;
-        const btn = document.getElementById('dgnAiBtn');
-        if(btn) btn.textContent = ext.ai ? '🤖 AI: مفعل' : '🤖 AI: متوقف';
-        saveExt();
-      };
+      window.toggleDgnAi = function(){ ext.ai=!ext.ai; document.getElementById('dgnAiBtn').textContent=ext.ai?'🤖 AI: مفعل':'🤖 AI: متوقف'; saveExt(); };
 
       window.dgnSendWithAi = function(){
         const inp = document.getElementById('chatInput');
-        const txt = (inp && inp.value || '').trim();
-        const photo = ext.pendingPhoto;
+        const txt = (inp.value||'').trim(); const photo = ext.pendingPhoto;
         if(!txt && !photo) return;
-        if(window.ArenaEngine && typeof ArenaEngine.sendMsg === 'function'){
-          if(txt) ArenaEngine.sendMsg();
-          else { inp.value = '📷 صورة مشاركة'; ArenaEngine.sendMsg(); }
+        if(window.ArenaEngine && typeof ArenaEngine.sendMsg==='function'){
+          if(txt) ArenaEngine.sendMsg(); else { inp.value='📷 صورة مشاركة'; ArenaEngine.sendMsg(); }
         }
-        if(photo){
-          appendAiBubble('تم إرفاق صورة بنجاح', photo);
-          clearDgnPhoto();
-        }
-        if(ext.ai){
-          setTimeout(()=>appendAiBubble(aiReply(txt || 'صورة')), 550);
-        }
+        if(photo){ appendAiBubble('تم إرفاق صورة بنجاح', photo); clearDgnPhoto(); }
+        if(ext.ai) setTimeout(()=>appendAiBubble(`وصلت رسالتك (${txt||'صورة'}) — تحب نكمل في الغرفة ولا في السرية؟`), 550);
       };
 
       function renderFollow(){
-        const strip = document.getElementById('dgnFollowStrip');
-        if(!strip) return;
-        strip.innerHTML = PEERS.map(name=>{
+        document.getElementById('dgnFollowStrip').innerHTML = PEERS.map(name=>{
           const on = ext.following.includes(name);
-          return '<button class="dgn-fchip '+(on?'active':'')+'" onclick="toggleFollowPeer(\''+name+'\')">'+(on?'✓ ':'+ فولو ')+name+'</button>';
+          return `<button class="dgn-fchip ${on?'active':''}" onclick="toggleFollowPeer('${name}')">${on?'✓ ':'+ فولو '}${name}</button>`;
         }).join('');
       }
-      window.toggleFollowPeer = function(name){
-        const i = ext.following.indexOf(name);
-        if(i>-1) ext.following.splice(i,1); else ext.following.push(name);
-        saveExt(); renderFollow();
-      };
+      window.toggleFollowPeer = function(name){ const i=ext.following.indexOf(name); if(i>-1)ext.following.splice(i,1); else ext.following.push(name); saveExt(); renderFollow(); };
 
       function syncLegal(){
-        const el = document.getElementById('dgnLegalBadge');
-        if(!el) return;
-        try{
-          const c = JSON.parse(localStorage.getItem('dgn_legal_consent_v1')||'null');
-          el.textContent = (c && c.agreed) ? '⚖️ مؤكدة ✅' : '⚖️ غير مؤكدة';
-        }catch(e){ el.textContent = '⚖️ غير مؤكدة'; }
+        const el = document.getElementById('dgnLegalBadge'); if(!el) return;
+        try{ const c=JSON.parse(localStorage.getItem('dgn_legal_consent_v1')||'null'); el.textContent=(c&&c.agreed)?'⚖️ مؤكدة ✅':'⚖️ غير مؤكدة'; }catch(e){}
       }
 
-      applyWall(); renderFollow(); syncLegal();
-      const btn = document.getElementById('dgnAiBtn');
-      if(btn) btn.textContent = ext.ai ? '🤖 AI: مفعل' : '🤖 AI: متوقف';
+      applyWall(); renderRealms(); renderPersona(); renderFollow(); renderVault(); syncLegal();
+      document.getElementById('secretVault').classList.toggle('show', !!ext.vaultOpen);
+      document.getElementById('dgnAiBtn').textContent = ext.ai?'🤖 AI: مفعل':'🤖 AI: متوقف';
     })();
   </script>
 </body>
