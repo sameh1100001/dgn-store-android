@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DGN HUB — بوابة الربط الشاملة</title>
+  <style>
+    :root {
+      --bg: #070312;
+      --panel: #120926;
+      --panel-2: #1c1038;
+      --line: #3b2275;
+      --text: #f8fafc;
+      --muted: #c4b5fd;
+      --gold: #ffd700;
+      --acc: #f59e0b;
+      --ok: #10b981;
+      --cyan: #38bdf8;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 90%, rgba(245, 158, 11, 0.16), transparent 45%),
+        var(--bg);
+      padding: 16px;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    .hero {
+      background: linear-gradient(135deg, #2b0666, #160b2e 65%);
+      border: 1px solid rgba(255, 215, 0, 0.35);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero h1 { margin: 0; font-size: 1.35rem; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { margin: 4px 0 0; color: var(--muted); font-size: 0.88rem; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 720px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+    .stat {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .stat small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .stat strong { font-size: 1.35rem; color: var(--cyan); }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .panel h2 { margin: 0 0 10px; font-size: 1rem; color: var(--gold); }
+    .links { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .card {
+      background: var(--panel-2);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 12px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--gold); }
+    .card b { font-size: 0.96rem; }
+    .card span { font-size: 0.8rem; color: var(--muted); }
+    .codes { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn.acc { background: var(--acc); color: #090514; border-color: var(--gold); }
+    .btn.ok { background: rgba(16, 185, 129, 0.18); border-color: var(--ok); color: #a7f3d0; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <h1>DGN <span>HUB</span> — مركز الربط الكامل</h1>
+        <p>المتجر • الساحة • الشات • المنتدى • الإدارة • العمولة والتمويل</p>
+      </div>
+      <div class="codes">
+        <button class="btn acc" onclick="exportAll()">تصدير نسخة JSON</button>
+        <button class="btn" onclick="refreshStats()">تحديث الحالة</button>
+      </div>
+    </header>
+
+    <section class="grid-4">
+      <div class="stat"><small>رصيد XP</small><strong id="stXp">0</strong></div>
+      <div class="stat"><small>مواضيع المنتدى</small><strong id="stPosts">0</strong></div>
+      <div class="stat"><small>البلاغات المفتوحة</small><strong id="stReports">0</strong></div>
+      <div class="stat"><small>الموافقة القانونية</small><strong id="stLegal">غير مؤكدة</strong></div>
+    </section>
+
+    <section class="panel">
+      <h2>صفحات المنظومة</h2>
+      <div class="links">
+        <a class="card" href="./index.html"><b>المتجر الرئيسي</b><span>المنتجات والروابط والعروض</span></a>
+        <a class="card" href="./arena.html"><b>DGN Pulse Arena</b><span>الكون التفاعلي والغرف والسرية</span></a>
+        <a class="card" href="./dgn-platform-chat.html"><b>منصة الشات Pulse</b><span>اكتشاف، صور، صوتي وفيديو</span></a>
+        <a class="card" href="./dgn-chat-studio.html"><b>استوديو الشات</b><span>غرف جماعية وخاصة وخلفيات</span></a>
+        <a class="card" href="./community.html"><b>المنتدى</b><span>النقاشات والمجتمع</span></a>
+        <a class="card" href="./admin.html"><b>لوحة الإدارة V54</b><span>البلاغات، الأحداث والنسخ</span></a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>العمولة والتمويل والمحتوى</h2>
+      <div class="codes">
+        <button class="btn ok" onclick="copyText('dgnstore06-21', 'أمازون: dgnstore06-21')">أمازون مصر: dgnstore06-21</button>
+        <a class="btn" href="https://jforce.jumia.com.eg" target="_blank" rel="noopener">جوميا JForce</a>
+        <button class="btn" onclick="copyText('FTFTU', 'كوبون نون: FTFTU')">نون: FTFTU</button>
+        <button class="btn" onclick="copyText('WOZXS', 'كوبون نون: WOZXS')">نون: WOZXS</button>
+        <button class="btn" onclick="copyText('OMKJP', 'كوبون نون: OMKJP')">نون: OMKJP</button>
+        <button class="btn" onclick="copyText('اتصالات كاش', 'المحفظة: اتصالات كاش')">اتصالات كاش</button>
+      </div>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const KEYS = [
+      'dgn_v54_user',
+      'dgn_v54_forum_posts',
+      'dgn_v54_forum_reports',
+      'dgn_v54_events',
+      'dgn_arena_v2',
+      'dgn_pulse_arena_v1',
+      'dgn_chat_studio_v1',
+      'dgn_legal_consent_v1'
+    ];
+
+    function readJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { t.style.display = 'none'; }, 2000);
+    }
+
+    function copyText(val, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).catch(() => {});
+      }
+      showToast('تم النسخ: ' + label);
+    }
+
+    function refreshStats() {
+      const user = readJson('dgn_v54_user', { xp: 0 });
+      const posts = readJson('dgn_v54_forum_posts', []);
+      const reports = readJson('dgn_v54_forum_reports', []);
+      const legal = readJson('dgn_legal_consent_v1', null);
+
+      document.getElementById('stXp').textContent = (user && user.xp) || 0;
+      document.getElementById('stPosts').textContent = Array.isArray(posts) ? posts.length : 0;
+      document.getElementById('stReports').textContent = Array.isArray(reports) ? reports.length : 0;
+      document.getElementById('stLegal').textContent = (legal && legal.agreed) ? 'مؤكدة' : 'غير مؤكدة';
+    }
+
+    function exportAll() {
+      const data = { exportedAt: new Date().toISOString() };
+      KEYS.forEach((k) => { data[k] = readJson(k, null); });
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'dgn-hub-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير النسخة الشاملة');
+    }
+
+    refreshStats();
+  </script>
+</body>
+</html>
