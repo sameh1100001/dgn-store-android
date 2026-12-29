@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>صفحتي الشخصية — DGN Arena</title>
+  <link rel="stylesheet" href="./arena-theme.css">
+  <style>
+    .p-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:820px){.p-grid{grid-template-columns:1fr}}
+    .hero-p{display:flex;gap:12px;align-items:center;background:#201142;border:1px solid #ffd700;border-radius:14px;padding:12px}
+    .av-big{font-size:40px;background:#140b29;border-radius:14px;padding:8px 14px}
+    .chips{display:flex;flex-wrap:wrap;gap:6px}
+    .chip{background:#201142;border:1px solid #3b2373;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
+    .box-list{display:flex;flex-direction:column;gap:6px;max-height:190px;overflow-y:auto}
+    .item-card{background:#0c061b;border:1px solid #3b2373;border-right:3px solid #ffd700;border-radius:10px;padding:8px 10px;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <strong>🪪 صفحتي الشخصية والأصدقاء</strong>
+        <span style="font-size:12px;color:var(--mut)">• ملف مستقل يجمع بياناتك، هداياك، ومحفظتك</span>
+      </div>
+      <div class="row">
+        <a class="btn acc" href="./arena.html" style="text-decoration:none">⚔️ العودة للساحة</a>
+        <button class="btn ok" onclick="loadProfile()">🔄 تحديث</button>
+      </div>
+    </div>
+
+    <div class="p-grid">
+      <div class="panel">
+        <div class="hero-p">
+          <div class="av-big" id="pAv">🦁</div>
+          <div>
+            <h2 id="pName" style="font-size:17px">سامح</h2>
+            <div id="pSpec" style="font-size:12px;color:var(--mut)">حارس الصفقات</div>
+            <div class="badges" style="margin-top:6px">
+              <span class="pill gold">🪙 <b id="pGold">250</b></span>
+              <span class="pill">⭐ <b id="pXp">0</b> XP</span>
+            </div>
+          </div>
+        </div>
+
+        <h3>✍️ النبذة التعريفية</h3>
+        <input id="pBio" placeholder="اكتب نبذة عنك أو عن تخصصك...">
+        <button class="btn ok" onclick="saveBio()">💾 حفظ النبذة</button>
+
+        <h3>👥 الأصدقاء</h3>
+        <div class="chips" id="pFriends"></div>
+        <div class="row">
+          <input id="pFriendInp" placeholder="اسم صديق جديد...">
+          <button class="btn acc" onclick="addFriend()">+ إضافة</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>🎁 سجل الهدايا المرسلة</h3>
+        <div class="box-list" id="pGifts"></div>
+
+        <h3>💳 إيصالات المحفظة المسجلة</h3>
+        <div class="box-list" id="pReceipts"></div>
+
+        <button class="btn" onclick="copySummary()">📋 نسخ ملخص بياناتي</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ARENA_KEY = 'dgn_standalone_arena_v1';
+    const STUDIO_KEY = 'dgn_party_studio_v1';
+    const bc = ('BroadcastChannel' in window) ? new BroadcastChannel('dgn_standalone_arena_bus') : null;
+
+    function readArena(){ try{ return JSON.parse(localStorage.getItem(ARENA_KEY)||'{}'); }catch{ return {}; } }
+    function readStudio(){
+      try{
+        return Object.assign({ bio:'', friends:['عمر','نور','كريم'], giftsSent:[], walletReceipts:[] }, JSON.parse(localStorage.getItem(STUDIO_KEY)||'{}'));
+      }catch{ return { bio:'', friends:['عمر','نور','كريم'], giftsSent:[], walletReceipts:[] }; }
+    }
+    function writeStudio(d){ localStorage.setItem(STUDIO_KEY, JSON.stringify(d)); if(bc) bc.postMessage({type:'studio_sync',studio:d}); loadProfile(); }
+
+    function loadProfile(){
+      const a = readArena();
+      const s = readStudio();
+      pAv.textContent = a.av || '🦁';
+      pName.textContent = a.nick || 'سامح';
+      pSpec.textContent = a.spec || 'حارس الصفقات';
+      pGold.textContent = a.gold ?? 250;
+      pXp.textContent = a.xp ?? 0;
+      pBio.value = s.bio || '';
+
+      pFriends.innerHTML = (s.friends||[]).map(f=>`<span class="chip">⭐ ${f}</span>`).join('') || '<span style="color:var(--mut);font-size:12px">لا يوجد أصدقاء بعد.</span>';
+      pGifts.innerHTML = (s.giftsSent||[]).map(g=>`<div class="item-card">${g}</div>`).join('') || '<div style="color:var(--mut);font-size:12px">لم ترسل هدايا بعد.</div>';
+      pReceipts.innerHTML = (s.walletReceipts||[]).map(r=>`<div class="item-card">${r}</div>`).join('') || '<div style="color:var(--mut);font-size:12px">لا توجد إيصالات مسجلة.</div>';
+    }
+
+    function saveBio(){ const s=readStudio(); s.bio=pBio.value.trim(); writeStudio(s); }
+    function addFriend(){
+      const n=pFriendInp.value.trim(); if(!n) return;
+      const s=readStudio(); s.friends=s.friends||[];
+      if(!s.friends.includes(n)) s.friends.push(n);
+      pFriendInp.value=''; writeStudio(s);
+    }
+    function copySummary(){
+      const a=readArena(); const s=readStudio();
+      const txt=`${a.av||'🦁'} ${a.nick||'سامح'} | ${a.spec||''} | 🪙 ${a.gold??250} | ⭐ ${a.xp??0} XP | أصدقاء: ${(s.friends||[]).join(', ')}`;
+      navigator.clipboard?.writeText(txt);
+      alert('تم نسخ ملخص بياناتك!');
+    }
+
+    window.addEventListener('DOMContentLoaded', loadProfile);
+    if(bc) bc.onmessage = loadProfile;
+  </script>
+</body>
+</html>
