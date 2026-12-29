@@ -804,6 +804,11 @@
       if(fallbackTitle) return 'https://www.amazon.eg/s?k=' + encodeURIComponent(fallbackTitle) + '&tag=' + AMAZON_TAG;
       return 'https://jforce.jumia.com.eg/';
     }
+    function safeImgUrl(u, cat, id){
+      const s=String(u||'').trim();
+      if(/^https?:\/\//i.test(s) || /^\.?\//.test(s)) return s;
+      return fallbackImg(cat, id);
+    }
     function trackDgnData(type, label){
       try{
         const d=window.DGN_DATA;
@@ -1211,6 +1216,48 @@
     }
     let ALL=REAL_LINKS.concat(EXTRA_PRODUCTS);
 
+    function mergeCatalogEntries(rawList){
+      if(!Array.isArray(rawList) || !rawList.length) return false;
+      const clean = rawList
+        .filter(d => d && d.title && d.url)
+        .map((d,i)=>{
+          const cat = String(d.cat || 'عروض عامة');
+          const id = String(d.id || ('v55_'+(i+1)));
+          return sanitizePricing({
+            id,
+            cat,
+            title: String(d.title),
+            price: Number(d.price) || 199,
+            old: Number(d.old) || 299,
+            url: safeUrl(d.url, d.title),
+            img: safeImgUrl(d.img, cat, id),
+            disc: 0,
+            clicks: Number(d.clicks) || 20,
+            note: String(d.note || 'عرض محدّث'),
+            badge: String(d.badge || '')
+          });
+        });
+      if(!clean.length) return false;
+      const map = new Map(ALL.map(x=>[x.id, x]));
+      clean.forEach(x=>map.set(x.id, x));
+      ALL = Array.from(map.values());
+      return true;
+    }
+
+    function hydrateV55Catalog(){
+      const candidates = [
+        window.DGN_V55_CATALOG,
+        window.DGN_V55_ITEMS,
+        window.V55_CATALOG
+      ];
+      let merged = false;
+      candidates.forEach(c => {
+        if(Array.isArray(c) && mergeCatalogEntries(c)) merged = true;
+        else if(c && Array.isArray(c.deals) && mergeCatalogEntries(c.deals)) merged = true;
+      });
+      if(merged){ renderCats(); renderAll(); }
+    }
+
     function renderTrendShowcase(cat){
       const box=document.getElementById('trendShowcase'), row=document.getElementById('trendRow');
       if(!box||!row)return;
@@ -1219,7 +1266,7 @@
         .slice(0,10);
       row.innerHTML=pool.map(x=>
         '<a class="tcard" href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">'+
-          '<img src="'+escHtml(safeUrl(x.img))+'" alt="'+escHtml(x.title)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(x.cat,x.id))+'\'">'+
+          '<img src="'+escHtml(safeImgUrl(x.img,x.cat,x.id))+'" alt="'+escHtml(x.title)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(x.cat,x.id))+'\'">'+
           '<div class="tcard-body">'+
             '<span class="dbadge" style="position:static;align-self:flex-start">-'+Number(x.disc||0)+'%</span>'+
             '<div class="title">'+escHtml(x.title)+'</div>'+
@@ -1309,7 +1356,7 @@
         trendHTML +
         badgeHTML +
         '<a class="ilink" href="' + escHtml(safeUrl(item.url,item.title)) + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '\')">' +
-          '<img src="' + escHtml(safeUrl(item.img)) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">' +
+          '<img src="' + escHtml(safeImgUrl(item.img,item.cat,item.id)) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">' +
           '<span class="icta">افتح الرابط ↗</span>' +
         '</a>' +
         '<div class="cbody">' +
@@ -1439,7 +1486,7 @@
     function savePriceAlert(){const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;if(!target){toast('أدخل السعر المستهدف');return;}state.alerts[id]=target;save();renderAlerts();checkAlertsAndNotify();toast('تم حفظ تنبيه السعر');}
     function renderAlerts(){const entries=Object.entries(state.alerts);document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{const p=REAL_LINKS.find(x=>x.id===id);if(!p)return '';return '<div>• '+escHtml(p.title)+' — الهدف: '+Number(t)+' ج (الحالي: '+p.price+' ج)'+(p.price<=t?' ✅ وصل للسعر المستهدف!':'')+'</div>';}).join(''):'لا توجد تنبيهات محفوظة.';}
 
-    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+escHtml(safeUrl(item.img))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">'+
+    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+escHtml(safeImgUrl(item.img,item.cat,item.id))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">'+
       '<div class="cbody"><div class="title">'+escHtml(item.title)+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+escHtml(safeUrl(item.url,item.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(item.id)+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+escHtml(item.id)+'\')">🖼️</button><a class="btn bw" href="https://wa.me/?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
     function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
     function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
@@ -1605,6 +1652,15 @@
 
     document.addEventListener('click',(e)=>{const menu=document.getElementById('moreMenu');if(menu&&menu.classList.contains('open')&&!menu.contains(e.target)&&e.target.id!=='dotsBtn')closeMoreMenu();});
 
+    document.addEventListener('click', function(e){
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="jumia.com.eg/ar/"]') : null;
+      if(!a) return;
+      const title = (a.closest('.card')?.querySelector('.title')?.textContent || '').trim();
+      if(title){
+        a.href = 'https://www.amazon.eg/s?k=' + encodeURIComponent(title) + '&tag=' + AMAZON_TAG;
+      }
+    }, true);
+
     async function hydrateCatalogFromDealsJson(){
       try{
         const res=await fetch('./deals.json',{cache:'no-store'});
@@ -1612,31 +1668,14 @@
         const json=await res.json();
         const deals = Array.isArray(json && json.deals) ? json.deals : (Array.isArray(json) ? json : null);
         if(!deals || !deals.length) return;
-        const clean = deals
-          .filter(d => d && d.title && d.url)
-          .map((d,i)=>sanitizePricing({
-            id: String(d.id || ('d_'+(i+1))),
-            cat: String(d.cat || 'عروض عامة'),
-            title: String(d.title),
-            price: Number(d.price) || 199,
-            old: Number(d.old) || 299,
-            url: safeUrl(d.url, d.title),
-            img: safeUrl(d.img) !== '#' ? safeUrl(d.img) : buildImg(String(d.cat||'عروض عامة'), i, i*2),
-            disc: 0,
-            clicks: Number(d.clicks) || 20,
-            note: String(d.note || 'عرض محدّث'),
-            badge: String(d.badge || '')
-          }));
-        if(!clean.length) return;
         const dgnData = window.DGN_DATA;
         if(dgnData){
-          if(typeof dgnData.setCatalog === 'function') dgnData.setCatalog(clean);
-          else if(typeof dgnData.hydrate === 'function') dgnData.hydrate(clean);
+          if(typeof dgnData.setCatalog === 'function') dgnData.setCatalog(deals);
+          else if(typeof dgnData.hydrate === 'function') dgnData.hydrate(deals);
         }
-        const map = new Map(ALL.map(x=>[x.id, x]));
-        clean.forEach(x=>map.set(x.id, x));
-        ALL = Array.from(map.values());
-        renderCats(); renderAll();
+        if(mergeCatalogEntries(deals)){
+          renderCats(); renderAll();
+        }
       }catch(e){}
     }
 
@@ -1661,6 +1700,7 @@
       renderQuiz();resetStackGame();initMemoryGame();armReflex();
       renderSnl();renderPiano();renderEnergy();renderZodiac();
       drawWheel();newGuessRound();updateStats();calcInst();calcAff();startTimers();save();
+      hydrateV55Catalog();
       hydrateCatalogFromDealsJson();
       if(document.readyState === 'complete') registerSWOnce();
       else window.addEventListener('load', registerSWOnce, {once:true});
@@ -1672,5 +1712,6 @@
   <script src="./core.js"></script>
   <script src="./forum-menu.js"></script>
   <script src="./labs/labs-entry.js"></script>
+  <script>if(typeof hydrateV55Catalog === 'function') hydrateV55Catalog();</script>
 </body>
 </html>
