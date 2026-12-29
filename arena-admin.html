@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DGN Arena Admin — لوحة تشخيص الساحة</title>
+  <style>
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{margin:0;padding:14px;background:#090416;color:#f8fafc}
+    .wrap{max-width:920px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    .top,.card{background:#140b29;border:1px solid #3b2373;border-radius:16px;padding:14px}
+    .top{background:linear-gradient(135deg,#2e026d,#4c1d95);border-color:rgba(255,215,0,.35);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .btn{border:1px solid #7c3aed;background:#201142;color:#fff;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
+    .btn.ok{background:#059669;border-color:#34d399}
+    .btn.gold{background:#f68b1e;border-color:#ffd700;color:#fff}
+    .btn.warn{background:#991b1b;border-color:#f87171}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
+    .stat{background:#201142;border:1px solid #3b2373;border-radius:12px;padding:10px}
+    .stat b{display:block;font-size:18px;color:#ffd700}
+    .status{font-size:12px;color:#fde68a;min-height:18px}
+    pre{margin:0;background:#0b0518;border:1px solid #3b2373;border-radius:12px;padding:12px;overflow:auto;max-height:380px;font-size:12px;direction:ltr;text-align:left}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <strong>🛡️ DGN Arena Admin</strong>
+        <div style="font-size:12px;color:#ddd6fe">لوحة تشخيص مستقلة للساحة والإقرارات المحلية</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="./arena.html">🏟️ Arena</a>
+        <a class="btn" href="./dgn-hub.html">🧭 البوابة</a>
+        <a class="btn" href="./index.html">🏠 المتجر</a>
+      </div>
+    </header>
+
+    <section class="card stats" id="statsBox"></section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:8px">
+        <button class="btn" type="button" onclick="render()">🔄 تحديث</button>
+        <button class="btn ok" type="button" onclick="exportReport()">💾 تصدير JSON</button>
+        <button class="btn gold" type="button" onclick="copyReport()">📋 نسخ التقرير</button>
+        <button class="btn warn" type="button" onclick="clearConsent()">🗑️ مسح الإقرار المحلي</button>
+      </div>
+      <div class="status" id="statusMsg"></div>
+      <pre id="reportBox">جاري الفحص...</pre>
+    </section>
+  </div>
+
+  <script>
+    function safeJson(raw, fallback) {
+      try {
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function setStatus(text) {
+      const el = document.getElementById('statusMsg');
+      if (el) el.textContent = text || '';
+    }
+
+    function collect() {
+      const consent = safeJson(localStorage.getItem('dgn_legal_consent_v1'), null);
+      const pulse = safeJson(localStorage.getItem('dgn_pulse_arena_v2'), null);
+      const rooms = {};
+      let totalMsgs = 0;
+
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('dgn_arena_v2_room_')) {
+          const arr = safeJson(localStorage.getItem(key), []);
+          rooms[key] = arr;
+          if (Array.isArray(arr)) totalMsgs += arr.length;
+        }
+      }
+
+      return {
+        checked_at: new Date().toISOString(),
+        realtime_loaded: Boolean(window.ArenaRealtime),
+        local_store_loaded: Boolean(window.ArenaLocalStore),
+        consent,
+        total_room_messages: totalMsgs,
+        rooms_count: Object.keys(rooms).length,
+        pulse_state_present: Boolean(pulse),
+        rooms
+      };
+    }
+
+    function render() {
+      const data = collect();
+      const statsEl = document.getElementById('statsBox');
+      const reportEl = document.getElementById('reportBox');
+
+      if (statsEl) {
+        const consentText = data.consent && data.consent.agreed ? 'موثّق ✓' : 'غير موثّق';
+        const pulseText = data.pulse_state_present ? 'نشط' : 'فارغ';
+        statsEl.innerHTML =
+          '<div class="stat"><span>حالة الإقرار</span><b>' + consentText + '</b></div>' +
+          '<div class="stat"><span>رسائل الغرف المحلية</span><b>' + data.total_room_messages + '</b></div>' +
+          '<div class="stat"><span>عدد الغرف المخزنة</span><b>' + data.rooms_count + '</b></div>' +
+          '<div class="stat"><span>حالة Pulse</span><b>' + pulseText + '</b></div>';
+      }
+
+      if (reportEl) {
+        reportEl.textContent = JSON.stringify(data, null, 2);
+      }
+      setStatus('تم التحديث في ' + new Date().toLocaleTimeString('ar-EG'));
+    }
+
+    function exportReport() {
+      const json = JSON.stringify(collect(), null, 2);
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'dgn-arena-admin-report.json';
+      link.click();
+      URL.revokeObjectURL(url);
+      setStatus('تم تنزيل ملف التقرير JSON.');
+    }
+
+    async function copyReport() {
+      const json = JSON.stringify(collect(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        setStatus('تم نسخ التقرير إلى الحافظة.');
+      } catch (e) {
+        setStatus('تعذر النسخ التلقائي؛ يمكنك تحديد النص من الصندوق ونسخه يدويًا.');
+      }
+    }
+
+    function clearConsent() {
+      if (!confirm('مسح سجل الإقرار المحلي؟ سيعيد إظهار بوابة الموافقة في Arena.')) return;
+      localStorage.removeItem('dgn_legal_consent_v1');
+      render();
+      setStatus('تم مسح الإقرار المحلي.');
+    }
+
+    render();
+  </script>
+</body>
+</html>
