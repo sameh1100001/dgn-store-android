@@ -74,7 +74,7 @@
     .bd{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;border-color:#38bdf8}
     .bw{background:var(--w);color:#fff;border-color:var(--w)}
     .dots{width:34px;height:34px;border-radius:10px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0}
-    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:280px;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:288px;max-height:72dvh;overflow-y:auto;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
     .dmenu.open{display:flex}
     .ditem{text-align:start;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
 
@@ -206,7 +206,6 @@
     .cmp-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
     .cmp-table th,.cmp-table td{border:1px solid var(--b);padding:8px;text-align:center}
 
-    /* الروبوت الذكي (Modal) */
     .robot-backdrop{position:fixed;inset:0;background:rgba(4,2,11,.72);backdrop-filter:blur(5px);z-index:1100;display:none;align-items:flex-end;justify-content:center;padding:12px}
     .robot-backdrop.open{display:flex}
     .robot-box{width:100%;max-width:430px;max-height:76dvh;background:var(--s);border:1.5px solid #38bdf8;border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.75)}
@@ -219,7 +218,6 @@
     .robot-inp{display:flex;gap:6px;padding:8px 10px;border-top:1px solid var(--b);background:rgba(0,0,0,.18)}
     .robot-inp input{flex:1;padding:8px 10px;border-radius:11px;border:1px solid var(--b);background:var(--s2);color:var(--t);font-size:12.5px;outline:none}
 
-    /* أيقونة واتساب صغيرة وحيدة على الشمال */
     .wa-mini{
       position:fixed;bottom:calc(74px + env(safe-area-inset-bottom));left:14px;z-index:850;
       width:40px;height:40px;border-radius:50%;border:1.5px solid #bbf7d0;
@@ -284,6 +282,9 @@
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();openArenaChat()">💬 شات الساحة والغرف (arena.html)</button>
+            <button class="ditem" onclick="closeMoreMenu();openLegalPage()">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</button>
+            <button class="ditem" onclick="closeMoreMenu();inspectArenaIndex()">📑 فحص فهرس الساحة (arena-index.json)</button>
             <button class="ditem" onclick="closeMoreMenu();openRobotModal()">🤖 الروبوت الذكي (DGN AI)</button>
             <button class="ditem" onclick="closeMoreMenu();openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
             <button class="ditem" onclick="closeMoreMenu();gp('lab')">🧪 مختبر DGN المجتمعي</button>
@@ -379,6 +380,7 @@
           <span class="stat">المفضلة: <b id="sW">0</b></span>
           <span class="stat">النقاط: <b id="sCoins">0</b></span>
           <span class="stat">VIP: <b id="sVip">برونزي</b></span>
+          <span class="stat" id="legalStatusBadge">⚖️ القانونية: غير مؤكدة</span>
         </div>
       </div>
 
@@ -407,6 +409,8 @@
 
     <div class="stabs">
       <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
+      <button class="stab" onclick="openArenaChat()">💬 شات الساحة</button>
+      <button class="stab" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
       <button class="stab" data-p="lab" onclick="gp('lab')">🧪 مختبر DGN</button>
       <button class="stab" data-p="os" onclick="gp('os')">⚡ DGN OS</button>
       <button class="stab" data-p="account" onclick="gp('account')">👤 حسابي</button>
@@ -457,6 +461,8 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
           <label class="btn ba" style="cursor:pointer">📷 رفع / تغيير صورة البروفايل<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label>
           <button class="btn" onclick="removeAvatar()">إزالة الصورة</button>
+          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
+          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
           <button class="btn bq" onclick="copyRefLink()">🤝 رابط الدعوة</button>
           <button class="btn bw" onclick="openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
         </div>
@@ -767,6 +773,8 @@
       <div class="panel">
         <h3>⚡ DGN SUPER APP (تطبيقات مصغرة داخل المتجر)</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
+          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
           <button class="btn bp" onclick="gp('games')">🎮 الألعاب والعجلة</button>
           <button class="btn bd" onclick="gp('radio')">📻 الراديو</button>
           <button class="btn bq" onclick="tq()">📖 تشغيل/إيقاف القرآن</button>
@@ -795,7 +803,14 @@
       </div>
     </section>
 
-    <footer class="footer" id="dgnFooter" style="padding:6px 12px 12px"></footer>
+    <footer class="footer" id="dgnFooter" style="padding:6px 12px 12px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--m)">
+        <a href="./arena.html">💬 شات الساحة</a>
+        <a href="./arena-legal.html">⚖️ الموافقة القانونية</a>
+        <a href="./arena-index.json">📑 فهرس الساحة</a>
+        <a href="./hub.html">🧭 البوابة</a>
+      </div>
+    </footer>
 
     <div class="cmp-bar" id="cmpBar">
       <span id="cmpText" style="font-size:12px;font-weight:800">المقارنة: 0 منتجات</span>
@@ -805,7 +820,6 @@
       </div>
     </div>
 
-    <!-- نافذة الروبوت الذكي -->
     <div class="robot-backdrop" id="robotModal" onclick="if(event.target===this)closeRobotModal()">
       <div class="robot-box">
         <div class="robot-head">
@@ -813,14 +827,14 @@
           <button class="btn" style="padding:3px 9px;font-size:11px" onclick="closeRobotModal()">✕</button>
         </div>
         <div class="robot-msgs" id="robotMsgs">
-          <div class="rmsg bot">أهلاً يا بطل في <b>DGN Store V55</b>! 🚀<br>اكتبلي عايز إيه (مثلاً: <i>موبايل</i>، <i>تحت 300</i>، <i>كوبون نون</i>، <i>جملة</i>، <i>ألعاب</i>) وهجيبلك أرخص عرض فورًا.</div>
+          <div class="rmsg bot">أهلاً يا بطل في <b>DGN Store V55</b>! 🚀<br>اكتبلي عايز إيه (مثلاً: <i>موبايل</i>، <i>تحت 300</i>، <i>كوبون نون</i>، <i>جملة</i>، <i>ألعاب</i>، <i>الشات</i>) وهجيبلك أرخص عرض فورًا.</div>
         </div>
         <div class="robot-quick">
           <button class="cb" onclick="askRobot('أرخص العروض')">أرخص العروض</button>
           <button class="cb" onclick="askRobot('كوبون نون')">كوبونات نون</button>
           <button class="cb" onclick="askRobot('تحت 300')">تحت 300 ج</button>
           <button class="cb" onclick="askRobot('جملة')">جملة</button>
-          <button class="cb" onclick="askRobot('الألعاب')">الألعاب</button>
+          <button class="cb" onclick="askRobot('الشات')">شات الساحة</button>
         </div>
         <div class="robot-inp">
           <input id="robotInput" type="text" placeholder="اسأل الروبوت الذكي..." onkeydown="if(event.key==='Enter')sendRobotMsg()">
@@ -829,12 +843,11 @@
       </div>
     </div>
 
-    <!-- أيقونة واتساب صغيرة وحيدة على الشمال -->
     <button class="wa-mini" onclick="openSupportWhatsApp('خدمة العملاء')" title="واتساب 01158004119" aria-label="واتساب">💬</button>
 
     <nav class="bnav">
       <button class="nbtn active" data-p="home" onclick="gp('home')">🏠<span>الرئيسية</span></button>
-      <button class="nbtn" data-p="reels" onclick="gp('reels')">🎥<span>الريلز</span></button>
+      <button class="nbtn" onclick="openArenaChat()">💬<span>الساحة</span></button>
       <button class="nbtn" data-p="links" onclick="gp('links')">🔗<span>الروابط</span></button>
       <button class="nbtn" data-p="cart" onclick="gp('cart')">🛒<span>السلة</span></button>
       <button class="nbtn" data-p="wishlist" onclick="gp('wishlist')">❤️<span>المفضلة</span></button>
@@ -854,6 +867,7 @@
     let audioOn = false, horrorSourceIdx = 0;
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
+    let arenaIndexMeta = null;
 
     let state = JSON.parse(localStorage.getItem('dgn_v55') || localStorage.getItem('dgn_v54') || localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
     state = Object.assign({
@@ -872,6 +886,38 @@
     state.labNotes = Array.isArray(state.labNotes) ? state.labNotes : [];
 
     let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
+
+    function getLegalConsent(){
+      try{ return JSON.parse(localStorage.getItem('dgn_legal_consent_v1') || 'null'); }
+      catch(e){ return null; }
+    }
+    function syncLegalBadge(){
+      const el = document.getElementById('legalStatusBadge');
+      if(!el) return;
+      const rec = getLegalConsent();
+      el.textContent = (rec && rec.agreed) ? '⚖️ القانونية: مؤكدة ✅' : '⚖️ القانونية: غير مؤكدة';
+    }
+    function openLegalPage(){
+      location.href = './arena-legal.html';
+    }
+    function openArenaChat(){
+      const rec = getLegalConsent();
+      if(!rec || !rec.agreed){
+        toast('تقدر تفتح الشات، ويُفضّل تأكيد الموافقة القانونية أولًا');
+      }
+      location.href = './arena.html';
+    }
+    async function inspectArenaIndex(){
+      try{
+        const res = await fetch('./arena-index.json', { cache: 'no-store' });
+        if(res.ok){
+          arenaIndexMeta = await res.json();
+          toast('📑 فهرس الساحة: ' + (arenaIndexMeta.app || 'DGN Arena') + ' (' + (arenaIndexMeta.version || 'V55') + ')');
+          return;
+        }
+      }catch(e){}
+      toast('📑 ملف الفهرس ./arena-index.json جاهز للربط');
+    }
 
     function openSupportWhatsApp(topic){
       const msg = 'مرحباً خدمة عملاء DGN Store 👋\nالقسم: ' + (topic || 'خدمة العملاء') + '\nالرابط: ' + location.href;
@@ -906,6 +952,10 @@
     function askRobot(txt){
       appendRobotMsg(escHtml(txt),'user');
       const q=txt.toLowerCase();
+      if(q.includes('شات')||q.includes('ساحه')||q.includes('ساحة')||q.includes('arena')){
+        appendRobotMsg('💬 تقدر تدخل شات الساحة مباشرة من <a href="./arena.html" style="color:var(--g);font-weight:900">arena.html ↗</a> أو تراجع <a href="./arena-legal.html" style="color:var(--g);font-weight:900">الموافقة القانونية ↗</a>.','bot');
+        return;
+      }
       if(q.includes('كوبون')||q.includes('نون')||q.includes('كود')){
         appendRobotMsg('🎟️ أقوى أكواد نون الآن: <button class="cb" onclick="copyCode(\'FTFTU\')">FTFTU</button> <button class="cb" onclick="copyCode(\'WOZXS\')">WOZXS</button> <button class="cb" onclick="copyCode(\'OMKJP\')">OMKJP</button><br>⚡ وتاج أمازون: <button class="cb" onclick="copyCode(\'dgnstore06-21\')">dgnstore06-21</button>','bot');
         return;
@@ -1056,7 +1106,7 @@
         localStorage.setItem('dgn_v55',JSON.stringify(slim));
       }catch(e){}
       if(state.avatarData)saveAvatarIDB(state.avatarData);
-      updateStats();renderAccount();
+      updateStats();renderAccount();syncLegalBadge();
     }
     function toggleMoreMenu(e){e.stopPropagation();const m=document.getElementById('moreMenu');if(m)m.classList.toggle('open');}
     function closeMoreMenu(){const m=document.getElementById('moreMenu');if(m)m.classList.remove('open');}
@@ -1571,7 +1621,7 @@
       document.getElementById('pagerBar').innerHTML=pHtml;
       document.getElementById('linksGrid').innerHTML=REAL_LINKS.map(productCard).join('');
       document.getElementById('womenGrid').innerHTML=ALL.filter(x=>x.cat==='ملابس نسائية').map(productCard).join('');
-      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();calcAff();renderAccount();renderDgnOsTab();renderLabNotes();
+      renderCart();renderWishlist();renderRadio();updateBudgetBar();updateSaveGoal();renderLeaderboard();renderMarket();renderAlerts();renderReel();renderRecent();renderCompare();calcFairPrice();calcAff();renderAccount();renderDgnOsTab();renderLabNotes();syncLegalBadge();
     }
 
     function renderCart(){const items=ALL.filter(x=>state.cart.includes(x.id));document.getElementById('cartGrid').innerHTML=items.length?items.map(productCard).join(''):'<p style="color:var(--m);text-align:center;padding:20px">السلة فارغة</p>';document.getElementById('cartTotal').textContent=items.reduce((s,x)=>s+x.price,0).toLocaleString('en-US')+' ج';}
@@ -1752,6 +1802,11 @@
 
     window.DGN_OS = {
       superApp: { open(pageId){ gp(pageId); } },
+      arena: {
+        openChat: openArenaChat,
+        openLegal: openLegalPage,
+        inspectIndex: inspectArenaIndex
+      },
       market: {
         count(){ return ALL.length; },
         links(title){
@@ -1801,6 +1856,13 @@
       }catch(e){}
     }
 
+    async function probeArenaIndexSilent(){
+      try{
+        const res = await fetch('./arena-index.json', { cache: 'no-store' });
+        if(res.ok) arenaIndexMeta = await res.json();
+      }catch(e){}
+    }
+
     function registerSWOnce(){
       if(!('serviceWorker' in navigator) || window.__dgnSwRegistered) return;
       window.__dgnSwRegistered = true;
@@ -1824,6 +1886,7 @@
       drawWheel();newGuessRound();updateStats();calcInst();calcAff();startTimers();save();
       hydrateV55Catalog();
       hydrateCatalogFromDealsJson();
+      probeArenaIndexSilent();
       if(document.readyState === 'complete') registerSWOnce();
       else window.addEventListener('load', registerSWOnce, {once:true});
     }
