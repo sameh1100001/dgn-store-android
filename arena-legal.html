@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#2e026d">
+  <title>DGN Arena — تأكيد الموافقة على الإجراءات القانونية</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+    :root{
+      --bg:#090416;--s:#140b29;--s2:#201142;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;
+      --t:#f8fafc;--m:#c4b5fd;--b:#3b2373;--ok:#10b981;--wa:#25d366;
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{
+      background:radial-gradient(circle at 20% 0%,rgba(124,58,237,.28),transparent 45%),var(--bg);
+      color:var(--t);min-height:100dvh;padding:12px 12px 84px;
+    }
+    .wrap{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+    .top{
+      display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+      background:linear-gradient(135deg,#2e026d,#4c1d95);border:1px solid var(--g);
+      border-radius:18px;padding:12px 14px;
+    }
+    .top h1{font-size:17px;font-weight:900}
+    .top h1 span{color:var(--g)}
+    .row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+    .btn{
+      border:1px solid var(--b);background:var(--s2);color:var(--t);
+      border-radius:11px;padding:7px 11px;font-size:12px;font-weight:800;
+      cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:5px;
+    }
+    .ba{background:var(--a);border-color:var(--a);color:#fff}
+    .bq{background:var(--ok);border-color:var(--ok);color:#fff}
+    .bw{background:var(--wa);border-color:var(--wa);color:#fff}
+    .panel{background:var(--s);border:1px solid var(--b);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+    .clause{background:var(--s2);border:1px solid var(--b);border-radius:13px;padding:11px 12px}
+    .clause h3{font-size:13.5px;color:var(--g);margin-bottom:4px}
+    .clause p{font-size:12.5px;color:var(--t);line-height:1.7}
+    .check-row{
+      display:flex;gap:9px;align-items:flex-start;background:rgba(76,29,149,.35);
+      border:1px solid var(--g);border-radius:13px;padding:11px;font-size:12.5px;font-weight:700;cursor:pointer;
+    }
+    .check-row input{width:18px;height:18px;margin-top:2px;accent-color:var(--g);flex-shrink:0}
+    input{
+      width:100%;background:var(--s2);color:var(--t);border:1px solid var(--b);
+      border-radius:11px;padding:9px 11px;font-size:13px;outline:none;
+    }
+    .receipt{
+      background:rgba(16,185,129,.12);border:1px solid var(--ok);border-radius:13px;
+      padding:11px;font-size:12px;line-height:1.8;display:none;
+    }
+    .receipt.show{display:block}
+    .toast{
+      position:fixed;bottom:18px;left:50%;transform:translateX(-50%);
+      background:var(--ok);color:#fff;padding:8px 16px;border-radius:99px;
+      font-size:12px;font-weight:800;display:none;z-index:999;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>⚖️ تأكيد الموافقة القانونية — <span>DGN Arena</span></h1>
+        <div style="font-size:11.5px;color:var(--m)">إقرار الشروط والخصوصية والالتزامات الكاملة للمتجر والساحة</div>
+      </div>
+      <div class="row">
+        <a class="btn" href="./arena.html">⚔️ الساحة</a>
+        <a class="btn" href="./index.html">🏠 المتجر</a>
+      </div>
+    </header>
+
+    <section class="panel">
+      <div class="clause">
+        <h3>1. طبيعة المنصة والروابط الخارجية</h3>
+        <p>تعمل منصة DGN Store وDGN Arena كدليل عروض ومجتمع تفاعلي، وتحتوي على روابط تسويق بالعمولة (مثل أمازون مصر عبر الوسم <b>dgnstore06-21</b>، جوميا JForce، وأكواد نون مثل <b>FTFTU</b> و<b>WOZXS</b> و<b>OMKJP</b>). تخضع الأسعار والتوافر والشحن لسياسات المتجر الخارجي وقت الشراء.</p>
+      </div>
+
+      <div class="clause">
+        <h3>2. قواعد الشات والصور والتزيين</h3>
+        <p>يلتزم المستخدم بعدم نشر أي محتوى مخالف للقانون أو مسيء أو منتهك لحقوق الملكية الفكرية أو الصور الشخصية للغير. يتحمل المستخدم مسؤولية ما يرفعه أو يكتبه في الغرف والمعرض.</p>
+      </div>
+
+      <div class="clause">
+        <h3>3. الخصوصية والتخزين المحلي</h3>
+        <p>يتم حفظ الإعدادات والصور والرسائل المحلية على جهاز المستخدم (LocalStorage / IndexedDB) ما لم يقرر المستخدم مشاركتها يدويًا عبر واتساب أو قنوات التواصل الرسمية.</p>
+      </div>
+
+      <div class="clause">
+        <h3>4. النقاط والمكافآت والألعاب</h3>
+        <p>النقاط والمستويات والشارات داخل المنصة لأغراض التفاعل والتحفيز المجتمعي ولا تمثل رصيدًا نقديًا أو التزامًا ماليًا ما لم يُعلن رسميًا عن شروط حملة محددة.</p>
+      </div>
+
+      <input id="signerName" placeholder="الاسم الكامل أو اسم المستخدم لتسجيل الإقرار">
+
+      <label class="check-row">
+        <input type="checkbox" id="agreeAll">
+        <span>أقر وأوافق موافقة كاملة وصريحة على جميع البنود القانونية والشروط والسياسات المذكورة أعلاه، وأتحمل مسؤولية التزامي بها.</span>
+      </label>
+
+      <div class="row">
+        <button class="btn bq" onclick="confirmLegal()">✅ تأكيد الموافقة وتسجيل الإقرار</button>
+        <button class="btn ba" onclick="downloadReceipt()">⬇️ تحميل نسخة الإقرار (.txt)</button>
+        <button class="btn bw" onclick="shareLegalWa()">💬 إرسال التأكيد واتساب</button>
+      </div>
+
+      <div class="receipt" id="receiptBox"></div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const WA = '201158004119';
+    const KEY = 'dgn_legal_consent_v1';
+
+    function toast(m){
+      const t = document.getElementById('toast');
+      t.textContent = m; t.style.display = 'block';
+      clearTimeout(window._lt); window._lt = setTimeout(() => t.style.display = 'none', 2300);
+    }
+
+    function loadSaved(){
+      try{
+        const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+        if(!saved) return;
+        document.getElementById('signerName').value = saved.name || '';
+        document.getElementById('agreeAll').checked = !!saved.agreed;
+        renderReceipt(saved);
+      }catch(e){}
+    }
+
+    function renderReceipt(rec){
+      const box = document.getElementById('receiptBox');
+      if(!rec || !rec.agreed){ box.classList.remove('show'); return; }
+      box.innerHTML =
+        '<b>✅ تم تسجيل الموافقة القانونية الكاملة</b><br>' +
+        'الاسم: <b>' + esc(rec.name) + '</b><br>' +
+        'رقم الإقرار: <b>' + esc(rec.ref) + '</b><br>' +
+        'التاريخ والوقت: <b>' + esc(rec.at) + '</b>';
+      box.classList.add('show');
+    }
+
+    function esc(s){
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function confirmLegal(){
+      const agreed = document.getElementById('agreeAll').checked;
+      const name = (document.getElementById('signerName').value || 'مستخدم DGN').trim();
+      if(!agreed){
+        toast('علّم أولًا على مربع الموافقة الكاملة');
+        return;
+      }
+      const rec = {
+        agreed: true,
+        name,
+        ref: 'DGN-LEG-' + Date.now().toString(36).toUpperCase(),
+        at: new Date().toLocaleString('ar-EG')
+      };
+      localStorage.setItem(KEY, JSON.stringify(rec));
+      renderReceipt(rec);
+      toast('تم تأكيد الموافقة القانونية ✅');
+    }
+
+    function getReceiptText(){
+      const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+      const name = (document.getElementById('signerName').value || saved?.name || 'مستخدم DGN').trim();
+      const ref = saved?.ref || 'غير مسجل بعد';
+      const at = saved?.at || new Date().toLocaleString('ar-EG');
+      return [
+        'إقرار موافقة قانونية - DGN Store / DGN Arena',
+        'الاسم: ' + name,
+        'رقم الإقرار: ' + ref,
+        'التاريخ: ' + at,
+        'الحالة: موافقة كاملة على الشروط والخصوصية وقواعد الشات والصور والعمولات.'
+      ].join('\n');
+    }
+
+    function downloadReceipt(){
+      const blob = new Blob([getReceiptText()], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'dgn-legal-consent.txt';
+      a.click();
+      toast('تم تحميل نسخة الإقرار');
+    }
+
+    function shareLegalWa(){
+      window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(getReceiptText()), '_blank', 'noopener');
+    }
+
+    loadSaved();
+  </script>
+</body>
+</html>
+احط ظه فين ركز
