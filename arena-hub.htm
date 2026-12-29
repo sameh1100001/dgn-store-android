@@ -120,6 +120,15 @@
       { id:'omar', name:'عمر شريف', tag:'عروض سريعة' }
     ];
 
+    function esc(v){
+      return String(v ?? '')
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/"/g,'&quot;')
+        .replace(/'/g,'&#39;');
+    }
+
     function detectRoutes(){
       const parts = location.pathname.split('/').filter(Boolean);
       const repoIdx = parts.indexOf('dgn-store-android');
@@ -145,6 +154,9 @@
     document.getElementById('linkArena').href = ROUTES.arena;
     document.getElementById('linkLegal').href = ROUTES.legal;
 
+    let saved = {};
+    try{ saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }catch(e){}
+
     let state = Object.assign({
       nick: 'سامح',
       room: 'general',
@@ -158,7 +170,7 @@
         dating: [{ who:'other', text:'سارة منصور: أهلاً بالجميع ✨ مين حابب يتبادل ترشيحات هدايا وعطور؟' }],
         deals: [{ who:'ai', text:'كوبونات نون: FTFTU / WOZXS / OMKJP\nتاج أمازون: dgnstore06-21\nجوميا: jforce.jumia.com.eg' }]
       }
-    }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+    }, saved);
 
     function saveState(){
       try{
@@ -177,13 +189,13 @@
         ['Engine JS', ROUTES.engineJs]
       ];
       const box = document.getElementById('routesList');
-      box.innerHTML = targets.map(([n,u])=>'<div class="route-item"><span>'+n+' ('+u+')</span><span class="warn">فحص...</span></div>').join('');
+      box.innerHTML = targets.map(([n,u])=>`<div class="route-item"><span>${esc(n)} (${esc(u)})</span><span class="warn">فحص...</span></div>`).join('');
       const rows = await Promise.all(targets.map(async ([n,u])=>{
         try{
           const r = await fetch(u, { cache:'no-store' });
-          return '<div class="route-item"><span>'+n+' ('+u+')</span><span class="'+(r.ok?'ok':'warn')+'">'+(r.ok?'متاح ✓':'غير موجود')+'</span></div>';
+          return `<div class="route-item"><span>${esc(n)} (${esc(u)})</span><span class="${r.ok?'ok':'warn'}">${r.ok?'متاح ✓':'غير موجود'}</span></div>`;
         }catch(e){
-          return '<div class="route-item"><span>'+n+' ('+u+')</span><span class="warn">تحقق محلي</span></div>';
+          return `<div class="route-item"><span>${esc(n)} (${esc(u)})</span><span class="warn">تحقق محلي</span></div>`;
         }
       }));
       box.innerHTML = rows.join('');
@@ -193,9 +205,9 @@
       document.getElementById('myNick').value = state.nick || 'سامح';
       document.getElementById('peersBox').innerHTML = PEERS.map(p=>{
         const on = state.following.includes(p.id);
-        return '<div class="peer"><div><b>'+p.name+'</b><div style="font-size:10.5px;color:var(--m)">'+p.tag+'</div></div>' +
-          '<div class="row"><button class="btn '+(on?'bq':'bp')+'" onclick="toggleFollow(\''+p.id+'\')">'+(on?'✓ متابَع':'+ فولو')+'</button>' +
-          '<button class="btn" onclick="sayHi(\''+p.name+'\')">تعارف</button></div></div>';
+        return `<div class="peer"><div><b>${esc(p.name)}</b><div style="font-size:10.5px;color:var(--m)">${esc(p.tag)}</div></div>` +
+          `<div class="row"><button class="btn ${on?'bq':'bp'}" onclick="toggleFollow('${esc(p.id)}')">${on?'✓ متابَع':'+ فولو'}</button>` +
+          `<button class="btn" onclick="sayHi('${esc(p.name)}')">تعارف</button></div></div>`;
       }).join('');
     }
 
@@ -281,8 +293,8 @@
       const wrap = document.getElementById('chatWrap');
       wrap.innerHTML = list.map(m =>
         '<div class="msg '+(m.who==='me'?'me':(m.who==='ai'?'ai':''))+'">' +
-          (m.text ? '<div>'+String(m.text).replace(/</g,'&lt;')+'</div>' : '') +
-          (m.img ? '<img src="'+m.img+'" alt="صورة" onclick="window.open(this.src,\'_blank\')">' : '') +
+          (m.text ? '<div>'+esc(m.text)+'</div>' : '') +
+          (m.img ? '<img src="'+esc(m.img)+'" alt="صورة" onclick="window.open(this.src,\'_blank\')">' : '') +
         '</div>'
       ).join('');
       wrap.scrollTop = wrap.scrollHeight;
@@ -294,13 +306,26 @@
       const img = state.pendingPhoto;
       if(!txt && !img) return;
       if(!state.rooms[state.room]) state.rooms[state.room] = [];
-      state.rooms[state.room].push({ who:'me', text: (state.nick||'سامح') + ': ' + (txt || '📷 صورة مشاركة'), img: img || '' });
+      const sender = state.nick || 'سامح';
+      const bodyText = txt || '📷 صورة مشاركة';
+
+      state.rooms[state.room].push({ who:'me', text: sender + ': ' + bodyText, img: img || '' });
+
+      if(window.ArenaLocalStore && typeof ArenaLocalStore.appendMessage === 'function'){
+        ArenaLocalStore.appendMessage('hub_' + state.room, {
+          sender,
+          avatar: '💬',
+          role_label: 'Hub',
+          body: bodyText
+        });
+      }
+
       inp.value = '';
       clearPhoto();
       saveState(); renderChat();
       if(state.ai){
         setTimeout(()=>{
-          state.rooms[state.room].push({ who:'ai', text: aiReply(txt || 'صورة') });
+          state.rooms[state.room].push({ who:'ai', text: aiReply(bodyText) });
           saveState(); renderChat();
         }, 550);
       }
