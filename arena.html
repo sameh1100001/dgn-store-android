@@ -63,6 +63,7 @@
       <a class="dgn-mini-btn" href="./arena-legal.html">⚖️ الموافقة القانونية</a>
       <a class="dgn-mini-btn" href="./admin.html">🛡️ الإدارة</a>
       <button class="dgn-mini-btn" id="dgnLegalBadge" onclick="confirmLegalQuick()">⚖️ جاري الفحص</button>
+      <span class="dgn-mini-btn" id="dgnRtBadge">🔌 وضع محلي</span>
     </div>
 
     <div class="top">
@@ -213,6 +214,8 @@
 
   <div class="dgn-toast" id="dgnToast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./arena-realtime.js"></script>
   <script src="./arena-engine.js"></script>
   <script>
     (function(){
@@ -261,6 +264,8 @@
       }, savedExt);
 
       let stream=null, rec=null, chunks=[];
+      let rtReady = false;
+      let currentRoomId = 'party';
 
       function saveExt(){
         try{
@@ -270,6 +275,60 @@
           slim.aiFeed = (slim.aiFeed||[]).slice(-30);
           localStorage.setItem(KEY, JSON.stringify(slim));
         }catch(e){}
+      }
+
+      function setRtBadge(ok, label){
+        const el = document.getElementById('dgnRtBadge');
+        if(!el) return;
+        el.textContent = label || (ok ? '🟢 بث حي' : '🔌 وضع محلي');
+        el.classList.toggle('active', !!ok);
+      }
+
+      function appendLiveMsgToBox(row){
+        const box = document.getElementById('chatBox');
+        if(!box || !row) return;
+        const div = document.createElement('div');
+        div.dataset.dgnRt = '1';
+        div.style.cssText = 'margin:6px 0;padding:8px 10px;border-radius:12px;background:rgba(124,58,237,.18);border:1px solid rgba(255,215,0,.28);font-size:12.5px';
+        div.innerHTML = `<b style="color:#ffd700">${esc(row.avatar || '🦁')} ${esc(row.sender || 'عضو')}:</b> ${esc(row.body || '')}`;
+        box.appendChild(div);
+        box.scrollTop = box.scrollHeight;
+      }
+
+      async function syncRoomRealtime(roomId){
+        currentRoomId = roomId || currentRoomId;
+        if(!rtReady || !window.ArenaRealtime) return;
+        const box = document.getElementById('chatBox');
+        if(box) box.querySelectorAll('[data-dgn-rt="1"]').forEach(n=>n.remove());
+        const rows = await ArenaRealtime.loadHistory(currentRoomId, 50);
+        rows.forEach(appendLiveMsgToBox);
+        ArenaRealtime.subscribeRoom(currentRoomId);
+        renderAiFeed();
+      }
+
+      async function initRealtime(){
+        if(!window.ArenaRealtime) return;
+        let cfg = null;
+        try{
+          const res = await fetch('./arena-config.json', { cache:'no-store' });
+          if(res.ok) cfg = await res.json();
+        }catch(e){}
+
+        rtReady = ArenaRealtime.init(cfg, {
+          onMessage: (row) => {
+            if(row && row.room_id === currentRoomId){
+              appendLiveMsgToBox(row);
+              renderAiFeed();
+            }
+          },
+          onStatus: (ok, label) => setRtBadge(ok, label)
+        });
+
+        if(rtReady){
+          const activeEl = document.querySelector('#roomsList .active,[data-room].active');
+          const roomId = activeEl?.dataset?.room || currentRoomId;
+          await syncRoomRealtime(roomId);
+        }
       }
 
       function renderRealms(){
@@ -423,18 +482,39 @@
         saveExt();
       };
 
-      window.dgnSendWithAi = function(){
+      window.dgnSendWithAi = async function(){
         const inp = document.getElementById('chatInput');
         const txt = (inp.value||'').trim();
         const photo = ext.pendingPhoto;
         if(!txt && !photo) return;
-        if(window.ArenaEngine && typeof ArenaEngine.sendMsg === 'function'){
-          if(!txt && photo) inp.value = '📷 صورة مشاركة';
-          ArenaEngine.sendMsg();
+
+        const sender = (document.getElementById('nickInput')?.value || 'سامح').trim();
+        const avatar = document.getElementById('avatarSel')?.value || '🦁';
+        const roleLabel = document.getElementById('specSel')?.value || 'عضو';
+        const bodyToSend = txt || '📷 صورة مشاركة';
+
+        let sentRemote = false;
+        if(rtReady && window.ArenaRealtime && txt){
+          const res = await ArenaRealtime.send({
+            roomId: currentRoomId,
+            sender,
+            avatar,
+            roleLabel,
+            body: bodyToSend
+          });
+          sentRemote = !!(res && res.ok);
         }
+
+        if(!sentRemote && window.ArenaEngine && typeof ArenaEngine.sendMsg === 'function'){
+          if(!txt && photo) inp.value = bodyToSend;
+          ArenaEngine.sendMsg();
+        } else if(sentRemote){
+          inp.value = '';
+        }
+
         if(photo){ appendAiBubble('تم إرفاق صورة بنجاح', photo); clearDgnPhoto(); }
         if(ext.ai){
-          setTimeout(()=>appendAiBubble(`وصلت رسالتك (${txt||'صورة'}) — تحب نكمل في الغرفة ولا في السرية؟`), 550);
+          setTimeout(()=>appendAiBubble(`وصلت رسالتك (${bodyToSend}) — تحب نكمل في الغرفة ولا في السرية؟`), 550);
         }
         setTimeout(renderAiFeed, 60);
       };
@@ -464,15 +544,21 @@
         toast('تم تأكيد الموافقة القانونية ✅');
       };
 
-      // إعادة إظهار فقاعات الـ AI بعد أي render من ArenaEngine
       if(window.ArenaEngine && typeof ArenaEngine.render === 'function'){
         const orig = ArenaEngine.render.bind(ArenaEngine);
         ArenaEngine.render = function(){ orig(); renderAiFeed(); };
       }
 
+      document.getElementById('roomsList')?.addEventListener('click', (ev)=>{
+        const btn = ev.target.closest('button,[data-room]');
+        const rid = btn?.dataset?.room || btn?.textContent?.trim();
+        if(rid) syncRoomRealtime(btn?.dataset?.room || currentRoomId);
+      });
+
       applyWall(); renderRealms(); renderPersona(); renderFollow(); renderVault(); syncLegal(); renderAiFeed();
       document.getElementById('secretVault').classList.toggle('show', !!ext.vaultOpen);
       document.getElementById('dgnAiBtn').textContent = ext.ai ? '🤖 AI: مفعل' : '🤖 AI: متوقف';
+      initRealtime();
     })();
   </script>
 </body>
