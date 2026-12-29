@@ -1,0 +1,30 @@
+{
+  "appName": "DGN Social Arena",
+  "version": "1.0.0-standalone",
+  "storageKey": "dgn_standalone_arena_v1",
+  "channelName": "dgn_standalone_arena_bus",
+  "chestCost": 50,
+  "warCost": 30,
+  "dailyReward": 80,
+  "rooms": [
+    { "id": "party", "name": "غرفة الاحتفال الكبرى", "war": 120 },
+    { "id": "deals", "name": "ساحة صيادي العروض", "war": 95 },
+    { "id": "vip", "name": "صالون كبار التجار", "war": 140 }
+  ],
+  "peers": [
+    { "id": "omar", "name": "عمر", "av": "🦊", "spec": "صياد الكوبونات" },
+    { "id": "nour", "name": "نور", "av": "🎧", "spec": "منشط الحفلة" },
+    { "id": "karim", "name": "كريم", "av": "🦁", "spec": "حارس الصفقات" }
+  ],
+  "avatars": [
+    { "val": "🦁", "label": "أسد السوق" },
+    { "val": "🦊", "label": "ثعلب العروض" },
+    { "val": "👑", "label": "ملك الكوبونات" },
+    { "val": "🎧", "label": "DJ الحفلة" }
+  ],
+  "specs": [
+    { "val": "حارس الصفقات", "label": "حارس الصفقات (+هجوم)" },
+    { "val": "صياد الكوبونات", "label": "صياد الكوبونات (+خصم)" },
+    { "val": "منشط الحفلة", "label": "منشط الحفلة (+ذهب مايك)" }
+  ]
+}
