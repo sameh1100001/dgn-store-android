@@ -251,6 +251,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./arena-realtime.js"></script>
+  <script src="./arena-supabase-bridge.js"></script>
   <script src="./arena-engine.js"></script>
   <script src="./arena-local-store.js"></script>
   <script src="./arena-room-ui.js"></script>
@@ -331,11 +332,16 @@
         b.innerHTML = S.msgs.map(m=>`<div class="v-bubble ${m.side}">${m.text?`<div>${esc(m.text)}</div>`:''}${m.img?`<img src="${m.img}">`:''}${m.audio?`<audio controls src="${m.audio}"></audio>`:''}</div>`).join('');
         b.scrollTop = b.scrollHeight;
       }
-      window.sendText = function(){
+      window.sendText = async function(){
         if(!hasConsent()){ syncGate(); return; }
         const inp=document.getElementById('chatInput'); const t=(inp.value||'').trim(); if(!t) return;
-        S.msgs.push({side:'me',text:t}); inp.value=''; save(); renderFeed();
-        const ans = /مفاجأة|هدية/.test(t) ? (triggerSurprise(), 'مفاجأتك جاهزة!') : `${CAST[S.idx%CAST.length].name}: سمعتك بوضوح — «${t}».`;
+        const persona = CAST[S.idx % CAST.length].name;
+        const stamp = new Date().toISOString();
+        S.msgs.push({side:'me',text:t,ts:stamp}); inp.value=''; save(); renderFeed();
+        if (window.VelouraSync?.send) {
+          try { await window.VelouraSync.send(t, persona); } catch (e) {}
+        }
+        const ans = /مفاجأة|هدية/.test(t) ? (triggerSurprise(), 'مفاجأتك جاهزة!') : `${persona}: سمعتك بوضوح — «${t}».`;
         setTimeout(()=>{ S.msgs.push({side:'ai',text:ans}); save(); renderFeed(); speak(ans); },300);
       };
       window.sendImg = function(ev){ const f=ev.target.files?.[0]; if(!f||f.size>5*1024*1024) return; const r=new FileReader(); r.onload=()=>{ S.msgs.push({side:'me',img:r.result}); save(); renderFeed(); }; r.readAsDataURL(f); };
@@ -351,6 +357,17 @@
         }else{ rec.stop(); btn.textContent='🎤 صوتي'; }
       };
       window.toggleVoice = function(){ S.voice=!S.voice; document.getElementById('vVoiceBtn').textContent=S.voice?'🔊 صوت':'🔇 مكتوم'; save(); };
+
+      if (window.VelouraSync?.onInsert) {
+        window.VelouraSync.onInsert((row) => {
+          if (!row || !row.text) return;
+          const exists = S.msgs.some(m => m.text === row.text && m.ts === row.created_at);
+          if (exists) return;
+          S.msgs.push({ side:'ai', text:`${row.sender || 'ضيف'}: ${row.text}`, ts:row.created_at });
+          save(); renderFeed();
+        });
+      }
+
       renderCast(); renderFeed();
       document.getElementById('vVoiceBtn').textContent=S.voice?'🔊 صوت':'🔇 مكتوم';
     })();
