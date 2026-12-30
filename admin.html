@@ -261,6 +261,7 @@
     (function(){
       const CONSENT_KEY = 'dgn_legal_consent_v1';
       const STATE_KEY = 'veloura_world_v1';
+      const SB_CFG_KEY = 'veloura_sb_simple_v1';
       const esc = s => String(s||'').replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
       function art(title, tag, c1, c2){
@@ -374,6 +375,13 @@
         }else{ rec.stop(); btn.textContent='🎤 صوتي'; }
       };
       window.toggleVoice = function(){ S.voice=!S.voice; document.getElementById('vVoiceBtn').textContent=S.voice?'🔊 صوت':'🔇 مكتوم'; save(); };
+
+      try {
+        const sbCfg = JSON.parse(localStorage.getItem(SB_CFG_KEY) || 'null');
+        if (sbCfg && sbCfg.url && sbCfg.anonKey && window.VelouraSync?.connect) {
+          window.VelouraSync.connect(sbCfg);
+        }
+      } catch (e) {}
 
       if (window.VelouraSync?.onInsert) {
         window.VelouraSync.onInsert((row) => {
