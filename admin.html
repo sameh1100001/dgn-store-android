@@ -302,6 +302,23 @@
         if(!S.voice || !('speechSynthesis' in window)) return;
         try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).slice(0,200)); u.lang='ar-EG'; const f=document.getElementById('vFrame'); u.onstart=()=>f.classList.add('speaking'); u.onend=u.onerror=()=>f.classList.remove('speaking'); window.speechSynthesis.speak(u); }catch(e){}
       }
+      function playAlertTone(){
+        try{
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if(!Ctx) return;
+          const ctx = new Ctx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.23);
+        }catch(e){}
+      }
       function imgOf(m){ return S.custom[m.id] || m.asset || m.fallback; }
       function bindFallback(img, fallback){
         img.onerror = ()=>{ img.onerror = null; img.src = fallback; };
@@ -363,8 +380,29 @@
           if (!row || !row.text) return;
           const exists = S.msgs.some(m => m.text === row.text && m.ts === row.created_at);
           if (exists) return;
-          S.msgs.push({ side:'ai', text:`${row.sender || 'ضيف'}: ${row.text}`, ts:row.created_at });
-          save(); renderFeed();
+
+          const sender = row.sender || 'ضيف';
+          const myName = (() => {
+            try {
+              const c = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+              return (c && c.name) || '';
+            } catch (e) { return ''; }
+          })();
+
+          const isMine = myName && sender === myName;
+          S.msgs.push({
+            side: isMine ? 'me' : 'ai',
+            text: isMine ? row.text : `${sender}: ${row.text}`,
+            ts: row.created_at
+          });
+          save();
+          renderFeed();
+
+          if (!isMine) {
+            toast(`💬 رسالة جديدة من ${sender}`);
+            playAlertTone();
+            speak(row.text);
+          }
         });
       }
 
