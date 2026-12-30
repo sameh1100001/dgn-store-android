@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#2e026d">
+  <title>DGN Veloura Pro — ملفات المستخدمين والصور والروبوت</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    :root{
+      --bg:#090416;--s:#140b29;--s2:#201142;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;
+      --r:#ec4899;--q:#059669;--rad:#0ea5e9;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373
+    }
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif}
+    body{background:radial-gradient(circle at 15% 0%,rgba(124,58,237,.26),transparent 45%),var(--bg);color:var(--t);min-height:100dvh;padding-bottom:92px}
+    .wrap{max-width:980px;margin:0 auto;padding:12px}
+    header{position:sticky;top:0;z-index:200;background:rgba(20,11,41,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--b);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .brand{font-weight:900;font-size:17px;color:#fff}
+    .brand span{color:var(--g)}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    .btn{border:1px solid var(--b);background:var(--s2);color:var(--t);border-radius:11px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:6px;text-decoration:none}
+    .btn:active{transform:scale(.97)}
+    .ba{background:var(--a);border-color:var(--a);color:#fff}
+    .bp{background:var(--p);border-color:#7c3aed;color:#fff}
+    .bq{background:var(--q);border-color:#34d399;color:#fff}
+    .bd{background:var(--rad);border-color:#7dd3fc;color:#fff}
+    .bw{background:var(--w);border-color:#86efac;color:#fff}
+    .panel{background:var(--s);border:1px solid var(--b);border-radius:18px;padding:14px;margin-top:12px}
+    .grid-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px;margin-top:10px}
+    .card{background:var(--s2);border:1px solid var(--b);border-radius:15px;overflow:hidden;display:flex;flex-direction:column}
+    .card img{width:100%;height:145px;object-fit:cover;background:#0b0618;display:block}
+    .cbody{padding:10px;display:flex;flex-direction:column;gap:6px;flex:1}
+    .ctitle{font-size:12.5px;font-weight:900}
+    .cmeta{font-size:11px;color:var(--m);display:flex;justify-content:space-between}
+    .price{color:var(--g);font-weight:900;font-size:13px}
+    .album-strip{display:flex;gap:10px;overflow-x:auto;padding-top:8px;scrollbar-width:none}
+    .album-strip::-webkit-scrollbar{display:none}
+    .album-item{min-width:132px;background:var(--s2);border:1px solid var(--g);border-radius:14px;overflow:hidden;flex-shrink:0}
+    .album-item img{width:100%;height:96px;object-fit:cover;display:block}
+    .album-item div{padding:6px 8px;font-size:11px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+    /* الروبوت المتحرك */
+    @keyframes botFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+    @keyframes botPulse{0%,100%{box-shadow:0 0 0 0 rgba(14,165,233,.55)}50%{box-shadow:0 0 0 11px rgba(14,165,233,0)}}
+    .bot-fab{position:fixed;bottom:18px;left:18px;z-index:500;width:62px;height:62px;border-radius:50%;border:2px solid var(--g);background:linear-gradient(135deg,#0284c7,#4c1d95);color:#fff;font-size:28px;cursor:pointer;display:flex;align-items:center;justify-content:center;animation:botFloat 2.4s ease-in-out infinite,botPulse 2s infinite}
+    .bot-drawer{position:fixed;bottom:90px;left:18px;width:min(360px,calc(100vw - 36px));max-height:64dvh;background:var(--s);border:1.5px solid var(--rad);border-radius:18px;display:none;flex-direction:column;overflow:hidden;z-index:510;box-shadow:0 22px 50px rgba(0,0,0,.7)}
+    .bot-drawer.open{display:flex}
+    .bot-head{background:linear-gradient(135deg,#0c4a6e,#4c1d95);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:13px}
+    .bot-msgs{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:8px}
+    .msg{padding:8px 10px;border-radius:12px;font-size:12px;line-height:1.5;max-width:92%}
+    .msg.bot{background:var(--s2);border:1px solid var(--b);align-self:flex-start}
+    .msg.me{background:var(--p);align-self:flex-end}
+    .bot-in{display:flex;gap:6px;padding:8px;border-top:1px solid var(--b)}
+    .bot-in input{flex:1;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:7px 10px;font-size:12px;outline:none}
+
+    /* شاشة توثيق تظهر مرة واحدة فقط */
+    .auth-gate{position:fixed;inset:0;background:rgba(4,2,11,.88);backdrop-filter:blur(6px);z-index:900;display:none;align-items:center;justify-content:center;padding:16px}
+    .auth-gate.open{display:flex}
+    .auth-card{width:100%;max-width:420px;background:var(--s);border:1.5px solid var(--g);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+    .auth-card input[type="text"]{width:100%;padding:10px 12px;border-radius:12px;border:1px solid var(--b);background:var(--s2);color:var(--t);font-size:14px;outline:none}
+    .toast{position:fixed;bottom:20px;right:18px;background:var(--q);color:#fff;padding:9px 15px;border-radius:99px;font-size:12px;font-weight:800;display:none;z-index:1200}
+    select,input.inp{background:var(--s2);color:var(--t);border:1px solid var(--b);border-radius:10px;padding:7px 10px;font-size:12px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <a class="brand" href="./index.html">DGN <span>Veloura Pro</span></a>
+      <span class="btn" id="activeProfileBadge">👤 جاري التحميل...</span>
+    </div>
+    <div class="row">
+      <button class="btn bd" onclick="toggleBot()">🤖 الروبوت</button>
+      <button class="btn" onclick="openAuthGate(true)">🔄 تبديل / حساب جديد</button>
+      <button class="btn" onclick="exportProfileJson()">💾 تصدير ملفي</button>
+      <a class="btn" href="./index.html">🏠 المتجر</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2 style="font-size:16px;font-weight:900">🗂️ ملفك الشخصي المستقل (محفوظ بعد الرفرش)</h2>
+          <div id="profileMeta" style="font-size:12px;color:var(--m);margin-top:2px"></div>
+        </div>
+        <div class="row">
+          <select id="profileSwitcher" onchange="switchProfile(this.value)"></select>
+          <label class="btn ba" style="cursor:pointer">📷 صورة البروفايل<input type="file" accept="image/*" hidden onchange="uploadAvatar(event)"></label>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <span class="btn" onclick="copyText('FTFTU')">🎟️ نون: FTFTU</span>
+        <span class="btn" onclick="copyText('WOZXS')">🎟️ نون: WOZXS</span>
+        <span class="btn" onclick="copyText('OMKJP')">🎟️ نون: OMKJP</span>
+        <span class="btn" onclick="copyText('dgnstore06-21')">⚡ أمازون: dgnstore06-21</span>
+        <a class="btn bw" id="waSupportLink" target="_blank" rel="noopener">💬 واتساب 01158004119</a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="row" style="justify-content:space-between">
+        <h3 style="font-size:14px;font-weight:900">🖼️ ألبوم الصور المحدّث (24 صورة ومعاينة فورية)</h3>
+        <div class="row">
+          <input class="inp" id="searchInp" placeholder="ابحث في الصور والعروض..." oninput="renderGallery()">
+          <select id="catSel" onchange="renderGallery()">
+            <option value="all">كل الأقسام</option>
+            <option value="موبايلات">موبايلات</option>
+            <option value="إلكترونيات">إلكترونيات</option>
+            <option value="سيارات">سيارات</option>
+            <option value="أزياء">أزياء</option>
+            <option value="منزل">منزل</option>
+            <option value="جيمنج">جيمنج</option>
+          </select>
+        </div>
+      </div>
+      <div class="album-strip" id="albumStrip"></div>
+      <div class="grid-gallery" id="galleryGrid"></div>
+    </section>
+  </main>
+
+  <button class="bot-fab" onclick="toggleBot()" title="تحدث مع روبوت DGN">🤖</button>
+  <div class="bot-drawer" id="botDrawer">
+    <div class="bot-head">
+      <span>🤖 روبوت DGN النشط</span>
+      <button class="btn" style="padding:2px 8px" onclick="toggleBot(false)">✕</button>
+    </div>
+    <div class="bot-msgs" id="botMsgs">
+      <div class="msg bot">أهلاً بيك! أنا شغال ومتحرك. اكتب: <b>أرخص</b>، <b>كوبون</b>، <b>موبايلات</b>، أو <b>ملفي</b>.</div>
+    </div>
+    <div class="bot-in">
+      <input id="botInput" placeholder="اسأل الروبوت..." onkeydown="if(event.key==='Enter')sendBot()">
+      <button class="btn bd" onclick="sendBot()">إرسال</button>
+    </div>
+  </div>
+
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <h3 style="color:var(--g);font-size:16px;font-weight:900">⚖️ إنشاء / فتح ملفك الخاص</h3>
+      <p style="font-size:12px;color:var(--m)">بياناتك واسمك وموافقتك بيتحفظوا في ملف خاص بيك ومش هيتطلبوا تاني بعد الرفرش.</p>
+      <input type="text" id="authNameInp" placeholder="اكتب اسمك أو لقبك">
+      <label style="display:flex;gap:8px;align-items:center;font-size:12.5px;cursor:pointer">
+        <input type="checkbox" id="authAgreeChk" checked>
+        <span>أوافق على قواعد المنصة وحفظ ملفي الشخصي</span>
+      </label>
+      <div class="row" style="justify-content:flex-end;margin-top:4px">
+        <button class="btn ba" style="flex:1;justify-content:center" onclick="submitAuthGate()">تأكيد وفتح</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const INDEX_KEY = 'dgn_profiles_index_v1';
+    const ACTIVE_KEY = 'dgn_active_uid_v1';
+    const CONSENT_KEY = 'dgn_legal_consent_v1';
+    const AMAZON_TAG = 'dgnstore06-21';
+
+    const PHOTOS = [
+      ['موبايلات','سامسونج جالاكسي A56',6999,'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500&q=75'],
+      ['موبايلات','شاومي نوت برو',7499,'https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=500&q=75'],
+      ['موبايلات','باور بانك أنكر 10000',899,'https://images.unsplash.com/photo-1580910051074-3eb694886505?w=500&q=75'],
+      ['موبايلات','سماعة لاسلكية برو',1499,'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&q=75'],
+      ['إلكترونيات','لابتوب فائق السرعة',18999,'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=75'],
+      ['إلكترونيات','شاشة منحنية 32 بوصة',8999,'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=500&q=75'],
+      ['إلكترونيات','كيبورد ميكانيكي',899,'https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&q=75'],
+      ['إلكترونيات','ساعة ذكية رياضية',799,'https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&q=75'],
+      ['سيارات','إكسسوارات طريق',599,'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=500&q=75'],
+      ['سيارات','معدات عناية بالسيارة',449,'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=500&q=75'],
+      ['سيارات','حامل ومثبت ذكي',299,'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500&q=75'],
+      ['سيارات','معطر سيارة فاخر',199,'https://images.unsplash.com/photo-1541643600914-78b084683601?w=500&q=75'],
+      ['أزياء','أزياء نسائية عصرية',499,'https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500&q=75'],
+      ['أزياء','إطلالة يومية أنيقة',649,'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=500&q=75'],
+      ['أزياء','أحذية رياضية',599,'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&q=75'],
+      ['أزياء','سنيكرز مريح',689,'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&q=75'],
+      ['منزل','قلاية هوائية ديجيتال',3299,'https://images.unsplash.com/photo-1585515320310-259814833e62?w=500&q=75'],
+      ['منزل','ماكينة قهوة',2299,'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=500&q=75'],
+      ['منزل','تنظيم المطبخ',349,'https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500&q=75'],
+      ['منزل','أجهزة منزلية ذكية',1999,'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=500&q=75'],
+      ['جيمنج','كونسول ألعاب',18999,'https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=500&q=75'],
+      ['جيمنج','إعدادات ستريمينج',1499,'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&q=75'],
+      ['جيمنج','سماعة جيمنج محيطية',699,'https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500&q=75'],
+      ['جيمنج','باقة جملة 24 قطعة',2850,'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=500&q=75']
+    ].map((d, i) => ({ id: 'img_' + (i + 1), cat: d[0], title: d[1], price: d[2], src: d[3] }));
+
+    function svgFallback(title, cat){
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="280"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4c1d95"/><stop offset="100%" stop-color="#0f172a"/></linearGradient></defs><rect width="400" height="280" fill="url(#g)"/><text x="200" y="128" fill="#ffd700" font-size="22" font-family="Cairo,sans-serif" text-anchor="middle" font-weight="900">${cat}</text><text x="200" y="166" fill="#f8fafc" font-size="16" font-family="Cairo,sans-serif" text-anchor="middle">${title.slice(0,26)}</text></svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function loadIndex(){ try{ return JSON.parse(localStorage.getItem(INDEX_KEY) || '[]'); }catch(e){ return []; } }
+    function saveIndex(list){ try{ localStorage.setItem(INDEX_KEY, JSON.stringify(list)); }catch(e){} }
+
+    function getActiveProfile(){
+      let uid = localStorage.getItem(ACTIVE_KEY);
+      if(!uid){ uid = 'u_' + Math.random().toString(36).slice(2, 8); localStorage.setItem(ACTIVE_KEY, uid); }
+      const key = 'dgn_profile_' + uid;
+      let p = null;
+      try{ p = JSON.parse(localStorage.getItem(key) || 'null'); }catch(e){}
+      if(!p){
+        p = { uid, name: 'سامح', agreed: false, avatar: '', favs: [], coins: 50, createdAt: new Date().toISOString() };
+        localStorage.setItem(key, JSON.stringify(p));
+      }
+      const idx = loadIndex();
+      if(!idx.some(x => x.uid === uid)){ idx.unshift({ uid, name: p.name }); saveIndex(idx.slice(0, 20)); }
+      return p;
+    }
+
+    function saveProfile(p){
+      localStorage.setItem('dgn_profile_' + p.uid, JSON.stringify(p));
+      const idx = loadIndex().map(x => x.uid === p.uid ? { uid: p.uid, name: p.name } : x);
+      saveIndex(idx);
+      renderProfileUI();
+    }
+
+    let profile = getActiveProfile();
+
+    function openAuthGate(forceNew){
+      document.getElementById('authNameInp').value = forceNew ? '' : (profile.name || '');
+      document.getElementById('authGate').classList.add('open');
+    }
+
+    function submitAuthGate(){
+      const name = (document.getElementById('authNameInp').value || '').trim().slice(0, 30) || 'عضو DGN';
+      if(!document.getElementById('authAgreeChk').checked){ toast('يرجى الموافقة على القواعد'); return; }
+      const isNew = !document.getElementById('authNameInp').value.trim() || name !== profile.name;
+      if(isNew && localStorage.getItem(ACTIVE_KEY)){
+        const uid = 'u_' + Math.random().toString(36).slice(2, 8);
+        localStorage.setItem(ACTIVE_KEY, uid);
+        profile = { uid, name, agreed: true, avatar: '', favs: [], coins: 50, createdAt: new Date().toISOString() };
+      }else{
+        profile.name = name;
+        profile.agreed = true;
+      }
+      localStorage.setItem(CONSENT_KEY, JSON.stringify({ agreed: true, uid: profile.uid, name: profile.name, at: new Date().toISOString() }));
+      saveProfile(profile);
+      document.getElementById('authGate').classList.remove('open');
+      toast('تم حفظ ملف ' + profile.name + ' ✅');
+    }
+
+    function switchProfile(uid){
+      if(!uid) return;
+      localStorage.setItem(ACTIVE_KEY, uid);
+      profile = getActiveProfile();
+      renderProfileUI();
+      renderGallery();
+      toast('تم التبديل إلى ملف ' + profile.name);
+    }
+
+    function uploadAvatar(ev){
+      const f = ev.target.files && ev.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { profile.avatar = r.result; saveProfile(profile); toast('تم تحديث صورة البروفايل ✅'); };
+      r.readAsDataURL(f);
+    }
+
+    function exportProfileJson(){
+      const blob = new Blob([JSON.stringify(profile, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = profile.uid + '-profile.json';
+      a.click();
+    }
+
+    function renderProfileUI(){
+      const idx = loadIndex();
+      document.getElementById('activeProfileBadge').innerHTML =
+        (profile.avatar ? `<img src="${profile.avatar}" style="width:22px;height:22px;border-radius:50%;object-fit:cover">` : '👤') +
+        ` ${profile.name} (${profile.coins} XP)`;
+      document.getElementById('profileMeta').textContent = `المعرف: ${profile.uid} • المفضلة: ${profile.favs.length} • الحالة: ${profile.agreed ? 'مؤكد ✅' : 'بانتظار التأكيد'}`;
+      document.getElementById('profileSwitcher').innerHTML = idx.map(x => `<option value="${x.uid}" ${x.uid===profile.uid?'selected':''}>${x.name} (${x.uid})</option>`).join('');
+      document.getElementById('waSupportLink').href = 'https://wa.me/201158004119?text=' + encodeURIComponent('مرحباً DGN Store من ملف: ' + profile.name);
+    }
+
+    function toggleFav(id){
+      const i = profile.favs.indexOf(id);
+      if(i > -1) profile.favs.splice(i, 1);
+      else { profile.favs.push(id); profile.coins += 5; }
+      saveProfile(profile);
+      renderGallery();
+      toast(i > -1 ? 'أزيل من المفضلة' : 'أضيف للمفضلة (+5 XP)');
+    }
+
+    function renderGallery(){
+      const q = (document.getElementById('searchInp').value || '').trim().toLowerCase();
+      const cat = document.getElementById('catSel').value;
+      const list = PHOTOS.filter(x => (cat === 'all' || x.cat === cat) && (!q || x.title.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q)));
+      document.getElementById('albumStrip').innerHTML = PHOTOS.slice(0, 10).map(x =>
+        `<div class="album-item"><img src="${x.src}" alt="${x.title}" loading="lazy" onerror="this.onerror=null;this.src='${svgFallback(x.title,x.cat)}'"><div>${x.title}</div></div>`
+      ).join('');
+      document.getElementById('galleryGrid').innerHTML = list.map(x => {
+        const isFav = profile.favs.includes(x.id);
+        const url = `https://www.amazon.eg/s?k=${encodeURIComponent(x.title)}&tag=${AMAZON_TAG}`;
+        return `<div class="card">
+          <img src="${x.src}" alt="${x.title}" loading="lazy" onerror="this.onerror=null;this.src='${svgFallback(x.title,x.cat)}'">
+          <div class="cbody">
+            <div class="cmeta"><span>${x.cat}</span><span class="price">${x.price} ج</span></div>
+            <div class="ctitle">${x.title}</div>
+            <div class="row" style="margin-top:auto">
+              <a class="btn ba" style="flex:1;justify-content:center" href="${url}" target="_blank" rel="noopener">فتح ↗</a>
+              <button class="btn" onclick="toggleFav('${x.id}')">${isFav ? '❤️' : '🤍'}</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function toggleBot(force){
+      const d = document.getElementById('botDrawer');
+      if(typeof force === 'boolean') d.classList.toggle('open', force);
+      else d.classList.toggle('open');
+    }
+    function pushBotMsg(html, who){
+      const box = document.getElementById('botMsgs');
+      const div = document.createElement('div');
+      div.className = 'msg ' + who;
+      div.innerHTML = html;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendBot(){
+      const inp = document.getElementById('botInput');
+      const t = (inp.value || '').trim(); if(!t) return;
+      inp.value = '';
+      pushBotMsg(t, 'me');
+      const q = t.toLowerCase();
+      if(q.includes('كوبون') || q.includes('كود')) pushBotMsg('أكواد نون: <b>FTFTU</b> • <b>WOZXS</b> • <b>OMKJP</b><br>أمازون: <b>dgnstore06-21</b>', 'bot');
+      else if(q.includes('ملف')) pushBotMsg(`ملفك: <b>${profile.name}</b> (${profile.uid}) — نقاطك: <b>${profile.coins} XP</b>`, 'bot');
+      else if(q.includes('أرخص') || q.includes('ارخص')){
+        const cheap = [...PHOTOS].sort((a,b)=>a.price-b.price).slice(0,3);
+        pushBotMsg('أرخص 3 صور/عروض:<br>' + cheap.map(x=>`• ${x.title} — <b>${x.price} ج</b>`).join('<br>'), 'bot');
+      }else{
+        document.getElementById('searchInp').value = t;
+        renderGallery();
+        pushBotMsg(`تمت تصفية المعرض حسب «${t}».`, 'bot');
+      }
+    }
+
+    function copyText(txt){ navigator.clipboard?.writeText(txt).catch(()=>{}); toast('تم نسخ: ' + txt); }
+    function toast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.style.display='block'; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display='none',2200); }
+
+    renderProfileUI();
+    renderGallery();
+    const consent = JSON.parse(localStorage.getItem(CONSENT_KEY) || 'null');
+    if(!profile.agreed && !(consent && consent.agreed)) openAuthGate(false);
+  </script>
+</body>
+</html>
