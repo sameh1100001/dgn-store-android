@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>VELOURA STAGE — بديل عالمي</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;background:#080512;color:#f8fafc}
+    body.stage-lit{background:radial-gradient(circle at top,#2b1047,#080512 68%)}
+    .app{max-width:920px;margin:0 auto;padding:10px;display:flex;flex-direction:column;gap:10px}
+    .head,.card{background:#140d26;border:1px solid rgba(247,208,112,.25);border-radius:16px;padding:10px 12px}
+    .head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+    .title{font-weight:800;color:#f7d070;font-size:15px}
+    .row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+    .btn{border:1px solid rgba(255,255,255,.16);background:#1f1538;color:#fff;padding:7px 11px;border-radius:11px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none}
+    .btn.rose{background:#e11d67;border-color:transparent}
+    .btn.gold{color:#f7d070;border-color:#f7d070;background:#261c0b}
+    .btn.active{outline:2px solid #f7d070;color:#f7d070}
+    .banner{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;background:#100a1f;border:1px dashed rgba(41,226,255,.4);border-radius:12px;padding:8px 10px;font-size:12px;color:#cffafe}
+    .roster{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .hero{background:#0e091b;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:8px;text-align:center;cursor:pointer}
+    .hero.active{border-color:#f7d070}
+    .hero svg{width:100%;height:70px;display:block;border-radius:10px}
+    .hero b{display:block;margin-top:6px;font-size:12px}
+    .hero span{font-size:10px;color:#cbd5e1}
+    .log{height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#090512;border-radius:12px;padding:10px;border:1px solid rgba(255,255,255,.08)}
+    .bubble{max-width:86%;padding:8px 11px;border-radius:12px;font-size:13px;line-height:1.45}
+    .bubble.in{align-self:flex-start;background:#22143b}
+    .bubble.out{align-self:flex-end;background:#3a290c}
+    .bubble small{display:block;font-size:10px;color:#94a3b8;margin-bottom:2px}
+    .sendbar{display:flex;gap:6px;margin-top:8px}
+    .sendbar input{flex:1;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,.16);background:#090512;color:#fff;font-size:13px}
+    .toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);background:#1f133b;border:1px solid #f7d070;color:#f7d070;padding:7px 14px;border-radius:999px;font-size:12px;display:none;z-index:50}
+    .toast.show{display:block}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="head">
+      <div class="title">🎭 VELOURA STAGE — النسخة البديلة</div>
+      <div class="row">
+        <button class="btn rose" type="button" id="stageBtn">✨ إضاءة الحفلة</button>
+        <button class="btn gold" type="button" id="giftBtn">🎁 هدية +50</button>
+        <a class="btn" href="./veloura.html">veloura.html</a>
+        <a class="btn" href="./index.html">🏠 المتجر</a>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="row" id="channels" style="margin-bottom:8px"></div>
+      <div class="banner">
+        <span id="pinText"></span>
+        <button class="btn gold" type="button" id="copyBtn">نسخ FTFTU</button>
+      </div>
+    </section>
+
+    <section class="roster" id="roster"></section>
+
+    <section class="card">
+      <div class="row" style="margin-bottom:8px">
+        <span class="btn gold">🪙 <b id="coins">400</b></span>
+        <span class="btn">⚡ XP <b id="xp">0</b></span>
+        <span class="btn">💬 <b id="msgs">0</b></span>
+        <span class="btn" id="hostTag">ليلى</span>
+      </div>
+
+      <div class="log" id="log"></div>
+
+      <div class="row" style="margin-top:8px">
+        <button class="btn" type="button" data-rx="🔥">🔥</button>
+        <button class="btn" type="button" data-rx="👏">👏</button>
+        <button class="btn" type="button" data-rx="😂">😂</button>
+        <button class="btn" type="button" data-rx="❤️">❤️</button>
+        <button class="btn" type="button" data-code="WOZXS">كود WOZXS</button>
+        <button class="btn" type="button" data-code="OMKJP">كود OMKJP</button>
+      </div>
+
+      <form class="sendbar" id="form">
+        <input id="input" placeholder="اكتب رسالة أو جرّب: حفلة / هدية..." autocomplete="off">
+        <button class="btn rose" type="submit">إرسال</button>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORE_KEY = 'veloura_stage_alt_v1';
+    const CHANNELS = [
+      { id: 'lobby', label: '🌐 اللوبي', pin: 'غرفة اللوبي مفتوحة — اختار المضيف وابدأ الدردشة.' },
+      { id: 'party', label: '🎊 الحفلة', pin: 'اكتب "حفلة" أو "هدية" لتشغيل الإضاءة والمكافآت.' },
+      { id: 'noon',  label: '🛍️ أكواد نون', pin: 'الأكواد المتاحة: FTFTU • WOZXS • OMKJP' }
+    ];
+    const HOSTS = [
+      { name: 'ليلى', role: 'STAR AI', bg: '#13294b', a: '#38bdf8', b: '#fb7185' },
+      { name: 'نورين', role: 'NEON AI', bg: '#271244', a: '#c084fc', b: '#22d3ee' },
+      { name: 'سلمى', role: 'GOLD AI', bg: '#331d08', a: '#facc15', b: '#f97316' }
+    ];
+
+    const defaults = {
+      channel: 'lobby',
+      host: 0,
+      coins: 400,
+      xp: 0,
+      msgs: 0,
+      lit: false,
+      rooms: {
+        lobby: [{ who: 'النظام', side: 'in', text: 'أهلًا بك في النسخة البديلة لـ VELOURA STAGE.' }],
+        party: [{ who: 'DJ', side: 'in', text: 'الحفلة شغالة! ابعت رياكشن أو كلمة حفلة.' }],
+        noon:  [{ who: 'DGN', side: 'in', text: 'استخدم أكواد FTFTU أو WOZXS أو OMKJP وقت الشراء.' }]
+      }
+    };
+
+    let state = { ...defaults };
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+      if (raw && raw.rooms) state = { ...defaults, ...raw, rooms: { ...defaults.rooms, ...raw.rooms } };
+    } catch (_) {}
+
+    const $ = id => document.getElementById(id);
+    const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (_) {} };
+    const notify = msg => {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(notify._id);
+      notify._id = setTimeout(() => t.classList.remove('show'), 1600);
+    };
+    const copyText = code => {
+      if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).catch(() => {});
+      notify('تم نسخ الكود: ' + code);
+    };
+
+    function appendMessage(who, side, text) {
+      const list = state.rooms[state.channel] || (state.rooms[state.channel] = []);
+      list.push({ who, side, text });
+      if (list.length > 50) list.splice(0, list.length - 50);
+      save();
+      renderLog();
+    }
+
+    function renderChannels() {
+      const box = $('channels');
+      box.replaceChildren(...CHANNELS.map(ch => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn' + (state.channel === ch.id ? ' active' : '');
+        b.textContent = ch.label;
+        b.onclick = () => { state.channel = ch.id; save(); renderChannels(); renderLog(); };
+        return b;
+      }));
+      const cur = CHANNELS.find(c => c.id === state.channel) || CHANNELS[0];
+      $('pinText').textContent = '📌 ' + cur.pin;
+    }
+
+    function renderRoster() {
+      const box = $('roster');
+      box.replaceChildren(...HOSTS.map((h, i) => {
+        const card = document.createElement('div');
+        card.className = 'hero' + (state.host === i ? ' active' : '');
+        card.innerHTML = `<svg viewBox="0 0 120 60"><rect width="120" height="60" fill="${h.bg}"/><circle cx="60" cy="24" r="12" fill="${h.a}"/><path d="M30 60c6-14 17-21 30-21s24 7 30 21" fill="${h.b}"/></svg><b>${h.name}</b><span>${h.role}</span>`;
+        card.onclick = () => { state.host = i; save(); renderRoster(); renderStats(); notify('المضيف: ' + h.name); };
+        return card;
+      }));
+    }
+
+    function renderLog() {
+      const box = $('log');
+      const items = state.rooms[state.channel] || [];
+      box.replaceChildren(...items.map(m => {
+        const d = document.createElement('div');
+        d.className = 'bubble ' + m.side;
+        const sm = document.createElement('small');
+        sm.textContent = m.who;
+        const tx = document.createTextNode(m.text);
+        d.append(sm, tx);
+        return d;
+      }));
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderStats() {
+      document.body.classList.toggle('stage-lit', Boolean(state.lit));
+      $('coins').textContent = state.coins;
+      $('xp').textContent = state.xp;
+      $('msgs').textContent = state.msgs;
+      $('hostTag').textContent = '🎭 ' + HOSTS[state.host].name;
+    }
+
+    $('stageBtn').onclick = () => { state.lit = !state.lit; state.xp += 10; save(); renderStats(); notify(state.lit ? 'إضاءة الحفلة شغالة' : 'إضاءة هادئة'); };
+    $('giftBtn').onclick = () => { state.coins += 50; save(); renderStats(); appendMessage('🎁 هدية', 'in', 'حصلت على +50 عملة!'); notify('+50 عملة'); };
+    $('copyBtn').onclick = () => copyText('FTFTU');
+
+    document.querySelectorAll('[data-rx]').forEach(btn => {
+      btn.onclick = () => { state.xp += 5; renderStats(); appendMessage('سامح', 'out', btn.dataset.rx); };
+    });
+    document.querySelectorAll('[data-code]').forEach(btn => {
+      btn.onclick = () => copyText(btn.dataset.code);
+    });
+
+    $('form').onsubmit = e => {
+      e.preventDefault();
+      const inp = $('input');
+      const text = inp.value.trim();
+      if (!text) return;
+      state.msgs += 1;
+      state.xp += 10;
+      if (/حفلة|مهرجان|هدية/.test(text)) { state.lit = true; state.coins += 25; }
+      inp.value = '';
+      appendMessage('سامح', 'out', text);
+      renderStats();
+      setTimeout(() => {
+        const host = HOSTS[state.host];
+        appendMessage(host.name, 'in', `وصلت رسالتك في ${state.channel} يا سامح.`);
+      }, 150);
+    };
+
+    renderChannels();
+    renderRoster();
+    renderLog();
+    renderStats();
+  </script>
+</body>
+</html>
