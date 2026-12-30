@@ -1,9 +1,11 @@
-const CACHE_NAME = 'dgn-store-v59';
+const CACHE_NAME = 'dgn-store-v60';
 const ASSETS = [
   './',
   './index.html',
+  './veloura.html',
+  './veloura-live.js',
   './manifest.json',
-  './manifest.json?v=59',
+  './manifest.json?v=60',
   './icon-512.png'
 ];
 
@@ -45,8 +47,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // لصفحة HTML الرئيسية: Network First ثم Fallback للكاش لضمان وصول التحديثات فورًا
-  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html')) {
+  // صفحات HTML والسكربتات الحية: Network First لضمان وصول التحديثات فورًا
+  const isLiveScript = url.pathname.endsWith('/veloura-live.js');
+  if (req.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/veloura.html') || isLiveScript) {
     event.respondWith(
       fetch(req)
         .then((res) => {
