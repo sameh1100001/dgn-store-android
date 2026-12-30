@@ -282,6 +282,9 @@
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura.html'">✨ معامل VELOURA LAB (veloura.html)</button>
+            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-global.html'">🌍 الساحة العالمية (veloura-global.html)</button>
+            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-comms.html'">📡 الاتصالات والرسائل (veloura-comms.html)</button>
             <button class="ditem" onclick="closeMoreMenu();openArenaChat()">💬 شات الساحة والغرف (arena.html)</button>
             <button class="ditem" onclick="closeMoreMenu();openLegalPage()">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</button>
             <button class="ditem" onclick="closeMoreMenu();inspectArenaIndex()">📑 فحص فهرس الساحة (arena-index.json)</button>
@@ -409,6 +412,9 @@
 
     <div class="stabs">
       <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
+      <button class="stab" onclick="location.href='./veloura.html'">✨ المعمل</button>
+      <button class="stab" onclick="location.href='./veloura-global.html'">🌍 Global</button>
+      <button class="stab" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
       <button class="stab" onclick="openArenaChat()">💬 شات الساحة</button>
       <button class="stab" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
       <button class="stab" data-p="lab" onclick="gp('lab')">🧪 مختبر DGN</button>
@@ -428,9 +434,9 @@
     <a class="car-banner" href="https://www.amazon.eg/s?k=car+accessories&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick('l36')">
       <span class="car-tag">🚗 ترند السيارات على أمازون</span>
       <div class="car-track">
-        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=360&q=75" alt="سيارات" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=70'">
-        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=360&q=75" alt="معدات الطريق" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=70'">
-        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=360&q=75" alt="موبايلات" loading="lazy" decoding="async" onerror="this.src='https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70'">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=360&q=75" alt="سيارات" loading="lazy" decoding="async" data-fallback="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=300&q=70">
+        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=360&q=75" alt="معدات الطريق" loading="lazy" decoding="async" data-fallback="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=300&q=70">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=360&q=75" alt="موبايلات" loading="lazy" decoding="async" data-fallback="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=300&q=70">
       </div>
     </a>
 
@@ -461,6 +467,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
           <label class="btn ba" style="cursor:pointer">📷 رفع / تغيير صورة البروفايل<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label>
           <button class="btn" onclick="removeAvatar()">إزالة الصورة</button>
+          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
           <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
           <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
           <button class="btn bq" onclick="copyRefLink()">🤝 رابط الدعوة</button>
@@ -773,6 +780,9 @@
       <div class="panel">
         <h3>⚡ DGN SUPER APP (تطبيقات مصغرة داخل المتجر)</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
+          <button class="btn bp" onclick="location.href='./veloura-global.html'">🌍 Global</button>
+          <button class="btn bp" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
           <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
           <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
           <button class="btn bp" onclick="gp('games')">🎮 الألعاب والعجلة</button>
@@ -805,6 +815,9 @@
 
     <footer class="footer" id="dgnFooter" style="padding:6px 12px 12px">
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--m)">
+        <a href="./veloura.html">✨ المعمل</a>
+        <a href="./veloura-global.html">🌍 Global</a>
+        <a href="./veloura-comms.html">📡 الرسائل</a>
         <a href="./arena.html">💬 شات الساحة</a>
         <a href="./arena-legal.html">⚖️ الموافقة القانونية</a>
         <a href="./arena-index.json">📑 فهرس الساحة</a>
@@ -847,7 +860,7 @@
 
     <nav class="bnav">
       <button class="nbtn active" data-p="home" onclick="gp('home')">🏠<span>الرئيسية</span></button>
-      <button class="nbtn" onclick="openArenaChat()">💬<span>الساحة</span></button>
+      <button class="nbtn" onclick="location.href='./veloura.html'">✨<span>المعمل</span></button>
       <button class="nbtn" data-p="links" onclick="gp('links')">🔗<span>الروابط</span></button>
       <button class="nbtn" data-p="cart" onclick="gp('cart')">🛒<span>السلة</span></button>
       <button class="nbtn" data-p="wishlist" onclick="gp('wishlist')">❤️<span>المفضلة</span></button>
@@ -951,7 +964,7 @@
       appendRobotMsg(escHtml(txt),'user');
       const q=txt.toLowerCase();
       if(q.includes('شات')||q.includes('ساحه')||q.includes('ساحة')||q.includes('arena')){
-        appendRobotMsg('💬 تقدر تدخل شات الساحة مباشرة من <a href="./arena.html" style="color:var(--g);font-weight:900">arena.html ↗</a> أو تراجع <a href="./arena-legal.html" style="color:var(--g);font-weight:900">الموافقة القانونية ↗</a>.','bot');
+        appendRobotMsg('💬 تقدر تدخل شات الساحة مباشرة من <a href="./arena.html" style="color:var(--g);font-weight:900">arena.html ↗</a> أو <a href="./veloura.html" style="color:var(--g);font-weight:900">معمل VELOURA ↗</a>.','bot');
         return;
       }
       if(q.includes('كوبون')||q.includes('نون')||q.includes('كود')){
@@ -1441,16 +1454,17 @@
       const pool=window.ALL.filter(x=>!cat||cat==='الكل'||x.cat===cat)
         .sort((a,b)=>(b.disc-a.disc)||((state.clicks[b.id]||b.clicks)-(state.clicks[a.id]||a.clicks)))
         .slice(0,10);
-      row.innerHTML=pool.map(x=>
-        '<a class="tcard" href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">'+
-          '<img src="'+escHtml(safeImgUrl(x.img,x.cat,x.id))+'" alt="'+escHtml(x.title)+'" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(x.cat,x.id))+'\'">'+
+      row.innerHTML=pool.map(x=>{
+        const fb = fallbackImg(x.cat, x.id);
+        return '<a class="tcard" href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(x.id)+'\')">'+
+          '<img src="'+escHtml(safeImgUrl(x.img,x.cat,x.id))+'" alt="'+escHtml(x.title)+'" loading="lazy" decoding="async" data-fallback="'+escHtml(fb)+'">'+
           '<div class="tcard-body">'+
             '<span class="dbadge" style="position:static;align-self:flex-start">-'+Number(x.disc||0)+'%</span>'+
             '<div class="title">'+escHtml(x.title)+'</div>'+
             '<div class="prow"><span class="tprice">'+Number(x.price||0).toLocaleString('en-US')+' ج</span><span class="told">'+Number(x.old||0).toLocaleString('en-US')+' ج</span></div>'+
           '</div>'+
-        '</a>'
-      ).join('');
+        '</a>';
+      }).join('');
       box.classList.add('open');
     }
     function closeTrendShowcase(){const box=document.getElementById('trendShowcase');if(box)box.classList.remove('open');}
@@ -1527,12 +1541,13 @@
       const badgeHTML=item.badge?'<div style="position:absolute;top:36px;inset-inline-end:8px;background:var(--g);color:#000;font-size:9px;font-weight:900;padding:2px 6px;border-radius:6px;z-index:2">'+escHtml(item.badge)+'</div>':'';
       const trendHTML=clicks>=35?'<span class="tbadge">🔥 ترند</span>':'';
       const safeId=escHtml(item.id);
+      const fb=fallbackImg(item.cat,item.id);
       return '<div class="card">' +
         '<span class="dbadge">-' + item.disc + '%</span>' +
         '<span class="cbadge">👁 ' + clicks + '</span>' +
         trendHTML + badgeHTML +
         '<a class="ilink" href="' + escHtml(safeUrl(item.url,item.title)) + '" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\'' + safeId + '\')">' +
-          '<img src="' + escHtml(safeImgUrl(item.img,item.cat,item.id)) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" fetchpriority="low" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">' +
+          '<img src="' + escHtml(safeImgUrl(item.img,item.cat,item.id)) + '" alt="' + escHtml(item.title) + '" loading="lazy" decoding="async" fetchpriority="low" data-fallback="' + escHtml(fb) + '">' +
           '<span class="icta">افتح الرابط ↗</span>' +
         '</a>' +
         '<div class="cbody">' +
@@ -1555,6 +1570,13 @@
         '</div>' +
       '</div>';
     }
+
+    document.addEventListener('error', function(e){
+      const img = e.target;
+      if(!img || img.tagName !== 'IMG' || img.dataset.fbApplied) return;
+      const fb = img.dataset.fallback || (CAT_IMAGES['عروض عامة'] && CAT_IMAGES['عروض عامة'][0]);
+      if(fb){ img.dataset.fbApplied = '1'; img.src = fb; }
+    }, true);
 
     function toggleCart(id){const i=state.cart.indexOf(id);if(i>-1)state.cart.splice(i,1);else state.cart.push(id);save();renderAll();toast(i>-1?'تمت الإزالة':'تمت الإضافة للسلة');}
     function toggleWish(id){const i=state.wishlist.indexOf(id);if(i>-1)state.wishlist.splice(i,1);else state.wishlist.push(id);save();renderAll();toast(i>-1?'تمت الإزالة':'تمت الإضافة للمفضلة');}
@@ -1662,7 +1684,7 @@
     function savePriceAlert(){const id=document.getElementById('alertProd').value, target=parseFloat(document.getElementById('alertTarget').value)||0;if(!target){toast('أدخل السعر المستهدف');return;}state.alerts[id]=target;save();renderAlerts();checkAlertsAndNotify();toast('تم حفظ تنبيه السعر');}
     function renderAlerts(){const entries=Object.entries(state.alerts);document.getElementById('alertList').innerHTML=entries.length?entries.map(([id,t])=>{const p=REAL_LINKS.find(x=>x.id===id);if(!p)return '';return '<div>• '+escHtml(p.title)+' — الهدف: '+Number(t)+' ج (الحالي: '+p.price+' ج)'+(p.price<=t?' ✅ وصل للسعر المستهدف!':'')+'</div>';}).join(''):'لا توجد تنبيهات محفوظة.';}
 
-    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+escHtml(safeImgUrl(item.img,item.cat,item.id))+'" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\''+escHtml(fallbackImg(item.cat,item.id))+'\'">'+
+    function renderReel(){const item=REAL_LINKS[state.reelIdx%REAL_LINKS.length];const fb=fallbackImg(item.cat,item.id);document.getElementById('reelContainer').innerHTML='<div class="reel-card"><img src="'+escHtml(safeImgUrl(item.img,item.cat,item.id))+'" alt="" loading="lazy" decoding="async" data-fallback="'+escHtml(fb)+'">'+
       '<div class="cbody"><div class="title">'+escHtml(item.title)+'</div><div class="pnow">'+item.price+' ج.م</div><div class="actions"><a class="btn ba" style="flex:1;justify-content:center" href="'+escHtml(safeUrl(item.url,item.title))+'" target="_blank" rel="noopener noreferrer sponsored" onclick="trackClick(\''+escHtml(item.id)+'\')">شراء الآن ↗</a><button class="btn" onclick="shareProductCardImage(\''+escHtml(item.id)+'\')">🖼️</button><a class="btn bw" href="https://wa.me/201158004119?text='+encodeURIComponent(item.title+' '+item.url)+'" target="_blank">واتساب</a></div></div></div>';}
     function nextReel(){state.reelIdx=(state.reelIdx+1)%REAL_LINKS.length;save();renderReel();}
     function prevReel(){state.reelIdx=(state.reelIdx-1+REAL_LINKS.length)%REAL_LINKS.length;save();renderReel();}
@@ -1876,6 +1898,34 @@
       }catch(e){}
     }
 
+    function guardVelouraPages(){
+      const targets = ['./veloura.html','./veloura-global.html','./veloura-comms.html','./arena.html','./arena-legal.html'];
+      const checked = new Map();
+      document.addEventListener('click', async function(e){
+        const el = e.target && e.target.closest ? e.target.closest('a[href],button[onclick]') : null;
+        if(!el) return;
+        const href = el.getAttribute('href') || '';
+        const oc = el.getAttribute('onclick') || '';
+        const match = targets.find(p => href.endsWith(p.slice(1)) || oc.includes(p));
+        if(!match || !navigator.onLine) return;
+        if(checked.get(match) === false){
+          e.preventDefault();
+          toast('الصفحة ' + match.slice(2) + ' غير متاحة بعد على المستودع');
+          return;
+        }
+        if(!checked.has(match)){
+          try{
+            const r = await fetch(match, { method:'HEAD', cache:'no-store' });
+            checked.set(match, r.ok);
+            if(!r.ok){
+              e.preventDefault();
+              toast('الصفحة ' + match.slice(2) + ' غير متاحة بعد على المستودع');
+            }
+          }catch(_){}
+        }
+      }, true);
+    }
+
     function registerSWOnce(){
       if(!('serviceWorker' in navigator) || window.__dgnSwRegistered) return;
       window.__dgnSwRegistered = true;
@@ -1883,8 +1933,6 @@
     }
 
     function init(){
-      const hr=new Date().getHours();
-      if(state.light===undefined)state.light=(hr>=7&&hr<19);
       document.body.classList.toggle('light',!!state.light);
       document.documentElement.lang=state.lang||'ar';
       document.documentElement.dir=(state.lang||'ar')==='ar'?'rtl':'ltr';
@@ -1900,6 +1948,7 @@
       hydrateV55Catalog();
       hydrateCatalogFromDealsJson();
       probeArenaIndexSilent();
+      guardVelouraPages();
       if(document.readyState === 'complete') registerSWOnce();
       else window.addEventListener('load', registerSWOnce, {once:true});
     }
