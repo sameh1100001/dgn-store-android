@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
   <title>VELOURA PULSE — تجربة عالمية</title>
   <link rel="stylesheet" href="./arena-theme.css">
+  <link rel="stylesheet" href="./veloura-design.css">
   <style>
     :root{
       --bg:#05030a;
@@ -33,7 +34,6 @@
     }
     body.locked .v-app{filter:blur(12px);pointer-events:none;user-select:none}
 
-    /* شاشة افتتاحية مبهرة */
     .v-splash{
       position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:18px;
       background:radial-gradient(circle at 50% 35%,rgba(255,94,153,.26),rgba(5,3,10,.96) 70%);
@@ -81,7 +81,7 @@
       background:#0d0819;cursor:pointer;transition:.25s;
     }
     .v-member.on{border-color:var(--gold);transform:translateY(-3px);box-shadow:0 12px 26px rgba(247,208,112,.25)}
-    .v-member img{width:100%;height:104px;object-fit:cover;display:block}
+    .v-member img{width:100%;height:104px;object-fit:cover;object-position:top center;display:block}
     .v-member .cap{padding:7px;font-size:11px;text-align:center}
     .v-member .cap b{display:block;font-size:12px}
 
@@ -92,7 +92,7 @@
     }
     @media(max-width:740px){.v-stage{grid-template-columns:1fr}}
     .v-frame{position:relative;border-radius:20px;overflow:hidden;border:1.5px solid rgba(247,208,112,.55);min-height:245px;background:#0d0718}
-    .v-frame img,.v-frame video{width:100%;height:245px;object-fit:cover;display:block}
+    .v-frame img,.v-frame video{width:100%;height:245px;object-fit:cover;object-position:top center;display:block}
     .v-hud{
       position:absolute;inset:auto 8px 8px 8px;padding:8px 11px;border-radius:14px;
       background:rgba(7,4,15,.78);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;
@@ -268,9 +268,9 @@
       }
 
       const CAST = [
-        { id:'layla', name:'ليلى', tag:'STAR AI', sub:'حوار صوتي وذكي', quote:'أهلاً بك في عالم مختلف. اختاري المزاج، أو افتح الكاميرا، أو اطلب مفاجأة.', img:art('ليلى','STAR AI','#e11d48','#3b0764') },
-        { id:'noureen', name:'نورين', tag:'NEON AI', sub:'إيقاع سريع ومبتكر', quote:'جاهزة لأي فكرة مجنونة أو جلسة صوتية سريعة.', img:art('نورين','NEON AI','#0891b2','#1e1b4b') },
-        { id:'salma', name:'سلمى', tag:'GOLD AI', sub:'تنسيق وفخامة', quote:'كل تفصيلة هنا مصممة لتلفت الانتباه.', img:art('سلمى','GOLD AI','#b45309','#831843') }
+        { id:'layla', name:'ليلى', tag:'STAR AI', sub:'حوار صوتي وذكي', quote:'أهلاً بك في عالم مختلف. اختاري المزاج، أو افتح الكاميرا، أو اطلب مفاجأة.', asset:'./assets/veloura/layla.webp', fallback:art('ليلى','STAR AI','#e11d48','#3b0764') },
+        { id:'noureen', name:'نورين', tag:'NEON AI', sub:'إيقاع سريع ومبتكر', quote:'جاهزة لأي فكرة مجنونة أو جلسة صوتية سريعة.', asset:'./assets/veloura/noureen.webp', fallback:art('نورين','NEON AI','#0891b2','#1e1b4b') },
+        { id:'salma', name:'سلمى', tag:'GOLD AI', sub:'تنسيق وفخامة', quote:'كل تفصيلة هنا مصممة لتلفت الانتباه.', asset:'./assets/veloura/salma.webp', fallback:art('سلمى','GOLD AI','#b45309','#831843') }
       ];
 
       let saved = {};
@@ -301,16 +301,22 @@
         if(!S.voice || !('speechSynthesis' in window)) return;
         try{ window.speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).slice(0,200)); u.lang='ar-EG'; const f=document.getElementById('vFrame'); u.onstart=()=>f.classList.add('speaking'); u.onend=u.onerror=()=>f.classList.remove('speaking'); window.speechSynthesis.speak(u); }catch(e){}
       }
-      function imgOf(m){ return S.custom[m.id] || m.img; }
+      function imgOf(m){ return S.custom[m.id] || m.asset || m.fallback; }
+      function bindFallback(img, fallback){
+        img.onerror = ()=>{ img.onerror = null; img.src = fallback; };
+      }
       function renderCast(){
         const m = CAST[S.idx % CAST.length];
-        document.getElementById('vHeroImg').src = imgOf(m);
+        const hero = document.getElementById('vHeroImg');
+        hero.src = imgOf(m);
+        bindFallback(hero, m.fallback);
         document.getElementById('vHeroName').textContent = m.name;
         document.getElementById('vHeroSub').textContent = m.sub;
         document.getElementById('vQuote').textContent = m.quote;
         document.getElementById('vCast').innerHTML = CAST.map((c,i)=>
-          `<div class="v-member ${i===S.idx?'on':''}" onclick="pickCast(${i})"><img src="${imgOf(c)}" alt="${esc(c.name)}"><div class="cap"><b>${esc(c.name)}</b><span style="color:#fda4af">${esc(c.tag)}</span></div></div>`
+          `<div class="v-member ${i===S.idx?'on':''}" onclick="pickCast(${i})"><img src="${imgOf(c)}" alt="${esc(c.name)}" data-fb="${esc(c.fallback)}"><div class="cap"><b>${esc(c.name)}</b><span style="color:#fda4af">${esc(c.tag)}</span></div></div>`
         ).join('');
+        document.querySelectorAll('#vCast img').forEach(el=> bindFallback(el, el.dataset.fb));
       }
       window.pickCast = function(i){ S.idx=i; save(); renderCast(); const g=`معاك ${CAST[i].name} في الصالون.`; S.msgs.push({side:'ai',text:g}); save(); renderFeed(); speak(g); };
       window.pickAvatar = function(ev){ const f=ev.target.files?.[0]; if(!f||f.size>4*1024*1024) return; const r=new FileReader(); r.onload=()=>{ S.custom[CAST[S.idx%CAST.length].id]=r.result; save(); renderCast(); toast('تم تحديث الغلاف'); }; r.readAsDataURL(f); };
