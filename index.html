@@ -840,14 +840,14 @@
           <button class="btn" style="padding:3px 9px;font-size:11px" onclick="closeRobotModal()">✕</button>
         </div>
         <div class="robot-msgs" id="robotMsgs">
-          <div class="rmsg bot">أهلاً يا سامح في <b>DGN Store V55.1</b>! 🚀<br>اكتبلي عايز إيه (مثلاً: <i>موبايل</i>، <i>تحت 300</i>، <i>كوبون نون</i>، <i>جملة</i>، <i>ألعاب</i>، <i>الشات</i>) وهجيبلك أرخص عرض فورًا.</div>
+          <div class="rmsg bot">أهلاً يا سامح في <b>DGN Store V55.1</b>! 🚀<br>اكتبلي عايز إيه (مثلاً: <i>موبايل</i>، <i>تحت 300</i>، <i>كوبون نون</i>، <i>جملة</i>، <i>فحص</i>) وهجيبلك أرخص عرض فورًا.</div>
         </div>
         <div class="robot-quick">
           <button class="cb" onclick="askRobot('أرخص العروض')">أرخص العروض</button>
           <button class="cb" onclick="askRobot('كوبون نون')">كوبونات نون</button>
           <button class="cb" onclick="askRobot('تحت 300')">تحت 300 ج</button>
           <button class="cb" onclick="askRobot('جملة')">جملة</button>
-          <button class="cb" onclick="askRobot('الشات')">شات الساحة</button>
+          <button class="cb" onclick="askRobot('فحص')">فحص المتجر</button>
         </div>
         <div class="robot-inp">
           <input id="robotInput" type="text" placeholder="اسأل الروبوت الذكي..." onkeydown="if(event.key==='Enter')sendRobotMsg()">
@@ -870,9 +870,6 @@
     <div class="toast" id="toast"></div>
   </div>
 
-  <script src="./guard.js"></script>
-  <script src="./dgn-sync.js"></script>
-  <script src="./dgn-data.js"></script>
   <script>
     const AMAZON_TAG = 'dgnstore06-21';
     const WA_INTL = '201158004119';
@@ -882,8 +879,18 @@
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
     let arenaIndexMeta = null;
 
-    let state = JSON.parse(localStorage.getItem('dgn_v55') || localStorage.getItem('dgn_v54') || localStorage.getItem('dgn_v53') || localStorage.getItem('dgn_v52') || localStorage.getItem('dgn_v51') || '{}');
-    state = Object.assign({
+    function loadSavedState(){
+      const keys=['dgn_v55','dgn_v54','dgn_v53','dgn_v52','dgn_v51'];
+      for(const k of keys){
+        try{
+          const raw=localStorage.getItem(k);
+          if(raw){ const parsed=JSON.parse(raw); if(parsed && typeof parsed==='object') return parsed; }
+        }catch(e){}
+      }
+      return {};
+    }
+
+    let state = Object.assign({
       uid: 'u_' + Math.random().toString(36).slice(2, 8),
       profileName: 'سامح',
       avatarData: '',
@@ -894,9 +901,20 @@
       snlPos:1, snlRolls:0, cardVal:7, energyIdx:0, reelIdx:0,
       quranPlaying:false, radioPlaying:false, muted:false, refBonusClaimed:false,
       mobileFrame:true, installDismissed:false
-    }, state);
+    }, loadSavedState());
+
+    state.cart = Array.isArray(state.cart) ? state.cart.map(String) : [];
+    state.wishlist = Array.isArray(state.wishlist) ? state.wishlist.map(String) : [];
+    state.compare = Array.isArray(state.compare) ? state.compare.map(String).slice(0,4) : [];
+    state.recent = Array.isArray(state.recent) ? state.recent.map(String).slice(0,8) : [];
+    state.alerts = (state.alerts && typeof state.alerts==='object') ? state.alerts : {};
+    state.clicks = (state.clicks && typeof state.clicks==='object') ? state.clicks : {};
+    state.ratings = (state.ratings && typeof state.ratings==='object') ? state.ratings : {};
     state.ledger = Array.isArray(state.ledger) ? state.ledger : [];
     state.labNotes = Array.isArray(state.labNotes) ? state.labNotes : [];
+    state.coins = Number(state.coins) || 0;
+    state.p1 = Number(state.p1) || 0;
+    state.p2 = Number(state.p2) || 0;
 
     let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
 
@@ -963,6 +981,11 @@
     function askRobot(txt){
       appendRobotMsg(escHtml(txt),'user');
       const q=txt.toLowerCase();
+      if(q.includes('فحص')||q.includes('diag')||q.includes('حالة')){
+        const online = navigator.onLine ? 'متصل' : 'أوفلاين';
+        appendRobotMsg('🩺 <b>تقرير سريع:</b><br>• العروض: <b>'+window.ALL.length+'</b><br>• السلة: <b>'+state.cart.length+'</b> • المقارنة: <b>'+state.compare.length+'</b><br>• الشبكة: <b>'+online+'</b>','bot');
+        return;
+      }
       if(q.includes('شات')||q.includes('ساحه')||q.includes('ساحة')||q.includes('arena')){
         appendRobotMsg('💬 تقدر تدخل شات الساحة مباشرة من <a href="./arena.html" style="color:var(--g);font-weight:900">arena.html ↗</a> أو <a href="./veloura.html" style="color:var(--g);font-weight:900">معمل VELOURA ↗</a>.','bot');
         return;
@@ -1233,7 +1256,7 @@
 
     let searchTimer;
     function ds(){
-      const raw=(document.getElementById('searchInput').value||'').trim();
+      const raw=(document.getElementById('searchInput').value||'').toLowerCase().trim();
       const hint=document.getElementById('smartHint');
       const mPrice=raw.match(/(?:تحت|اقل|أقل)\s*(\d{2,5})/i);
       if(mPrice){budgetMax=parseInt(mPrice[1],10);if(hint)hint.textContent='بحث ذكي: منتجات تحت '+budgetMax+' ج.م';}
@@ -1428,8 +1451,8 @@
         });
       });
       if(!clean.length) return false;
-      const map = new Map(window.ALL.map(x=>[x.id, x]));
-      clean.forEach(x=>map.set(x.id, x));
+      const map = new Map(window.ALL.map(x=>[String(x.id), x]));
+      clean.forEach(x=>map.set(String(x.id), x));
       window.ALL = Array.from(map.values());
       return true;
     }
@@ -1898,38 +1921,10 @@
       }catch(e){}
     }
 
-    function guardVelouraPages(){
-      const targets = ['./veloura.html','./veloura-global.html','./veloura-comms.html','./arena.html','./arena-legal.html'];
-      const checked = new Map();
-      document.addEventListener('click', async function(e){
-        const el = e.target && e.target.closest ? e.target.closest('a[href],button[onclick]') : null;
-        if(!el) return;
-        const href = el.getAttribute('href') || '';
-        const oc = el.getAttribute('onclick') || '';
-        const match = targets.find(p => href.endsWith(p.slice(1)) || oc.includes(p));
-        if(!match || !navigator.onLine) return;
-        if(checked.get(match) === false){
-          e.preventDefault();
-          toast('الصفحة ' + match.slice(2) + ' غير متاحة بعد على المستودع');
-          return;
-        }
-        if(!checked.has(match)){
-          try{
-            const r = await fetch(match, { method:'HEAD', cache:'no-store' });
-            checked.set(match, r.ok);
-            if(!r.ok){
-              e.preventDefault();
-              toast('الصفحة ' + match.slice(2) + ' غير متاحة بعد على المستودع');
-            }
-          }catch(_){}
-        }
-      }, true);
-    }
-
     function registerSWOnce(){
       if(!('serviceWorker' in navigator) || window.__dgnSwRegistered) return;
       window.__dgnSwRegistered = true;
-      navigator.serviceWorker.register('./sw.js?v=55').catch(()=>{});
+      navigator.serviceWorker.register('./sw.js?v=55.1').catch(()=>{});
     }
 
     function init(){
@@ -1948,25 +1943,27 @@
       hydrateV55Catalog();
       hydrateCatalogFromDealsJson();
       probeArenaIndexSilent();
-      guardVelouraPages();
       if(document.readyState === 'complete') registerSWOnce();
       else window.addEventListener('load', registerSWOnce, {once:true});
     }
     if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
     else init();
   </script>
-  <script src="./dgn-catalog.js"></script>
-  <script src="./dgn-v55-catalog.js"></script>
-  <script src="./dgn-smart-hub.js"></script>
-  <script src="./core.js"></script>
-  <script src="./forum-menu.js"></script>
-  <script src="./labs/labs-entry.js"></script>
-  <script src="./dgn-loader.js"></script>
-  <script src="./dgn-bridge.js"></script>
-  <script src="./dgn-diag.js"></script>
-  <script src="./dgn-autopilot.js"></script>
-  <script src="./dgn-autopilot-pro.js"></script>
-  <script src="./dgn-autopilot-scheduler.js"></script>
-  <script src="./dgn-ui-polish.js"></script>
+  <script src="./guard.js" defer></script>
+  <script src="./dgn-sync.js" defer></script>
+  <script src="./dgn-data.js" defer></script>
+  <script src="./dgn-catalog.js" defer></script>
+  <script src="./dgn-v55-catalog.js" defer></script>
+  <script src="./dgn-smart-hub.js" defer></script>
+  <script src="./core.js" defer></script>
+  <script src="./forum-menu.js" defer></script>
+  <script src="./labs/labs-entry.js" defer></script>
+  <script src="./dgn-loader.js" defer></script>
+  <script src="./dgn-bridge.js" defer></script>
+  <script src="./dgn-diag.js" defer></script>
+  <script src="./dgn-autopilot.js" defer></script>
+  <script src="./dgn-autopilot-pro.js" defer></script>
+  <script src="./dgn-autopilot-scheduler.js" defer></script>
+  <script src="./dgn-ui-polish.js" defer></script>
 </body>
 </html>
