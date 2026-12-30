@@ -18,31 +18,33 @@
     .v-splash-box{max-width:470px;width:100%;text-align:center;padding:24px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
     .v-app{max-width:1260px;margin:0 auto;padding:12px}
     .v-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
-    .v-links{display:flex;gap:6px;flex-wrap:wrap}
+    .v-links{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
     .v-pill{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
     .v-pill.gold{border-color:var(--gold);color:var(--gold)}
     .v-pill.hot{background:var(--rose);border-color:transparent}
     .v-pill.ok{border-color:var(--ok);color:#86efac}
-    .v-layout{display:grid;grid-template-columns:265px 1fr 290px;gap:12px}
+    .v-layout{display:grid;grid-template-columns:275px 1fr 300px;gap:12px}
     @media(max-width:1060px){.v-layout{grid-template-columns:1fr}}
     .v-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
     .v-cast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
     .v-member{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:var(--panel2);cursor:pointer}
     .v-member.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-    .v-member img{width:100%;height:94px;object-fit:cover;display:block}
-    .v-member .cap{padding:6px;font-size:11px;text-align:center}
+    .v-member img{width:100%;height:96px;object-fit:cover;display:block}
+    .v-member .cap{padding:7px 6px;font-size:11px;text-align:center}
+    .v-member .cap b,.v-member .cap span{display:block}
+    .v-member .cap span{margin-top:2px;color:#cbd5e1}
     .v-stage{display:grid;grid-template-columns:230px 1fr;gap:12px;margin-bottom:10px}
     @media(max-width:700px){.v-stage{grid-template-columns:1fr}}
     .v-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:200px;background:#0b0716;position:relative}
     .v-frame img,.v-frame video{width:100%;height:200px;object-fit:cover;display:block}
-    .v-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+    .v-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;flex-shrink:0}
     .v-btn.hot{background:var(--rose);border-color:transparent}
     .v-btn.gold{background:rgba(247,208,112,.18);border-color:var(--gold);color:var(--gold)}
     .v-btn.cyan{background:rgba(41,226,255,.16);border-color:var(--cyan);color:#bff6ff}
     .v-btn.ok{background:rgba(34,197,94,.18);border-color:var(--ok);color:#bbf7d0}
     .v-btn.danger{background:rgba(185,28,28,.28);border-color:#f87171;color:#fecaca}
     .v-reacts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-    .v-feed{height:270px;overflow-y:auto;padding:10px;border-radius:14px;background:#090512;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
+    .v-feed{height:280px;overflow-y:auto;padding:10px;border-radius:14px;background:#090512;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
     .v-bubble{max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.45}
     .v-bubble.ai{align-self:flex-start;background:#24143d;border:1px solid rgba(157,107,255,.28)}
     .v-bubble.guide{align-self:flex-start;background:#0f293a;border:1px solid rgba(41,226,255,.35)}
@@ -54,19 +56,24 @@
     .v-friends{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
     .v-chip{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:#0b0716;border:1px solid rgba(247,208,112,.35);color:var(--gold);font-size:11.5px;font-weight:700}
     .v-chip button{background:none;border:none;color:#fda4af;cursor:pointer;font-weight:900;padding:0;font-size:12px}
-    .v-input{width:100%;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff;font-size:12px}
+    .v-input{width:100%;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff;font-size:12px}
+    .album-card{position:relative;border-radius:8px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#090512}
+    .album-card img{width:100%;height:72px;object-fit:cover;display:block;cursor:pointer}
+    .album-del{position:absolute;top:3px;left:3px;border:none;border-radius:99px;background:rgba(0,0,0,.7);color:#fda4af;font-size:10px;font-weight:900;cursor:pointer;padding:1px 5px}
     .v-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;padding:8px 16px;border-radius:999px;background:#1f1238;border:1px solid var(--gold);color:var(--gold);font-size:12px;display:none}
     .v-toast.show{display:block}
     .gate{position:fixed;inset:0;z-index:9999;background:rgba(5,3,12,.94);display:flex;align-items:center;justify-content:center;padding:14px}
     .gate.hidden{display:none}
     .gate-box{max-width:440px;width:100%;background:var(--panel);border:1px solid var(--gold);border-radius:18px;padding:16px}
+    .live-modal{position:fixed;inset:0;z-index:9997;background:rgba(5,3,12,.88);display:none;align-items:center;justify-content:center;padding:14px}
+    .live-modal.show{display:flex}
   </style>
 </head>
 <body class="v-world locked">
   <div class="v-splash" id="vSplash">
     <div class="v-splash-box">
       <h1 style="margin:0 0 6px;color:var(--gold)">✨ VELOURA LAB</h1>
-      <p style="margin:0 0 14px;font-size:13px;color:#e2e8f0">معمل حفلة متكامل: مرشدة ذكية، أصدقاء، دردشة جماعية، صور، تلفون، موسيقى، ومكافآت.</p>
+      <p style="margin:0 0 14px;font-size:13px;color:#e2e8f0">معمل حفلة متكامل: روبوت ذكي، أصدقاء، دردشة حية، صور، تلفون، موسيقى، ومكافآت.</p>
       <button class="v-btn hot" type="button" onclick="enterWorld()">🚀 ادخل المعمل</button>
     </div>
   </div>
@@ -74,7 +81,7 @@
   <div class="gate" id="legalGate">
     <div class="gate-box">
       <h3 style="margin:0 0 8px;color:var(--gold)">⚖️ توثيق الدخول</h3>
-      <input id="gateName" placeholder="اسمك أو لقبك" maxlength="32" style="width:100%;padding:9px;border-radius:10px;border:1px solid #9d6bff;background:#090513;color:#fff;margin-bottom:8px">
+      <input id="gateName" placeholder="اسمك أو لقبك (الافتراضي: سامح)" maxlength="32" style="width:100%;padding:9px;border-radius:10px;border:1px solid #9d6bff;background:#090513;color:#fff;margin-bottom:8px">
       <label style="display:flex;gap:8px;font-size:12px;color:#fde68a;margin-bottom:12px">
         <input type="checkbox" id="gateAgree">
         <span>أوافق على قواعد المنصة.</span>
@@ -83,10 +90,24 @@
     </div>
   </div>
 
+  <div class="live-modal" id="liveModal">
+    <div class="gate-box">
+      <h3 style="margin:0 0 8px;color:var(--gold)">🟢 إعدادات الاتصال اللحظي (Supabase)</h3>
+      <input id="supaUrl" class="v-input" placeholder="https://xxxx.supabase.co" style="margin-bottom:8px">
+      <input id="supaKey" class="v-input" placeholder="Supabase anon key" style="margin-bottom:8px">
+      <input id="supaRoom" class="v-input" placeholder="اسم الغرفة (مثال: veloura-main)" style="margin-bottom:10px">
+      <div style="display:flex;gap:8px">
+        <button class="v-btn ok" style="flex:1" type="button" onclick="saveLiveConfig()">حفظ وتشغيل</button>
+        <button class="v-btn" type="button" onclick="toggleLiveModal(false)">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
   <div class="v-app">
     <header class="v-bar">
       <div><strong style="color:var(--gold)">✨ VELOURA LAB</strong> <span id="vBadge" style="font-size:11px;color:#fda4af"></span></div>
       <nav class="v-links">
+        <button class="v-pill gold" id="liveModeBadge" type="button" onclick="toggleLiveModal(true)">⚡ اتصال: محلي</button>
         <button class="v-pill hot" type="button" onclick="triggerFestival()">🎊 احتفال جماعي</button>
         <button class="v-pill gold" type="button" onclick="triggerSurprise()">🎁 مكافأة (+60)</button>
         <button class="v-pill ok" type="button" id="musicBtn" onclick="toggleMusic()">🎵 موسيقى: إيقاف</button>
@@ -98,40 +119,43 @@
     <div class="v-layout">
       <div>
         <aside class="v-panel">
-          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🤖 مرشدة المكان (نورا)</h3>
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🤖 مرشدة المكان والروبوت (نورا)</h3>
           <ul class="v-guide-steps">
             <li>1. اختر شخصيتك أو أضف صديقًا.</li>
             <li>2. جرّب التلفون/الكاميرا أو ارفع صورة.</li>
-            <li>3. شغّل الموسيقى واجمع الذهب والـ XP.</li>
+            <li>3. شغّل الموسيقى أو تفاعل الصور التلقائي.</li>
           </ul>
-          <button class="v-btn cyan" style="width:100%;margin-top:8px" type="button" onclick="guideTour()">🧭 اشرحلي خطوات المكان</button>
+          <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+            <button class="v-btn cyan" style="flex:1" type="button" onclick="guideTour()">🧭 اشرحلي</button>
+            <button class="v-btn gold" style="flex:1" type="button" onclick="botPromoCodes()">🎟️ أكواد نون</button>
+          </div>
         </aside>
 
         <aside class="v-panel">
           <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">👥 الأصدقاء</h3>
-          <div style="display:flex;gap:6px">
-            <input id="friendInput" class="v-input" placeholder="اسم صديق أو لقب..." maxlength="24" onkeydown="if(event.key==='Enter')addFriend()">
+          <div style="display:flex;gap:6px;align-items:center">
+            <input id="friendInput" class="v-input" style="flex:1" placeholder="اسم صديق أو لقب..." maxlength="24" onkeydown="if(event.key==='Enter')addFriend()">
             <button class="v-btn gold" type="button" onclick="addFriend()">+ أضف</button>
           </div>
           <div class="v-friends" id="friendsList"></div>
         </aside>
 
         <aside class="v-panel">
-          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">📞 التلفون والمكالمة</h3>
-          <div style="display:flex;gap:6px;margin-bottom:8px">
-            <input id="phoneInput" class="v-input" type="tel" value="01158004119" placeholder="رقم التلفون...">
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">📞 التلفون وخدمة العملاء</h3>
+          <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center">
+            <input id="phoneInput" class="v-input" style="flex:1" type="tel" value="01158004119" placeholder="رقم التلفون...">
             <button class="v-btn cyan" type="button" onclick="startPhoneCall()">اتصال</button>
             <button class="v-btn danger" type="button" onclick="endPhoneCall()">إنهاء</button>
           </div>
           <div id="phoneStatus" style="font-size:11.5px;color:#86efac;margin-bottom:8px">الحالة: جاهز</div>
           <div style="display:flex;gap:6px;flex-wrap:wrap">
             <a id="phoneTelLink" class="v-btn gold" style="flex:1" href="tel:01158004119">📱 طلب هاتفي</a>
-            <a id="phoneWaLink" class="v-btn ok" style="flex:1" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer">💬 واتساب</a>
+            <a id="phoneWaLink" class="v-btn ok" style="flex:1" href="https://wa.me/201158004119" target="_blank" rel="noopener noreferrer">💬 واتساب سامح</a>
           </div>
         </aside>
 
         <aside class="v-panel">
-          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🎭 الهوية</h3>
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🎭 الهوية (خدمة العملاء)</h3>
           <input id="nickInput" value="سامح" maxlength="16" oninput="updateNick(this.value)" class="v-input">
         </aside>
       </div>
@@ -151,6 +175,7 @@
               <button class="v-btn hot" type="button" onclick="callMedia(true)">📹 كاميرا</button>
               <button class="v-btn" type="button" onclick="stopMedia()">⏹️ إيقاف</button>
               <button class="v-btn gold" type="button" onclick="squadExchange()">📸 تبادل صور</button>
+              <button class="v-btn ok" type="button" id="autoPhotoBtn" onclick="toggleAutoPhoto()">⚡ تفاعل صور: إيقاف</button>
             </div>
           </div>
         </div>
@@ -168,7 +193,7 @@
 
         <div class="v-feed" id="vFeed"></div>
         <div style="display:flex;gap:6px;margin-top:8px">
-          <input id="chatInput" placeholder="اكتب رسالتك أو اطلب: تجمع / احتفال / صورة..." onkeydown="if(event.key==='Enter')sendText()" style="flex:1;padding:9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff">
+          <input id="chatInput" placeholder="اكتب رسالتك أو اطلب: تجمع / احتفال / صورة / كوبون..." onkeydown="if(event.key==='Enter')sendText()" style="flex:1;min-width:0;padding:9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff">
           <button class="v-btn hot" type="button" onclick="sendText()">إرسال</button>
         </div>
       </main>
@@ -199,9 +224,10 @@
   </div>
   <div class="v-toast" id="vToast"></div>
 
+  <script src="./veloura-live.js"></script>
   <script>
     (function(){
-      const CONSENT_KEY='dgn_legal_consent_v1', STATE_KEY='veloura_lab_v1';
+      const CONSENT_KEY='dgn_legal_consent_v1', STATE_KEY='veloura_lab_v1', LIVE_CFG_KEY='veloura_live_cfg_v1';
       const CAST=[
         {id:'layla',name:'ليلى',tag:'STAR AI',role:'قائدة الحفلة',quote:'جاهزين لأقوى سهرة؟ مين يبدأ؟',bg:'#0d2542',a:'#29e2ff',b:'#ff5e99',asset:'./assets/veloura/layla.webp'},
         {id:'noureen',name:'نورين',tag:'NEON AI',role:'دي جي الساحة',quote:'الإيقاع ارتفع والصور بتوصل لحظة بلحظة.',bg:'#240f40',a:'#c084fc',b:'#22d3ee',asset:'./assets/veloura/noureen.webp'},
@@ -213,16 +239,22 @@
         friends:['ليلى','نورين','سلمى'],
         album:[],
         msgs:[
-          {side:'guide',from:'نورا (المرشدة)',text:'أهلًا بك في VELOURA LAB! الخطوة 1: اختر شخصيتك، الخطوة 2: اضغط "جمع الفريق"، الخطوة 3: شغّل الموسيقى أو ارفع صورة.'},
+          {side:'guide',from:'نورا (المرشدة)',text:'أهلًا بك في VELOURA LAB! جرّب "تبادل صور" أو "تفاعل صور" أو اكتب "كوبون" للروبوت.'},
           {side:'ai',from:'ليلى',text:'🎉 المهرجان فتح أبوابه! يلا نتجمع.'}
         ]
       },saved);
       if(!Array.isArray(S.friends)) S.friends=['ليلى','نورين','سلمى'];
       if(!Array.isArray(S.album)) S.album=[];
 
-      let stream=null, audioCtx=null, musicTimer=null, musicOn=false, callTimer=null, callSec=0;
+      let stream=null, audioCtx=null, musicTimer=null, musicOn=false, callTimer=null, callSec=0, autoPhotoTimer=null;
+      const clientId='c_'+Math.random().toString(36).slice(2,9);
+      const seenIds=new Set();
       const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
+      function getAdminName(){
+        const v=(document.getElementById('nickInput')?.value||'').trim();
+        return v || 'سامح';
+      }
       function cardSvg(c,label){
         const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="${c.bg}"/><circle cx="160" cy="74" r="36" fill="${c.a}"/><path d="M88 188c16-40 45-60 72-60s56 20 72 60" fill="${c.b}"/><text x="160" y="176" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${esc(label || (c.name+' • '+c.tag))}</text></svg>`;
         return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
@@ -237,10 +269,61 @@
       }
       function toast(t){const el=document.getElementById('vToast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),1800);}
       function hasConsent(){try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(c&&c.agreed&&c.name);}catch(e){return false;}}
-      function syncGate(){const ok=hasConsent();document.body.classList.toggle('locked',!ok);document.getElementById('legalGate').classList.toggle('hidden',ok);if(ok){const c=JSON.parse(localStorage.getItem(CONSENT_KEY));document.getElementById('vBadge').textContent='• '+c.name;document.getElementById('nickInput').value=c.name;}}
-      window.updateNick=function(val){const name=(val||'').trim()||'سامح';document.getElementById('vBadge').textContent='• '+name;try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'{}');localStorage.setItem(CONSENT_KEY,JSON.stringify({...c,name,agreed:true}));}catch(e){}};
+      function syncGate(){
+        const ok=hasConsent();
+        document.body.classList.toggle('locked',!ok);
+        document.getElementById('legalGate').classList.toggle('hidden',ok);
+        if(ok){
+          const c=JSON.parse(localStorage.getItem(CONSENT_KEY));
+          document.getElementById('vBadge').textContent='• '+c.name+' (خدمة العملاء)';
+          document.getElementById('nickInput').value=c.name;
+        }
+      }
+      window.updateNick=function(val){
+        const name=(val||'').trim()||'سامح';
+        document.getElementById('vBadge').textContent='• '+name+' (خدمة العملاء)';
+        try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'{}');localStorage.setItem(CONSENT_KEY,JSON.stringify({...c,name,agreed:true}));}catch(e){}
+      };
       window.enterWorld=function(){document.getElementById('vSplash').classList.add('hide');syncGate();};
-      window.acceptGate=function(){const name=(document.getElementById('gateName').value||'').trim();if(!name||!document.getElementById('gateAgree').checked)return;localStorage.setItem(CONSENT_KEY,JSON.stringify({name,agreed:true}));syncGate();toast('نورت المعمل 🎉');};
+      window.acceptGate=function(){
+        const name=(document.getElementById('gateName').value||'').trim()||'سامح';
+        if(!document.getElementById('gateAgree').checked)return;
+        localStorage.setItem(CONSENT_KEY,JSON.stringify({name,agreed:true}));
+        syncGate();toast('نورت المعمل 🎉');
+      };
+
+      function syncLiveBadge(){
+        const badge=document.getElementById('liveModeBadge');
+        if(!badge||!window.VELOURA_LIVE) return;
+        const isSupa=window.VELOURA_LIVE.mode()==='supabase-live';
+        badge.textContent=isSupa?'🟢 لايف حقيقي':'⚡ اتصال: محلي';
+        badge.className=isSupa?'v-pill ok':'v-pill gold';
+      }
+      window.toggleLiveModal=function(open){
+        const m=document.getElementById('liveModal');
+        if(!m) return;
+        if(open){
+          try{
+            const cfg=JSON.parse(localStorage.getItem(LIVE_CFG_KEY)||'{}');
+            document.getElementById('supaUrl').value=cfg.url||'';
+            document.getElementById('supaKey').value=cfg.anonKey||'';
+            document.getElementById('supaRoom').value=cfg.room||'veloura-main';
+          }catch(e){}
+        }
+        m.classList.toggle('show',!!open);
+      };
+      window.saveLiveConfig=function(){
+        const cfg={
+          url:(document.getElementById('supaUrl').value||'').trim(),
+          anonKey:(document.getElementById('supaKey').value||'').trim(),
+          room:(document.getElementById('supaRoom').value||'').trim()||'veloura-main'
+        };
+        try{localStorage.setItem(LIVE_CFG_KEY,JSON.stringify(cfg));}catch(e){}
+        if(window.VELOURA_LIVE) window.VELOURA_LIVE.configure(cfg);
+        syncLiveBadge();
+        toggleLiveModal(false);
+        toast('تم تحديث إعدادات اللايف');
+      };
 
       function renderFriends(){
         const box=document.getElementById('friendsList');
@@ -257,6 +340,7 @@
         S.friends=S.friends.slice(0,25);
         inp.value=''; S.xp+=10;
         save(); renderFriends(); renderStats(); toast('تمت إضافة '+name);
+        window.VELOURA_LIVE?.send({senderClientId:clientId,type:'friend',name});
       };
       window.removeFriend=function(i){S.friends.splice(i,1);save();renderFriends();};
       window.mentionFriend=function(i){
@@ -270,9 +354,21 @@
         if(!box) return;
         const items=S.album.length
           ? S.album
-          : CAST.map(c=>({src:cardSvg(c,'📸 '+c.name),caption:c.name}));
-        box.innerHTML=items.slice(0,9).map(it=>`<img src="${it.src}" alt="${esc(it.caption||'')}" title="${esc(it.caption||'')}" style="width:100%;height:68px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.14)">`).join('');
+          : CAST.map(c=>({src:cardSvg(c,'📸 '+c.name),caption:c.name,builtin:true}));
+        box.innerHTML=items.slice(0,9).map((it,i)=>{
+          const delBtn=it.builtin?'':`<button class="album-del" type="button" onclick="event.stopPropagation();delAlbum(${i})" title="حذف">×</button>`;
+          return `<div class="album-card" onclick="sendAlbumToChat(${i})">${delBtn}<img src="${it.src}" alt="${esc(it.caption||'')}" title="اضغط لإرسالها للشات"></div>`;
+        }).join('');
       }
+      window.delAlbum=function(i){S.album.splice(i,1);save();renderAlbum();};
+      window.sendAlbumToChat=function(i){
+        const it=S.album[i]; if(!it) return;
+        const from=getAdminName()+' (خدمة العملاء)';
+        const msg={side:'me',from,text:'شاركت صورة من الألبوم:',img:it.src,ts:Date.now()};
+        S.msgs.push(msg); S.count+=1; S.xp+=5;
+        save(); renderFeed(); renderStats(); toast('تم إرسال الصورة للشات');
+        if(it.src.length<120000) window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,img:it.src,ts:msg.ts}});
+      };
 
       function renderCast(){
         const m=CAST[S.idx%CAST.length];
@@ -304,7 +400,12 @@
       }
 
       window.pickCast=function(i){S.idx=i;save();renderCast();toast('معاك '+CAST[i].name);};
-      window.guideTour=function(){S.msgs.push({side:'guide',from:'نورا (المرشدة)',text:'خطوات المكان: 1) أضف أصدقاء أو بدّل الشخصيات 2) استخدم التلفون/الكاميرا أو ارفع صورة 3) اضغط "احتفال جماعي" لرفع الـ XP.'});save();renderFeed();toast('نورا شرحت الخطوات');};
+      window.guideTour=function(){S.msgs.push({side:'guide',from:'نورا (الروبوت)',text:'جرّب "تبادل صور" أو "تفاعل صور"، واكتب "كوبون" لأكواد نون (FTFTU, WOZXS, OMKJP) وتاج أمازون (dgnstore06-21).'});save();renderFeed();toast('نورا شرحت الخطوات');};
+      window.botPromoCodes=function(){
+        const phone=(document.getElementById('phoneInput')?.value||'01158004119').trim();
+        S.msgs.push({side:'guide',from:'نورا (الروبوت)',text:`🎟️ أكواد نون: FTFTU / WOZXS / OMKJP • أمازون: dgnstore06-21 • خدمة العملاء (${getAdminName()}): ${phone}`});
+        save();renderFeed();toast('تم عرض الأكواد');
+      };
       window.gatherSquad=function(){
         S.fest=true;S.xp+=25;
         S.msgs.push({side:'ai',from:'ليلى',text:'اتجمعنا كلنا! مين جاهز لأول صورة؟'});
@@ -324,12 +425,32 @@
         S.msgs.push({side:'ai',from:c.name,text:'والختام ذهبي +30 ذهب للجميع 🪙',img:s3});
         save();renderAlbum();renderFeed();renderStats();toast('تم تبادل الصور +30 ذهب');
       };
+      window.toggleAutoPhoto=function(){
+        const btn=document.getElementById('autoPhotoBtn');
+        if(autoPhotoTimer){clearInterval(autoPhotoTimer);autoPhotoTimer=null;btn.textContent='⚡ تفاعل صور: إيقاف';toast('تم إيقاف التفاعل التلقائي');return;}
+        squadExchange();
+        autoPhotoTimer=setInterval(()=>{
+          const m=CAST[Math.floor(Math.random()*CAST.length)];
+          const shot=cardSvg(m,m.name+' • لقطة حية');
+          pushAlbum(shot,m.name+' • لقطة حية');
+          S.msgs.push({side:'ai',from:m.name,text:'لقطة جديدة وصلت للألبوم ✨',img:shot});
+          S.xp+=5; save(); renderAlbum(); renderFeed(); renderStats();
+        },7000);
+        btn.textContent='⚡ تفاعل صور: شغال';
+        toast('⚡ تفاعل الصور التلقائي شغال');
+      };
       window.triggerFestival=function(){S.fest=!S.fest;S.xp+=20;save();renderStats();toast(S.fest?'🎊 احتفال جماعي شغال!':'تم تهدئة الإضاءة');};
       window.triggerSurprise=function(){S.gold+=60;S.msgs.push({side:'ai',from:'سلمى',text:'🎁 مكافأة +60 ذهب لعيون المعمل!'});save();renderFeed();renderStats();toast('🎁 +60 ذهب');};
-      window.sendReact=function(emoji){S.xp+=5;S.msgs.push({side:'me',from:'أنت',text:`${emoji} تفاعل سريع`});save();renderFeed();renderStats();toast(emoji);};
+      window.sendReact=function(emoji){
+        const from=getAdminName()+' (خدمة العملاء)';
+        const msg={side:'me',from,text:`${emoji} تفاعل سريع`,ts:Date.now()};
+        S.xp+=5;S.msgs.push(msg);save();renderFeed();renderStats();toast(emoji);
+        window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,ts:msg.ts}});
+      };
       window.uploadPhoto=function(input){
         const files=Array.from((input && input.files) || []).slice(0,4);
         if(!files.length) return;
+        const from=getAdminName()+' (خدمة العملاء)';
         files.forEach(file=>{
           const reader=new FileReader();
           reader.onload=function(){
@@ -341,11 +462,13 @@
               cv.height=Math.max(1,Math.round(img.height*scale));
               cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
               const dataUrl=cv.toDataURL('image/jpeg',0.72);
+              const ts=Date.now();
               S.xp+=15;S.count+=1;
-              pushAlbum(dataUrl,'صورة منك');
-              S.msgs.push({side:'me',from:'أنت',text:'صورة من عندي:',img:dataUrl});
+              pushAlbum(dataUrl,'صورة من '+getAdminName());
+              S.msgs.push({side:'me',from,text:'صورة من عندي:',img:dataUrl,ts});
               S.msgs.push({side:'ai',from:CAST[S.idx].name,text:'الله على الصورة! خطيرة 🔥'});
               save();renderAlbum();renderFeed();renderStats();toast('تمت إضافة الصورة');
+              if(dataUrl.length<120000) window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:'صورة من عندي:',img:dataUrl,ts}});
             };
             img.src=reader.result;
           };
@@ -358,15 +481,21 @@
         const inp=document.getElementById('chatInput');
         const t=(inp.value||'').trim();
         if(!t)return;
-        S.msgs.push({side:'me',from:'أنت',text:t});
+        const from=getAdminName()+' (خدمة العملاء)';
+        const ts=Date.now();
+        S.msgs.push({side:'me',from,text:t,ts});
         S.count+=1;S.xp+=10;
+        const sig=`${from}|${t}|${ts}`;
+        seenIds.add(sig);
+        window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:t,ts}});
         if(/احتفال|حفلة|مهرجان|تجمع/.test(t)){S.fest=true;S.gold+=25;}
         if(/صورة|صور/.test(t)){squadExchange();inp.value='';return;}
+        if(/كوبون|كود|خصم|نون/.test(t)){botPromoCodes();inp.value='';return;}
         inp.value='';save();renderFeed();renderStats();
         setTimeout(()=>{
           const m=CAST[S.idx%CAST.length];
           const other=CAST[(S.idx+1)%CAST.length];
-          S.msgs.push({side:'ai',from:m.name,text:`تمام يا بطل! سمعت رأيك.`});
+          S.msgs.push({side:'ai',from:m.name,text:`تمام يا ${getAdminName()}! سمعت رأيك.`});
           S.msgs.push({side:'ai',from:other.name,text:`اتفق معاك ${m.name}، يلا نكمل ✨`});
           save();renderFeed();
         },180);
@@ -425,6 +554,32 @@
           },340);
         }catch(e){toast('تعذر تشغيل الصوت');}
       };
+
+      if(window.VELOURA_LIVE){
+        try{
+          const cfg=JSON.parse(localStorage.getItem(LIVE_CFG_KEY)||'null');
+          if(cfg && (cfg.url || cfg.anonKey || cfg.room)) window.VELOURA_LIVE.configure(cfg);
+        }catch(e){}
+        syncLiveBadge();
+        window.VELOURA_LIVE.onMessage((pkt)=>{
+          if(!pkt || pkt.senderClientId===clientId) return;
+          if(pkt.type==='chat' && pkt.msg){
+            const sig=`${pkt.msg.from||''}|${pkt.msg.text||''}|${pkt.msg.ts||''}`;
+            if(seenIds.has(sig)) return;
+            seenIds.add(sig);
+            S.msgs.push({side:'ai',from:pkt.msg.from||'ضيف',text:pkt.msg.text||'',img:pkt.msg.img||''});
+            if(pkt.msg.img) pushAlbum(pkt.msg.img,pkt.msg.from||'ضيف');
+            save();renderAlbum();renderFeed();toast(`رسالة جديدة من ${pkt.msg.from||'ضيف'}`);
+          }
+          if(pkt.type==='friend' && pkt.name){
+            if(!S.friends.includes(pkt.name)){
+              S.friends.unshift(pkt.name);S.friends=S.friends.slice(0,25);
+              save();renderFriends();
+            }
+          }
+        });
+      }
+
       renderFriends();renderCast();renderFeed();renderStats();
     })();
   </script>
