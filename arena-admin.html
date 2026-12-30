@@ -11,6 +11,8 @@
     .top,.card{background:#140b29;border:1px solid #3b2373;border-radius:16px;padding:14px}
     .top{background:linear-gradient(135deg,#2e026d,#4c1d95);border-color:rgba(255,215,0,.35);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
     .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin-bottom:8px}
+    .inp{width:100%;padding:9px 11px;border-radius:10px;border:1px solid #5b3aa6;background:#0b0518;color:#fff;font-size:12.5px}
     .btn{border:1px solid #7c3aed;background:#201142;color:#fff;padding:7px 12px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
     .btn.ok{background:#059669;border-color:#34d399}
     .btn.gold{background:#f68b1e;border-color:#ffd700;color:#fff}
@@ -39,6 +41,21 @@
     <section class="card stats" id="statsBox"></section>
 
     <section class="card">
+      <div style="font-size:13px;font-weight:700;color:#ffd700;margin-bottom:8px">⚡ إعدادات Supabase (VelouraSync)</div>
+      <div class="grid2">
+        <input id="sbUrl" class="inp" type="url" placeholder="https://YOUR-PROJECT.supabase.co" dir="ltr">
+        <input id="sbKey" class="inp" type="password" placeholder="ANON PUBLIC KEY" dir="ltr">
+        <input id="sbTable" class="inp" type="text" placeholder="arena_messages" dir="ltr">
+        <input id="sbChannel" class="inp" type="text" placeholder="veloura-room" dir="ltr">
+      </div>
+      <div class="row">
+        <button class="btn ok" type="button" onclick="saveAndConnectSupabase()">🔌 حفظ وتفعيل الربط</button>
+        <button class="btn gold" type="button" onclick="testSupabasePing()">📡 اختبار جلب آخر الرسائل</button>
+        <button class="btn warn" type="button" onclick="clearSupabaseCfg()">🧹 مسح إعدادات Supabase</button>
+      </div>
+    </section>
+
+    <section class="card">
       <div class="row" style="margin-bottom:8px">
         <button class="btn" type="button" onclick="render()">🔄 تحديث</button>
         <button class="btn ok" type="button" onclick="exportReport()">💾 تصدير JSON</button>
@@ -50,7 +67,12 @@
     </section>
   </div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./arena-realtime.js"></script>
+  <script src="./arena-supabase-bridge.js"></script>
   <script>
+    const SB_CFG_KEY = 'veloura_sb_simple_v1';
+
     function safeJson(raw, fallback) {
       try {
         return raw ? JSON.parse(raw) : fallback;
@@ -64,9 +86,61 @@
       if (el) el.textContent = text || '';
     }
 
+    function loadSupabaseInputs() {
+      const cfg = safeJson(localStorage.getItem(SB_CFG_KEY), {});
+      document.getElementById('sbUrl').value = cfg.url || '';
+      document.getElementById('sbKey').value = cfg.anonKey || '';
+      document.getElementById('sbTable').value = cfg.table || 'arena_messages';
+      document.getElementById('sbChannel').value = cfg.channel || 'veloura-room';
+    }
+
+    function saveAndConnectSupabase() {
+      const url = (document.getElementById('sbUrl').value || '').trim();
+      const anonKey = (document.getElementById('sbKey').value || '').trim();
+      const table = (document.getElementById('sbTable').value || 'arena_messages').trim();
+      const channel = (document.getElementById('sbChannel').value || 'veloura-room').trim();
+
+      if (!url || !anonKey) {
+        setStatus('أدخل Project URL و Anon Key أولًا.');
+        return;
+      }
+
+      const cfg = { url, anonKey, table, channel };
+      localStorage.setItem(SB_CFG_KEY, JSON.stringify(cfg));
+
+      if (window.VelouraSync && typeof window.VelouraSync.connect === 'function') {
+        const ok = window.VelouraSync.connect(cfg);
+        setStatus(ok ? 'تم حفظ الإعدادات وتفعيل VelouraSync ✓' : 'تعذر التفعيل؛ تحقق من SDK أو الرابط.');
+      } else {
+        setStatus('تم حفظ الإعدادات محليًا (VelouraSync غير محمّل في هذه الصفحة).');
+      }
+      render();
+    }
+
+    async function testSupabasePing() {
+      if (!window.VelouraSync || typeof window.VelouraSync.latest !== 'function') {
+        setStatus('VelouraSync غير متاح للاختبار.');
+        return;
+      }
+      try {
+        const rows = await window.VelouraSync.latest(5);
+        setStatus('نجح الاتصال؛ عدد الرسائل المسترجعة: ' + (Array.isArray(rows) ? rows.length : 0));
+      } catch (e) {
+        setStatus('فشل الاختبار: ' + (e && e.message ? e.message : 'خطأ غير معروف'));
+      }
+    }
+
+    function clearSupabaseCfg() {
+      localStorage.removeItem(SB_CFG_KEY);
+      loadSupabaseInputs();
+      setStatus('تم مسح إعدادات Supabase المحلية.');
+      render();
+    }
+
     function collect() {
       const consent = safeJson(localStorage.getItem('dgn_legal_consent_v1'), null);
       const pulse = safeJson(localStorage.getItem('dgn_pulse_arena_v2'), null);
+      const sbCfg = safeJson(localStorage.getItem(SB_CFG_KEY), null);
       const rooms = {};
       let totalMsgs = 0;
 
@@ -82,7 +156,9 @@
       return {
         checked_at: new Date().toISOString(),
         realtime_loaded: Boolean(window.ArenaRealtime),
-        local_store_loaded: Boolean(window.ArenaLocalStore),
+        supabase_sync_loaded: Boolean(window.VelouraSync),
+        supabase_configured: Boolean(sbCfg && sbCfg.url && sbCfg.anonKey),
+        supabase_table: (sbCfg && sbCfg.table) || null,
         consent,
         total_room_messages: totalMsgs,
         rooms_count: Object.keys(rooms).length,
@@ -99,11 +175,13 @@
       if (statsEl) {
         const consentText = data.consent && data.consent.agreed ? 'موثّق ✓' : 'غير موثّق';
         const pulseText = data.pulse_state_present ? 'نشط' : 'فارغ';
+        const sbText = data.supabase_configured ? 'مربوط ✓' : 'محلي فقط';
         statsEl.innerHTML =
           '<div class="stat"><span>حالة الإقرار</span><b>' + consentText + '</b></div>' +
           '<div class="stat"><span>رسائل الغرف المحلية</span><b>' + data.total_room_messages + '</b></div>' +
           '<div class="stat"><span>عدد الغرف المخزنة</span><b>' + data.rooms_count + '</b></div>' +
-          '<div class="stat"><span>حالة Pulse</span><b>' + pulseText + '</b></div>';
+          '<div class="stat"><span>حالة Pulse</span><b>' + pulseText + '</b></div>' +
+          '<div class="stat"><span>Supabase</span><b>' + sbText + '</b></div>';
       }
 
       if (reportEl) {
@@ -141,6 +219,7 @@
       setStatus('تم مسح الإقرار المحلي.');
     }
 
+    loadSupabaseInputs();
     render();
   </script>
 </body>
