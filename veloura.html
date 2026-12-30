@@ -3,43 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-  <title>VELOURA PULSE — مهرجان</title>
+  <title>VELOURA LAB — المعامل المتكامل</title>
   <style>
-    :root{--bg:#070410;--panel:#140d26;--line:rgba(247,208,112,.32);--gold:#f7d070;--rose:#ff5e99;--cyan:#29e2ff;--violet:#9d6bff}
+    :root{
+      --bg:#070410;--panel:#140d26;--panel2:#0d0819;
+      --line:rgba(247,208,112,.32);--gold:#f7d070;--rose:#ff5e99;--cyan:#29e2ff;--violet:#9d6bff;--ok:#22c55e
+    }
     *{box-sizing:border-box}
     body.v-world{margin:0;min-height:100vh;font-family:system-ui,-apple-system,sans-serif;color:#f8fafc;background:var(--bg);overflow-x:hidden;transition:background .25s}
-    body.fest-mode{background:linear-gradient(160deg,#1a072b 0%,#081426 55%,#260b1c 100%)}
+    body.fest-mode{background:linear-gradient(155deg,#210838 0%,#08162c 52%,#2a0b1e 100%)}
     body.locked .v-app{opacity:.25;pointer-events:none}
     .v-splash{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,3,10,.95)}
     .v-splash.hide{display:none}
-    .v-splash-box{max-width:460px;width:100%;text-align:center;padding:24px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
-    .v-app{max-width:1240px;margin:0 auto;padding:12px}
+    .v-splash-box{max-width:470px;width:100%;text-align:center;padding:24px 18px;border-radius:22px;background:var(--panel);border:1px solid var(--line)}
+    .v-app{max-width:1260px;margin:0 auto;padding:12px}
     .v-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--line);margin-bottom:12px}
     .v-links{display:flex;gap:6px;flex-wrap:wrap}
     .v-pill{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;text-decoration:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
     .v-pill.gold{border-color:var(--gold);color:var(--gold)}
     .v-pill.hot{background:var(--rose);border-color:transparent}
-    .v-layout{display:grid;grid-template-columns:250px 1fr 270px;gap:12px}
-    @media(max-width:1020px){.v-layout{grid-template-columns:1fr}}
-    .v-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px}
+    .v-pill.ok{border-color:var(--ok);color:#86efac}
+    .v-layout{display:grid;grid-template-columns:265px 1fr 290px;gap:12px}
+    @media(max-width:1060px){.v-layout{grid-template-columns:1fr}}
+    .v-panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
     .v-cast{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-    .v-member{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:#0d0819;cursor:pointer}
-    .v-member.on{border-color:var(--gold)}
-    .v-member img{width:100%;height:92px;object-fit:cover;object-position:top;display:block}
+    .v-member{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.15);background:var(--panel2);cursor:pointer}
+    .v-member.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+    .v-member img{width:100%;height:94px;object-fit:cover;display:block}
     .v-member .cap{padding:6px;font-size:11px;text-align:center}
-    .v-stage{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-bottom:10px}
+    .v-stage{display:grid;grid-template-columns:230px 1fr;gap:12px;margin-bottom:10px}
     @media(max-width:700px){.v-stage{grid-template-columns:1fr}}
-    .v-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:200px;background:#0b0716}
-    .v-frame img,.v-frame video{width:100%;height:200px;object-fit:cover;object-position:top;display:block}
-    .v-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:11px;padding:8px 11px;font-size:12px;font-weight:700;cursor:pointer}
+    .v-frame{border-radius:14px;overflow:hidden;border:1px solid var(--line);min-height:200px;background:#0b0716;position:relative}
+    .v-frame img,.v-frame video{width:100%;height:200px;object-fit:cover;display:block}
+    .v-btn{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#fff;border-radius:11px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
     .v-btn.hot{background:var(--rose);border-color:transparent}
     .v-btn.gold{background:rgba(247,208,112,.18);border-color:var(--gold);color:var(--gold)}
     .v-btn.cyan{background:rgba(41,226,255,.16);border-color:var(--cyan);color:#bff6ff}
+    .v-btn.ok{background:rgba(34,197,94,.18);border-color:var(--ok);color:#bbf7d0}
     .v-reacts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
-    .v-feed{height:230px;overflow-y:auto;padding:10px;border-radius:14px;background:#090512;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
-    .v-bubble{max-width:85%;padding:8px 11px;border-radius:12px;font-size:12.5px}
-    .v-bubble.ai{align-self:flex-start;background:#24143d}
-    .v-bubble.me{align-self:flex-end;background:#3a2b0d}
+    .v-feed{height:270px;overflow-y:auto;padding:10px;border-radius:14px;background:#090512;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;gap:8px}
+    .v-bubble{max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.45}
+    .v-bubble.ai{align-self:flex-start;background:#24143d;border:1px solid rgba(157,107,255,.28)}
+    .v-bubble.guide{align-self:flex-start;background:#0f293a;border:1px solid rgba(41,226,255,.35)}
+    .v-bubble.me{align-self:flex-end;background:#3a2b0d;border:1px solid rgba(247,208,112,.35)}
+    .v-bubble small{display:block;font-size:10px;color:#cbd5e1;margin-bottom:3px}
+    .v-bubble img{max-width:210px;border-radius:10px;display:block;margin-top:6px;border:1px solid rgba(255,255,255,.18)}
+    .v-guide-steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px;font-size:12px}
+    .v-guide-steps li{padding:7px 9px;border-radius:10px;background:#0b0716;border:1px solid rgba(255,255,255,.1)}
     .v-toast{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:9999;padding:8px 16px;border-radius:999px;background:#1f1238;border:1px solid var(--gold);color:var(--gold);font-size:12px;display:none}
     .v-toast.show{display:block}
     .gate{position:fixed;inset:0;z-index:9999;background:rgba(5,3,12,.94);display:flex;align-items:center;justify-content:center;padding:14px}
@@ -50,9 +60,9 @@
 <body class="v-world locked">
   <div class="v-splash" id="vSplash">
     <div class="v-splash-box">
-      <h1 style="margin:0 0 6px;color:var(--gold)">🎉 VELOURA PULSE — مهرجان</h1>
-      <p style="margin:0 0 14px;font-size:13px;color:#e2e8f0">شغال خفيف وسريع مع تفاعلات ومفاجآت.</p>
-      <button class="v-btn hot" type="button" onclick="enterWorld()">✨ ادخل المهرجان</button>
+      <h1 style="margin:0 0 6px;color:var(--gold)">✨ VELOURA LAB</h1>
+      <p style="margin:0 0 14px;font-size:13px;color:#e2e8f0">معمل حفلة متكامل: مرشدة ذكية، دردشة جماعية، صور، موسيقى، ومكافآت.</p>
+      <button class="v-btn hot" type="button" onclick="enterWorld()">🚀 ادخل المعمل</button>
     </div>
   </div>
 
@@ -70,25 +80,41 @@
 
   <div class="v-app">
     <header class="v-bar">
-      <div><strong style="color:var(--gold)">🎉 VELOURA PULSE</strong> <span id="vBadge" style="font-size:11px;color:#fda4af"></span></div>
+      <div><strong style="color:var(--gold)">✨ VELOURA LAB</strong> <span id="vBadge" style="font-size:11px;color:#fda4af"></span></div>
       <nav class="v-links">
-        <button class="v-pill hot" type="button" onclick="triggerFestival()">🎊 مهرجان</button>
-        <button class="v-pill gold" type="button" onclick="triggerSurprise()">🎁 مفاجأة</button>
+        <button class="v-pill hot" type="button" onclick="triggerFestival()">🎊 احتفال جماعي</button>
+        <button class="v-pill gold" type="button" onclick="triggerSurprise()">🎁 مكافأة (+60)</button>
+        <button class="v-pill ok" type="button" id="musicBtn" onclick="toggleMusic()">🎵 موسيقى: إيقاف</button>
+        <a class="v-pill" href="./veloura-global.html">🌍 Global</a>
         <a class="v-pill" href="./index.html">🏠 المتجر</a>
       </nav>
     </header>
 
     <div class="v-layout">
-      <aside class="v-panel">
-        <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🎭 الهوية</h3>
-        <input id="nickInput" value="سامح" maxlength="16" style="width:100%;padding:8px;border-radius:10px;background:#090513;color:#fff;border:1px solid rgba(255,255,255,.15)">
-        <p style="font-size:11.5px;color:#cbd5e1;margin:10px 0 0">اكتب جوه الشات: <b>مهرجان</b> أو <b>هدية</b>.</p>
-      </aside>
+      <div>
+        <aside class="v-panel">
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🤖 مرشدة المكان (نورا)</h3>
+          <ul class="v-guide-steps">
+            <li>1. اختر شخصيتك أو ابدأ التجمع.</li>
+            <li>2. جرّب الصوت/الكاميرا أو ارفع صورة.</li>
+            <li>3. شغّل الموسيقى واجمع الذهب والـ XP.</li>
+          </ul>
+          <button class="v-btn cyan" style="width:100%;margin-top:8px" type="button" onclick="guideTour()">🧭 اشرحلي خطوات المكان</button>
+        </aside>
+
+        <aside class="v-panel">
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🎭 الهوية</h3>
+          <input id="nickInput" value="سامح" maxlength="16" oninput="updateNick(this.value)" style="width:100%;padding:8px;border-radius:10px;background:#090513;color:#fff;border:1px solid rgba(255,255,255,.15)">
+        </aside>
+      </div>
 
       <main class="v-panel">
         <div class="v-cast" id="vCast"></div>
         <div class="v-stage">
-          <div class="v-frame"><img id="vHeroImg" alt="الشخصية"><video id="vCam" autoplay playsinline muted style="display:none"></video></div>
+          <div class="v-frame">
+            <img id="vHeroImg" alt="الشخصية">
+            <video id="vCam" autoplay playsinline muted style="display:none"></video>
+          </div>
           <div>
             <h2 id="vHeroName" style="margin:0 0 4px;color:var(--gold);font-size:16px">ليلى</h2>
             <p id="vQuote" style="margin:0 0 10px;font-size:12.5px;color:#e2e8f0"></p>
@@ -96,6 +122,7 @@
               <button class="v-btn cyan" type="button" onclick="callMedia(false)">📞 صوت</button>
               <button class="v-btn hot" type="button" onclick="callMedia(true)">📹 كاميرا</button>
               <button class="v-btn" type="button" onclick="stopMedia()">⏹️ إيقاف</button>
+              <button class="v-btn gold" type="button" onclick="squadExchange()">📸 تبادل صور</button>
             </div>
           </div>
         </div>
@@ -105,57 +132,187 @@
           <button class="v-btn" type="button" onclick="sendReact('👏')">👏 تحية</button>
           <button class="v-btn" type="button" onclick="sendReact('😂')">😂 ضحك</button>
           <button class="v-btn" type="button" onclick="sendReact('❤️')">❤️ حب</button>
+          <label class="v-btn ok" style="cursor:pointer">
+            🖼️ أضف صورة
+            <input type="file" accept="image/*" hidden onchange="uploadPhoto(this)">
+          </label>
         </div>
 
         <div class="v-feed" id="vFeed"></div>
         <div style="display:flex;gap:6px;margin-top:8px">
-          <input id="chatInput" placeholder="اكتب رسالتك أو اطلب مهرجان..." onkeydown="if(event.key==='Enter')sendText()" style="flex:1;padding:9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff">
+          <input id="chatInput" placeholder="اكتب رسالتك أو اطلب: تجمع / احتفال / صورة..." onkeydown="if(event.key==='Enter')sendText()" style="flex:1;padding:9px;border-radius:11px;border:1px solid rgba(255,255,255,.16);background:#090513;color:#fff">
           <button class="v-btn hot" type="button" onclick="sendText()">إرسال</button>
         </div>
       </main>
 
-      <aside class="v-panel">
-        <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🪙 عداد المهرجان</h3>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
-          <span class="v-pill gold">ذهب: <b id="goldVal">250</b></span>
-          <span class="v-pill">XP: <b id="xpVal">0</b></span>
-          <span class="v-pill">رسائل: <b id="msgCount">0</b></span>
-        </div>
-        <div id="logBox" style="font-size:11.5px;color:#cbd5e1">جاهز للانطلاق 🎉</div>
-      </aside>
+      <div>
+        <aside class="v-panel">
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🏆 المكافآت والحالة</h3>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">
+            <span class="v-pill gold">ذهب: <b id="goldVal">300</b></span>
+            <span class="v-pill">XP: <b id="xpVal">0</b></span>
+            <span class="v-pill">رسائل: <b id="msgCount">0</b></span>
+          </div>
+          <button class="v-btn gold" style="width:100%" type="button" onclick="gatherSquad()">🤝 جمع الفريق للدردشة</button>
+        </aside>
+
+        <aside class="v-panel">
+          <h3 style="margin:0 0 8px;color:var(--gold);font-size:13px">🖼️ ألبوم الصور المحدثة</h3>
+          <div id="albumBox" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px"></div>
+        </aside>
+      </div>
     </div>
   </div>
   <div class="v-toast" id="vToast"></div>
 
   <script>
     (function(){
-      const CONSENT_KEY='dgn_legal_consent_v1', STATE_KEY='veloura_fest_v1';
+      const CONSENT_KEY='dgn_legal_consent_v1', STATE_KEY='veloura_lab_v1';
       const CAST=[
-        {id:'layla',name:'ليلى',tag:'STAR AI',quote:'المهرجان بدأ! مين يفتح الكلام؟',asset:'./assets/veloura/layla.webp'},
-        {id:'noureen',name:'نورين',tag:'NEON AI',quote:'إيقاع سريع ومفاجآت مستمرة.',asset:'./assets/veloura/noureen.webp'},
-        {id:'salma',name:'سلمى',tag:'GOLD AI',quote:'فخامة وذهب على أصوله.',asset:'./assets/veloura/salma.webp'}
+        {id:'layla',name:'ليلى',tag:'STAR AI',role:'قائدة الحفلة',quote:'جاهزين لأقوى سهرة؟ مين يبدأ؟',bg:'#0d2542',a:'#29e2ff',b:'#ff5e99',asset:'./assets/veloura/layla.webp'},
+        {id:'noureen',name:'نورين',tag:'NEON AI',role:'دي جي الساحة',quote:'الإيقاع ارتفع والصور بتوصل لحظة بلحظة.',bg:'#240f40',a:'#c084fc',b:'#22d3ee',asset:'./assets/veloura/noureen.webp'},
+        {id:'salma',name:'سلمى',tag:'GOLD AI',role:'موزعة الهدايا',quote:'الذهب والمفاجآت على أصوله النهاردة.',bg:'#331b07',a:'#f7d070',b:'#fb7185',asset:'./assets/veloura/salma.webp'}
       ];
       let saved={}; try{saved=JSON.parse(localStorage.getItem(STATE_KEY)||'{}');}catch(e){}
-      const S=Object.assign({idx:0,gold:250,xp:0,count:0,fest:false,msgs:[{side:'ai',text:'🎉 أهلًا بك في مهرجان VELOURA PULSE!'}]},saved);
-      let stream=null;
+      const S=Object.assign({
+        idx:0,gold:300,xp:0,count:0,fest:false,
+        msgs:[
+          {side:'guide',from:'نورا (المرشدة)',text:'أهلًا بك في VELOURA LAB! الخطوة 1: اختر شخصيتك، الخطوة 2: اضغط "جمع الفريق"، الخطوة 3: شغّل الموسيقى أو ارفع صورة.'},
+          {side:'ai',from:'ليلى',text:'🎉 المهرجان فتح أبوابه! يلا نتجمع.'}
+        ]
+      },saved);
+
+      let stream=null, audioCtx=null, musicTimer=null, musicOn=false;
       const esc=s=>String(s||'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-      function art(name,tag){const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="#1b1033"/><circle cx="160" cy="76" r="36" fill="#f7d070"/><path d="M88 188c16-40 45-60 72-60s56 20 72 60" fill="#ff5e99"/><text x="160" y="176" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">${esc(name)} • ${esc(tag)}</text></svg>`;return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);}
-      function save(){try{localStorage.setItem(STATE_KEY,JSON.stringify({...S,msgs:S.msgs.slice(-35)}));}catch(e){}}
+
+      function cardSvg(c,label){
+        const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="320" height="200"><rect width="320" height="200" fill="${c.bg}"/><circle cx="160" cy="74" r="36" fill="${c.a}"/><path d="M88 188c16-40 45-60 72-60s56 20 72 60" fill="${c.b}"/><text x="160" y="176" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">${esc(label || (c.name+' • '+c.tag))}</text></svg>`;
+        return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      }
+      function save(){try{localStorage.setItem(STATE_KEY,JSON.stringify({...S,msgs:S.msgs.slice(-45)}));}catch(e){}}
       function toast(t){const el=document.getElementById('vToast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),1800);}
       function hasConsent(){try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(c&&c.agreed&&c.name);}catch(e){return false;}}
       function syncGate(){const ok=hasConsent();document.body.classList.toggle('locked',!ok);document.getElementById('legalGate').classList.toggle('hidden',ok);if(ok){const c=JSON.parse(localStorage.getItem(CONSENT_KEY));document.getElementById('vBadge').textContent='• '+c.name;document.getElementById('nickInput').value=c.name;}}
+      window.updateNick=function(val){const name=(val||'').trim()||'سامح';document.getElementById('vBadge').textContent='• '+name;try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'{}');localStorage.setItem(CONSENT_KEY,JSON.stringify({...c,name,agreed:true}));}catch(e){}};
       window.enterWorld=function(){document.getElementById('vSplash').classList.add('hide');syncGate();};
-      window.acceptGate=function(){const name=(document.getElementById('gateName').value||'').trim();if(!name||!document.getElementById('gateAgree').checked)return;localStorage.setItem(CONSENT_KEY,JSON.stringify({name,agreed:true}));syncGate();toast('نورت المهرجان 🎉');};
-      function renderCast(){const m=CAST[S.idx%CAST.length];const fb=art(m.name,m.tag);const hero=document.getElementById('vHeroImg');hero.style.display='block';hero.src=m.asset;hero.onerror=()=>{hero.onerror=null;hero.src=fb;};document.getElementById('vHeroName').textContent=m.name;document.getElementById('vQuote').textContent=m.quote;document.getElementById('vCast').innerHTML=CAST.map((c,i)=>{const cfb=art(c.name,c.tag);return `<div class="v-member ${i===S.idx?'on':''}" onclick="pickCast(${i})"><img src="${c.asset}" alt="${esc(c.name)}" onerror="this.onerror=null;this.src='${cfb}'"><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.tag)}</span></div></div>`;}).join('');}
+      window.acceptGate=function(){const name=(document.getElementById('gateName').value||'').trim();if(!name||!document.getElementById('gateAgree').checked)return;localStorage.setItem(CONSENT_KEY,JSON.stringify({name,agreed:true}));syncGate();toast('نورت المعمل 🎉');};
+
+      function renderCast(){
+        const m=CAST[S.idx%CAST.length];
+        const hero=document.getElementById('vHeroImg');
+        hero.style.display='block';
+        hero.src=m.asset;
+        hero.onerror=()=>{hero.onerror=null;hero.src=cardSvg(m,m.name+' • '+m.role);};
+        document.getElementById('vHeroName').textContent=m.name+' ('+m.role+')';
+        document.getElementById('vQuote').textContent=m.quote;
+        document.getElementById('vCast').innerHTML=CAST.map((c,i)=>{
+          const fb=cardSvg(c,c.name+' • '+c.tag);
+          return `<div class="v-member ${i===S.idx?'on':''}" onclick="pickCast(${i})"><img src="${c.asset}" alt="${esc(c.name)}" onerror="this.onerror=null;this.src='${fb}'"><div class="cap"><b>${esc(c.name)}</b><span>${esc(c.role)}</span></div></div>`;
+        }).join('');
+        document.getElementById('albumBox').innerHTML=CAST.map(c=>`<img src="${cardSvg(c,'📸 '+c.name)}" alt="${esc(c.name)}" style="width:100%;height:68px;object-fit:cover;border-radius:8px;border:1px solid rgba(255,255,255,.14)">`).join('');
+      }
+      function renderFeed(){
+        const b=document.getElementById('vFeed');
+        b.innerHTML=S.msgs.map(m=>{
+          const imgHtml=m.img?`<img src="${m.img}" alt="صورة">`:'';
+          return `<div class="v-bubble ${m.side}"><small>${esc(m.from||'')}</small>${esc(m.text)}${imgHtml}</div>`;
+        }).join('');
+        b.scrollTop=b.scrollHeight;
+      }
+      function renderStats(){
+        document.body.classList.toggle('fest-mode',!!S.fest);
+        document.getElementById('goldVal').textContent=S.gold;
+        document.getElementById('xpVal').textContent=S.xp;
+        document.getElementById('msgCount').textContent=S.count;
+      }
+
       window.pickCast=function(i){S.idx=i;save();renderCast();toast('معاك '+CAST[i].name);};
-      function renderFeed(){const b=document.getElementById('vFeed');b.innerHTML=S.msgs.map(m=>`<div class="v-bubble ${m.side}">${esc(m.text)}</div>`).join('');b.scrollTop=b.scrollHeight;}
-      function renderStats(){document.body.classList.toggle('fest-mode',!!S.fest);document.getElementById('goldVal').textContent=S.gold;document.getElementById('xpVal').textContent=S.xp;document.getElementById('msgCount').textContent=S.count;}
-      window.triggerFestival=function(){S.fest=!S.fest;S.xp+=15;save();renderStats();toast(S.fest?'🎊 وضع المهرجان شغال!':'تم تهدئة الإضاءة');};
-      window.triggerSurprise=function(){S.gold+=50;S.msgs.push({side:'ai',text:'🎁 مفاجأة +50 ذهب لعيون المهرجان!'});save();renderFeed();renderStats();toast('🎁 +50 ذهب');};
-      window.sendReact=function(emoji){S.xp+=5;S.msgs.push({side:'me',text:`${emoji} تفاعل سريع`});save();renderFeed();renderStats();toast(emoji);};
-      window.sendText=function(){if(!hasConsent()){syncGate();return;}const inp=document.getElementById('chatInput');const t=(inp.value||'').trim();if(!t)return;S.msgs.push({side:'me',text:t});S.count+=1;S.xp+=10;if(/مهرجان|هدية|مفاجأة/.test(t)){S.fest=true;S.gold+=30;}inp.value='';save();renderFeed();renderStats();setTimeout(()=>{S.msgs.push({side:'ai',text:`${CAST[S.idx%CAST.length].name}: الله عليك! كمل يا بطل.`});save();renderFeed();},150);};
-      window.callMedia=async function(video){if(!navigator.mediaDevices?.getUserMedia){toast('غير متاح');return;}try{stream=await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user'}:false});const v=document.getElementById('vCam'),im=document.getElementById('vHeroImg');if(video){v.srcObject=stream;v.style.display='block';im.style.display='none';}toast(video?'الكاميرا تعمل':'الصوت يعمل');}catch(e){toast('تعذر الوصول');}};
+      window.guideTour=function(){S.msgs.push({side:'guide',from:'نورا (المرشدة)',text:'خطوات المكان: 1) بدّل بين ليلى ونورين وسلمى 2) اضغط "تبادل صور" 3) استخدم "احتفال جماعي" لرفع الـ XP.'});save();renderFeed();toast('نورا شرحت الخطوات');};
+      window.gatherSquad=function(){
+        S.fest=true;S.xp+=25;
+        S.msgs.push({side:'ai',from:'ليلى',text:'اتجمعنا كلنا! مين جاهز لأول صورة؟'});
+        S.msgs.push({side:'ai',from:'نورين',text:'أنا جهزت التراكات والصور يا ليلى 🎧'});
+        S.msgs.push({side:'ai',from:'سلمى',text:'ومعايا هدايا إضافية للفريق كله 🎁'});
+        save();renderFeed();renderStats();toast('الفريق اتجمع 🎉');
+      };
+      window.squadExchange=function(){
+        const a=CAST[0],b=CAST[1],c=CAST[2];
+        S.xp+=20;S.gold+=30;
+        S.msgs.push({side:'ai',from:a.name,text:'بعتلكم صورة سهرة النهاردة 📸',img:cardSvg(a,'ليلى • لقطة السهرة')});
+        S.msgs.push({side:'ai',from:b.name,text:'جامدة! ودي لقطة النيون من عندي ✨',img:cardSvg(b,'نورين • لقطة النيون')});
+        S.msgs.push({side:'ai',from:c.name,text:'والختام ذهبي +30 ذهب للجميع 🪙',img:cardSvg(c,'سلمى • لقطة الذهب')});
+        save();renderFeed();renderStats();toast('تم تبادل الصور +30 ذهب');
+      };
+      window.triggerFestival=function(){S.fest=!S.fest;S.xp+=20;save();renderStats();toast(S.fest?'🎊 احتفال جماعي شغال!':'تم تهدئة الإضاءة');};
+      window.triggerSurprise=function(){S.gold+=60;S.msgs.push({side:'ai',from:'سلمى',text:'🎁 مكافأة +60 ذهب لعيون المعمل!'});save();renderFeed();renderStats();toast('🎁 +60 ذهب');};
+      window.sendReact=function(emoji){S.xp+=5;S.msgs.push({side:'me',from:'أنت',text:`${emoji} تفاعل سريع`});save();renderFeed();renderStats();toast(emoji);};
+      window.uploadPhoto=function(input){
+        const file=input.files && input.files[0];
+        if(!file) return;
+        const reader=new FileReader();
+        reader.onload=function(){
+          const img=new Image();
+          img.onload=function(){
+            const cv=document.createElement('canvas');
+            const scale=Math.min(1,420/img.width);
+            cv.width=Math.max(1,img.width*scale); cv.height=Math.max(1,img.height*scale);
+            cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+            const dataUrl=cv.toDataURL('image/jpeg',0.72);
+            S.xp+=15;S.count+=1;
+            S.msgs.push({side:'me',from:'أنت',text:'صورة من عندي:',img:dataUrl});
+            S.msgs.push({side:'ai',from:CAST[S.idx].name,text:'الله على الصورة! خطيرة 🔥'});
+            save();renderFeed();renderStats();toast('تمت إضافة الصورة');
+          };
+          img.src=reader.result;
+        };
+        reader.readAsDataURL(file);
+        input.value='';
+      };
+      window.sendText=function(){
+        if(!hasConsent()){syncGate();return;}
+        const inp=document.getElementById('chatInput');
+        const t=(inp.value||'').trim();
+        if(!t)return;
+        S.msgs.push({side:'me',from:'أنت',text:t});
+        S.count+=1;S.xp+=10;
+        if(/احتفال|حفلة|مهرجان|تجمع/.test(t)){S.fest=true;S.gold+=25;}
+        if(/صورة|صور/.test(t)){squadExchange();inp.value='';return;}
+        inp.value='';save();renderFeed();renderStats();
+        setTimeout(()=>{
+          const m=CAST[S.idx%CAST.length];
+          const other=CAST[(S.idx+1)%CAST.length];
+          S.msgs.push({side:'ai',from:m.name,text:`تمام يا بطل! سمعت رأيك.`});
+          S.msgs.push({side:'ai',from:other.name,text:`اتفق معاك ${m.name}، يلا نكمل ✨`});
+          save();renderFeed();
+        },180);
+      };
+      window.callMedia=async function(video){
+        if(!navigator.mediaDevices?.getUserMedia){toast('غير متاح');return;}
+        try{
+          stream=await navigator.mediaDevices.getUserMedia({audio:true,video:video?{facingMode:'user'}:false});
+          const v=document.getElementById('vCam'),im=document.getElementById('vHeroImg');
+          if(video){v.srcObject=stream;v.style.display='block';im.style.display='none';}
+          toast(video?'الكاميرا تعمل':'الصوت يعمل');
+        }catch(e){toast('تعذر الوصول');}
+      };
       window.stopMedia=function(){stream?.getTracks().forEach(t=>t.stop());stream=null;const v=document.getElementById('vCam');v.srcObject=null;v.style.display='none';document.getElementById('vHeroImg').style.display='block';};
+      window.toggleMusic=function(){
+        const btn=document.getElementById('musicBtn');
+        if(musicOn){clearInterval(musicTimer);musicOn=false;btn.textContent='🎵 موسيقى: إيقاف';toast('تم إيقاف الموسيقى');return;}
+        try{
+          audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+          const notes=[261.63,329.63,392.00,523.25];let n=0;
+          musicOn=true;btn.textContent='🎶 موسيقى: شغالة';toast('🎶 موسيقى الحفلة شغالة');
+          musicTimer=setInterval(()=>{
+            const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+            osc.type='triangle';osc.frequency.value=notes[n++%notes.length];
+            gain.gain.setValueAtTime(0.04,audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0001,audioCtx.currentTime+0.28);
+            osc.connect(gain);gain.connect(audioCtx.destination);
+            osc.start();osc.stop(audioCtx.currentTime+0.3);
+          },340);
+        }catch(e){toast('تعذر تشغيل الصوت');}
+      };
       renderCast();renderFeed();renderStats();
     })();
   </script>
