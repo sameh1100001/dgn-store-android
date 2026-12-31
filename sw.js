@@ -5,7 +5,6 @@ const ASSETS = [
   './veloura.html',
   './veloura-live.js',
   './manifest.json',
-  './manifest.json?v=60',
   './icon-512.png'
 ];
 
@@ -53,7 +52,7 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
+          if (res && res.status === 200 && url.origin === self.location.origin) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy)).catch(() => {});
           }
@@ -75,7 +74,7 @@ self.addEventListener('fetch', (event) => {
           }
           return res;
         })
-        .catch(() => cached || Response.error());
+        .catch(() => cached || new Response('', { status: 504, statusText: 'Offline' }));
 
       return cached || networkFetch;
     })
