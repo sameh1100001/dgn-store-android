@@ -262,10 +262,19 @@
       function pushAlbum(src,caption){
         if(!src) return;
         S.album.unshift({src,caption:caption||'لقطة'});
-        S.album=S.album.slice(0,12);
+        S.album=S.album.slice(0,8);
       }
       function save(){
-        try{localStorage.setItem(STATE_KEY,JSON.stringify({...S,msgs:S.msgs.slice(-45),album:S.album.slice(0,12)}));}catch(e){}
+        const payload={...S,msgs:S.msgs.slice(-30),album:S.album.slice(0,8)};
+        try{
+          localStorage.setItem(STATE_KEY,JSON.stringify(payload));
+        }catch(e){
+          try{
+            payload.album=payload.album.slice(0,3);
+            payload.msgs=payload.msgs.slice(-15);
+            localStorage.setItem(STATE_KEY,JSON.stringify(payload));
+          }catch(_){}
+        }
       }
       function toast(t){const el=document.getElementById('vToast');el.textContent=t;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),1800);}
       function hasConsent(){try{const c=JSON.parse(localStorage.getItem(CONSENT_KEY)||'null');return !!(c&&c.agreed&&c.name);}catch(e){return false;}}
@@ -364,10 +373,12 @@
       window.sendAlbumToChat=function(i){
         const it=S.album[i]; if(!it) return;
         const from=getAdminName()+' (خدمة العملاء)';
-        const msg={side:'me',from,text:'شاركت صورة من الألبوم:',img:it.src,ts:Date.now()};
+        const ts=Date.now();
+        const msg={side:'me',from,text:'شاركت صورة من الألبوم:',img:it.src,ts};
+        seenIds.add(`${from}|${msg.text}|${ts}`);
         S.msgs.push(msg); S.count+=1; S.xp+=5;
         save(); renderFeed(); renderStats(); toast('تم إرسال الصورة للشات');
-        if(it.src.length<120000) window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,img:it.src,ts:msg.ts}});
+        if(it.src.length<120000) window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,img:it.src,ts}});
       };
 
       function renderCast(){
@@ -443,9 +454,11 @@
       window.triggerSurprise=function(){S.gold+=60;S.msgs.push({side:'ai',from:'سلمى',text:'🎁 مكافأة +60 ذهب لعيون المعمل!'});save();renderFeed();renderStats();toast('🎁 +60 ذهب');};
       window.sendReact=function(emoji){
         const from=getAdminName()+' (خدمة العملاء)';
-        const msg={side:'me',from,text:`${emoji} تفاعل سريع`,ts:Date.now()};
+        const ts=Date.now();
+        const msg={side:'me',from,text:`${emoji} تفاعل سريع`,ts};
+        seenIds.add(`${from}|${msg.text}|${ts}`);
         S.xp+=5;S.msgs.push(msg);save();renderFeed();renderStats();toast(emoji);
-        window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,ts:msg.ts}});
+        window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:msg.text,ts}});
       };
       window.uploadPhoto=function(input){
         const files=Array.from((input && input.files) || []).slice(0,4);
@@ -457,12 +470,13 @@
             const img=new Image();
             img.onload=function(){
               const cv=document.createElement('canvas');
-              const scale=Math.min(1,420/img.width);
+              const scale=Math.min(1,360/img.width);
               cv.width=Math.max(1,Math.round(img.width*scale));
               cv.height=Math.max(1,Math.round(img.height*scale));
               cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
-              const dataUrl=cv.toDataURL('image/jpeg',0.72);
+              const dataUrl=cv.toDataURL('image/jpeg',0.68);
               const ts=Date.now();
+              seenIds.add(`${from}|صورة من عندي:|${ts}`);
               S.xp+=15;S.count+=1;
               pushAlbum(dataUrl,'صورة من '+getAdminName());
               S.msgs.push({side:'me',from,text:'صورة من عندي:',img:dataUrl,ts});
@@ -483,10 +497,9 @@
         if(!t)return;
         const from=getAdminName()+' (خدمة العملاء)';
         const ts=Date.now();
+        seenIds.add(`${from}|${t}|${ts}`);
         S.msgs.push({side:'me',from,text:t,ts});
         S.count+=1;S.xp+=10;
-        const sig=`${from}|${t}|${ts}`;
-        seenIds.add(sig);
         window.VELOURA_LIVE?.send({senderClientId:clientId,type:'chat',msg:{from,text:t,ts}});
         if(/احتفال|حفلة|مهرجان|تجمع/.test(t)){S.fest=true;S.gold+=25;}
         if(/صورة|صور/.test(t)){squadExchange();inp.value='';return;}
@@ -542,6 +555,7 @@
         if(musicOn){clearInterval(musicTimer);musicOn=false;btn.textContent='🎵 موسيقى: إيقاف';toast('تم إيقاف الموسيقى');return;}
         try{
           audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+          if(audioCtx.state==='suspended') audioCtx.resume().catch(()=>{});
           const notes=[261.63,329.63,392.00,523.25];let n=0;
           musicOn=true;btn.textContent='🎶 موسيقى: شغالة';toast('🎶 موسيقى الحفلة شغالة');
           musicTimer=setInterval(()=>{
@@ -554,6 +568,13 @@
           },340);
         }catch(e){toast('تعذر تشغيل الصوت');}
       };
+
+      window.addEventListener('beforeunload',()=>{
+        clearInterval(autoPhotoTimer);
+        clearInterval(callTimer);
+        clearInterval(musicTimer);
+        stopMedia();
+      });
 
       if(window.VELOURA_LIVE){
         try{
