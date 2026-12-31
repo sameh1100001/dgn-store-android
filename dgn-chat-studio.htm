@@ -130,6 +130,9 @@
       { id:'dm:omar', name:'عمر شريف', status:'مشغول' }
     ];
 
+    let savedState = {};
+    try { savedState = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) {}
+
     let S = Object.assign({
       chat:'g:main', title:'جماعي: غرفة الساحة الكبرى', wall:'default', customWall:'',
       ai:true, following:[], pendingImg:'',
@@ -138,14 +141,20 @@
         'g:voice':[{ who:'ai', text:'🎙️ صالة الصوت والفيديو جاهزة. اضغط «صوتي» أو «كاميرا» بالاعلى.' }],
         'g:dating':[{ who:'other', text:'سارة منصور: أهلاً بالجميع ✨ مين حابب تعارف صوتي أو تبادل صور؟' }]
       }
-    }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+    }, savedState);
 
     let mediaStream = null, micStream = null, recorder = null, audioChunks = [], voiceOn = false;
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    const safeWho = w => ['me','ai','other'].includes(w) ? w : 'other';
 
     function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; clearTimeout(window._t); window._t=setTimeout(()=>t.style.display='none',2200); }
     function save(){
       try{
-        const slim = Object.assign({}, S, { pendingImg:'' });
+        const threads = {};
+        Object.keys(S.threads || {}).forEach(k => {
+          threads[k] = (S.threads[k] || []).slice(-35);
+        });
+        const slim = Object.assign({}, S, { pendingImg:'', threads });
         if(slim.customWall && slim.customWall.length > 220000) slim.customWall = '';
         localStorage.setItem(KEY, JSON.stringify(slim));
       }catch(e){}
@@ -155,8 +164,8 @@
       document.getElementById('dmList').innerHTML = FRIENDS.map(f=>{
         const on = S.following.includes(f.id);
         const active = S.chat === f.id;
-        return '<div class="item '+(active?'active':'')+'" onclick="selectChat(\''+f.id+'\',\'خاص: '+f.name+'\',this)">' +
-          '<div><b>'+f.name+'</b><div style="font-size:10px;color:var(--mut)">'+f.status+'</div></div>' +
+        return '<div class="item '+(active?'active':'')+'" onclick="selectChat(\''+f.id+'\',\'خاص: '+esc(f.name)+'\',this)">' +
+          '<div><b>'+esc(f.name)+'</b><div style="font-size:10px;color:var(--mut)">'+esc(f.status)+'</div></div>' +
           '<button class="btn '+(on?'btn-ok':'')+'" style="padding:3px 7px;font-size:10px" onclick="event.stopPropagation();toggleFollow(\''+f.id+'\')">'+(on?'✓':'+ فولو')+'</button></div>';
       }).join('');
     }
@@ -180,7 +189,7 @@
 
     function compress(file, maxW, q, cb){
       const rd = new FileReader();
-      rd.onload = ()=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); const r=Math.min(1,maxW/img.width); cv.width=Math.round(img.width*r); cv.height=Math.round(img.height*r); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); cb(cv.toDataURL('image/jpeg',q)); }; img.src=rd.result; };
+      rd.onload = ()=>{ const img=new Image(); img.onload=()=>{ const cv=document.createElement('canvas'); const r=Math.min(1,maxW/img.width); cv.width=Math.max(1,Math.round(img.width*r)); cv.height=Math.max(1,Math.round(img.height*r)); cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height); cb(cv.toDataURL('image/jpeg',q)); }; img.src=rd.result; };
       rd.readAsDataURL(file);
     }
     function uploadWall(ev){ const f=ev.target.files?.[0]; if(f) compress(f,760,0.72,d=>{ S.customWall=d; applyWall(); save(); toast('تم تغيير الخلفية'); }); }
@@ -231,13 +240,15 @@
         try{
           const s = micStream || await navigator.mediaDevices.getUserMedia({ audio:true });
           audioChunks = [];
-          recorder = new MediaRecorder(s);
+          const opts = MediaRecorder.isTypeSupported?.('audio/webm') ? { mimeType:'audio/webm' } : undefined;
+          recorder = opts ? new MediaRecorder(s, opts) : new MediaRecorder(s);
           recorder.ondataavailable = e=>{ if(e.data.size) audioChunks.push(e.data); };
           recorder.onstop = ()=>{
-            const blob = new Blob(audioChunks, { type:'audio/webm' });
+            const blob = new Blob(audioChunks, { type: recorder.mimeType || 'audio/webm' });
             const rd = new FileReader();
             rd.onload = ()=>pushMsg({ who:'me', text:'🎤 مقطع صوتي', audio:rd.result });
             rd.readAsDataURL(blob);
+            if(!voiceOn) s.getTracks().forEach(t=>t.stop());
           };
           recorder.start(); btn.textContent = '⏹️ إرسال الصوت'; toast('جاري التسجيل...');
         }catch(e){ toast('المتصفح لا يدعم التسجيل الصوتي'); }
@@ -256,7 +267,7 @@
     function pushMsg(m){
       if(!S.threads[S.chat]) S.threads[S.chat]=[];
       S.threads[S.chat].push(m);
-      S.threads[S.chat] = S.threads[S.chat].slice(-80);
+      S.threads[S.chat] = S.threads[S.chat].slice(-35);
       save(); renderChat();
     }
 
@@ -274,14 +285,20 @@
       const cb = document.getElementById('chatBox');
       const list = S.threads[S.chat] || [];
       cb.innerHTML = list.map(m=>
-        '<div class="msg '+m.who+'">' +
-          (m.text ? '<div>'+String(m.text).replace(/</g,'&lt;')+'</div>' : '') +
-          (m.img ? '<img src="'+m.img+'" onclick="window.open(this.src,\'_blank\')">' : '') +
-          (m.audio ? '<audio controls src="'+m.audio+'"></audio>' : '') +
+        '<div class="msg '+safeWho(m.who)+'">' +
+          (m.text ? '<div>'+esc(m.text)+'</div>' : '') +
+          (m.img ? '<img src="'+esc(m.img)+'" onclick="window.open(this.src,\'_blank\',\'noopener,noreferrer\')">' : '') +
+          (m.audio ? '<audio controls src="'+esc(m.audio)+'"></audio>' : '') +
         '</div>'
       ).join('');
       cb.scrollTop = cb.scrollHeight;
     }
+
+    window.addEventListener('beforeunload', ()=>{
+      if(recorder && recorder.state !== 'inactive') { try{ recorder.stop(); }catch(e){} }
+      micStream?.getTracks().forEach(t=>t.stop());
+      mediaStream?.getTracks().forEach(t=>t.stop());
+    });
 
     applyWall(); renderDMs(); renderChat();
     document.getElementById('modeTitle').textContent = S.title || 'جماعي: غرفة الساحة الكبرى';
