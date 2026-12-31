@@ -286,23 +286,25 @@
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();gp('tv')">📺 التلفزيون والرياضة (قانوني)</button>
+            <button class="ditem" onclick="closeMoreMenu();gp('edu')">🎓 تعليم الكبار والصغار</button>
             <button class="ditem" onclick="closeMoreMenu();copyAffiliatePack()">📋 نسخ حزمة التاجر (أكواد + تاج)</button>
             <button class="ditem" onclick="closeMoreMenu();exportStateBackup()">💾 تصدير نسخة احتياطية JSON</button>
             <label class="ditem" style="cursor:pointer">📥 استيراد نسخة احتياطية JSON<input type="file" accept="application/json" hidden onchange="importStateBackup(event)"></label>
             <hr style="border:none;border-top:1px solid var(--b);margin:2px 0">
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura.html'">✨ معامل VELOURA LAB (veloura.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-global.html'">🌍 الساحة العالمية (veloura-global.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-comms.html'">📡 الاتصالات والرسائل (veloura-comms.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();openArenaChat()">💬 شات الساحة والغرف (arena.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();openLegalPage()">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</button>
+            <a class="ditem" href="./veloura.html">✨ معامل VELOURA LAB (veloura.html)</a>
+            <a class="ditem" href="./veloura-global.html">🌍 الساحة العالمية (veloura-global.html)</a>
+            <a class="ditem" href="./veloura-comms.html">📡 الاتصالات والرسائل (veloura-comms.html)</a>
+            <a class="ditem" href="./arena.html">💬 شات الساحة والغرف (arena.html)</a>
+            <a class="ditem" href="./arena-legal.html">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</a>
             <button class="ditem" onclick="closeMoreMenu();inspectArenaIndex()">📑 فحص فهرس الساحة (arena-index.json)</button>
             <button class="ditem" onclick="closeMoreMenu();openRobotModal()">🤖 الروبوت الذكي (DGN AI)</button>
             <button class="ditem" onclick="closeMoreMenu();openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
             <button class="ditem" onclick="closeMoreMenu();gp('lab')">🧪 مختبر DGN المجتمعي</button>
             <button class="ditem" onclick="closeMoreMenu();gp('os')">⚡ DGN OS (تطبيقات + سوق + نقاط)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./dgn-campaigns.html'">🚀 مولّد الحملات والروابط</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./hub.html'">🧭 بوابة V55 وفحص الصفحات</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./world/'">🌍 DGN WORLD (19 تطبيق مصغّر)</button>
+            <a class="ditem" href="./dgn-campaigns.html">🚀 مولّد الحملات والروابط</a>
+            <a class="ditem" href="./hub.html">🧭 بوابة V55 وفحص الصفحات</a>
+            <a class="ditem" href="./world/">🌍 DGN WORLD (19 تطبيق مصغّر)</a>
             <button class="ditem" onclick="closeMoreMenu();gp('account')">👤 حسابي وصورتي</button>
             <button class="ditem" onclick="closeMoreMenu();triggerInstall()">📱 تثبيت على الموبايل</button>
             <button class="ditem" onclick="closeMoreMenu();toggleMobileFrame()">📐 وضع الموبايل / ملء الشاشة</button>
@@ -381,9 +383,9 @@
 
     <div class="hero">
       <div>
-        <span class="hb">V55.2 Pro • Smart Flagship</span>
+        <span class="hb">V55.2 Pro • برنامج حياة قانوني</span>
         <h1 id="heroTitle">تسوق بذكاء.. وادفع أقل</h1>
-        <p>موبايلات، إلكترونيات، سيارات، حريمي، عطور، إكسسوارات، أجهزة منزلية، وجملة.</p>
+        <p>موبايلات، إلكترونيات، سيارات، حريمي، عطور، إكسسوارات، أجهزة منزلية، وجملة + تلفزيون ورياضة وتعليم.</p>
         <div class="stats">
           <span class="stat">العروض: <b id="sP">0</b></span>
           <span class="stat">النقرات: <b id="sC">0</b></span>
@@ -391,7 +393,7 @@
           <span class="stat">المفضلة: <b id="sW">0</b></span>
           <span class="stat">النقاط: <b id="sCoins">0</b></span>
           <span class="stat">VIP: <b id="sVip">برونزي</b></span>
-          <span class="stat" id="legalStatusBadge">⚖️ القانونية: غير مؤكدة</span>
+          <a class="stat" id="legalStatusBadge" href="./arena-legal.html">⚖️ القانونية: غير مؤكدة</a>
         </div>
       </div>
 
@@ -420,11 +422,13 @@
 
     <div class="stabs">
       <button class="stab active" data-p="home" onclick="gp('home')">🏠 الرئيسية</button>
-      <button class="stab" onclick="location.href='./veloura.html'">✨ المعمل</button>
-      <button class="stab" onclick="location.href='./veloura-global.html'">🌍 Global</button>
-      <button class="stab" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
-      <button class="stab" onclick="openArenaChat()">💬 شات الساحة</button>
-      <button class="stab" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+      <button class="stab" data-p="tv" onclick="gp('tv')">📺 التلفزيون والرياضة</button>
+      <button class="stab" data-p="edu" onclick="gp('edu')">🎓 التعليم</button>
+      <a class="stab" href="./veloura.html">✨ المعمل</a>
+      <a class="stab" href="./veloura-global.html">🌍 Global</a>
+      <a class="stab" href="./veloura-comms.html">📡 الرسائل</a>
+      <a class="stab" href="./arena.html">💬 شات الساحة</a>
+      <a class="stab" href="./arena-legal.html">⚖️ الموافقة القانونية</a>
       <button class="stab" data-p="lab" onclick="gp('lab')">🧪 مختبر DGN</button>
       <button class="stab" data-p="os" onclick="gp('os')">⚡ DGN OS</button>
       <button class="stab" data-p="account" onclick="gp('account')">👤 حسابي</button>
@@ -434,7 +438,7 @@
       <button class="stab" data-p="radio" onclick="gp('radio')">📻 الراديو</button>
       <button class="stab" data-p="games" onclick="gp('games')">🎮 الألعاب والعجلة</button>
       <button class="stab" data-p="calc" onclick="gp('calc')">💰 التقسيط والعمولة</button>
-      <button class="stab" onclick="location.href='./world/'">🌍 DGN WORLD</button>
+      <a class="stab" href="./world/">🌍 DGN WORLD</a>
     </div>
 
     <div class="cats" id="catBar"></div>
@@ -448,13 +452,80 @@
       </div>
     </a>
 
+    <section class="page" id="page-tv">
+      <div class="panel">
+        <div class="sec-head">
+          <h3>📺 التلفزيون والرياضة والأفلام (مصادر رسمية ومرخصة)</h3>
+          <button class="btn" onclick="gp('home')">العودة للرئيسية</button>
+        </div>
+        <p style="font-size:12px;color:var(--m)">تنويه قانوني: جميع الروابط هنا لقنوات ومنصات رسمية/مرخصة فقط — بدون أي بث غير مرخص أو سيرفرات مخالفة.</p>
+        <div class="grid" style="margin-top:10px">
+          <div class="card">
+            <div class="cbody">
+              <div class="ctag">⚽ رياضة رسمية</div>
+              <div class="title">FIFA الرسمي (ملخصات وبطولات)</div>
+              <div class="snote">قناة رسمية موثقة</div>
+              <a class="btn ba" href="https://www.youtube.com/@FIFA" target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cbody">
+              <div class="ctag">🎬 أفلام ووثائقيات</div>
+              <div class="title">YouTube Movies (أفلام مرخصة)</div>
+              <div class="snote">منصة عرض رسمية</div>
+              <a class="btn bp" href="https://www.youtube.com/movies" target="_blank" rel="noopener noreferrer">فتح المصدر الرسمي ↗</a>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cbody">
+              <div class="ctag">🏃 رياضة منزلية</div>
+              <div class="title">تمارين حياة اليومية</div>
+              <div class="snote">إحماء 5 دقائق + إطالة</div>
+              <button class="btn bq" onclick="state.coins+=5;save();toast('💪 أحسنت! +5 نقاط رياضة')">تسجيل تمرين اليوم</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-edu">
+      <div class="panel">
+        <div class="sec-head">
+          <h3>🎓 تعليم الكبار والصغار</h3>
+          <button class="btn" onclick="gp('home')">العودة للرئيسية</button>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="cbody">
+              <div class="ctag">🧒 للصغار</div>
+              <div class="title">تحدي رياضيات سريع</div>
+              <div class="snote" id="kidsMathQ">كم ناتج 7 × 8 ؟</div>
+              <div style="display:flex;gap:6px;margin-top:6px">
+                <input id="kidsMathAns" type="number" placeholder="الإجابة" style="width:90px;padding:6px;border-radius:9px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
+                <button class="btn ba" onclick="checkKidsMath()">تحقق</button>
+              </div>
+              <div id="kidsMathRes" style="font-size:11.5px;color:var(--g);margin-top:4px"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="cbody">
+              <div class="ctag">🧑‍💼 للكبار</div>
+              <div class="title">مهارات التسويق والذكاء الاصطناعي</div>
+              <div class="snote">كتابة بوستات + مقارنة أسعار + إدارة أكواد</div>
+              <button class="btn bd" onclick="copyAffiliatePack()">نسخ حزمة التاجر 📋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="page" id="page-lab">
       <div class="panel">
         <div class="sec-head">
           <h3>🧪 مختبر DGN المجتمعي</h3>
           <button class="btn" onclick="gp('home')">العودة للرئيسية</button>
         </div>
-        <p style="font-size:12px;color:var(--m)">اختبار العروض، اقتراحات التسعير، وملاحظات الأعضاء قبل تعميمها أو إرسالها على واتساب 01158004119.</p>
+        <p style="font-size:12px;color:var(--m)">اختبار العروض، اقتراحات التسعير، وملاحظات الأعضاء قبل تعميمها أو إرسالها على واتساب 01158004119[span_4](start_span)[span_4](end_span).</p>
         <div style="display:flex;gap:6px;margin-top:8px">
           <input id="labNoteInput" type="text" placeholder="اكتب تجربة أو عرض لاختباره..." style="flex:1;padding:8px 10px;border-radius:10px;border:1px solid var(--b);background:var(--s2);color:var(--t)">
           <button class="btn ba" onclick="addLabNote()">إضافة</button>
@@ -477,9 +548,9 @@
           <button class="btn" onclick="removeAvatar()">إزالة الصورة</button>
           <button class="btn bd" onclick="copyAffiliatePack()">📋 نسخ حزمة التاجر</button>
           <button class="btn" onclick="exportStateBackup()">💾 تصدير JSON</button>
-          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
-          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
-          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+          <a class="btn bp" href="./veloura.html">✨ المعمل</a>
+          <a class="btn bp" href="./arena.html">💬 شات الساحة</a>
+          <a class="btn" href="./arena-legal.html">⚖️ الموافقة القانونية</a>
           <button class="btn bq" onclick="copyRefLink()">🤝 رابط الدعوة</button>
           <button class="btn bw" onclick="openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
         </div>
@@ -794,11 +865,13 @@
       <div class="panel">
         <h3>⚡ DGN SUPER APP (تطبيقات مصغرة داخل المتجر)</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
-          <button class="btn bp" onclick="location.href='./veloura-global.html'">🌍 Global</button>
-          <button class="btn bp" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
-          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
-          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+          <button class="btn ba" onclick="gp('tv')">📺 التلفزيون والرياضة</button>
+          <button class="btn bp" onclick="gp('edu')">🎓 التعليم</button>
+          <a class="btn bp" href="./veloura.html">✨ المعمل</a>
+          <a class="btn bp" href="./veloura-global.html">🌍 Global</a>
+          <a class="btn bp" href="./veloura-comms.html">📡 الرسائل</a>
+          <a class="btn bp" href="./arena.html">💬 شات الساحة</a>
+          <a class="btn" href="./arena-legal.html">⚖️ الموافقة القانونية</a>
           <button class="btn bp" onclick="gp('games')">🎮 الألعاب والعجلة</button>
           <button class="btn bd" onclick="gp('radio')">📻 الراديو</button>
           <button class="btn bq" onclick="tq()">📖 تشغيل/إيقاف القرآن</button>
@@ -874,7 +947,7 @@
 
     <nav class="bnav">
       <button class="nbtn active" data-p="home" onclick="gp('home')">🏠<span>الرئيسية</span></button>
-      <button class="nbtn" onclick="location.href='./veloura.html'">✨<span>المعمل</span></button>
+      <button class="nbtn" data-p="tv" onclick="gp('tv')">📺<span>التلفزيون</span></button>
       <button class="nbtn" data-p="links" onclick="gp('links')">🔗<span>الروابط</span></button>
       <button class="nbtn" data-p="cart" onclick="gp('cart')">🛒<span>السلة</span></button>
       <button class="nbtn" data-p="wishlist" onclick="gp('wishlist')">❤️<span>المفضلة</span></button>
@@ -892,6 +965,7 @@
     let auctionTimer=null, flashTimer=null, viewerTimer=null, deferredInstallPrompt=null;
     let pianoCtx=null, pianoRec=[], pianoRecording=false;
     let arenaIndexMeta = null;
+    let kidsAnswer = 56;
 
     function loadSavedState(){
       const keys=['dgn_v55','dgn_v54','dgn_v53','dgn_v52','dgn_v51'];
@@ -931,6 +1005,24 @@
     state.p2 = Number(state.p2) || 0;
 
     let activeCat='الكل', budgetMax=0, sortMode='trend', page=1, PER_PAGE=48, extraShown=0, currentRadio=null, guessTarget=null;
+
+    function checkKidsMath(){
+      const inp = document.getElementById('kidsMathAns');
+      const res = document.getElementById('kidsMathRes');
+      const qEl = document.getElementById('kidsMathQ');
+      if(!inp || !res) return;
+      const val = parseInt(inp.value, 10);
+      if(val === kidsAnswer){
+        state.coins += 10; save();
+        res.textContent = '✅ ممتاز! +10 نقاط';
+        const a = 3 + Math.floor(Math.random()*7), b = 3 + Math.floor(Math.random()*7);
+        kidsAnswer = a * b;
+        if(qEl) qEl.textContent = 'كم ناتج ' + a + ' × ' + b + ' ؟';
+        inp.value = '';
+      }else{
+        res.textContent = '❌ حاول مرة أخرى';
+      }
+    }
 
     function copyAffiliatePack(){
       const pack = [
@@ -992,14 +1084,6 @@
       const rec = getLegalConsent();
       el.textContent = (rec && rec.agreed) ? '⚖️ القانونية: مؤكدة ✅' : '⚖️ القانونية: غير مؤكدة';
     }
-    function openLegalPage(){ location.href = './arena-legal.html'; }
-    function openArenaChat(){
-      const rec = getLegalConsent();
-      if(!rec || !rec.agreed){
-        toast('تقدر تفتح الشات، ويُفضّل تأكيد الموافقة القانونية أولًا');
-      }
-      location.href = './arena.html';
-    }
     async function inspectArenaIndex(){
       try{
         const res = await fetch('./arena-index.json', { cache: 'no-store' });
@@ -1009,7 +1093,7 @@
           return;
         }
       }catch(e){}
-      toast('📑 ملف الفهرس ./arena-index.json جاهز للربط');
+      toast('📑 ملف الفهرس ./arena-index.json غير متاح حاليًا');
     }
 
     function openSupportWhatsApp(topic){
@@ -1055,8 +1139,13 @@
         appendRobotMsg('📋 تم نسخ بوست تسويقي جاهز بالنشر مع أكواد الخصم!','bot');
         return;
       }
-      if(q.includes('شات')||q.includes('ساحه')||q.includes('ساحة')||q.includes('arena')){
-        appendRobotMsg('💬 تقدر تدخل شات الساحة مباشرة من <a href="./arena.html" style="color:var(--g);font-weight:900">arena.html ↗</a> أو <a href="./veloura.html" style="color:var(--g);font-weight:900">معمل VELOURA ↗</a>.','bot');
+      if(q.includes('تلفزيون')||q.includes('رياضة')||q.includes('افلام')||q.includes('أفلام')){
+        gp('tv'); closeRobotModal();
+        appendRobotMsg('📺 فتحتلك قسم التلفزيون والرياضة القانوني.','bot');
+        return;
+      }
+      if(q.includes('تعليم')||q.includes('رياضيات')){
+        gp('edu'); closeRobotModal();
         return;
       }
       if(q.includes('كوبون')||q.includes('نون')||q.includes('كود')){
@@ -1064,8 +1153,7 @@
         return;
       }
       if(q.includes('العاب')||q.includes('ألعاب')||q.includes('لعبه')||q.includes('عجلة')){
-        gp('games');
-        closeRobotModal();
+        gp('games'); closeRobotModal();
         toast('🎮 فتحتلك قسم الألعاب والعجلة!');
         return;
       }
@@ -1078,7 +1166,6 @@
       if(mPrice){
         const max=parseInt(mPrice[1],10);
         const top=window.ALL.filter(x=>x.price<=max).sort((a,b)=>a.price-b.price).slice(0,3);
-        budgetMax=max; sortMode='priceAsc'; page=1; renderCats(); renderAll();
         if(top.length){
           appendRobotMsg('💸 أرخص عروض تحت <b>'+max+' ج</b>:<br>'+top.map(x=>'• <a href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" style="color:var(--g);font-weight:900">'+escHtml(x.title)+' — '+x.price+' ج ↗</a>').join('<br>'),'bot');
         }else{
@@ -1086,15 +1173,8 @@
         }
         return;
       }
-      if(q.includes('أرخص')||q.includes('ارخص')){
-        const top=[...window.ALL].sort((a,b)=>a.price-b.price).slice(0,3);
-        sortMode='priceAsc'; page=1; renderAll();
-        appendRobotMsg('🔥 أرخص 3 عروض في المتجر حالياً:<br>'+top.map(x=>'• <a href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" style="color:var(--g);font-weight:900">'+escHtml(x.title)+' — '+x.price+' ج ↗</a>').join('<br>'),'bot');
-        return;
-      }
       const found=window.ALL.filter(x=>String(x.title||'').toLowerCase().includes(q)||String(x.cat||'').toLowerCase().includes(q)).sort((a,b)=>a.price-b.price).slice(0,3);
       if(found.length){
-        document.getElementById('searchInput').value=txt; page=1; renderAll();
         appendRobotMsg('🤖 لقيتلك أفضل 3 عروض لـ <b>'+escHtml(txt)+'</b>:<br>'+found.map(x=>'• <a href="'+escHtml(safeUrl(x.url,x.title))+'" target="_blank" style="color:var(--g);font-weight:900">'+escHtml(x.title)+' — '+x.price+' ج ↗</a>').join('<br>'),'bot');
       }else{
         const amz='https://www.amazon.eg/s?k='+encodeURIComponent(txt)+'&tag='+AMAZON_TAG;
@@ -1142,8 +1222,7 @@
       state.labNotes.unshift({ text: txt, votes: 1 });
       state.labNotes = state.labNotes.slice(0, 30);
       inp.value = '';
-      save();
-      renderLabNotes();
+      save(); renderLabNotes();
       toast('تمت إضافة التجربة للمختبر ✅');
     }
     function voteLabNote(i){
@@ -1930,8 +2009,7 @@
     window.DGN_OS = {
       superApp: { open(pageId){ gp(pageId); } },
       arena: {
-        openChat: openArenaChat,
-        openLegal: openLegalPage,
+        openLegal(){ location.href = './arena-legal.html'; },
         inspectIndex: inspectArenaIndex
       },
       market: {
@@ -1963,11 +2041,6 @@
       if(menu&&menu.classList.contains('open')&&!menu.contains(e.target)&&e.target.id!=='dotsBtn')closeMoreMenu();
       const fl=e.target && e.target.closest ? e.target.closest('#flashLink') : null;
       if(fl && fl.dataset.trackId) trackClick(fl.dataset.trackId);
-      const a = e.target && e.target.closest ? e.target.closest('a[href*="jumia.com.eg/ar/"]') : null;
-      if(a){
-        const title = (a.closest('.card')?.querySelector('.title')?.textContent || '').trim();
-        if(title) a.href = 'https://www.amazon.eg/s?k=' + encodeURIComponent(title) + '&tag=' + AMAZON_TAG;
-      }
     }, true);
 
     document.addEventListener('keydown', (e)=>{
