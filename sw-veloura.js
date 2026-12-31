@@ -1,4 +1,5 @@
 const CACHE_NAME = 'veloura-lab-v61';
+const CACHE_PREFIX = 'veloura-lab-';
 const ASSETS = [
   './veloura.html',
   './veloura-live.js'
@@ -17,7 +18,7 @@ self.addEventListener('activate', (event) => {
     caches.keys()
       .then((keys) => Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith(CACHE_PREFIX) && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       ))
       .then(() => self.clients.claim())
