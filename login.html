@@ -121,6 +121,16 @@
       border: 1px solid var(--green);
       color: #dcfce7;
     }
+    .mini-logout {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+      margin-right: 8px;
+    }
     .links {
       display: flex;
       justify-content: space-between;
@@ -143,7 +153,7 @@
       <div class="brand">
         <span class="badge">عضوية المتجر</span>
         <h2>تسجيل الدخول</h2>
-        <p>ادخل لمتابعة عملاتك، كود الإحالة، ومقارنة الأسعار</p>
+        <p>ادخل لمتابعة عملاتك، كود الإحالة، ومقارنة الأسعار (جلسة محلية)</p>
       </div>
 
       <div class="status" id="statusBox"></div>
@@ -154,8 +164,8 @@
       </div>
 
       <div class="field">
-        <label for="passInput">كلمة المرور</label>
-        <input id="passInput" type="password" required placeholder="••••••••" />
+        <label for="passInput">كلمة المرور (للتأكيد المحلي)</label>
+        <input id="passInput" type="password" minlength="4" required placeholder="••••••••" />
       </div>
 
       <div class="row">
@@ -183,24 +193,35 @@
     const rememberCheck = document.getElementById("rememberCheck");
     const statusBox = document.getElementById("statusBox");
 
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved) {
+    function renderSavedSession() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!saved) {
+        statusBox.style.display = "none";
+        return;
+      }
       try {
         const data = JSON.parse(saved);
-        if (data.user) {
+        if (data.user && !data.guest) {
           userInput.value = data.user;
           statusBox.style.display = "block";
-          statusBox.textContent = `مرحباً بعودتك: ${data.user}`;
+          statusBox.innerHTML = `مرحباً بعودتك: <strong>${data.user}</strong><button type="button" class="mini-logout" id="logoutBtn">خروج</button>`;
+          document.getElementById("logoutBtn").addEventListener("click", () => {
+            localStorage.removeItem(STORAGE_KEY);
+            userInput.value = "";
+            renderSavedSession();
+          });
         }
       } catch (_) {}
     }
+
+    renderSavedSession();
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const user = userInput.value.trim();
       if (!user) return;
       if (rememberCheck.checked) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({ user, loggedAt: new Date().toISOString() }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ user, guest: false, loggedAt: new Date().toISOString() }));
       } else {
         localStorage.removeItem(STORAGE_KEY);
       }
@@ -210,6 +231,7 @@
     });
 
     document.getElementById("guestBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ guest: true, loggedAt: new Date().toISOString() }));
       window.location.href = "index.html";
     });
   </script>
