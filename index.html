@@ -75,9 +75,13 @@
     .bd{background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#fff;border-color:#38bdf8}
     .bw{background:var(--w);color:#fff;border-color:var(--w)}
     .dots{width:34px;height:34px;border-radius:10px;border:1px solid var(--g);background:rgba(0,0,0,.25);color:var(--g);font-size:18px;font-weight:900;cursor:pointer;flex-shrink:0}
-    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:292px;max-height:72dvh;overflow-y:auto;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
+    .dmenu{position:absolute;inset-inline-start:0;top:42px;width:296px;max-height:74dvh;overflow-y:auto;background:var(--s);border:1px solid var(--a);border-radius:14px;padding:8px;display:none;flex-direction:column;gap:5px;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:900}
     .dmenu.open{display:flex}
     .ditem{text-align:start;background:var(--s2);border:1px solid var(--b);color:var(--t);border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;cursor:pointer}
+    .dgroup{background:rgba(255,255,255,.03);border:1px solid rgba(255,215,0,.35);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px}
+    .dgroup-head{width:100%;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(90deg,rgba(76,29,149,.75),rgba(14,165,233,.25));border:1px solid rgba(255,215,0,.4);color:#fff;border-radius:9px;padding:7px 9px;font-size:12px;font-weight:900;cursor:pointer}
+    .dgroup-body{display:none;flex-direction:column;gap:4px;padding-top:2px}
+    .dgroup.open .dgroup-body{display:flex}
 
     .smart-bar{display:none;margin:8px 12px 0;padding:8px 10px;border-radius:14px;background:var(--s);border:1px solid var(--g);font-size:11.5px}
     .smart-bar.open{display:block}
@@ -252,6 +256,50 @@
     .nbtn.active{color:var(--g)}
     .toast{position:fixed;bottom:calc(124px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--q);color:#fff;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;z-index:1200;white-space:nowrap}
   </style>
+
+  <!-- DGN STORE VISITOR & AFFILIATE TRACKER (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+
+    window.DGN_TRACKER = {
+      amazonTag: 'dgnstore06-21',
+      noonCodes: ['FTFTU', 'WOZXS', 'OMKJP'],
+      jumiaHub: 'https://jforce.jumia.com.eg/',
+      whatsapp: '201158004119',
+      event(name, params = {}) {
+        const payload = Object.assign({
+          store_name: 'DGN Store',
+          store_version: 'V58',
+          amazon_tag: this.amazonTag,
+          page_path: location.pathname
+        }, params);
+        if (typeof gtag === 'function') gtag('event', name, payload);
+        try {
+          const logs = JSON.parse(localStorage.getItem('dgn_ga_events_v1') || '[]');
+          logs.unshift(Object.assign({ event: name, at: new Date().toISOString() }, payload));
+          localStorage.setItem('dgn_ga_events_v1', JSON.stringify(logs.slice(0, 100)));
+        } catch (e) {}
+      },
+      outboundClick(platform, title, url) {
+        this.event('affiliate_click', {
+          platform: platform || 'unknown',
+          product_title: String(title || '').slice(0, 100),
+          outbound_url: String(url || '').slice(0, 200)
+        });
+      },
+      couponCopy(code) { this.event('coupon_copy', { coupon_code: code }); },
+      whatsappOrder(total, itemsCount) {
+        this.event('whatsapp_checkout', {
+          cart_total: Number(total) || 0,
+          items_count: Number(itemsCount) || 0
+        });
+      }
+    };
+  </script>
 </head>
 <body>
   <div class="read-progress" id="readProgress"></div>
@@ -301,14 +349,26 @@
           <button class="dots" id="dotsBtn" aria-label="القائمة الإضافية" onclick="toggleMoreMenu(event)">⋮</button>
           <div id="dgn-menu-slot"></div>
           <div class="dmenu" id="moreMenu">
+            <button class="ditem" onclick="closeMoreMenu();location.href='./tracker.html'">📊 لوحة التتبع والأدمن (tracker.html)</button>
             <button class="ditem" onclick="closeMoreMenu();gp('tv')">📺 تلفزيون DGN المباشر</button>
             <button class="ditem" onclick="closeMoreMenu();gp('family')">👨‍👩‍👧‍👦 مجموعات العيلة والبيت</button>
             <button class="ditem" onclick="closeMoreMenu();gp('daily')">💡 أفكار استخدامات يومية</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura.html'">✨ معامل VELOURA LAB (veloura.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-global.html'">🌍 الساحة العالمية (veloura-global.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-comms.html'">📡 الاتصالات والرسائل (veloura-comms.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();openArenaChat()">💬 شات الساحة والغرف (arena.html)</button>
-            <button class="ditem" onclick="closeMoreMenu();openLegalPage()">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</button>
+
+            <!-- قسم مجمّع للساحة والتواصل بدل تكرار العناصر داخل القائمة -->
+            <div class="dgroup open" id="arenaGroup">
+              <button class="dgroup-head" type="button" onclick="toggleArenaGroup(event)">
+                <span>🌐 الساحة والتواصل (5 صفحات)</span>
+                <span id="arenaGroupArrow">▾</span>
+              </button>
+              <div class="dgroup-body">
+                <button class="ditem" onclick="closeMoreMenu();openArenaChat()">💬 شات الساحة والغرف (arena.html)</button>
+                <button class="ditem" onclick="closeMoreMenu();location.href='./veloura.html'">✨ معامل VELOURA LAB (veloura.html)</button>
+                <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-global.html'">🌍 الساحة العالمية (veloura-global.html)</button>
+                <button class="ditem" onclick="closeMoreMenu();location.href='./veloura-comms.html'">📡 الاتصالات والرسائل (veloura-comms.html)</button>
+                <button class="ditem" onclick="closeMoreMenu();openLegalPage()">⚖️ تأكيد الموافقة القانونية (arena-legal.html)</button>
+              </div>
+            </div>
+
             <button class="ditem" onclick="closeMoreMenu();inspectArenaIndex()">📑 فحص فهرس الساحة (arena-index.json)</button>
             <button class="ditem" onclick="closeMoreMenu();openRobotModal()">🤖 الروبوت الذكي (DGN AI)</button>
             <button class="ditem" onclick="closeMoreMenu();openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
@@ -446,11 +506,7 @@
       <button class="stab" data-p="tv" onclick="gp('tv')">📺 التلفزيون</button>
       <button class="stab" data-p="family" onclick="gp('family')">👨‍👩‍👧‍👦 العيلة</button>
       <button class="stab" data-p="daily" onclick="gp('daily')">💡 أفكار يومية</button>
-      <button class="stab" onclick="location.href='./veloura.html'">✨ المعمل</button>
-      <button class="stab" onclick="location.href='./veloura-global.html'">🌍 Global</button>
-      <button class="stab" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
-      <button class="stab" onclick="openArenaChat()">💬 شات الساحة</button>
-      <button class="stab" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+      <button class="stab" onclick="openArenaChat()">🌐 الساحة والتواصل</button>
       <button class="stab" data-p="lab" onclick="gp('lab')">🧪 مختبر DGN</button>
       <button class="stab" data-p="os" onclick="gp('os')">⚡ DGN OS</button>
       <button class="stab" data-p="account" onclick="gp('account')">👤 حسابي</button>
@@ -551,9 +607,7 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
           <label class="btn ba" style="cursor:pointer">📷 رفع / تغيير صورة البروفايل<input type="file" accept="image/*" hidden onchange="handleAvatarUpload(event)"></label>
           <button class="btn" onclick="removeAvatar()">إزالة الصورة</button>
-          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
-          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
-          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+          <button class="btn bp" onclick="openArenaChat()">🌐 الساحة والتواصل</button>
           <button class="btn bq" onclick="copyRefLink()">🤝 رابط الدعوة</button>
           <button class="btn bw" onclick="openSupportWhatsApp('خدمة العملاء')">💬 واتساب 01158004119</button>
         </div>
@@ -664,6 +718,22 @@
           <span style="font-size:12px">بعد الخصم: <b id="cF" style="color:var(--g)">0 ج.م</b></span>
         </div>
       </div>
+
+      <div class="panel" id="moneyCheckoutBox" style="border-color:var(--g)">
+        <div style="font-size:13px;font-weight:900;color:var(--g)">💰 خطوة التحويل لطلب فعلي</div>
+        <div style="font-size:12px;color:var(--m);margin-top:4px">
+          1) انسخ كود نون:
+          <button class="cb" onclick="copyCode('FTFTU')">FTFTU</button>
+          <button class="cb" onclick="copyCode('WOZXS')">WOZXS</button>
+          <button class="cb" onclick="copyCode('OMKJP')">OMKJP</button>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn bw" style="flex:1;justify-content:center" onclick="sendCartToWhatsAppDirect()">📲 إتمام الطلب واتساب</button>
+          <a class="btn ba" href="https://www.amazon.eg/s?k=deals&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored">أمازون ↗</a>
+          <a class="btn bp" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored">جوميا ↗</a>
+        </div>
+      </div>
+
       <div class="grid" id="cartGrid"></div>
     </section>
 
@@ -887,14 +957,11 @@
       <div class="panel">
         <h3>⚡ DGN SUPER APP (تطبيقات مصغرة داخل المتجر)</h3>
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+          <button class="btn ba" onclick="location.href='./tracker.html'">📊 لوحة التتبع والأدمن</button>
           <button class="btn ba" onclick="gp('tv')">📺 التلفزيون</button>
           <button class="btn bp" onclick="gp('family')">👨‍👩‍👧‍👦 العيلة</button>
           <button class="btn bp" onclick="gp('daily')">💡 أفكار يومية</button>
-          <button class="btn bp" onclick="location.href='./veloura.html'">✨ المعمل</button>
-          <button class="btn bp" onclick="location.href='./veloura-global.html'">🌍 Global</button>
-          <button class="btn bp" onclick="location.href='./veloura-comms.html'">📡 الرسائل</button>
-          <button class="btn bp" onclick="openArenaChat()">💬 شات الساحة</button>
-          <button class="btn" onclick="openLegalPage()">⚖️ الموافقة القانونية</button>
+          <button class="btn bp" onclick="openArenaChat()">🌐 الساحة والتواصل</button>
           <button class="btn bp" onclick="gp('games')">🎮 الألعاب والتحديات</button>
           <button class="btn bd" onclick="gp('radio')">📻 الراديو</button>
           <button class="btn bq" onclick="tq()">📖 تشغيل/إيقاف القرآن</button>
@@ -925,10 +992,8 @@
 
     <footer class="footer" id="dgnFooter" style="padding:6px 12px 12px">
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;font-size:11.5px;color:var(--m)">
-        <a href="./veloura.html">✨ المعمل</a>
-        <a href="./veloura-global.html">🌍 Global</a>
-        <a href="./veloura-comms.html">📡 الرسائل</a>
-        <a href="./arena.html">💬 شات الساحة</a>
+        <a href="./tracker.html">📊 التتبع والأدمن</a>
+        <a href="./arena.html">🌐 الساحة والتواصل</a>
         <a href="./arena-legal.html">⚖️ الموافقة القانونية</a>
         <a href="./arena-index.json">📑 فهرس الساحة</a>
         <a href="./hub.html">🧭 البوابة</a>
@@ -1103,6 +1168,17 @@
     }
     function openContestWhatsApp(){
       window.open('https://wa.me/' + WA_INTL + '?text=' + encodeURIComponent('📸 مشاركتي في مسابقة DGN Store!'), '_blank', 'noopener,noreferrer');
+    }
+
+    function sendCartToWhatsAppDirect(){
+      const items = (window.ALL || []).filter(x => (state.cart || []).includes(x.id));
+      const total = items.reduce((s,x)=>s+(Number(x.price)||0),0);
+      const lines = items.length
+        ? items.map(x=>'• '+x.title+' ('+x.price+' ج) - '+x.url).join('\n')
+        : 'عايز ترشيح لأقوى عرض متاح دلوقتي';
+      const msg = 'طلب جديد من DGN Store:\n'+lines+'\nالإجمالي التقديري: '+total+' ج\nكود الخصم: FTFTU';
+      if(window.DGN_TRACKER) window.DGN_TRACKER.whatsappOrder(total, items.length);
+      window.open('https://wa.me/'+WA_INTL+'?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');
     }
 
     function openRobotModal(){
@@ -1307,6 +1383,14 @@
     }
     function toggleMoreMenu(e){e.stopPropagation();const m=document.getElementById('moreMenu');if(m)m.classList.toggle('open');}
     function closeMoreMenu(){const m=document.getElementById('moreMenu');if(m)m.classList.remove('open');}
+    function toggleArenaGroup(e){
+      if(e)e.stopPropagation();
+      const grp=document.getElementById('arenaGroup');
+      const arr=document.getElementById('arenaGroupArrow');
+      if(!grp)return;
+      const open=grp.classList.toggle('open');
+      if(arr)arr.textContent=open?'▾':'▸';
+    }
     function toggleTheme(){state.light=!state.light;document.body.classList.toggle('light',state.light);save();}
     function applyMobileFrame(){
       const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
@@ -1437,7 +1521,11 @@
     }
     function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._tt);window._tt=setTimeout(()=>t.style.display='none',2400);}
     function cc(txt){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(()=>toast('تم النسخ: '+txt)).catch(()=>fallbackCopy(txt));}else fallbackCopy(txt);}
-    function copyCode(txt){cc(txt);trackDgnData('copy', txt);}
+    function copyCode(txt){
+      if(window.DGN_TRACKER) window.DGN_TRACKER.couponCopy(txt);
+      cc(txt);
+      trackDgnData('copy', txt);
+    }
     function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('تم النسخ: '+txt);}catch(e){toast('تعذر النسخ');}document.body.removeChild(ta);}
 
     function startVoiceSearch(){
@@ -1759,6 +1847,9 @@
     function rate(id,n){state.ratings[id]=n;save();renderAll();toast('تم تقييم المنتج '+n+' نجوم');}
     function pushRecent(id){state.recent=[id,...state.recent.filter(x=>x!==id)].slice(0,8);}
     function trackClick(id){
+      const item = (window.ALL || []).find(x => String(x.id) === String(id.replace(/_(amz|noon|jmia)$/i, '')));
+      const platform = /_amz$/i.test(id) ? 'amazon_eg' : (/_noon$/i.test(id) ? 'noon_eg' : (/_jmia$/i.test(id) ? 'jumia_jforce' : 'deal_link'));
+      if(window.DGN_TRACKER) window.DGN_TRACKER.outboundClick(platform, item ? item.title : id, item ? item.url : location.href);
       state.clicks[id]=(state.clicks[id]||0)+1;
       pushRecent(id);
       trackDgnData('click', id);
