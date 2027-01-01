@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>DGN Store — Tracker & Admin Lock</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+    :root{
+      --bg:#090416;--s:#140b29;--s2:#201142;--p:#4c1d95;--a:#f68b1e;--g:#ffd700;
+      --q:#059669;--w:#25d366;--t:#f8fafc;--m:#c4b5fd;--b:#3b2373
+    }
+    *{box-sizing:border-box;font-family:'Cairo',sans-serif;margin:0;padding:0}
+    body{background:var(--bg);color:var(--t);padding:12px;max-width:520px;margin:0 auto;line-height:1.5}
+    .panel{background:var(--s);border:1px solid var(--b);border-radius:16px;padding:12px;margin-bottom:12px}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+    .btn{border:1px solid var(--b);border-radius:10px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;background:var(--s2);color:var(--t);display:inline-flex;align-items:center;gap:4px;text-decoration:none}
+    .ba{background:var(--a);color:#fff;border-color:var(--a)}
+    .bp{background:var(--p);color:#fff;border-color:#7c3aed}
+    .bw{background:var(--w);color:#fff;border-color:var(--w)}
+    .cb{background:rgba(246,139,30,.2);border:1px solid var(--a);color:#fff;border-radius:99px;padding:2px 9px;font-size:11px;font-weight:700;cursor:pointer}
+    input,select{background:var(--s2);color:var(--t);border:1px solid var(--b);border-radius:10px;padding:7px 10px;font-size:12.5px;outline:none}
+    .toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--q);color:#fff;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:800;display:none;z-index:999}
+  </style>
+
+  <!-- DGN STORE VISITOR & AFFILIATE TRACKER (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+
+    window.DGN_TRACKER = {
+      amazonTag: 'dgnstore06-21',
+      noonCodes: ['FTFTU', 'WOZXS', 'OMKJP'],
+      jumiaHub: 'https://jforce.jumia.com.eg/',
+      whatsapp: '201158004119',
+
+      event(name, params = {}) {
+        const payload = Object.assign({
+          store_name: 'DGN Store',
+          store_version: 'V58',
+          amazon_tag: this.amazonTag,
+          page_path: location.pathname
+        }, params);
+
+        if (typeof gtag === 'function') {
+          gtag('event', name, payload);
+        }
+
+        try {
+          const logs = JSON.parse(localStorage.getItem('dgn_ga_events_v1') || '[]');
+          logs.unshift(Object.assign({ event: name, at: new Date().toISOString() }, payload));
+          localStorage.setItem('dgn_ga_events_v1', JSON.stringify(logs.slice(0, 100)));
+        } catch (e) {}
+
+        if (typeof window.renderDgnTrackerPanel === 'function') {
+          window.renderDgnTrackerPanel();
+        }
+      },
+
+      outboundClick(platform, title, url) {
+        this.event('affiliate_click', {
+          platform: platform || 'unknown',
+          product_title: String(title || '').slice(0, 100),
+          outbound_url: String(url || '').slice(0, 200)
+        });
+      },
+
+      couponCopy(code) {
+        this.event('coupon_copy', { coupon_code: code });
+      },
+
+      whatsappOrder(total, itemsCount) {
+        this.event('whatsapp_checkout', {
+          cart_total: Number(total) || 0,
+          items_count: Number(itemsCount) || 0
+        });
+      }
+    };
+  </script>
+</head>
+<body>
+
+  <!-- 1) صندوق التحويل لطلب فعلي -->
+  <div class="panel" id="moneyCheckoutBox" style="border-color:var(--g)">
+    <div style="font-size:13px;font-weight:900;color:var(--g)">💰 خطوة التحويل لطلب فعلي</div>
+    <div style="font-size:12px;color:var(--m);margin-top:4px">
+      1) انسخ كود نون:
+      <button class="cb" onclick="copyCode('FTFTU')">FTFTU</button>
+      <button class="cb" onclick="copyCode('WOZXS')">WOZXS</button>
+      <button class="cb" onclick="copyCode('OMKJP')">OMKJP</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="btn bw" style="flex:1;justify-content:center" onclick="sendCartToWhatsAppDirect()">📲 إتمام الطلب واتساب</button>
+      <a class="btn ba" href="https://www.amazon.eg/s?k=deals&tag=dgnstore06-21" target="_blank" rel="noopener noreferrer sponsored">أمازون ↗</a>
+      <a class="btn bp" href="https://jforce.jumia.com.eg/" target="_blank" rel="noopener noreferrer sponsored">جوميا ↗</a>
+    </div>
+  </div>
+
+  <!-- 2) قفل الأدمن: الاسم بالاتجاه أولاً ثم الكود السري -->
+  <div class="panel" id="dgnAdminLock" dir="rtl" style="text-align:start">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;border-bottom:1px solid var(--b);padding-bottom:6px">
+      <div id="dgnAdminName" style="font-size:15px;font-weight:900;color:var(--g)">سامح</div>
+      <span style="font-size:11px;color:var(--m);font-weight:700">🔒 أدمن • RTL</span>
+    </div>
+    <div style="font-size:11px;color:var(--m);margin-bottom:8px">أدخل الكود السري لفتح لوحة الإحصائيات</div>
+    <div style="display:flex;gap:6px;max-width:300px">
+      <input id="dgnPinInput" type="password" inputmode="numeric" placeholder="الكود السري" onkeydown="if(event.key==='Enter')unlockDgnAdmin()" style="flex:1;text-align:center">
+      <button class="btn ba" onclick="unlockDgnAdmin()">دخول</button>
+    </div>
+    <div id="dgnPinErr" style="font-size:11px;color:#ff5b5b;margin-top:6px;display:none">الكود غير صحيح</div>
+  </div>
+
+  <!-- 3) لوحة آخر 20 حدث (تظهر بعد فك القفل) -->
+  <div class="panel" id="dgnTrackerMiniPanel" style="display:none">
+    <div class="sec-head">
+      <h3 style="font-size:13px">📊 آخر 20 حدث (DGN Tracker)</h3>
+      <div style="display:flex;gap:6px">
+        <button class="btn ba" onclick="renderDgnTrackerPanel()" style="padding:4px 8px;font-size:11px">تحديث</button>
+        <button class="btn" onclick="clearDgnTrackerLogs()" style="padding:4px 8px;font-size:11px">مسح</button>
+        <button class="btn" onclick="lockDgnAdmin()" style="padding:4px 8px;font-size:11px">🔒 قفل</button>
+      </div>
+    </div>
+    <div id="dgnTrackerStats" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;font-size:11px;text-align:center"></div>
+    <div id="dgnTrackerList" style="max-height:240px;overflow-y:auto;display:flex;flex-direction:column;gap:6px"></div>
+  </div>
+
+  <!-- 4) شات العيلة المباشر -->
+  <div class="panel" id="familyChatPanel">
+    <div class="sec-head">
+      <h3 style="font-size:13px">💬 شات العيلة المباشر</h3>
+      <select id="chatRoomSel" onchange="renderFamilyChat()" style="padding:5px 9px;font-weight:700">
+        <option value="home">🏠 غرفة البيت</option>
+        <option value="deals">🔥 صفقات وكوبونات</option>
+        <option value="kids">🎓 الأولاد والمذاكرة</option>
+      </select>
+    </div>
+    <div id="familyChatMsgs" style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:var(--s2);border:1px solid var(--b);border-radius:12px;padding:8px"></div>
+    <div style="display:flex;gap:6px;margin-top:8px">
+      <input id="familyChatInput" type="text" placeholder="اكتب رسالة للعيلة..." onkeydown="if(event.key==='Enter')sendFamilyChat()" style="flex:1">
+      <button class="btn ba" onclick="sendFamilyChat()">إرسال</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (function(){
+    const ADMIN_PIN_HASH = '03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4';
+    const SESSION_KEY = 'dgn_admin_unlocked_v1';
+    const IDLE_MS = 5 * 60 * 1000;
+    let idleTimer = null;
+
+    window.state = window.state || {
+      profileName: 'سامح',
+      cart: [],
+      familyChat: {
+        home: [{ sender: 'سامح', text: 'أهلاً بالعيلة في DGN Store 👋', at: 'الآن' }],
+        deals: [{ sender: 'DGN AI', text: 'أكواد نون: FTFTU / WOZXS / OMKJP', at: 'الآن' }],
+        kids: [{ sender: 'العيلة', text: 'مواعيد المذاكرة والأنشطة هنا', at: 'الآن' }]
+      }
+    };
+
+    function esc(s){
+      return String(s || '').replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    window.toast = function(msg){
+      const t = document.getElementById('toast');
+      if(!t) return;
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(window._tt);
+      window._tt = setTimeout(() => { t.style.display = 'none'; }, 2200);
+    };
+
+    window.copyCode = function(code){
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).catch(()=>{});
+      }
+      if(window.DGN_TRACKER) window.DGN_TRACKER.couponCopy(code);
+      toast('تم نسخ الكود: ' + code);
+    };
+
+    window.sendCartToWhatsAppDirect = function(){
+      const items = (window.ALL || []).filter(x => (window.state.cart || []).includes(x.id));
+      const total = items.reduce((s,x)=>s+(Number(x.price)||0),0);
+      const lines = items.length
+        ? items.map(x=>`• ${x.title} (${x.price} ج) - ${x.url}`).join('\n')
+        : 'عايز ترشيح لأقوى عرض متاح دلوقتي';
+      const msg = `طلب جديد من DGN Store:\n${lines}\nالإجمالي التقديري: ${total} ج\nكود الخصم: FTFTU`;
+      if(window.DGN_TRACKER) window.DGN_TRACKER.whatsappOrder(total, items.length);
+      window.open('https://wa.me/201158004119?text=' + encodeURIComponent(msg), '_blank', 'noopener,noreferrer');
+    };
+
+    async function sha256(text){
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    function resetIdleLock(){
+      clearTimeout(idleTimer);
+      if(sessionStorage.getItem(SESSION_KEY) === '1'){
+        idleTimer = setTimeout(() => window.lockDgnAdmin(), IDLE_MS);
+      }
+    }
+
+    function applyLockState(){
+      const unlocked = sessionStorage.getItem(SESSION_KEY) === '1';
+      const nameEl = document.getElementById('dgnAdminName');
+      if(nameEl) nameEl.textContent = (window.state && window.state.profileName) || 'سامح';
+      const lockEl = document.getElementById('dgnAdminLock');
+      const panelEl = document.getElementById('dgnTrackerMiniPanel');
+      if(lockEl) lockEl.style.display = unlocked ? 'none' : 'block';
+      if(panelEl) panelEl.style.display = unlocked ? 'block' : 'none';
+      if(unlocked){
+        window.renderDgnTrackerPanel();
+        resetIdleLock();
+      } else {
+        clearTimeout(idleTimer);
+      }
+    }
+
+    window.unlockDgnAdmin = async function(){
+      const inp = document.getElementById('dgnPinInput');
+      const err = document.getElementById('dgnPinErr');
+      const pin = (inp?.value || '').trim();
+      if(!pin) return;
+      const hash = await sha256(pin);
+      if(hash === ADMIN_PIN_HASH){
+        sessionStorage.setItem(SESSION_KEY, '1');
+        if(err) err.style.display = 'none';
+        if(inp) inp.value = '';
+        applyLockState();
+      } else {
+        if(err) err.style.display = 'block';
+        if(inp) inp.select();
+      }
+    };
+
+    window.lockDgnAdmin = function(){
+      sessionStorage.removeItem(SESSION_KEY);
+      applyLockState();
+    };
+
+    ['click','keydown','pointerdown','scroll'].forEach(ev => {
+      document.addEventListener(ev, resetIdleLock, { passive: true });
+    });
+
+    const EVENT_LABELS = {
+      affiliate_click: '🔗 ضغطة أفلييت',
+      coupon_copy: '🎟️ نسخ كوبون',
+      whatsapp_checkout: '📲 طلب واتساب',
+      page_view: '👁️ زيارة صفحة'
+    };
+
+    window.renderDgnTrackerPanel = function(){
+      const listEl = document.getElementById('dgnTrackerList');
+      const statsEl = document.getElementById('dgnTrackerStats');
+      if(!listEl || !statsEl) return;
+      let logs = [];
+      try { logs = JSON.parse(localStorage.getItem('dgn_ga_events_v1') || '[]'); } catch(e) { logs = []; }
+
+      const affCount = logs.filter(x => x.event === 'affiliate_click').length;
+      const cupCount = logs.filter(x => x.event === 'coupon_copy').length;
+      const waCount  = logs.filter(x => x.event === 'whatsapp_checkout').length;
+
+      statsEl.innerHTML =
+        `<div style="background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:6px"><b>${affCount}</b><div style="color:var(--m)">أفلييت</div></div>` +
+        `<div style="background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:6px"><b>${cupCount}</b><div style="color:var(--m)">كوبون</div></div>` +
+        `<div style="background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:6px"><b>${waCount}</b><div style="color:var(--m)">واتساب</div></div>`;
+
+      const latest = logs.slice(0, 20);
+      if(!latest.length){
+        listEl.innerHTML = '<div style="font-size:12px;color:var(--m);text-align:center;padding:10px">مفيش أحداث متسجلة لسه.</div>';
+        return;
+      }
+
+      listEl.innerHTML = latest.map(ev => {
+        const label = EVENT_LABELS[ev.event] || ev.event || 'حدث';
+        const detail =
+          ev.event === 'affiliate_click' ? `${ev.platform || ''} • ${ev.product_title || ''}` :
+          ev.event === 'coupon_copy' ? `كود: ${ev.coupon_code || ''}` :
+          ev.event === 'whatsapp_checkout' ? `عدد: ${ev.items_count || 0} • الإجمالي: ${ev.cart_total || 0} ج` :
+          (ev.page_path || '');
+        const timeStr = ev.at ? new Date(ev.at).toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }) : '';
+        return `<div style="background:var(--s2);border:1px solid var(--b);border-radius:10px;padding:7px 9px;font-size:11px">
+          <div style="display:flex;justify-content:space-between;gap:6px">
+            <b style="color:var(--g)">${esc(label)}</b>
+            <span style="color:var(--m)">${esc(timeStr)}</span>
+          </div>
+          ${detail ? `<div style="margin-top:2px;word-break:break-word">${esc(detail)}</div>` : ''}
+        </div>`;
+      }).join('');
+    };
+
+    window.clearDgnTrackerLogs = function(){
+      if(!confirm('تمسح سجل الأحداث المحلي؟')) return;
+      localStorage.removeItem('dgn_ga_events_v1');
+      window.renderDgnTrackerPanel();
+    };
+
+    document.addEventListener('click', function(e){
+      const el = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      if(!el || !window.DGN_TRACKER) return;
+      const href = el.getAttribute('href') || '';
+      const title = (el.closest('.card')?.querySelector('.title')?.textContent || el.textContent || '').trim();
+      if(/amazon\.eg/i.test(href)) window.DGN_TRACKER.outboundClick('amazon_eg', title, href);
+      else if(/noon\.com/i.test(href)) window.DGN_TRACKER.outboundClick('noon_eg', title, href);
+      else if(/jmia\.io|jumia\.com\.eg/i.test(href)) window.DGN_TRACKER.outboundClick('jumia_jforce', title, href);
+      else if(/wa\.me\/201158004119/i.test(href)) window.DGN_TRACKER.whatsappOrder(0, 0);
+    }, true);
+
+    const chatChan = ('BroadcastChannel' in window) ? new BroadcastChannel('dgn_family_chat_v58') : null;
+    window.renderFamilyChat = function(){
+      const room = document.getElementById('chatRoomSel')?.value || 'home';
+      const box = document.getElementById('familyChatMsgs');
+      if(!box) return;
+      const msgs = (window.state.familyChat && window.state.familyChat[room]) || [];
+      box.innerHTML = msgs.map(m =>
+        `<div style="background:var(--s);border:1px solid var(--b);border-radius:10px;padding:6px 9px;font-size:12px">
+          <b style="color:var(--g)">${esc(m.sender || 'عضو')}:</b> <span>${esc(m.text)}</span>
+          <div style="font-size:10px;color:var(--m);margin-top:2px">${esc(m.at || '')}</div>
+        </div>`
+      ).join('') || '<div style="font-size:12px;color:var(--m)">لا توجد رسائل بعد.</div>';
+      box.scrollTop = box.scrollHeight;
+    };
+
+    window.sendFamilyChat = function(){
+      const inp = document.getElementById('familyChatInput');
+      const txt = (inp?.value || '').trim();
+      if(!txt) return;
+      const room = document.getElementById('chatRoomSel')?.value || 'home';
+      const msg = { sender: window.state.profileName || 'سامح', text: txt, at: new Date().toLocaleTimeString('ar-EG') };
+      window.state.familyChat[room] = (window.state.familyChat[room] || []).concat(msg).slice(-60);
+      inp.value = '';
+      window.renderFamilyChat();
+      if(chatChan) chatChan.postMessage({ type: 'chat', room, msg });
+    };
+
+    if(chatChan){
+      chatChan.onmessage = (e) => {
+        if(e.data?.type === 'chat' && e.data.msg){
+          const room = e.data.room || 'home';
+          window.state.familyChat[room] = (window.state.familyChat[room] || []).concat(e.data.msg).slice(-60);
+          window.renderFamilyChat();
+        }
+      };
+    }
+
+    applyLockState();
+    window.renderFamilyChat();
+  })();
+  </script>
+</body>
+</html>
